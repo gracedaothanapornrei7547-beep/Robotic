@@ -62,10 +62,11 @@ def test_multirate_mrt_interpolation_and_diff_drive() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. 自平衡单车稳态转弯半径、低通角度环与 Stanley yaw_ref 改造接口
+# 3. 自平衡单车 (TC264) 稳态转弯半径、1/v^2 增益调度、三环单拍算例、增广 Stanley 与 G1 八字
 # ---------------------------------------------------------------------------
 def test_bicycle_steady_turn_radius_and_stanley_yaw_interface() -> None:
-    g = 9.81
+    # (a) 16 组稳态最小转弯半径表 (g = 9.81)
+    g_tbl = 9.81
     speeds = [1.0, 1.2, 1.5, 2.0]
     thetas_deg = [10.0, 15.0, 20.0, 25.0]
     expected_table = {
@@ -75,36 +76,101 @@ def test_bicycle_steady_turn_radius_and_stanley_yaw_interface() -> None:
         25.0: [0.22, 0.31, 0.49, 0.87],
     }
     for th in thetas_deg:
-        row = [(v**2) / (g * np.tan(np.deg2rad(th))) for v in speeds]
+        row = [(v**2) / (g_tbl * np.tan(np.deg2rad(th))) for v in speeds]
         assert np.allclose(row, expected_table[th], atol=0.01)
 
-    # 验证 R = 1.0 m、v = 1.2 m/s 所需稳态侧倾约 8.4 deg（大于 ±6 deg 限幅）
-    lean_1m_deg = np.rad2deg(np.arctan((1.2**2) / (g * 1.0)))
-    assert np.isclose(lean_1m_deg, 8.35, atol=0.1)
-    assert lean_1m_deg > 6.0
+    # TC264 源码常数 (g = 9.80665, L = 0.205 m) 下三科目稳态倾角与运动学转角前馈
+    g = 9.80665
+    wheelbase_l = 0.205
+    for v_turn, radius, lean_exp, sff_exp, lean_lim in [
+        (1.25, 0.90, 10.04, 12.83, 16.0),  # 科目一
+        (1.15, 0.78, 9.81, 14.73, 14.0),   # 科目二
+        (1.20, 1.00, 8.35, 11.59, 15.0),   # 科目三
+    ]:
+        lean_deg = float(np.rad2deg(np.arctan((v_turn**2) / (g * radius))))
+        steer_ff_deg = float(np.rad2deg(np.arctan(wheelbase_l / radius)))
+        assert np.isclose(lean_deg, lean_exp, atol=0.01)
+        assert np.isclose(steer_ff_deg, sff_exp, atol=0.01)
+        assert lean_deg <= lean_lim
 
-    # Angle_Loop_Control 一阶低通 + 机械零点校正 + 目标倾角取反
-    roll_f = 0.0
-    mech_zero = 1.2
-    roll_meas = 3.2
-    steer_lean = 2.0
-    roll_f = 0.85 * roll_meas + 0.15 * roll_f
-    corrected = roll_f - mech_zero
-    target = -steer_lean
-    assert np.isclose(roll_f, 2.72, atol=1e-12)
-    assert np.isclose(corrected, 1.52, atol=1e-12)
-    assert np.isclose(target, -2.0, atol=1e-12)
+    # (b) 1/v^2 物理临界增益调度 (Subject_ApplySpeedGainSchedule)
+    def gain_schedule(v_mps: float, margin: float = 2.7) -> tuple[float, float, float, float, float]:
+        v_s = float(np.clip(abs(v_mps), 0.70, 3.00))
+        k_crit = (g * wheelbase_l) / (v_s**2)
+        k_loop_tgt = margin * k_crit
+        t = float(np.clip((v_s - 0.80) / 1.80, 0.0, 1.0))
+        ang_kp = 19.5 + t * (10.0 - 19.5)
+        ang_kd = 16.0 + t * (12.0 - 16.0)
+        gyro_kd = 0.55 + t * (0.40 - 0.55)
+        gyro_kp = float(np.clip(k_loop_tgt / ang_kp, 0.055, 0.36))
+        return k_crit, ang_kp, ang_kd, gyro_kp, gyro_kd
 
-    # 改造版 Stanley：输出目标航向参考 yaw_ref 且具备 V_FLOOR 与 ±35° 限幅
-    def stanley_yaw_ref(path_heading: float, cte: float, v: float, k_gain: float = 1.0, ct_sign: float = -1.0) -> float:
-        v_eff = max(v, 0.5)  # V_FLOOR = 0.5 m/s
-        corr_lim = np.deg2rad(35.0)
-        corr = np.clip(np.arctan2(ct_sign * k_gain * cte, v_eff), -corr_lim, corr_lim)
-        return float(path_heading + corr)
+    kc_lo, akp_lo, akd_lo, gkp_lo, gkd_lo = gain_schedule(0.90)
+    kc_s2, akp_s2, akd_s2, gkp_s2, gkd_s2 = gain_schedule(1.15)
+    kc_hi, akp_hi, akd_hi, gkp_hi, gkd_hi = gain_schedule(2.60)
+    assert np.isclose(kc_lo, 2.482, atol=0.002)
+    assert np.isclose(akp_lo, 18.97, atol=0.01) and np.isclose(gkp_lo, 0.3532, atol=0.001)
+    assert np.isclose(kc_s2, 1.520, atol=0.002)
+    assert np.isclose(akp_s2, 17.65, atol=0.01) and np.isclose(gkp_s2, 0.2325, atol=0.001)
+    assert np.isclose(kc_hi, 0.297, atol=0.002)
+    assert np.isclose(akp_hi, 10.00, atol=0.01) and np.isclose(gkp_hi, 0.0803, atol=0.001)
+    assert gkp_lo > gkp_s2 > gkp_hi
+    assert akd_lo > akd_s2 > akd_hi and gkd_lo > gkd_s2 > gkd_hi
 
-    # 静止与大横偏时仍不除零且饱和在 ±35°
-    y_sat = stanley_yaw_ref(0.0, cte=-5.0, v=0.0, k_gain=1.0, ct_sign=-1.0)
-    assert np.isclose(np.rad2deg(y_sat), 35.0, atol=1e-9)
+    # (c) Control_CombineLean + Angle_Loop_Control + Gyro_Loop_Control + SERVO_MOTOR_DUTY 单拍验算
+    total_lean = float(np.clip(2.0 + 4.0, -16.0, 16.0))
+    corrected = 7.0 - 5.0
+    ang_err = total_lean - corrected
+    target_rate = 10.5 * ang_err
+    gyro_err = target_rate - 10.0
+    gyro_out = -float(np.clip(0.08 * gyro_err, -30.0, 30.0))
+    servo_angle = float(np.clip(gyro_out + 0.0 + 92.5, 37.5, 147.5))
+    duty_f = (10000.0 / (1000.0 / 200.0)) * (0.5 + servo_angle / 90.0)
+    assert np.isclose(total_lean, 6.0, atol=1e-12)
+    assert np.isclose(corrected, 2.0, atol=1e-12)
+    assert np.isclose(ang_err, 4.0, atol=1e-12)
+    assert np.isclose(target_rate, 42.0, atol=1e-12)
+    assert np.isclose(gyro_out, -2.56, atol=1e-12)
+    assert np.isclose(servo_angle, 89.94, atol=1e-12)
+    assert np.isclose(duty_f, 2998.6667, atol=1e-3) and int(duty_f) == 2998
+
+    # (d) 增广 Stanley (k_s + k_v*|v|, min_speed_mps, 航向阻尼与双曲率前馈)
+    def aug_stanley_corr(
+        cross_err: float,
+        v_mps: float,
+        k: float,
+        k_s: float,
+        k_v: float,
+        corr_lim_deg: float,
+        ct_sign: float = -1.0,
+        min_speed_mps: float = 0.35,
+    ) -> float:
+        v_abs = abs(v_mps)
+        if v_abs < min_speed_mps:
+            return 0.0
+        denom = max(k_s + k_v * v_abs, 0.1)
+        corr = ct_sign * float(np.rad2deg(np.arctan((k * cross_err) / denom)))
+        return float(np.clip(corr, -corr_lim_deg, corr_lim_deg))
+
+    assert aug_stanley_corr(0.25, 0.20, 0.65, 0.50, 1.20, 25.0) == 0.0
+    assert np.isclose(aug_stanley_corr(0.25, 1.20, 0.65, 0.50, 1.20, 25.0), -4.79, atol=0.01)
+    assert np.isclose(aug_stanley_corr(0.25, 1.20, 0.45, 0.55, 0.50, 22.0), -5.59, atol=0.01)
+    assert np.isclose(aug_stanley_corr(0.25, 1.20, 0.22, 0.55, 0.80, 14.0), -2.09, atol=0.01)
+    assert np.isclose(aug_stanley_corr(0.25, 1.20, 0.55, 0.55, 0.80, 24.0), -5.20, atol=0.01)
+
+    # (e) 科目二 G1 切线圆弧八字几何与 Map_Nav 坡度水平投影
+    d, r = 1.0, 0.78
+    alpha = float(np.arcsin(r / d))
+    assert np.isclose(np.rad2deg(alpha), 51.26, atol=0.01)
+    assert np.isclose(d + r, 1.78, atol=1e-12) and (d + r) < 2.00
+    t2 = np.array([-d + r * np.sin(alpha), -r * np.cos(alpha)])
+    t3 = np.array([d - r * np.sin(alpha), r * np.cos(alpha)])
+    assert np.isclose(float(np.linalg.norm(t3 - t2)), 1.25, atol=0.01)
+
+    ds = 1.5 * 0.001
+    ds_horiz = ds * float(np.cos(np.deg2rad(9.0)))
+    assert np.isclose(ds_horiz, 0.001482, atol=1e-6)
+    assert np.isclose(570.0 / 285.0, 2.00, atol=1e-12)
 
 
 # ---------------------------------------------------------------------------

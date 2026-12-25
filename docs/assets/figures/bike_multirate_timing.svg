@@ -1,71 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 326" width="940" height="326" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 390" width="940" height="390" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
   <defs>
-    <marker id="bm-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" /></marker>
+    <marker id="bm-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker>
+    <marker id="bm-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="bm-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="bm-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="bm-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="bm-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/></marker>
+    <marker id="bm-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
   </defs>
-  <rect x="2.56" y="2.56" width="935" height="321" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-  <text x="30.67" y="35.78" font-size="17" font-weight="700" fill="#0f172a">TC264 多速率分频调度时序：1 ms 快采 / 5 ms 平衡 / 10 ms 速度</text>
-
-  
-  <line x1="214.67" y1="276" x2="874" y2="276" stroke="#475569" stroke-width="1.6" marker-end="url(#bm-axis)" />
-  <text x="876" y="281.11" font-size="14.5" font-weight="700" fill="#334155">t (ms)</text>
-
-  
-  <line x1="217.22" y1="66.44" x2="217.22" y2="276" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="281.11" y1="66.44" x2="281.11" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="345" y1="66.44" x2="345" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="408.89" y1="66.44" x2="408.89" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="472.78" y1="66.44" x2="472.78" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="536.67" y1="66.44" x2="536.67" y2="276" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3" />
-  <line x1="600.56" y1="66.44" x2="600.56" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="664.44" y1="66.44" x2="664.44" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="728.33" y1="66.44" x2="728.33" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="792.22" y1="66.44" x2="792.22" y2="276" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="856.11" y1="66.44" x2="856.11" y2="276" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3" />
-
-  
-  <text x="217.22" y="299" text-anchor="middle" font-size="14.5" fill="#475569">0</text>
-  <text x="281.11" y="299" text-anchor="middle" font-size="14.5" fill="#475569">1</text>
-  <text x="345" y="299" text-anchor="middle" font-size="14.5" fill="#475569">2</text>
-  <text x="408.89" y="299" text-anchor="middle" font-size="14.5" fill="#475569">3</text>
-  <text x="472.78" y="299" text-anchor="middle" font-size="14.5" fill="#475569">4</text>
-  <text x="536.67" y="299" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">5</text>
-  <text x="600.56" y="299" text-anchor="middle" font-size="14.5" fill="#475569">6</text>
-  <text x="664.44" y="299" text-anchor="middle" font-size="14.5" fill="#475569">7</text>
-  <text x="728.33" y="299" text-anchor="middle" font-size="14.5" fill="#475569">8</text>
-  <text x="792.22" y="299" text-anchor="middle" font-size="14.5" fill="#475569">9</text>
-  <text x="856.11" y="299" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5b21b6">10</text>
-
-  
-  <text x="30.67" y="97.11" font-size="15.5" font-weight="700" fill="#1e40af">1000 Hz (1 ms)</text>
-  <text x="30.67" y="117.56" font-size="14.5" fill="#475569">IMU 融合 + 快采</text>
-  <rect x="217.22" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="281.11" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="345" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="408.89" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="472.78" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="536.67" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="600.56" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="664.44" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="728.33" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="792.22" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-  <rect x="856.11" y="79.22" width="20.44" height="38.33" rx="5.11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-
-  
-  <text x="30.67" y="163.56" font-size="15.5" font-weight="700" fill="#0f766e">200 Hz (5 ms)</text>
-  <text x="30.67" y="184" font-size="14.5" fill="#475569">转向 + 平衡 + 舵机</text>
-  <rect x="217.22" y="145.67" width="107.33" height="38.33" rx="6.39" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6" />
-  <text x="270.89" y="169.94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">count==5</text>
-  <rect x="536.67" y="145.67" width="107.33" height="38.33" rx="6.39" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6" />
-  <text x="590.33" y="169.94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">Steering→Angle</text>
-  <rect x="856.11" y="145.67" width="35.78" height="38.33" rx="6.39" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6" />
-
-  
-  <text x="30.67" y="230" font-size="15.5" font-weight="700" fill="#5b21b6">100 Hz (10 ms)</text>
-  <text x="30.67" y="250.44" font-size="14.5" fill="#475569">里程更新 + 速度环</text>
-  <rect x="217.22" y="212.11" width="166.11" height="38.33" rx="6.39" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6" />
-  <text x="300.28" y="236.39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5b21b6">Map_Update + Speed</text>
-  <rect x="856.11" y="212.11" width="35.78" height="38.33" rx="6.39" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6" />
-
-  
-  <text x="444.67" y="236.39" font-size="14.5" fill="#475569">严禁高优先级中断阻塞；舵机 PWM 刷新率 300 Hz（3.3 ms）</text>
+  <rect x="4" y="4" width="932" height="382" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="26" y="34" font-size="16.5" font-weight="700" fill="#0f172a">TC264 双核多速率调度时序与中断抢占架构（CPU0 + CPU1）</text>
+  <text x="914" y="34" text-anchor="end" font-size="12.5" fill="#64748b">vectabNum = 0 · 全局唯一优先级</text>
+  <rect x="20" y="54" width="900" height="276" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="236.0" y1="68" x2="236.0" y2="296" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="236.0" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">0</text>
+  <line x1="301.0" y1="68" x2="301.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="301.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">1</text>
+  <line x1="366.0" y1="68" x2="366.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="366.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">2</text>
+  <line x1="431.0" y1="68" x2="431.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="431.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">3</text>
+  <line x1="496.0" y1="68" x2="496.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="496.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">4</text>
+  <line x1="561.0" y1="68" x2="561.0" y2="296" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="561.0" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">5</text>
+  <line x1="626.0" y1="68" x2="626.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="626.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">6</text>
+  <line x1="691.0" y1="68" x2="691.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="691.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">7</text>
+  <line x1="756.0" y1="68" x2="756.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="756.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">8</text>
+  <line x1="821.0" y1="68" x2="821.0" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="821.0" y="316" text-anchor="middle" font-size="12" font-weight="400" fill="#64748b">9</text>
+  <line x1="886.0" y1="68" x2="886.0" y2="296" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="886.0" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">10</text>
+  <text x="904.0" y="316" font-size="12" font-weight="700" fill="#334155">ms</text>
+  <text x="34" y="98" font-size="12.5" font-weight="700" fill="#4c1d95">CPU0 CH0 (1ms · Prio 35)</text>
+  <text x="34" y="116" font-size="12" fill="#64748b">最高优先 · 零 UART 发送</text>
+  <rect x="236.0" y="84" width="46" height="36" rx="5" fill="#6d28d9"/>
+  <text x="259.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">S+A+G</text>
+  <rect x="301.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="311.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="366.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="376.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="431.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="441.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="496.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="506.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="561.0" y="84" width="36" height="36" rx="5" fill="#2563eb" opacity="0.92"/>
+  <text x="579.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">A+G</text>
+  <rect x="626.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="636.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="691.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="701.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="756.0" y="84" width="20" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="766.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="821.0" y="84" width="24" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="833.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">G</text>
+  <rect x="886.0" y="84" width="24" height="36" rx="5" fill="#6d28d9"/>
+  <text x="898.0" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">S</text>
+  <text x="34" y="156" font-size="12.5" font-weight="700" fill="#0f766e">CPU0 CH1 (10ms · Prio 30)</text>
+  <text x="34" y="174" font-size="12" fill="#64748b">可被 1ms 抢占 · 唯一 TX</text>
+  <rect x="285.4" y="142" width="234" height="36" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="402.4" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">邮箱/心跳/里程/状态机/Speed→TX</text>
+  <text x="535.0" y="164" font-size="12" fill="#64748b">(t=1,2,3,4ms 到点时由 CH0 抢占)</text>
+  <text x="34" y="214" font-size="12.5" font-weight="700" fill="#334155">CPU0 主循环 (~20Hz)</text>
+  <text x="34" y="232" font-size="12" fill="#64748b">IPS114 240×135 屏显</text>
+  <rect x="600.0" y="200" width="170" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="685.0" y="222" text-anchor="middle" font-size="12" fill="#334155">IPS114 刷新 (50ms 节拍)</text>
+  <text x="34" y="266" font-size="12.5" font-weight="700" fill="#92400e">CPU1 + UART3_RX (Prio 20)</text>
+  <text x="34" y="284" font-size="12" fill="#64748b">无锁单写者邮箱投递</text>
+  <rect x="236.0" y="252" width="214" height="34" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="343.0" y="273" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">25ms 非阻塞按键扫描</text>
+  <rect x="470.0" y="252" width="234" height="34" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.3"/>
+  <text x="587.0" y="273" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">逐飞助手 50Hz / 8ch 调参</text>
+  <rect x="730.0" y="252" width="144" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+  <text x="802.0" y="273" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">异步 RX 速度帧</text>
+  <rect x="20" y="342" width="900" height="34" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="470" y="363" text-anchor="middle" font-size="12" font-weight="600" fill="#4c1d95">图例：G = IMU+Map_Fast+摔倒消抖+Gyro(1ms)  |  A+G = 叠加 Angle(5ms)  |  S+A+G = 叠加 Steering(10ms)  |  共享量均为普通 DSPR ≤32位 volatile</text>
 </svg>

@@ -1,110 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
   <defs>
-    <marker id="bk3-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
-    </marker>
-    <marker id="bk3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
-    </marker>
-    <marker id="bk3-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
-    </marker>
-    <marker id="bk3-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-    </marker>
+    <marker id="bk3-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker>
+    <marker id="bk3-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="bk3-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="bk3-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="bk3-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="bk3-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/></marker>
+    <marker id="bk3-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
   </defs>
-
-  
-  <rect x="7.46" y="7.46" width="905" height="355" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
-  <text x="29.84" y="38.54" font-size="17.5" font-weight="700" fill="#0f172a">无飞轮自平衡单车：横向串级平衡环与纵向独立速度环架构</text>
-  <text x="887.68" y="38.54" text-anchor="end" font-size="14.5" fill="#64748b">转向外环出目标倾角 · 平衡内环独控舵机</text>
-
-  
-  <rect x="24.86" y="54.7" width="870.27" height="151.68" rx="12.43" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
-  <rect x="37.3" y="64.65" width="308.32" height="24.86" rx="4.97" fill="#dbeafe" />
-  <text x="47.24" y="82.05" font-size="14.5" font-weight="700" fill="#1e40af">横向通道（200 Hz / 5 ms）：航向 → 倾角 → 舵机</text>
-
-  
-  <text x="72.11" y="125.57" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">yaw_ref</text>
-  <line x1="109.41" y1="120.59" x2="139.24" y2="120.59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)" />
-
-  
-  <circle cx="154.16" cy="120.59" r="13.68" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
-  <text x="154.16" y="125.57" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Σ</text>
-  <text x="134.27" y="111.89" font-size="13" font-weight="700" fill="#2563eb">+</text>
-  <text x="166.59" y="144.22" font-size="13.5" font-weight="700" fill="#dc2626">−</text>
-  <line x1="167.84" y1="120.59" x2="198.92" y2="120.59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)" />
-
-  
-  <rect x="201.41" y="94.49" width="166.59" height="54.7" rx="8.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" />
-  <text x="284.7" y="118.11" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">转向外环</text>
-  <text x="284.7" y="139.24" text-anchor="middle" font-size="13.5" fill="#475569">Steering_Control</text>
-
-  
-  <line x1="368" y1="120.59" x2="455.03" y2="120.59" stroke="#d97706" stroke-width="1.8" marker-end="url(#bk3-amber)" />
-  <text x="411.51" y="111.89" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">steer_lean</text>
-  <text x="411.51" y="139.24" text-anchor="middle" font-size="13" fill="#92400e">(±6° 限幅)</text>
-
-  
-  <circle cx="469.95" cy="120.59" r="13.68" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
-  <text x="469.95" y="125.57" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Σ</text>
-  <text x="450.05" y="111.89" font-size="13" font-weight="700" fill="#2563eb">+</text>
-  <text x="482.38" y="144.22" font-size="13.5" font-weight="700" fill="#dc2626">−</text>
-  <line x1="483.62" y1="120.59" x2="514.7" y2="120.59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)" />
-
-  
-  <rect x="517.19" y="94.49" width="166.59" height="54.7" rx="8.7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" />
-  <text x="600.49" y="118.11" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e40af">角度平衡内环</text>
-  <text x="600.49" y="139.24" text-anchor="middle" font-size="13.5" fill="#475569">Angle_Loop_Control</text>
-
-  
-  <line x1="683.78" y1="120.59" x2="731.03" y2="120.59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)" />
-  <text x="707.41" y="111.89" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">±1500</text>
-
-  
-  <rect x="733.51" y="92" width="146.7" height="59.68" rx="8.7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
-  <text x="806.86" y="116.86" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b45309">DBS300 舵机</text>
-  <text x="806.86" y="139.24" text-anchor="middle" font-size="13.5" fill="#92400e">PWM=4850+off</text>
-
-  
-  <path d="M 806.86 151.68 L 806.86 184 L 469.95 184 L 469.95 135.51" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#bk3-slate)" />
-  <rect x="549.51" y="171.57" width="179.03" height="22.38" rx="4.97" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-  <text x="639.03" y="187.73" text-anchor="middle" font-size="13.5" fill="#334155">IMU 侧倾 + 零偏 1.2°</text>
-
-  <path d="M 469.95 184 L 154.16 184 L 154.16 135.51" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#bk3-slate)" />
-  <rect x="238.7" y="171.57" width="131.78" height="22.38" rx="4.97" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-  <text x="304.59" y="187.73" text-anchor="middle" font-size="13.5" fill="#334155">IMU 航向 yaw</text>
-
-  
-  <rect x="24.86" y="218.81" width="870.27" height="124" rx="12.43" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
-  <rect x="37.3" y="226.27" width="308.32" height="24.86" rx="4.97" fill="#ccfbf1" />
-  <text x="47.24" y="243.68" font-size="14.5" font-weight="700" fill="#0f766e">纵向通道（100 Hz / 10 ms）：独立速度闭环</text>
-
-  <text x="84.54" y="288.43" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">Speed_Ref</text>
-  <line x1="131.78" y1="283.46" x2="181.51" y2="283.46" stroke="#0d9488" stroke-width="1.8" marker-end="url(#bk3-teal)" />
-
-  <circle cx="196.43" cy="283.46" r="13.68" fill="#ffffff" stroke="#0d9488" stroke-width="1.5" />
-  <text x="196.43" y="288.43" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Σ</text>
-  <line x1="210.11" y1="283.46" x2="261.08" y2="283.46" stroke="#0d9488" stroke-width="1.8" marker-end="url(#bk3-teal)" />
-
-  <rect x="263.57" y="258.59" width="206.38" height="49.73" rx="8.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.4" />
-  <text x="366.76" y="280.97" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">增量速度环 Speed_Loop</text>
-  <text x="366.76" y="300.86" text-anchor="middle" font-size="13.5" fill="#475569">倾角补偿后保底车速</text>
-
-  <line x1="469.95" y1="283.46" x2="537.08" y2="283.46" stroke="#0d9488" stroke-width="1.8" marker-end="url(#bk3-teal)" />
-  <text x="503.51" y="274.76" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">±2000</text>
-
-  <rect x="539.57" y="258.59" width="159.14" height="49.73" rx="8.7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
-  <text x="619.14" y="280.97" text-anchor="middle" font-size="14.5" font-weight="700" fill="#065f46">后轮无刷电机</text>
-  <text x="619.14" y="300.86" text-anchor="middle" font-size="13.5" fill="#047857">占空比驱动</text>
-
-  
-  <path d="M 698.7 283.46 L 736 283.46 L 736 332 L 196.43 332 L 196.43 298.38" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#bk3-slate)" />
-  <text x="472.43" y="330" text-anchor="middle" font-size="13" fill="#334155">TLE5012B 磁编码器轮速反馈</text>
-
-  
-  <path d="M 806.86 258.59 L 806.86 207.62" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#bk3-amber)" />
-  <rect x="731.03" y="246.16" width="151.68" height="39.78" rx="7.46" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" />
-  <text x="806.86" y="264.81" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">前向车速 v 支撑</text>
-  <text x="806.86" y="280.97" text-anchor="middle" font-size="13" fill="#92400e">反打离心回正效能</text>
+  <rect x="4" y="4" width="912" height="402" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="26" y="34" font-size="16.5" font-weight="700" fill="#0f172a">无飞轮自平衡单车：三环串级平衡与独立速度闭环架构（TC264）</text>
+  <text x="894" y="34" text-anchor="end" font-size="12.5" fill="#64748b">10ms 航向 → 5ms 角度 → 1ms 角速度</text>
+  <rect x="20" y="52" width="880" height="184" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <rect x="34" y="62" width="386" height="24" rx="5" fill="#dbeafe"/>
+  <text x="44" y="79" font-size="13" font-weight="700" fill="#1e40af">横向通道（三环串级）：航向 → 倾角 → 角速度 → 舵机</text>
+  <text x="64" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">g_yaw_ref</text>
+  <line x1="100" y1="132" x2="119" y2="132" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)"/>
+  <rect x="122" y="102" width="144" height="60" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="194" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">转向外环 (10ms)</text>
+  <text x="194" y="142" text-anchor="middle" font-size="12" fill="#334155">Steering_Control</text>
+  <text x="194" y="156" text-anchor="middle" font-size="12" fill="#64748b">Steer_Step + wrap</text>
+  <line x1="266" y1="132" x2="313" y2="132" stroke="#d97706" stroke-width="1.8" marker-end="url(#bk3-amber)"/>
+  <text x="290" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">lean</text>
+  <circle cx="328" cy="132" r="13" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <text x="328" y="136" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">+</text>
+  <text x="328" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">g_lean_ff</text>
+  <line x1="328" y1="101" x2="328" y2="117" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#bk3-indigo)"/>
+  <line x1="341" y1="132" x2="371" y2="132" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)"/>
+  <text x="357" y="152" text-anchor="middle" font-size="12" fill="#64748b">±14°~16°</text>
+  <rect x="374" y="102" width="144" height="60" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="446" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">角度中环 (5ms)</text>
+  <text x="446" y="142" text-anchor="middle" font-size="12" fill="#334155">Angle_Loop_Control</text>
+  <text x="446" y="156" text-anchor="middle" font-size="12" fill="#64748b">扣 LingDian 零点</text>
+  <line x1="518" y1="132" x2="554" y2="132" stroke="#2563eb" stroke-width="1.8" marker-end="url(#bk3-blue)"/>
+  <text x="536" y="121" text-anchor="middle" font-size="12" fill="#1e40af">ω*</text>
+  <rect x="557" y="102" width="146" height="60" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7"/>
+  <text x="630" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">角速度内环 (1ms)</text>
+  <text x="630" y="142" text-anchor="middle" font-size="12" fill="#334155">Gyro_Loop_Control</text>
+  <text x="630" y="156" text-anchor="middle" font-size="12" fill="#64748b">LPF 0.70 · ±30°/35°</text>
+  <line x1="703" y1="132" x2="727" y2="132" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#bk3-indigo)"/>
+  <circle cx="741" cy="132" r="12" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+  <text x="741" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">+</text>
+  <text x="741" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">g_steer_ff</text>
+  <line x1="741" y1="101" x2="741" y2="118" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#bk3-indigo)"/>
+  <line x1="753" y1="132" x2="770" y2="132" stroke="#d97706" stroke-width="1.8" marker-end="url(#bk3-amber)"/>
+  <rect x="773" y="100" width="114" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="830" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">200Hz 数字舵机</text>
+  <text x="830" y="139" text-anchor="middle" font-size="12" fill="#334155">中位 92.5°</text>
+  <text x="830" y="155" text-anchor="middle" font-size="12" fill="#92400e">[37.5°, 147.5°]</text>
+  <path d="M 830 164 L 830 202 L 194 202 L 194 165" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#bk3-slate)"/>
+  <line x1="446" y1="202" x2="446" y2="165" stroke="#475569" stroke-width="1.4" marker-end="url(#bk3-slate)"/>
+  <line x1="630" y1="202" x2="630" y2="165" stroke="#475569" stroke-width="1.4" marker-end="url(#bk3-slate)"/>
+  <rect x="278" y="191" width="466" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="511" y="207" text-anchor="middle" font-size="12" fill="#334155">IMU660RB (SPI0, 1ms Mahony)：倾斜补偿 yaw · pitch_show · pitch_rate</text>
+  <rect x="20" y="250" width="880" height="142" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="34" y="260" width="388" height="24" rx="5" fill="#ccfbf1"/>
+  <text x="44" y="277" font-size="13" font-weight="700" fill="#0f766e">纵向通道（100 Hz / 10 ms）：独立速度闭环与里程推算</text>
+  <rect x="38" y="297" width="150" height="54" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="113" y="319" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Subject_Tasks</text>
+  <text x="113" y="338" text-anchor="middle" font-size="12" fill="#334155">斜坡 speed_ref</text>
+  <line x1="188" y1="324" x2="233" y2="324" stroke="#0d9488" stroke-width="1.8" marker-end="url(#bk3-teal)"/>
+  <text x="210" y="314" text-anchor="middle" font-size="12" fill="#0f766e">ref</text>
+  <rect x="236" y="297" width="188" height="54" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="330" y="319" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Speed_Loop_Control</text>
+  <text x="330" y="338" text-anchor="middle" font-size="12" fill="#334155">死区 2.0 · 条件抗饱和</text>
+  <line x1="424" y1="324" x2="482" y2="324" stroke="#0d9488" stroke-width="1.8" marker-end="url(#bk3-teal)"/>
+  <text x="453" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">±10000</text>
+  <rect x="485" y="297" width="194" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="582" y="319" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">双路无刷电调 (UART3)</text>
+  <text x="582" y="338" text-anchor="middle" font-size="12" fill="#334155">460800bps · 200ms 心跳</text>
+  <path d="M 582 351 L 582 376 L 330 376 L 330 354" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#bk3-slate)"/>
+  <rect x="358" y="364" width="196" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="456" y="379" text-anchor="middle" font-size="12" fill="#334155">回传脉冲 (285 counts/cm)</text>
+  <rect x="706" y="294" width="178" height="74" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="795" y="315" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">前向车速 v 支撑平衡</text>
+  <text x="795" y="335" text-anchor="middle" font-size="12" fill="#334155">Kcrit(v) = g·L / v²</text>
+  <text x="795" y="355" text-anchor="middle" font-size="12" fill="#92400e">裕度 2.7× 调度内环增益</text>
+  <line x1="795" y1="294" x2="795" y2="239" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#bk3-amber)"/>
 </svg>
