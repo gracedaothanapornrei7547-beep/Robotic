@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296" width="920" height="296">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="288" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="460" y="31.54" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">2×2 分块高斯消元与舒尔补（Schur Complement）降维流程</text>
+
+    
+    <text x="141.94" y="63.09" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">原耦合分块系统</text>
+    <rect x="36.8" y="76.23" width="102.51" height="57.83" rx="5.26" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+    <text x="88.06" y="110.4" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d4ed8">A₁₁</text>
+    <rect x="144.57" y="76.23" width="102.51" height="57.83" rx="5.26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.39" />
+    <text x="195.83" y="110.4" text-anchor="middle" font-size="16.5" fill="#334155">A₁₂</text>
+    <rect x="36.8" y="139.31" width="102.51" height="57.83" rx="5.26" fill="#fef2f2" stroke="#dc2626" stroke-width="1.62" />
+    <text x="88.06" y="173.49" text-anchor="middle" font-size="16.5" font-weight="700" fill="#b91c1c">A₂₁</text>
+    <rect x="144.57" y="139.31" width="102.51" height="57.83" rx="5.26" fill="#fffbeb" stroke="#d97706" stroke-width="1.62" />
+    <text x="195.83" y="173.49" text-anchor="middle" font-size="16.5" font-weight="700" fill="#b45309">A₂₂</text>
+    <text x="141.94" y="223.43" text-anchor="middle" font-size="14" fill="#64748b">x₁ 与 x₂ 相互耦合</text>
+
+    
+    <line x1="257.6" y1="136.69" x2="360.11" y2="136.69" stroke="#2563eb" stroke-width="2.31" marker-end="url(#arr-blue)" />
+    <text x="308.86" y="120.91" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">左乘消元阵</text>
+    <text x="308.86" y="160.34" text-anchor="middle" font-size="14" fill="#475569">行₂ − A₂₁A₁₁⁻¹行₁</text>
+
+    
+    <text x="478.4" y="63.09" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">块上三角解耦</text>
+    <rect x="373.26" y="76.23" width="102.51" height="57.83" rx="5.26" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+    <text x="424.51" y="110.4" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d4ed8">A₁₁</text>
+    <rect x="481.03" y="76.23" width="102.51" height="57.83" rx="5.26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.39" />
+    <text x="532.29" y="110.4" text-anchor="middle" font-size="16.5" fill="#334155">A₁₂</text>
+    <rect x="373.26" y="139.31" width="102.51" height="57.83" rx="5.26" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+    <text x="424.51" y="173.49" text-anchor="middle" font-size="17" font-weight="700" fill="#94a3b8">0</text>
+    <rect x="481.03" y="139.31" width="102.51" height="57.83" rx="5.26" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.08" />
+    <text x="532.29" y="173.49" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">S</text>
+    <text x="478.4" y="223.43" text-anchor="middle" font-size="14" font-weight="600" fill="#0f766e">S = A₂₂ − A₂₁A₁₁⁻¹A₁₂</text>
+
+    
+    <line x1="594.06" y1="136.69" x2="649.26" y2="136.69" stroke="#0d9488" stroke-width="2.31" marker-end="url(#arr-teal)" />
+
+    
+    <rect x="659.77" y="55.2" width="231.31" height="176.11" rx="7.89" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.39" />
+    <text x="775.43" y="81.49" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">两步回代求解</text>
+    <line x1="675.54" y1="93.31" x2="875.31" y2="93.31" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="675.54" y="120.91" font-size="14" font-weight="700" fill="#0f766e">① 先解低维方程：</text>
+    <text x="675.54" y="141.94" font-size="14" fill="#334155">S x₂ = b₂ − A₂₁A₁₁⁻¹b₁</text>
+    <text x="675.54" y="176.11" font-size="14" font-weight="700" fill="#1d4ed8">② 再回代主块：</text>
+    <text x="675.54" y="197.14" font-size="14" fill="#334155">x₁ = A₁₁⁻¹(b₁ − A₁₂x₂)</text>
+
+    
+    <text x="460" y="265.49" text-anchor="middle" font-size="14.5" fill="#475569">工程映射：KKT 方程消去原始变量求乘子 λ、浮动基座动力学消元、SLAM 边缘化（Marginalization）</text>
+  </g>
+</svg>

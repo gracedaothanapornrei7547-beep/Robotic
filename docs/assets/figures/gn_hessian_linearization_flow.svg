@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 335" width="920" height="335" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="327" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Gauss-Newton 核心思想：先对残差做一阶线性化，避开昂贵且易非正定的二阶曲率项</text>
+  <rect x="28.1" y="78.4" width="237.7" height="107.3" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="146.9" y="107.8" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. 非线性最小二乘</text>
+  <text x="146.9" y="137.2" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">J(z) = 0.5 r(z)<tspan dy="-4.6" font-size="9.8">T</tspan><tspan dy="4.6"> W r(z)</tspan></text>
+  <text x="146.9" y="165.3" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">残差 r(z) 为非线性向量</text>
+  <line x1="265.8" y1="132.1" x2="304.1" y2="132.1" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arr-blue)" />
+  <rect x="314.3" y="78.4" width="260.7" height="107.3" rx="7.2" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="444.7" y="107.8" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">2. 残差一阶泰勒展开</text>
+  <text x="444.7" y="137.2" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">r(z + Δz) ≈ r + J<tspan dy="3.4" font-size="9.8">r</tspan><tspan dy="-3.4"> Δz</tspan></text>
+  <text x="444.7" y="165.3" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#1e40af">仅需一阶雅可比 J<tspan dy="3.4" font-size="9.8">r</tspan></text>
+  <line x1="575" y1="132.1" x2="613.3" y2="132.1" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arr-blue)" />
+  <rect x="623.6" y="78.4" width="268.3" height="107.3" rx="7.2" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="757.7" y="107.8" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f766e">3. GN 正规方程</text>
+  <text x="757.7" y="137.2" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">(J<tspan dy="3.4" font-size="9.8">r</tspan><tspan dy="-8" font-size="9.8">T</tspan><tspan dy="4.6">W J</tspan><tspan dy="3.4" font-size="9.8">r</tspan><tspan dy="-3.4">)Δz = -J</tspan><tspan dy="3.4" font-size="9.8">r</tspan><tspan dy="-8" font-size="9.8">T</tspan><tspan dy="4.6">W r</tspan></text>
+  <text x="757.7" y="165.3" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f766e">H<tspan dy="3.4" font-size="9.8">GN</tspan><tspan dy="-3.4"> 恒对称半正定 (≽ 0)</tspan></text>
+  <rect x="28.1" y="206.2" width="863.8" height="92" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="48.6" y="236.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">精确 Hessian 拆解：∇<tspan dy="-4.6" font-size="9.8">2</tspan><tspan dy="4.6">J(z) =</tspan></text>
+  <rect x="278.6" y="216.4" width="237.7" height="66.4" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1" />
+  <text x="397.4" y="243.3" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f766e">J<tspan dy="3.4" font-size="9.8">r</tspan><tspan dy="-8" font-size="9.8">T</tspan><tspan dy="4.6"> W J</tspan><tspan dy="3.4" font-size="9.8">r</tspan><tspan dy="-3.4">（GN 保留）</tspan></text>
+  <text x="397.4" y="268.8" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f766e">恒半正定，低成本组装</text>
+  <text x="532.8" y="256.1" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#475569">+</text>
+  <rect x="552" y="216.4" width="319.4" height="66.4" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.1" stroke-dasharray="4,3" />
+  <text x="711.7" y="243.3" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#e11d48">Σ (Wr)<tspan dy="3.4" font-size="9.8">i</tspan><tspan dy="-3.4"> ∇</tspan><tspan dy="-4.6" font-size="9.8">2</tspan><tspan dy="4.6">r</tspan><tspan dy="3.4" font-size="9.8">i</tspan><tspan dy="-3.4">（GN 舍弃）</tspan></text>
+  <text x="711.7" y="268.8" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#991b1b">大残差外点下易致非正定与过冲</text>
+</svg>

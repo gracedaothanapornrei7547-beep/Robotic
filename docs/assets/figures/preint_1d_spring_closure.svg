@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-pull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">三节点一维弹簧链联合平差：冲突如何从末端回传修正历史帧</text>
+
+  <!-- Top row: Open-loop prediction -->
+  <text x="32" y="64" font-size="12" font-weight="700" fill="#475569">1. 纯里程计开环</text>
+  <line x1="170" y1="60" x2="660" y2="60" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- x0=0 at 180, scale: 1m = 180px -->
+  <circle cx="180" cy="60" r="6" fill="#334155"/>
+  <text x="180" y="82" text-anchor="middle" font-size="11.5" fill="#334155">x<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">=0.0</tspan></text>
+
+  <line x1="186" y1="60" x2="354" y2="60" stroke="#64748b" stroke-width="2.5"/>
+  <text x="270" y="52" text-anchor="middle" font-size="11.5" fill="#475569">+1.0 m</text>
+  <circle cx="360" cy="60" r="6" fill="#64748b"/>
+  <text x="360" y="82" text-anchor="middle" font-size="11.5" fill="#475569">x<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">=1.000</tspan></text>
+
+  <line x1="366" y1="60" x2="534" y2="60" stroke="#64748b" stroke-width="2.5"/>
+  <text x="450" y="52" text-anchor="middle" font-size="11.5" fill="#475569">+1.0 m</text>
+  <circle cx="540" cy="60" r="6" fill="#64748b"/>
+  <text x="540" y="82" text-anchor="middle" font-size="11.5" fill="#475569">x<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">=2.000</tspan></text>
+
+  <!-- Map observation marker at 2.4m -> 180 + 2.4*180 = 612 -->
+  <polygon points="612,50 620,60 612,70 604,60" fill="#dc2626"/>
+  <text x="612" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">地图 2.400</text>
+  <line x1="548" y1="60" x2="602" y2="60" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-pull)"/>
+  <text x="576" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ea580c">+0.4 m 冲突</text>
+
+  <!-- Bottom row: Factor graph joint optimization -->
+  <text x="32" y="142" font-size="12" font-weight="700" fill="#1d4ed8">2. 因子图联合平差</text>
+  <line x1="170" y1="138" x2="660" y2="138" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <circle cx="180" cy="138" r="6" fill="#0f172a"/>
+  <text x="180" y="160" text-anchor="middle" font-size="11.5" fill="#0f172a">x<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">=0.0 (锚定)</tspan></text>
+
+  <!-- x1* = 1.1333 -> 180 + 1.1333*180 = 384 -->
+  <line x1="186" y1="138" x2="378" y2="138" stroke="#2563eb" stroke-width="3"/>
+  <text x="282" y="129" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">1.133 m (+0.133)</text>
+  <circle cx="384" cy="138" r="7" fill="#2563eb"/>
+  <text x="384" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">x<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">*=1.133</tspan></text>
+
+  <!-- x2* = 2.2667 -> 180 + 2.2667*180 = 588 -->
+  <line x1="391" y1="138" x2="581" y2="138" stroke="#2563eb" stroke-width="3"/>
+  <text x="486" y="129" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">1.133 m (+0.133)</text>
+  <circle cx="588" cy="138" r="7" fill="#16a34a"/>
+  <text x="588" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">x<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">*=2.267</tspan></text>
+
+  <!-- Reference dashed vertical lines showing shift -->
+  <line x1="360" y1="88" x2="360" y2="132" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="540" y1="88" x2="540" y2="132" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Bottom summary box -->
+  <rect x="32" y="182" width="656" height="48" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="360" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">核心区别：单步滤波只拉动当前帧 x<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">（历史帧 x</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> 僵死在 1.000）；因子图把 +0.4 m 冲突按刚度回传均摊</tspan></text>
+  <text x="360" y="220" text-anchor="middle" font-size="11.5" fill="#1e40af">历史帧 x<tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> 同步平滑至 17/15 ≈ 1.133 m，末端 x</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> 收敛至 34/15 ≈ 2.267 m，消除轨迹阶跃折断</tspan></text>
+</svg>

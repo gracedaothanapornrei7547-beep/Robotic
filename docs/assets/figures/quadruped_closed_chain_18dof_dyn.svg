@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5" />
+
+  <!-- LEFT: 26 -> 18 PROJECTION -->
+  <text x="232" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">1. 26→18 切空间投影与虚功消元</text>
+
+  <rect x="28" y="54" width="404" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="230" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">树状坐标 q_26 = [p_b, θ_b, q_a(12), q_p(8)]</text>
+  <text x="230" y="99" text-anchor="middle" font-size="12" fill="#334155">闭链约束: r_OA+r_AB = r_OC+r_CB</text>
+
+  <line x1="230" y1="112" x2="230" y2="132" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-purple)" />
+
+  <rect x="28" y="136" width="166" height="128" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2" />
+  <text x="111" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">投影阵 T (26×18)</text>
+  <rect x="44" y="170" width="134" height="44" rx="4" fill="#ffffff" stroke="#8b5cf6" stroke-width="1" />
+  <text x="111" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">I_18 (独立)</text>
+  <rect x="44" y="218" width="134" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1" />
+  <text x="111" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#4c1d95">0 | diag(J_pa,i)</text>
+
+  <rect x="208" y="136" width="224" height="128" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="320" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">一/二阶约束关系</text>
+  <text x="222" y="186" font-size="12" fill="#334155">v_26 = T · v_18</text>
+  <text x="222" y="210" font-size="12" fill="#334155">v̇_26 = T · v̇_18 + b_t</text>
+  <text x="222" y="234" font-size="12" fill="#4c1d95">b_t = [0_18 ; b_p,0..3]</text>
+  <text x="222" y="254" font-size="12" fill="#64748b">|det M| ≥ 10⁻⁶</text>
+
+  <line x1="230" y1="264" x2="230" y2="284" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)" />
+
+  <rect x="28" y="288" width="404" height="104" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3" />
+  <text x="230" y="313" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Jourdain / d'Alembert 虚功消去内约束</text>
+  <text x="230" y="339" text-anchor="middle" font-size="12" fill="#0f172a">J_loop · T ≡ 0 ⇒ δv₁₈ᵀ Tᵀ J_loopᵀ λ = 0</text>
+  <text x="230" y="364" text-anchor="middle" font-size="12" fill="#334155">无需求解 8 个被动拉格朗日乘子 λ</text>
+  <text x="230" y="384" text-anchor="middle" font-size="12" fill="#0f766e">M̄ = Tᵀ M_26 T 严格对称正定 (SPD)</text>
+
+  <!-- RIGHT: 17-BODY ACCUMULATION & BLOCK SPLIT -->
+  <text x="690" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">2. 四级累加链与浮动基/驱动分块</text>
+
+  <!-- 4-stage chain -->
+  <rect x="484" y="54" width="84" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1" />
+  <text x="526" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">2D 平面</text>
+  <text x="526" y="99" text-anchor="middle" font-size="12" fill="#475569">r_c, J_c</text>
+
+  <line x1="568" y1="83" x2="585" y2="83" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)" />
+
+  <rect x="589" y="54" width="86" height="58" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.1" />
+  <text x="632" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">局部 3D</text>
+  <text x="632" y="99" text-anchor="middle" font-size="12" fill="#475569">R_θ3, −Y</text>
+
+  <line x1="675" y1="83" x2="692" y2="83" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)" />
+
+  <rect x="696" y="54" width="90" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" />
+  <text x="741" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">机身 FLU</text>
+  <text x="741" y="99" text-anchor="middle" font-size="12" fill="#78350f">det(S)·S</text>
+
+  <line x1="786" y1="83" x2="803" y2="83" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)" />
+
+  <rect x="807" y="54" width="83" height="58" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.1" />
+  <text x="848" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">世界系</text>
+  <text x="848" y="99" text-anchor="middle" font-size="12" fill="#0f766e">R_wb</text>
+
+  <!-- Body/Link/Rotor sum -->
+  <rect x="484" y="128" width="406" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="687" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">17 刚体 + 12 转子解析累加 (11.52 kg)</text>
+  <text x="498" y="176" font-size="12" fill="#334155">• 机身 9.60 kg + 4×(OA+ABL+OC+CB) 1.92 kg</text>
+  <text x="498" y="199" font-size="12" fill="#4c1d95">• 主动索引 6..17 叠加 I_r·N² = 0.0060 kg·m²</text>
+
+  <!-- Matrix Block Split M_bar vdot + h_bar = ... -->
+  <text x="486" y="242" font-size="12.5" font-weight="700" fill="#0f172a">最终 18 行分块 (直供 WeightedWbc)</text>
+
+  <rect x="484" y="252" width="406" height="60" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3" />
+  <text x="500" y="276" font-size="12" font-weight="700" fill="#4c1d95">[0..5] 浮动基 (未驱动 · 6 等式硬约束)</text>
+  <text x="500" y="299" font-size="12" fill="#0f172a">M_f v̇₁₈ + h_f = J_cfᵀ f_c</text>
+
+  <rect x="484" y="322" width="406" height="70" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3" />
+  <text x="500" y="346" font-size="12" font-weight="700" fill="#0f766e">[6..17] 主动关节 (12 限幅与反解)</text>
+  <text x="500" y="369" font-size="12" fill="#0f172a">M_a v̇₁₈ + h_a = τ_a + J_caᵀ f_c</text>
+  <text x="500" y="386" font-size="12" fill="#475569">镜像 FR/BL 惯量 S_i R_loc S_i 保 det=+1</text>
+
+  <text x="460" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">显式注入闭链二阶偏置 b_p，无需拉格朗日乘子即导出精确 18 维对称正定动力学</text>
+</svg>

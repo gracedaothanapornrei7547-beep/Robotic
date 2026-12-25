@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 255" width="720" height="255" style="font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="253" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">策略梯度免物理反传通道（Likelihood Ratio Trick）</text>
+  <rect x="28" y="42" width="664" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">log P(τ | θ) = log ρ<tspan dy="3" font-size="9.5">0</tspan><tspan dy="-3">&#8203;</tspan>(s<tspan dy="3" font-size="9.5">0</tspan><tspan dy="-3">&#8203;</tspan>) + Σ log π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>(a<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> | s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>) + Σ log P(s<tspan dy="3" font-size="9.5">t+1</tspan><tspan dy="-3">&#8203;</tspan> | s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>, a<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+
+  <rect x="28" y="92" width="202" height="78" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="129" y="116" text-anchor="middle" font-size="12.5" font-weight="600" fill="#64748b">∇<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> log ρ<tspan dy="3" font-size="9.5">0</tspan><tspan dy="-3">&#8203;</tspan>(s<tspan dy="3" font-size="9.5">0</tspan><tspan dy="-3">&#8203;</tspan>) = 0</text>
+  <text x="129" y="140" text-anchor="middle" font-size="12" fill="#64748b">初始状态分布与 θ 无关</text>
+  <text x="129" y="159" text-anchor="middle" font-size="11.5" fill="#94a3b8">求导严格归零</text>
+
+  <rect x="246" y="92" width="228" height="78" rx="7" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="360" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">∇<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> log π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>(a<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> | s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+  <text x="360" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">唯一可微反传通道</text>
+  <text x="360" y="159" text-anchor="middle" font-size="11.5" fill="#5b21b6">梯度仅流经策略网络自身</text>
+
+  <rect x="490" y="92" width="202" height="78" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="591" y="116" text-anchor="middle" font-size="12.5" font-weight="600" fill="#64748b">∇<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> log P(s<tspan dy="3" font-size="9.5">t+1</tspan><tspan dy="-3">&#8203;</tspan>|s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>,a<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>) = 0</text>
+  <text x="591" y="140" text-anchor="middle" font-size="12" fill="#64748b">彻底绕过碰撞与接触仿真</text>
+  <text x="591" y="159" text-anchor="middle" font-size="11.5" fill="#94a3b8">无需对物理引擎求导</text>
+
+  <line x1="360" y1="170" x2="360" y2="192" stroke="#6d28d9" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <rect x="64" y="196" width="592" height="44" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="360" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">∇<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> J(θ) = E [ Σ ∇<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> log π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>(a<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> | u<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>) · A_hat<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> ]</text>
+  <text x="360" y="234" text-anchor="middle" font-size="11.5" fill="#475569">物理引擎只提供断开梯度（no_grad）的标量优势权重 A_hat<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>，减去基线 V(s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>) 降方差且无偏</text>
+</svg>

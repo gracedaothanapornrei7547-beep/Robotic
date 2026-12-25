@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 348" width="920" height="348" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+    <clipPath id="plot-clip">
+      <rect x="81.8" y="70.8" width="477.9" height="224.9" />
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="912" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">病态二次型 J(x) = 0.5(10x<tspan dy="3.4" font-size="10.9">1</tspan><tspan dy="-8" font-size="10.9">2</tspan><tspan dy="4.6"> + x</tspan><tspan dy="3.4" font-size="10.9">2</tspan><tspan dy="-8" font-size="10.9">2</tspan><tspan dy="4.6">) (κ = 10)：梯度下降锯齿 vs 牛顿一步收敛</tspan></text>
+  <g clip-path="url(#plot-clip)">
+    <ellipse cx="115" cy="183.2" rx="415.4" ry="152.6" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,3" />
+    <ellipse cx="115" cy="183.2" rx="280.1" ry="102.9" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3" />
+    <ellipse cx="115" cy="183.2" rx="177.1" ry="65" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3" />
+    <ellipse cx="115" cy="183.2" rx="88.5" ry="32.6" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+  </g>
+  <line x1="81.8" y1="183.2" x2="559.7" y2="183.2" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <line x1="115" y1="293.1" x2="115" y2="73.3" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <text x="563.5" y="188.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">x<tspan dy="3.4" font-size="10.3">2</tspan></text>
+  <text x="92" y="81" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">x<tspan dy="3.4" font-size="10.3">1</tspan></text>
+  <line x1="511.1" y1="137.2" x2="125.2" y2="182.1" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-green)" />
+  <text x="219.8" y="134.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">精确牛顿：1 步直达 (0, 0)</text>
+  <polyline fill="none" stroke="#e11d48" stroke-width="2.0" points="511.1,137.2 439.0,220.9 380.1,152.4 332.0,208.4 292.5,162.7 260.3,200.1" />
+  <circle cx="511.1" cy="137.2" r="5.2" fill="#0f172a" />
+  <circle cx="439" cy="220.9" r="4.1" fill="#e11d48" />
+  <circle cx="380.1" cy="152.4" r="4.1" fill="#e11d48" />
+  <circle cx="332" cy="208.4" r="4.1" fill="#e11d48" />
+  <circle cx="292.5" cy="162.7" r="4.1" fill="#e11d48" />
+  <circle cx="260.3" cy="200.1" r="4.1" fill="#e11d48" />
+  <circle cx="115" cy="183.2" r="5.5" fill="#0d9488" />
+  <text x="460" y="119.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">x<tspan dy="-4.6" font-size="10.3">(0)</tspan><tspan dy="4.6"> = (1, 10)</tspan></text>
+  <text x="444.7" y="238.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">x<tspan dy="-4.6" font-size="10.3">(1)</tspan><tspan dy="4.6"> (-0.82, 8.18)</tspan></text>
+  <text x="245.3" y="265" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">相邻梯度正交 (g<tspan dy="3.4" font-size="10.3">k+1</tspan><tspan dy="-8" font-size="10.3">T</tspan><tspan dy="4.6">g</tspan><tspan dy="3.4" font-size="10.3">k</tspan><tspan dy="-3.4"> = 0)</tspan></text>
+  <text x="123.9" y="206.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">x* (0, 0)</text>
+  <rect x="590.3" y="70.8" width="299" height="235.1" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="610.8" y="101.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">能量衰减对比 (J<tspan dy="3.4" font-size="10.3">0</tspan><tspan dy="-3.4"> = 55.0)</tspan></text>
+  <text x="610.8" y="134.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">最速梯度下降 (每步 × 81/121)</text>
+  <text x="610.8" y="158.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">k=1: J = 36.82, k=2: J = 24.65</text>
+  <text x="610.8" y="181.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">k=3: J = 16.50, k=4: J = 11.04</text>
+  <text x="610.8" y="204.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">k=5: J = 7.39 (x<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> 符号反复翻转)</tspan></text>
+  <line x1="610.8" y1="224.1" x2="868.9" y2="224.1" stroke="#e2e8f0" stroke-width="1" />
+  <text x="610.8" y="250.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">精确牛顿法 (Hp = -g)</text>
+  <text x="610.8" y="275.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">用 H<tspan dy="-4.6" font-size="10.3">-1</tspan><tspan dy="4.6"> 消除尺度畸变，1 步归零</tspan></text>
+</svg>

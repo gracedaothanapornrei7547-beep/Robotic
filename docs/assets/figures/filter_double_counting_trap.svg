@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">分层融合信息流隔离：正确架构 vs 同源重复计权陷阱</text>
+
+  <!-- Left panel: Correct -->
+  <rect x="18" y="42" width="334" height="192" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+  <text x="185" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">正确：信息流单向隔离（无重复计权）</text>
+
+  <rect x="34" y="82" width="84" height="36" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="76" y="104" text-anchor="middle" font-size="11.5" fill="#0f172a">原始 IMU</text>
+
+  <rect x="142" y="82" width="82" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="183" y="104" text-anchor="middle" font-size="11.5" fill="#14532d">前置 AHRS</text>
+
+  <rect x="252" y="108" width="86" height="44" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="295" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">定位 EKF</text>
+  <text x="295" y="144" text-anchor="middle" font-size="11.5" fill="#1e40af">独立源融合</text>
+
+  <rect x="34" y="142" width="190" height="34" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="129" y="163" text-anchor="middle" font-size="11.5" fill="#0f172a">轮速编码器 + 外部 GNSS</text>
+
+  <line x1="118" y1="100" x2="140" y2="100" stroke="#15803d" stroke-width="1.6" marker-end="url(#arr-ok)"/>
+  <line x1="224" y1="100" x2="250" y2="120" stroke="#15803d" stroke-width="1.6" marker-end="url(#arr-ok)"/>
+  <line x1="224" y1="159" x2="250" y2="140" stroke="#15803d" stroke-width="1.6" marker-end="url(#arr-ok)"/>
+
+  <text x="185" y="204" text-anchor="middle" font-size="11.5" fill="#166534">每条测量只进入滤波器一次</text>
+  <text x="185" y="222" text-anchor="middle" font-size="11.5" fill="#166534">协方差 P 与真实不确定性保持一致</text>
+
+  <!-- Right panel: Wrong -->
+  <rect x="368" y="42" width="334" height="192" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="535" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">禁忌：原始陀螺与 AHRS 航向同时入模</text>
+
+  <rect x="384" y="82" width="84" height="36" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="426" y="104" text-anchor="middle" font-size="11.5" fill="#0f172a">原始 IMU</text>
+
+  <rect x="492" y="82" width="82" height="36" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="533" y="104" text-anchor="middle" font-size="11.5" fill="#7f1d1d">前置 AHRS</text>
+
+  <rect x="602" y="108" width="86" height="44" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="645" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">定位 EKF</text>
+  <text x="645" y="144" text-anchor="middle" font-size="11.5" fill="#b91c1c">重复计权!</text>
+
+  <line x1="468" y1="100" x2="490" y2="100" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-bad)"/>
+  <line x1="574" y1="100" x2="600" y2="120" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-bad)"/>
+  <!-- Bypass red arrow -->
+  <path d="M 426 118 L 426 158 L 598 142" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-bad)"/>
+  <text x="512" y="173" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dc2626">同源角速度再次作为独立观测!</text>
+
+  <text x="535" y="204" text-anchor="middle" font-size="11.5" fill="#991b1b">等效于把同一份样本强行算作两次</text>
+  <text x="535" y="222" text-anchor="middle" font-size="11.5" fill="#991b1b">导致 P 虚假坍缩、滤波过度自信振荡</text>
+</svg>

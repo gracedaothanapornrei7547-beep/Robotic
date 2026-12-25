@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296" width="920" height="296">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="288" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">Van Loan 增广矩阵指数：免求逆一次性算出 (A<tspan dy="3.94" font-size="12.5">d</tspan><tspan dy="-3.94">, B</tspan><tspan dy="3.94" font-size="12.5">d</tspan><tspan dy="-3.94">)</tspan></text>
+
+    
+    <text x="141.94" y="64.4" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">1. 构造 (n+m)×(n+m) 增广阵</text>
+    <rect x="34.17" y="76.23" width="105.14" height="57.83" rx="5.26" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+    <text x="86.74" y="111.71" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">A<tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94"> T</tspan><tspan dy="3.94" font-size="12.5">s</tspan><tspan dy="-3.94" /></text>
+    <rect x="144.57" y="76.23" width="105.14" height="57.83" rx="5.26" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+    <text x="197.14" y="111.71" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">B<tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94"> T</tspan><tspan dy="3.94" font-size="12.5">s</tspan><tspan dy="-3.94" /></text>
+    <rect x="34.17" y="139.31" width="105.14" height="49.94" rx="5.26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+    <text x="86.74" y="170.86" text-anchor="middle" font-size="16.5" fill="#94a3b8">0</text>
+    <rect x="144.57" y="139.31" width="105.14" height="49.94" rx="5.26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+    <text x="197.14" y="170.86" text-anchor="middle" font-size="16.5" fill="#94a3b8">0</text>
+
+    
+    <line x1="260.23" y1="131.43" x2="352.23" y2="131.43" stroke="#2563eb" stroke-width="2.31" marker-end="url(#arr-blue)" />
+    <text x="306.23" y="116.97" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">expm(·)</text>
+    <text x="306.23" y="153.77" text-anchor="middle" font-size="15" fill="#64748b">幂次展开</text>
+
+    
+    <text x="473.14" y="64.4" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">2. 一次矩阵指数输出</text>
+    <rect x="365.37" y="76.23" width="105.14" height="57.83" rx="5.26" fill="#eff6ff" stroke="#2563eb" stroke-width="1.85" />
+    <text x="417.94" y="111.71" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1d4ed8">A<tspan dy="3.94" font-size="12.5">d</tspan><tspan dy="-3.94" /></text>
+    <rect x="475.77" y="76.23" width="105.14" height="57.83" rx="5.26" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.85" />
+    <text x="528.34" y="111.71" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f766e">B<tspan dy="3.94" font-size="12.5">d</tspan><tspan dy="-3.94" /></text>
+    <rect x="365.37" y="139.31" width="105.14" height="49.94" rx="5.26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.39" />
+    <text x="417.94" y="170.86" text-anchor="middle" font-size="16.5" fill="#94a3b8">0</text>
+    <rect x="475.77" y="139.31" width="105.14" height="49.94" rx="5.26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.39" />
+    <text x="528.34" y="170.86" text-anchor="middle" font-size="16.5" fill="#64748b">I<tspan dy="3.94" font-size="12.5">m</tspan><tspan dy="-3.94" /></text>
+
+    
+    <line x1="591.43" y1="131.43" x2="636.11" y2="131.43" stroke="#0d9488" stroke-width="2.31" marker-end="url(#arr-teal)" />
+
+    
+    <rect x="646.63" y="57.83" width="247.09" height="149.83" rx="7.89" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.39" />
+    <text x="770.17" y="85.43" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">为何不怕 A<tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94"> 奇异？</tspan></text>
+    <line x1="662.4" y1="97.26" x2="877.94" y2="97.26" stroke="#fde68a" stroke-width="1.16" />
+    <text x="662.4" y="124.86" font-size="15" fill="#92400e">M<tspan dy="-5.26" font-size="12.5">k</tspan><tspan dy="5.26"> 右上块恒为 A</tspan><tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-9.2" font-size="12.5">k−1</tspan><tspan dy="5.26"> B</tspan><tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94" /></text>
+    <text x="662.4" y="153.77" font-size="15" fill="#92400e">系数 T<tspan dy="3.94" font-size="12.5">s</tspan><tspan dy="-9.2" font-size="12.5">k</tspan><tspan dy="5.26">/k! 严格等于</tspan></text>
+    <text x="662.4" y="182.69" font-size="15" fill="#92400e">∫ s<tspan dy="-5.26" font-size="12.5">k−1</tspan><tspan dy="5.26">/(k−1)! ds（免求逆）</tspan></text>
+
+    
+    <rect x="34.17" y="223.43" width="859.54" height="47.31" rx="6.57" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="463.94" y="253.66" text-anchor="middle" font-size="15" fill="#334155">代码直接切片：Ad = exp_aug[:n, :n]，Bd = exp_aug[:n, n:]（对纯积分器、浮动基座等奇异系统完全通用）</text>
+  </g>
+</svg>

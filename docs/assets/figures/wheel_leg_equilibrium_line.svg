@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 339" width="940" height="339" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="we-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" /></marker>
+  </defs>
+  <rect x="2.56" y="2.56" width="935" height="334" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="30.67" y="35.78" font-size="17" font-weight="700" fill="#0f172a">静态平衡兼容线 10θ<tspan dy="3.83" font-size="12">d</tspan><tspan dy="-3.83"> + 20φ</tspan><tspan dy="3.83" font-size="12">d</tspan><tspan dy="-3.83"> = 1：可行解 A/B/C 与不兼容原点对比</tspan></text>
+  <line x1="94.56" y1="130.33" x2="493.22" y2="130.33" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="94.56" y1="207" x2="493.22" y2="207" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="293.89" y1="74.11" x2="293.89" y2="283.67" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="393.56" y1="74.11" x2="393.56" y2="283.67" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="94.56" y1="258.11" x2="503.44" y2="258.11" stroke="#475569" stroke-width="1.6" marker-end="url(#we-axis)" />
+  <line x1="144.39" y1="288.78" x2="144.39" y2="63.89" stroke="#475569" stroke-width="1.6" marker-end="url(#we-axis)" />
+  <text x="135.44" y="278.56" text-anchor="end" font-size="14.5" fill="#475569">0</text>
+  <text x="293.89" y="279.83" text-anchor="middle" font-size="14.5" fill="#475569">0.06</text>
+  <text x="393.56" y="279.83" text-anchor="middle" font-size="14.5" fill="#475569">0.10</text>
+  <text x="498.33" y="301.56" text-anchor="end" font-size="15.5" font-weight="700" fill="#334155">腿倾角 θ<tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83"> (rad)</tspan></text>
+  <text x="134.17" y="212.11" text-anchor="end" font-size="14.5" fill="#475569">0.02</text>
+  <text x="134.17" y="135.44" text-anchor="end" font-size="14.5" fill="#475569">0.05</text>
+  <text x="155.89" y="74.11" font-size="15.5" font-weight="700" fill="#334155">机身角 φ<tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83"> (rad)</tspan></text>
+  <line x1="119.47" y1="117.56" x2="418.47" y2="270.89" stroke="#0d9488" stroke-width="2.6" />
+  <circle cx="144.39" cy="130.33" r="7.03" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+  <text x="158.44" y="122.67" font-size="14.5" font-weight="700" fill="#1e40af">A (0, 0.05) T<tspan dy="3.83" font-size="11.5">p,d</tspan><tspan dy="-3.83">=2.0</tspan></text>
+  <circle cx="293.89" cy="207" r="7.03" fill="#0d9488" stroke="#ffffff" stroke-width="1.5" />
+  <text x="306.67" y="199.33" font-size="14.5" font-weight="700" fill="#0f766e">C (0.06, 0.02) T<tspan dy="3.83" font-size="11.5">p,d</tspan><tspan dy="-3.83">=1.4</tspan></text>
+  <circle cx="393.56" cy="258.11" r="7.03" fill="#6d28d9" stroke="#ffffff" stroke-width="1.5" />
+  <text x="482" y="244" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="end">B (0.10, 0) T<tspan dy="3.83" font-size="11.5">p,d</tspan><tspan dy="-3.83">=1.0</tspan></text>
+  <circle cx="144.39" cy="258.11" r="7.03" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+  <text x="158.44" y="247.89" font-size="14.5" font-weight="700" fill="#dc2626">原点 (0,0) 不兼容</text>
+  <line x1="534.11" y1="61.33" x2="534.11" y2="311.78" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="559.67" y="86.89" font-size="16.5" font-weight="700" fill="#0f172a">3 方程 vs 2 输入的物理本质</text>
+  <text x="559.67" y="122.67" font-size="15.5" fill="#334155">偏置算例：k<tspan dy="3.83" font-size="11.5">θ</tspan><tspan dy="-3.83">=10, k</tspan><tspan dy="3.83" font-size="11.5">φ</tspan><tspan dy="-3.83">=20, b</tspan><tspan dy="3.83" font-size="11.5">0</tspan><tspan dy="-3.83">=[0,-2,1]</tspan><tspan dy="-5.11" font-size="11.5">T</tspan></text>
+  <text x="559.67" y="158.44" font-size="15.5" font-weight="700" fill="#0f766e">落在兼容线上：r<tspan dy="3.83" font-size="11.5">eq</tspan><tspan dy="-3.83"> = 0（精确静止）</tspan></text>
+  <text x="559.67" y="186.56" font-size="14.5" fill="#475569">作差消去 b<tspan dy="3.83" font-size="11.5">0</tspan><tspan dy="-3.83">，LQR 控制律 u = u</tspan><tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83"> - K</tspan><tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83">(x-x</tspan><tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83">)</tspan></text>
+  <text x="559.67" y="230" font-size="15.5" font-weight="700" fill="#dc2626">强行取 q<tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83">=0 做加权最小二乘：</tspan></text>
+  <text x="559.67" y="258.11" font-size="14.5" fill="#334155">u<tspan dy="3.83" font-size="11.5">lsq</tspan><tspan dy="-3.83"> = [-1/3, 4/3]</tspan><tspan dy="-5.11" font-size="11.5">T</tspan><tspan dy="5.11"> N·m</tspan></text>
+  <text x="559.67" y="283.67" font-size="14.5" font-weight="700" fill="#b45309">残差 r<tspan dy="3.83" font-size="11.5">eq</tspan><tspan dy="-3.83"> = [-1/3, -1/3, -1/3]</tspan><tspan dy="-5.11" font-size="11.5">T</tspan><tspan dy="5.11"> ≠ 0（必漂移）</tspan></text>
+</svg>

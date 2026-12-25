@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 322" width="920" height="322">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="314" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="460" y1="26.29" x2="460" y2="295.71" stroke="#e2e8f0" stroke-width="1.16" stroke-dasharray="5.26,5.26" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="230" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f766e">H ≻ 0（λ₁, λ₂ &gt; 0，如算例 C）</text>
+
+    
+    <line x1="84.11" y1="165.6" x2="378.51" y2="165.6" stroke="#94a3b8" stroke-width="1.27" marker-end="url(#arr-slate)" />
+    <line x1="230" y1="265.49" x2="230" y2="63.09" stroke="#94a3b8" stroke-width="1.27" marker-end="url(#arr-slate)" />
+    <text x="386.4" y="170.86" font-size="14.5" fill="#64748b">d₁</text>
+    <text x="237.89" y="65.71" font-size="14.5" fill="#64748b">d₂</text>
+
+    
+    <ellipse cx="230" cy="165.6" rx="110.4" ry="63.09" transform="rotate(-22 230 165.6)" fill="#0d9488" fill-opacity="0.06" stroke="#0d9488" stroke-width="1.62" />
+    <ellipse cx="230" cy="165.6" rx="73.6" ry="42.06" transform="rotate(-22 230 165.6)" fill="#0d9488" fill-opacity="0.10" stroke="#0d9488" stroke-width="1.74" />
+    <ellipse cx="230" cy="165.6" rx="36.8" ry="21.03" transform="rotate(-22 230 165.6)" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="2.08" />
+
+    
+    <circle cx="230" cy="165.6" r="5.91" fill="#0f766e" stroke="#ffffff" stroke-width="1.62" />
+    <text x="244.46" y="155.09" font-size="15" font-weight="700" fill="#0f766e">唯一碗底 x*</text>
+
+    <text x="230" y="286.51" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f766e">全方向向上弯曲（dᵀHd &gt; 0）</text>
+    <text x="230" y="306.23" text-anchor="middle" font-size="14" fill="#64748b">牛顿步直接指向局部极小点</text>
+
+    
+    <text x="690" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#b45309">H 不定（λ₁ &gt; 0 &gt; λ₂，鞍点）</text>
+
+    
+    <line x1="544.11" y1="165.6" x2="835.89" y2="165.6" stroke="#94a3b8" stroke-width="1.27" marker-end="url(#arr-slate)" />
+    <line x1="690" y1="265.49" x2="690" y2="63.09" stroke="#94a3b8" stroke-width="1.27" marker-end="url(#arr-slate)" />
+    <text x="843.77" y="170.86" font-size="14.5" fill="#64748b">d₁</text>
+    <text x="697.89" y="65.71" font-size="14.5" fill="#64748b">d₂</text>
+
+    
+    <line x1="600.63" y1="76.23" x2="779.37" y2="254.97" stroke="#cbd5e1" stroke-width="1.27" stroke-dasharray="5.26,3.94" />
+    <line x1="600.63" y1="254.97" x2="779.37" y2="76.23" stroke="#cbd5e1" stroke-width="1.27" stroke-dasharray="5.26,3.94" />
+
+    
+    <path d="M 772.8,92 Q 716.29,165.6 772.8,239.2" fill="none" stroke="#2563eb" stroke-width="2.08" />
+    <path d="M 793.83,92 Q 743.89,165.6 793.83,239.2" fill="none" stroke="#2563eb" stroke-width="1.74" />
+    <path d="M 607.2,92 Q 663.71,165.6 607.2,239.2" fill="none" stroke="#2563eb" stroke-width="2.08" />
+    <path d="M 586.17,92 Q 636.11,165.6 586.17,239.2" fill="none" stroke="#2563eb" stroke-width="1.74" />
+
+    
+    <path d="M 615.09,81.49 Q 690,139.31 764.91,81.49" fill="none" stroke="#d97706" stroke-width="2.08" />
+    <path d="M 630.86,65.71 Q 690,113.03 749.14,65.71" fill="none" stroke="#d97706" stroke-width="1.74" />
+    <path d="M 615.09,249.71 Q 690,191.89 764.91,249.71" fill="none" stroke="#d97706" stroke-width="2.08" />
+    <path d="M 630.86,265.49 Q 690,218.17 749.14,265.49" fill="none" stroke="#d97706" stroke-width="1.74" />
+
+    
+    <circle cx="690" cy="165.6" r="5.91" fill="#d97706" stroke="#ffffff" stroke-width="1.62" />
+    <text x="806.97" y="149.83" font-size="14.5" font-weight="700" fill="#1d4ed8">+↑ 向上弯</text>
+    <text x="704.46" y="84.11" font-size="14.5" font-weight="700" fill="#b45309">−↓ 向下弯</text>
+
+    <text x="690" y="286.51" text-anchor="middle" font-size="14.5" font-weight="600" fill="#b45309">存在负曲率方向（dᵀHd &lt; 0）</text>
+    <text x="690" y="306.23" text-anchor="middle" font-size="14" fill="#64748b">SQP 须加 +μI 正则阻尼保证子问题凸性</text>
+  </g>
+</svg>

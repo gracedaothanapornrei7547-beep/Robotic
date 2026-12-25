@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 309" width="920" height="309">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="301" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="465.26" y1="26.29" x2="465.26" y2="282.57" stroke="#e2e8f0" stroke-width="1.16" stroke-dasharray="5.26,5.26" />
+
+  
+  <text x="233.94" y="35.49" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">高斯 MAP 到加权最小二乘（WLS）</text>
+
+  
+  <rect x="31.54" y="55.2" width="404.8" height="60.46" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="233.94" y="80.17" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">后验概率密度：p(x | z) ∝ p(x) · p(z | x)</text>
+  <text x="233.94" y="103.83" text-anchor="middle" font-size="15" fill="#1e40af">指数相乘 = 二次型指数相加</text>
+
+  
+  <line x1="233.94" y1="115.66" x2="233.94" y2="151.14" stroke="#475569" stroke-width="1.85" marker-end="url(#arr-dark)" />
+  <text x="249.71" y="139.31" font-size="15" font-weight="700" fill="#475569">取 −ln(·) 化为极小化</text>
+
+  
+  <rect x="31.54" y="159.03" width="404.8" height="76.23" rx="7.89" fill="#ecfdf5" stroke="#059669" stroke-width="1.62" />
+  <text x="233.94" y="185.31" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">min 1/2 (x−x<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">(P</tspan><tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26">(x−x</tspan><tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan></text>
+  <text x="233.94" y="215.54" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">+ 1/2 (Hx−z)<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> R</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> (Hx−z)</tspan></text>
+
+  
+  <text x="233.94" y="268.11" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">统计最优权重自动锁定：W = diag((P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26">, R</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26">)</tspan></text>
+
+  
+  <text x="693.94" y="35.49" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">物理直觉：并联弹簧势能平衡点</text>
+
+  
+  <rect x="491.54" y="84.11" width="15.77" height="70.97" rx="2.63" fill="#2563eb" />
+  <text x="502.06" y="70.97" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">先验 x<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26" /></text>
+
+  
+  <polyline points="507.31,119.6 525.71,119.6 534.91,106.46 548.06,132.74 561.2,106.46 574.34,132.74 587.49,106.46 600.63,132.74 609.83,119.6 633.49,119.6" fill="none" stroke="#2563eb" stroke-width="2.31" />
+  <text x="570.4" y="160.34" text-anchor="middle" font-size="15" fill="#1e40af">刚度 (P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26" /></text>
+  <text x="570.4" y="181.37" text-anchor="middle" font-size="15" fill="#64748b">方差大 → 较软</text>
+
+  
+  <rect x="633.49" y="89.37" width="76.23" height="60.46" rx="7.89" fill="#ecfdf5" stroke="#059669" stroke-width="2.31" />
+  <text x="671.6" y="126.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#047857">x*</text>
+
+  
+  <polyline points="709.71,119.6 725.49,119.6 732.06,103.83 741.26,135.37 750.46,103.83 759.66,135.37 768.86,103.83 778.06,135.37 787.26,103.83 796.46,135.37 805.66,103.83 814.86,135.37 821.43,119.6 843.77,119.6" fill="none" stroke="#0d9488" stroke-width="2.78" />
+  <text x="780.69" y="160.34" text-anchor="middle" font-size="15" fill="#0f766e">刚度 R<tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26" /></text>
+  <text x="780.69" y="181.37" text-anchor="middle" font-size="15" fill="#64748b">方差小 → 很硬</text>
+
+  
+  <rect x="843.77" y="84.11" width="15.77" height="70.97" rx="2.63" fill="#0d9488" />
+  <text x="851.66" y="70.97" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">观测 z</text>
+
+  
+  <rect x="491.54" y="205.03" width="399.54" height="70.97" rx="7.89" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.39" />
+  <text x="691.31" y="232.63" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">谁的噪声小（刚度大），x* 就越偏向谁</text>
+  <text x="691.31" y="260.23" text-anchor="middle" font-size="15" fill="#475569">总刚度 P<tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> = (P</tspan><tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> + R</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> → 融合后方差必然更小</tspan></text>
+</svg>

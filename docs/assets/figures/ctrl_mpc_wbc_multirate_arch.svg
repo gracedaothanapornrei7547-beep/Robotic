@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" width="720" height="275">
+  <rect x="0.5" y="0.5" width="719" height="274" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">NMPC + WBC 三层异步多频闭环架构与跨层信号维度流</text>
+
+  <!-- Left Panel: 3-layer architecture flow -->
+  <text x="190" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">三层分离闭环与精确维度接口</text>
+
+  <!-- Layer 1: NMPC -->
+  <rect x="30" y="56" width="320" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="190" y="74" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">高层：全质心 NMPC（50–100 Hz，24D 状态/输入）</text>
+  <text x="190" y="92" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">输出 5 类参考：h<tspan dy="2" font-size="9">com</tspan><tspan dy="-2">, q</tspan><tspan dy="2" font-size="9">b</tspan><tspan dy="-2">, q</tspan><tspan dy="2" font-size="9">j</tspan><tspan dy="-2">, F</tspan><tspan dy="2" font-size="9">c</tspan><tspan dy="-2">, v</tspan><tspan dy="2" font-size="9">j</tspan><tspan dy="-2"> + 反馈阵 K</tspan><tspan dy="2" font-size="9">fb</tspan></text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="190" y1="100" x2="190" y2="119" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="186,115 194,115 190,122" fill="#475569"/>
+  <text x="200" y="114" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">CMM 求导反解 q̈<tspan dy="2" font-size="9">b</tspan><tspan dy="-2"> + FK/J</tspan><tspan dy="2" font-size="9">f</tspan><tspan dy="-2"> 摆腿任务</tspan></text>
+
+  <!-- Layer 2: WBC -->
+  <rect x="30" y="122" width="320" height="44" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="190" y="140" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">中层：瞬时 WBC / HQP（500–1000 Hz，42D 变量）</text>
+  <text x="190" y="158" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">实测 36D (q, q̇) + 硬约束 → 物理自洽前馈力矩 τ<tspan dy="2" font-size="9">WBC</tspan></text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="190" y1="166" x2="190" y2="185" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="186,181 194,181 190,188" fill="#475569"/>
+  <text x="200" y="180" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">叠加可选 PD + 末级力矩/功率限幅</text>
+
+  <!-- Layer 3: Motor Hybrid Loop -->
+  <rect x="30" y="188" width="320" height="44" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="190" y="206" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#854d0e" text-anchor="middle">底层：混合关节控制（≥ 1 kHz，12D 电机指令）</text>
+  <text x="190" y="224" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">τ<tspan dy="2" font-size="9">cmd</tspan><tspan dy="-2"> = τ</tspan><tspan dy="2" font-size="9">WBC</tspan><tspan dy="-2"> + K</tspan><tspan dy="2" font-size="9">p</tspan><tspan dy="-2">(q</tspan><tspan dy="2" font-size="9">j</tspan><tspan dy="-2">-q) + K</tspan><tspan dy="2" font-size="9">d</tspan><tspan dy="-2">(v</tspan><tspan dy="2" font-size="9">j</tspan><tspan dy="-2">-q̇) + 18D KF 反馈</tspan></text>
+
+  <!-- Right Panel: Multi-rate async timing diagram -->
+  <text x="545" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">双线程异步节拍与计算延迟前向外推</text>
+
+  <!-- Time axis -->
+  <line x1="395" y1="215" x2="695" y2="215" stroke="#64748b" stroke-width="1.2"/>
+  <text x="395" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+  <text x="485" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">6</text>
+  <text x="545" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">10</text>
+  <text x="690" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">20 ms</text>
+
+  <!-- NMPC thread row -->
+  <text x="395" y="72" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1e40af">NMPC 线程 (100 Hz)</text>
+  <rect x="395" y="78" width="90" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="440" y="94" font-family="system-ui, sans-serif" font-size="11.5" fill="#1e40af" text-anchor="middle">求解 τ<tspan dy="2" font-size="9">mpc</tspan><tspan dy="-2">=6ms</tspan></text>
+  <rect x="545" y="78" width="90" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="590" y="94" font-family="system-ui, sans-serif" font-size="11.5" fill="#1e40af" text-anchor="middle">下一拍 RTI</text>
+  <!-- Forward extrapolation dashed line -->
+  <line x1="485" y1="102" x2="485" y2="144" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="492" y="124" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">原子更新策略缓冲（初态前推 t<tspan dy="2" font-size="9">0</tspan><tspan dy="-2">+τ</tspan><tspan dy="2" font-size="9">mpc</tspan><tspan dy="-2">）</tspan></text>
+
+  <!-- WBC thread row (every 2 ms = 30px) -->
+  <text x="395" y="142" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#15803d">WBC 主循环 (500 Hz，每 2 ms 线性插值 + K<tspan dy="2" font-size="9">fb</tspan><tspan dy="-2">)</tspan></text>
+  <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.1">
+    <rect x="395" y="149" width="26" height="20" rx="2"/>
+    <rect x="425" y="149" width="26" height="20" rx="2"/>
+    <rect x="455" y="149" width="26" height="20" rx="2"/>
+    <rect x="485" y="149" width="26" height="20" rx="2"/>
+    <rect x="515" y="149" width="26" height="20" rx="2"/>
+    <rect x="545" y="149" width="26" height="20" rx="2"/>
+    <rect x="575" y="149" width="26" height="20" rx="2"/>
+    <rect x="605" y="149" width="26" height="20" rx="2"/>
+    <rect x="635" y="149" width="26" height="20" rx="2"/>
+    <rect x="665" y="149" width="26" height="20" rx="2"/>
+  </g>
+
+  <!-- Motor loop row -->
+  <text x="395" y="186" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#854d0e">底层电机环 (≥ 1 kHz，零阻塞读传感与下发)</text>
+  <rect x="395" y="192" width="296" height="14" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+
+  <text x="360" y="259" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">模型层级决定优化变量，异步双缓冲隔离求解抖动；WBC 始终以最新实测 (q, q̇) 闭环求解而非开环跟踪</text>
+</svg>

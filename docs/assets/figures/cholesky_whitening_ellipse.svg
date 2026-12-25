@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 309" width="920" height="309">
+  <defs>
+    <marker id="arr-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="301" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="218.17" y="34.17" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">相关创新空间：y ~ N(0, S)</text>
+
+  
+  <line x1="63.09" y1="160.34" x2="378.51" y2="160.34" stroke="#94a3b8" stroke-width="1.39" marker-end="url(#arr-ax)" />
+  <line x1="218.17" y1="257.6" x2="218.17" y2="57.83" stroke="#94a3b8" stroke-width="1.39" marker-end="url(#arr-ax)" />
+  <text x="383.77" y="165.6" font-size="15" fill="#475569">y<tspan dy="3.94" font-size="12.5">1</tspan><tspan dy="-3.94" /></text>
+  <text x="228.69" y="70.97" font-size="15" fill="#475569">y<tspan dy="3.94" font-size="12.5">2</tspan><tspan dy="-3.94" /></text>
+
+  
+  <ellipse cx="218.17" cy="160.34" rx="78.86" ry="48.63" transform="rotate(-30.3 218.17 160.34)" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.08" />
+  
+  
+  <line x1="218.17" y1="160.34" x2="273.37" y2="202.4" stroke="#d97706" stroke-width="2.55" marker-end="url(#arr-o)" />
+  <text x="283.89" y="215.54" font-size="15" font-weight="700" fill="#b45309">y = [0.4, −0.3]<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26" /></text>
+  <text x="30" y="248" font-size="14" fill="#1d4ed8">斜椭圆（非对角 S<tspan dy="3.94" font-size="12.5">12</tspan><tspan dy="-3.94"> = 0.08）</tspan></text>
+
+  
+  <line x1="402.17" y1="155.09" x2="515.2" y2="155.09" stroke="#2563eb" stroke-width="2.55" marker-end="url(#arr-b)" />
+  <text x="458.69" y="126.17" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">Cholesky 白化</text>
+  <text x="458.69" y="145.89" text-anchor="middle" font-size="15" fill="#1e40af">S = L L<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26" /></text>
+  <text x="458.69" y="181.37" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">w = L<tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> y</tspan></text>
+
+  
+  <text x="704.46" y="34.17" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">白化标准空间：w ~ N(0, I<tspan dy="3.94" font-size="12.5">2</tspan><tspan dy="-3.94">)</tspan></text>
+
+  
+  <line x1="554.63" y1="160.34" x2="849.03" y2="160.34" stroke="#94a3b8" stroke-width="1.39" marker-end="url(#arr-ax)" />
+  <line x1="696.57" y1="257.6" x2="696.57" y2="57.83" stroke="#94a3b8" stroke-width="1.39" marker-end="url(#arr-ax)" />
+  <text x="856.91" y="165.6" font-size="15" fill="#475569">w<tspan dy="3.94" font-size="12.5">1</tspan><tspan dy="-3.94" /></text>
+  <text x="707.09" y="70.97" font-size="15" fill="#475569">w<tspan dy="3.94" font-size="12.5">2</tspan><tspan dy="-3.94" /></text>
+
+  
+  <circle cx="696.57" cy="160.34" r="83.59" fill="#ecfdf5" fill-opacity="0.55" stroke="#059669" stroke-width="1.85" stroke-dasharray="6.57,3.94" />
+  
+  <circle cx="696.57" cy="160.34" r="34.17" fill="#a7f3d0" fill-opacity="0.55" stroke="#047857" stroke-width="1.74" />
+
+  
+  <line x1="696.57" y1="160.34" x2="722.86" y2="198.46" stroke="#059669" stroke-width="2.55" marker-end="url(#arr-g)" />
+  <text x="730.74" y="218.17" font-size="15" font-weight="700" fill="#047857">w = [0.80, −1.17]<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26" /></text>
+  <text x="772.8" y="94.63" font-size="15" font-weight="600" fill="#047857">95% 圆</text>
+  <text x="772.8" y="115.66" font-size="15" fill="#047857">r = √5.99</text>
+
+  
+  <text x="460" y="286.51" text-anchor="middle" font-size="15" fill="#475569">算例 B 核验：y<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">S</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26">y = ||w||</tspan><tspan dy="3.94" font-size="12.5">2</tspan><tspan dy="-9.2" font-size="12.5">2</tspan><tspan dy="5.26"> = 0.80</tspan><tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26"> + (−1.17)</tspan><tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26"> = 2.003 &lt; 5.99（落于 95% 标准圆内，通过检验）</tspan></text>
+</svg>

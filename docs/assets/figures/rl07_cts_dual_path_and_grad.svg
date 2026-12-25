@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 358" width="920" height="358" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="5.11" y="5.11" width="909.78" height="347.56" rx="15.33" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="460" y="35.78" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">CTS 并发双路径前向与三条独立梯度通道</text>
+
+  
+  <rect x="30.67" y="58.78" width="148.22" height="56.22" rx="10.22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="104.78" y="83.06" text-anchor="middle" font-size="14.1" font-weight="700" fill="#1e40af">教师组特权观测</text>
+  <text x="104.78" y="104.78" text-anchor="middle" font-size="13.5" fill="#1e3a8a">x<tspan baseline-shift="sub" font-size="10.6">t</tspan><tspan baseline-shift="super" font-size="10.6">priv</tspan> (12288 env)</text>
+
+  <rect x="224.89" y="58.78" width="163.56" height="56.22" rx="10.22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="306.67" y="83.06" text-anchor="middle" font-size="14.1" font-weight="700" fill="#1e40af">Teacher Encoder</text>
+  <text x="306.67" y="104.78" text-anchor="middle" font-size="13.5" fill="#1e3a8a">E<tspan baseline-shift="sub" font-size="10.6">T</tspan> → z<tspan baseline-shift="sub" font-size="10.6">T</tspan> (32 维)</text>
+
+  
+  <rect x="30.67" y="168.67" width="148.22" height="56.22" rx="10.22" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+  <text x="104.78" y="192.94" text-anchor="middle" font-size="14.1" font-weight="700" fill="#065f46">学生组本体历史</text>
+  <text x="104.78" y="214.67" text-anchor="middle" font-size="13.5" fill="#064e3b">H<tspan baseline-shift="sub" font-size="10.6">t</tspan> (4096 env)</text>
+
+  <rect x="224.89" y="168.67" width="163.56" height="56.22" rx="10.22" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+  <text x="306.67" y="192.94" text-anchor="middle" font-size="14.1" font-weight="700" fill="#065f46">Student Encoder</text>
+  <text x="306.67" y="214.67" text-anchor="middle" font-size="13.5" fill="#064e3b">E<tspan baseline-shift="sub" font-size="10.6">S</tspan> → z<tspan baseline-shift="sub" font-size="10.6">S</tspan> (32 维)</text>
+
+  
+  <rect x="475.33" y="104.78" width="178.89" height="81.78" rx="12.78" fill="#ffffff" stroke="#334155" stroke-width="2" />
+  <text x="564.78" y="135.44" text-anchor="middle" font-size="15.3" font-weight="700" fill="#0f172a">共享 Actor π<tspan baseline-shift="sub" font-size="10.6">θ</tspan></text>
+  <text x="564.78" y="158.44" text-anchor="middle" font-size="13.5" fill="#475569">输入 [z, o<tspan baseline-shift="sub" font-size="10.6">t</tspan>] → a<tspan baseline-shift="sub" font-size="10.6">t</tspan></text>
+  <text x="564.78" y="178.89" text-anchor="middle" font-size="13.5" fill="#475569">师生合并 Rollout</text>
+
+  
+  <rect x="710.44" y="58.78" width="181.44" height="74.11" rx="10.22" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="801.17" y="84.33" text-anchor="middle" font-size="14.1" font-weight="700" fill="#92400e">阶段一：PPO 策略损失</text>
+  <text x="801.17" y="106.06" text-anchor="middle" font-size="13.5" fill="#78350f">L<tspan baseline-shift="sub" font-size="10.6">π</tspan><tspan baseline-shift="super" font-size="10.6">T</tspan> + L<tspan baseline-shift="sub" font-size="10.6">π</tspan><tspan baseline-shift="super" font-size="10.6">S</tspan> (1:1 均值)</text>
+  <text x="801.17" y="125.22" text-anchor="middle" font-size="13.5" fill="#92400e">Critic: V(x<tspan baseline-shift="super" font-size="10.6">priv</tspan>, sg(z))</text>
+
+  
+  <rect x="710.44" y="168.67" width="181.44" height="74.11" rx="10.22" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="801.17" y="194.22" text-anchor="middle" font-size="14.1" font-weight="700" fill="#991b1b">阶段二：同状态蒸馏</text>
+  <text x="801.17" y="215.94" text-anchor="middle" font-size="13.5" fill="#7f1d1d">L<tspan baseline-shift="sub" font-size="10.6">latent</tspan> = MSE(z<tspan baseline-shift="sub" font-size="10.6">S</tspan>, sg(z<tspan baseline-shift="sub" font-size="10.6">T</tspan>))</text>
+  <text x="801.17" y="235.11" text-anchor="middle" font-size="13.5" fill="#991b1b">仅学生子集同一拍配对</text>
+
+  
+  <line x1="178.89" y1="86.89" x2="222.33" y2="86.89" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)" />
+  <line x1="178.89" y1="196.78" x2="222.33" y2="196.78" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-g)" />
+  <path d="M 388.44 86.89 L 431.89 86.89 L 431.89 127.78 L 472.78 127.78" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)" />
+  <path d="M 388.44 196.78 L 431.89 196.78 L 431.89 163.56 L 472.78 163.56" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-g)" />
+
+  
+  <rect x="405.06" y="177.61" width="53.67" height="24.28" rx="5.11" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="431.89" y="194.22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">sg</text>
+
+  
+  <line x1="654.22" y1="125.22" x2="707.89" y2="99.67" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-o)" />
+
+  
+  <rect x="30.67" y="263.22" width="861.22" height="71.56" rx="10.22" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="48.56" y="288.78" font-size="14.1" font-weight="700" fill="#1e40af">① 教师 PPO 梯度：</text>
+  <text x="191.67" y="288.78" font-size="13.5" fill="#334155">穿过共享 Actor 反传更新 E<tspan baseline-shift="sub" font-size="10.6">T</tspan> 与 π<tspan baseline-shift="sub" font-size="10.6">θ</tspan>（教师靠奖励信号自发学出利控特征）</text>
+  <text x="48.56" y="314.33" font-size="14.1" font-weight="700" fill="#065f46">② 学生 PPO 梯度：</text>
+  <text x="191.67" y="314.33" font-size="13.5" fill="#334155">仅更新 π<tspan baseline-shift="sub" font-size="10.6">θ</tspan>（入口 sg 截断 E<tspan baseline-shift="sub" font-size="10.6">S</tspan>）  <tspan font-weight="700" fill="#991b1b">③ 同状态 L<tspan baseline-shift="sub" font-size="10.6">latent</tspan>：</tspan>锁定 sg(z<tspan baseline-shift="sub" font-size="10.6">T</tspan>) 专责更新 E<tspan baseline-shift="sub" font-size="10.6">S</tspan></text>
+</svg>

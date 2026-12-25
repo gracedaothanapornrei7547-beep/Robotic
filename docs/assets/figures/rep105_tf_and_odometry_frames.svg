@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">REP-105 坐标树跳变隔离机理与 Odometry 双参考系语义约定</text>
+  <line x1="484" y1="54" x2="484" y2="348" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,5"/>
+
+  <!-- Left panel: REP-105 TF Tree -->
+  <rect x="20" y="54" width="448" height="294" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <text x="244" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">(a) 单向无环 TF 树：全局跳变只落在 map → odom</text>
+
+  <!-- map -->
+  <rect x="134" y="96" width="220" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="244" y="123" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">map（全局一致，允许跳变）</text>
+
+  <line x1="244" y1="140" x2="244" y2="178" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+  <text x="258" y="164" font-size="12.5" font-weight="700" fill="#92400e">回环/GNSS 吸收跳变</text>
+
+  <!-- odom -->
+  <rect x="134" y="182" width="220" height="44" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="244" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">odom（局部连续，严禁瞬跳）</text>
+
+  <line x1="244" y1="226" x2="244" y2="262" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="258" y="249" font-size="12.5" font-weight="700" fill="#0f766e">唯一主估计器发布</text>
+
+  <!-- base_link -->
+  <rect x="134" y="266" width="220" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="244" y="291" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">base_link（机身基准系）</text>
+
+  <text x="244" y="330" text-anchor="middle" font-size="12.5" fill="#475569">底层 500 Hz WBC / MPC / RL 只消费平滑的 odom → base_link</text>
+
+  <!-- Right panel: nav_msgs/Odometry dual frame -->
+  <rect x="500" y="54" width="400" height="294" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+  <text x="700" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">(b) nav_msgs/Odometry 内部双参考系约定</text>
+
+  <rect x="520" y="100" width="360" height="72" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="536" y="124" font-size="13" font-weight="700" fill="#4c1d95">pose.pose（位姿字段）</text>
+  <text x="536" y="146" font-size="12.5" fill="#4c1d95">表达 child_frame_id 在 header.frame_id 下的位姿</text>
+  <text x="536" y="164" font-size="12.5" fill="#6d28d9">即：机身相对世界/odom 系的 (p, q)</text>
+
+  <rect x="520" y="186" width="360" height="72" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="536" y="210" font-size="13" font-weight="700" fill="#0f766e">twist.twist（速度字段）</text>
+  <text x="536" y="232" font-size="12.5" fill="#0f766e">默认表达在 child_frame_id（局部机体系）下！</text>
+  <text x="536" y="250" font-size="12.5" fill="#0f766e">若误填世界速度，转向 90° 后前后左右立即反向</text>
+
+  <rect x="520" y="272" width="360" height="60" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="536" y="296" font-size="12.5" font-weight="700" fill="#92400e">FAST-LIO2 常见接口坑：body 指向 imu_link</text>
+  <text x="536" y="318" font-size="12.5" fill="#78350f">接入机身控制前须乘外参 T_base_imu 换算至 base_link</text>
+
+  <text x="460" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">总结：严禁多节点抢发 odom → base_link，且务必区分 pose（世界系）与 twist（机体系）</text>
+</svg>

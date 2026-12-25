@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 309" width="920" height="309">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="301" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="457.37" y1="26.29" x2="457.37" y2="282.57" stroke="#e2e8f0" stroke-width="1.16" stroke-dasharray="5.26,5.26" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="228.69" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">二次型求导：为何出现 ½(H + Hᵀ)x</text>
+
+    <rect x="26.29" y="55.2" width="404.8" height="47.31" rx="6.57" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.16" />
+    <text x="228.69" y="85.43" text-anchor="middle" font-size="16.5" font-weight="600" fill="#0f172a">f(x) = ½ ∑ᵢ ∑ⱼ xᵢ Hᵢⱼ xⱼ，对第 k 分量 xₖ 求偏导</text>
+
+    
+    <line x1="147.2" y1="102.51" x2="123.54" y2="136.69" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-blue)" />
+    <line x1="310.17" y1="102.51" x2="333.83" y2="136.69" stroke="#0d9488" stroke-width="2.08" marker-end="url(#arr-teal)" />
+
+    <rect x="26.29" y="141.94" width="191.89" height="81.49" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+    <text x="122.23" y="168.23" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">行指标 i = k 命中</text>
+    <text x="122.23" y="193.2" text-anchor="middle" font-size="15" fill="#334155">½ ∑ⱼ Hₖⱼ xⱼ = ½(Hx)ₖ</text>
+    <text x="122.23" y="214.23" text-anchor="middle" font-size="14.5" fill="#64748b">沿第 k 行求和</text>
+
+    <rect x="239.2" y="141.94" width="191.89" height="81.49" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+    <text x="335.14" y="168.23" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">列指标 j = k 命中</text>
+    <text x="335.14" y="193.2" text-anchor="middle" font-size="15" fill="#334155">½ ∑ᵢ Hᵢₖ xᵢ = ½(Hᵀx)ₖ</text>
+    <text x="335.14" y="214.23" text-anchor="middle" font-size="14.5" fill="#64748b">沿第 k 列求和</text>
+
+    <text x="228.69" y="257.6" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">两项相加 → ½(H + Hᵀ)x</text>
+    <text x="228.69" y="282.57" text-anchor="middle" font-size="15" fill="#64748b">当 H = Hᵀ 对称时直接合并为 Hx</text>
+
+    
+    <text x="688.69" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">约束梯度维度核对：为何必带转置 J<tspan dy="3.94" font-size="13">c</tspan><tspan dy="-3.94">ᵀλ</tspan></text>
+
+    
+    <rect x="496.8" y="70.97" width="99.89" height="107.77" rx="6.57" fill="#eff6ff" stroke="#2563eb" stroke-width="1.74" />
+    <text x="546.74" y="118.29" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1d4ed8">J<tspan dy="3.94" font-size="14">c</tspan><tspan dy="-3.94">ᵀ</tspan></text>
+    <text x="546.74" y="147.2" text-anchor="middle" font-size="15" fill="#1e40af">n × m</text>
+
+    <text x="616.4" y="131.43" text-anchor="middle" font-size="17.5" font-weight="700" fill="#334155">×</text>
+
+    <rect x="636.11" y="84.11" width="60.46" height="81.49" rx="6.57" fill="#fffbeb" stroke="#d97706" stroke-width="1.74" />
+    <text x="666.34" y="120.91" text-anchor="middle" font-size="17.5" font-weight="700" fill="#b45309">λ</text>
+    <text x="666.34" y="147.2" text-anchor="middle" font-size="15" fill="#92400e">m × 1</text>
+
+    <text x="717.6" y="131.43" text-anchor="middle" font-size="17.5" font-weight="700" fill="#334155">=</text>
+
+    <rect x="738.63" y="70.97" width="147.2" height="107.77" rx="6.57" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.85" />
+    <text x="812.23" y="115.66" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f766e">∇ₓ(λᵀc(x))</text>
+    <text x="812.23" y="144.57" text-anchor="middle" font-size="15" fill="#0f766e">n × 1（列向量）</text>
+
+    
+    <rect x="488.91" y="199.77" width="402.17" height="81.49" rx="7.89" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.27" />
+    <text x="690" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">分子布局下 J<tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94"> 为 m × n，故 J</tspan><tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94">λ 维度非法！</tspan></text>
+    <text x="690" y="260.23" text-anchor="middle" font-size="14.5" fill="#7f1d1d">唯有 J<tspan dy="3.94" font-size="12.5">c</tspan><tspan dy="-3.94">ᵀλ ∈ ℝⁿ 与 ∇f(x) 同维，可直接参与 KKT 相加</tspan></text>
+  </g>
+</svg>

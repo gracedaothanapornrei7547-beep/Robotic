@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="4" y="4" width="872" height="342" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">2R 直角构型 q = [0, π/2]ᵀ：末端操作空间惯量椭圆 Λ 与机动度椭圆 A</text>
+
+  <!-- Left panel: 2R Arm + Ellipses -->
+  <rect x="20" y="50" width="496" height="282" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+
+  <!-- World axes from shoulder -->
+  <line x1="96" y1="250" x2="430" y2="250" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="120" y1="274" x2="120" y2="72" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="438" y="254" font-size="12" fill="#64748b">X</text>
+  <text x="120" y="66" text-anchor="middle" font-size="12" fill="#64748b">Y</text>
+
+  <!-- Ellipses centered at TCP (250, 146) -->
+  <ellipse cx="250" cy="146" rx="126" ry="25" fill="#ccfbf1" fill-opacity="0.60" stroke="#0d9488" stroke-width="2.2"/>
+  <ellipse cx="250" cy="146" rx="18" ry="86" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,3"/>
+
+  <!-- 2R Links -->
+  <line x1="120" y1="250" x2="250" y2="250" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <line x1="250" y1="250" x2="250" y2="146" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="250" r="7" fill="#0f172a"/>
+  <circle cx="250" cy="250" r="6" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="250" cy="146" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Direction arrows at TCP -->
+  <line x1="250" y1="146" x2="372" y2="146" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <line x1="250" y1="146" x2="250" y2="64" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Labels -->
+  <text x="120" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">肩关节 q₁=0</text>
+  <text x="250" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">肘关节 q₂=π/2</text>
+  <text x="185" y="242" text-anchor="middle" font-size="12" fill="#475569">L₁=0.5 m</text>
+  <text x="292" y="210" font-size="12" fill="#475569">L₂=0.4 m</text>
+
+  <text x="390" y="138" font-size="12.5" font-weight="700" fill="#0f766e">Aₓ = 3.0</text>
+  <text x="390" y="158" font-size="12" fill="#0f766e">轻腕易摆动</text>
+
+  <text x="332" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Λᵧ = 1.667 kg</text>
+  <text x="332" y="99" text-anchor="middle" font-size="12" fill="#1d4ed8">顶肩轴，沉重 5×</text>
+
+  <!-- Right interpretation card -->
+  <rect x="532" y="50" width="328" height="282" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="550" y="78" font-size="14" font-weight="700" fill="#0f172a">方向惯量各向异性解读</text>
+
+  <line x1="550" y1="108" x2="582" y2="108" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <text x="592" y="113" font-size="13" font-weight="700" fill="#1d4ed8">等效惯量 Λ = (J M⁻¹ Jᵀ)⁻¹</text>
+  <text x="592" y="133" font-size="12.5" fill="#334155">Λₓ = 0.333 kg，Λᵧ = 1.667 kg</text>
+
+  <line x1="550" y1="168" x2="582" y2="168" stroke="#0d9488" stroke-width="2.6"/>
+  <text x="592" y="173" font-size="13" font-weight="700" fill="#0f766e">末端机动度 A = J M⁻¹ Jᵀ</text>
+  <text x="592" y="193" font-size="12.5" fill="#334155">施加 1 N 净力：X 加速 3.0，Y 仅 0.6</text>
+
+  <rect x="548" y="216" width="296" height="98" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="696" y="242" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">OSC 核心：F = Λ(q) a* + η</text>
+  <text x="696" y="268" text-anchor="middle" font-size="12" fill="#334155">普通笛卡尔 PD 不乘 Λ，轻轴过冲、重轴迟钝</text>
+  <text x="696" y="294" text-anchor="middle" font-size="12" fill="#1e40af">乘上 Λ(q) 后，X 与 Y 方向获得一致响应带宽</text>
+</svg>

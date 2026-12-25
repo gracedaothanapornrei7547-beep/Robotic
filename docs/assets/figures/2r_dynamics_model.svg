@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="4" y="4" width="752" height="692" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Panel 1: 2R vertical dynamics model -->
+  <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. 竖直平面 2R 刚体动力学物理模型（全书统一基准 §5）</text>
+  <rect x="28" y="50" width="704" height="278" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="76" y1="294" x2="404" y2="294" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="128" y1="316" x2="128" y2="74" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <text x="414" y="299" font-size="14" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="110" y="82" font-size="14" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <!-- Gravity arrow -->
+  <line x1="396" y1="78" x2="396" y2="124" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="384" y="106" text-anchor="end" font-size="14" font-weight="700" fill="#b45309">g₀ = [0, -g, 0]ᵀ</text>
+  <!-- Links -->
+  <line x1="128.0" y1="294.0" x2="246.8" y2="241.1" stroke="#1e293b" stroke-width="7.0" stroke-linecap="round"/>
+  <line x1="246.8" y1="241.1" x2="271.9" y2="140.2" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Gravity on CoMs -->
+  <line x1="187.4" y1="267.6" x2="187.4" y2="313.6" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="259.3" y1="190.7" x2="259.3" y2="234.7" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <text x="197.4" y="315.6" font-size="14" font-weight="700" fill="#b45309">m₁g</text>
+  <text x="269.3" y="234.7" font-size="14" font-weight="700" fill="#b45309">m₂g</text>
+  <!-- Joints & CoMs -->
+  <circle cx="128.0" cy="294.0" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="246.8" cy="241.1" r="5.2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="271.9" cy="140.2" r="4.8" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="187.4" cy="267.6" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="259.3" cy="190.7" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="98" y="280" font-size="14" font-weight="700" fill="#5b21b6">τ₁</text>
+  <text x="260.8" y="251.1" font-size="14" font-weight="700" fill="#0f766e">τ₂</text>
+  <text x="177.4" y="253.6" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">p_c1 (m₁, I₁)</text>
+  <text x="247.3" y="182.7" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">p_c2 (m₂, I₂)</text>
+  <!-- Right card Panel 1 -->
+  <rect x="466" y="76" width="246" height="222" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="589" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2R 统一基准参数</text>
+  <text x="482" y="136" font-size="14" fill="#334155">L₁ = 0.5 m, m₁ = 2 kg</text>
+  <text x="482" y="164" font-size="14" fill="#334155">L₂ = 0.4 m, m₂ = 1 kg</text>
+  <text x="482" y="192" font-size="14" fill="#334155">均匀杆 Iᵢ = mᵢLᵢ²/12</text>
+  <line x1="482" y1="212" x2="696" y2="212" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="482" y="240" font-size="14" font-weight="700" fill="#5b21b6">a = 0.47, b = 0.10</text>
+  <text x="482" y="268" font-size="14" font-weight="700" fill="#0f766e">d = 0.0533 kg·m²</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="344" x2="732" y2="344" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6,5"/>
+
+  <!-- Panel 2: RNEA two-pass recursion -->
+  <text x="380" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2. RNEA 正向运动递推与反向负载递推（O(n) 架构）</text>
+  <rect x="28" y="392" width="704" height="256" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 3 horizontal link blocks -->
+  <rect x="56" y="456" width="184" height="84" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="148" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">基座 0（虚拟重力）</text>
+  <text x="148" y="516" text-anchor="middle" font-size="14" fill="#475569">v₀ = 0, a₀ = -g₀</text>
+
+  <rect x="288" y="456" width="184" height="84" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="380" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">连杆 1（关节 1）</text>
+  <text x="380" y="516" text-anchor="middle" font-size="14" fill="#475569">ω₁, α₁, a_c1 → F₁, N₁</text>
+
+  <rect x="520" y="456" width="184" height="84" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="612" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">连杆 2（末端）</text>
+  <text x="612" y="516" text-anchor="middle" font-size="14" fill="#475569">ω₂, α₂, a_c2 → F₂, N₂</text>
+
+  <!-- Forward pass arrow (top) -->
+  <line x1="148" y1="432" x2="612" y2="432" stroke="#6d28d9" stroke-width="2.6" marker-end="url(#arr-purple)"/>
+  <text x="380" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">正向运动学扫掠：位置 → 速度 → 质心加速度（O(n)）</text>
+
+  <!-- Backward pass arrow (bottom) -->
+  <line x1="612" y1="572" x2="148" y2="572" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <text x="380" y="602" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">反向动力学扫掠：汇总子树惯性力/力矩 → 投影 τᵢ = zᵢᵀnᵢ（O(n)）</text>
+
+  <!-- Connectors -->
+  <line x1="240" y1="498" x2="284" y2="498" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <line x1="472" y1="498" x2="516" y2="498" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+
+  <!-- Footer -->
+  <text x="380" y="678" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">拉格朗日法揭示 M, C, G 与斜对称结构；RNEA 免组装矩阵实现 O(n) 在线逆动力学</text>
+</svg>

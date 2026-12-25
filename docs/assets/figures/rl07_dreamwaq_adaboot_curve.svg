@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280">
+  <rect x="6" y="6" width="708" height="268" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="360" y="30" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">DreamWaQ AdaBoot 自适应引导：概率曲线与伯努利切换方向</text>
+
+  <!-- Left Panel: p_boot = 1 - tanh(CV) curve -->
+  <rect x="20" y="42" width="350" height="220" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="195" y="61" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">p<tspan dy="3" font-size="9.5">boot</tspan><tspan dy="-3"> = 1 - tanh(CV)（选用估计速度概率）</tspan></text>
+
+  <!-- Axes -->
+  <line x1="65" y1="215" x2="352" y2="215" stroke="#475569" stroke-width="1.4"/>
+  <line x1="65" y1="215" x2="65" y2="75" stroke="#475569" stroke-width="1.4"/>
+  <!-- Grid lines -->
+  <line x1="65" y1="145" x2="348" y2="145" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="65" y1="80" x2="348" y2="80" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Y axis ticks -->
+  <text x="58" y="84" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#475569">1.0</text>
+  <text x="58" y="149" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#475569">0.5</text>
+  <text x="58" y="219" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#475569">0.0</text>
+
+  <!-- X axis ticks (CV in [0, 2.0], x = 65 + 140*CV) -->
+  <text x="65" y="233" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#475569">0.0</text>
+  <text x="135" y="233" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#475569">0.5</text>
+  <text x="205" y="233" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#475569">1.0</text>
+  <text x="275" y="233" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#475569">1.5</text>
+  <text x="345" y="233" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#475569">2.0</text>
+  <text x="205" y="252" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#334155">多环境回合奖励变异系数 CV(R) = σ(R) / μ(R)</text>
+
+  <!-- Curve: y = 215 - 135 * p -->
+  <!-- CV=0.0: (65, 80.0); 0.1: (79, 93.5); 0.3: (107, 119.3); 0.5: (135, 142.4); 1.0: (205, 182.8); 1.5: (275, 202.2); 2.0: (345, 210.1) -->
+  <path d="M 65 80.0 L 79 93.5 L 107 119.3 L 135 142.4 L 205 182.8 L 275 202.2 L 345 210.1" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Highlight Point 1: Stable phase CV=0.1, p=0.900 -->
+  <line x1="79" y1="93.5" x2="79" y2="215" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="79" cy="93.5" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="92" y="75" width="150" height="34" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="167" y="90" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">稳定期 CV = 0.1</text>
+  <text x="167" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#047857">p = 0.900 (90%用估计)</text>
+
+  <!-- Highlight Point 2: Early phase CV=1.0, p=0.238 -->
+  <line x1="205" y1="182.8" x2="205" y2="215" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="205" cy="182.8" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="195" y="132" width="155" height="34" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="272" y="147" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">训练早期 CV = 1.0</text>
+  <text x="272" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#b45309">p = 0.238 (76%用真值)</text>
+
+  <!-- Right Panel: Bernoulli Switching Mechanism -->
+  <rect x="384" y="42" width="316" height="220" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="542" y="61" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">训练期速度输入伯努利切换机制</text>
+
+  <!-- Top Input Box: v_hat -->
+  <rect x="400" y="76" width="128" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="464" y="95" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">CENet 估计 v̂<tspan dy="3" font-size="9.5">t</tspan></text>
+  <text x="464" y="112" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#2563eb">b = 1，概率 p<tspan dy="2" font-size="9">boot</tspan></text>
+
+  <!-- Bottom Input Box: v_t GT -->
+  <rect x="400" y="134" width="128" height="44" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+  <text x="464" y="153" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#c2410c">仿真真值 v<tspan dy="3" font-size="9.5">t</tspan></text>
+  <text x="464" y="170" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#ea580c">b = 0，概率 1 - p<tspan dy="2" font-size="9">boot</tspan></text>
+
+  <!-- Arrows to Switch -->
+  <line x1="528" y1="98" x2="554" y2="122" stroke="#3b82f6" stroke-width="1.6"/>
+  <line x1="528" y1="156" x2="554" y2="134" stroke="#f97316" stroke-width="1.6"/>
+
+  <!-- Switch Box -->
+  <rect x="556" y="102" width="130" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="621" y="122" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#166534">送入 Actor 的 ṽ<tspan dy="3" font-size="9.5">t</tspan></text>
+  <text x="621" y="143" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#15803d">b·v̂<tspan dy="2" font-size="9">t</tspan><tspan dy="-2"> + (1-b)·v</tspan><tspan dy="2" font-size="9">t</tspan></text>
+
+  <!-- Bottom Safety Note -->
+  <rect x="400" y="192" width="286" height="56" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="543" y="211" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">工程红线：分母保护与部署退化</text>
+  <text x="543" y="228" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#7f1d1d">分母用 max(|μ(R)|, ε) 防除零；真机无 v<tspan dy="2" font-size="9">t</tspan><tspan dy="-2"> 强制 b = 1</tspan></text>
+  <text x="543" y="243" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#7f1d1d">PPO 重算 log-prob 时须锁定采样期原 b 与噪声 ε</text>
+</svg>

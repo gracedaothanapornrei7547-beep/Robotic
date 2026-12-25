@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <rect x="3" y="3" width="894" height="324" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">无滑移接触约束的两条解耦路线：动力学一致零空间 N<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> vs QR 分解消元</tspan></text>
+  <line x1="450" y1="62.5" x2="450" y2="300" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="27.5" y="70" width="402.5" height="45" rx="7.5" fill="#eef2ff" />
+  <text x="228.75" y="98.75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">路线 A：动力学一致伪逆与零空间 N<tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <text x="37.5" y="142.5" font-size="12.4" font-weight="700" fill="#1e293b">1. Delassus 逆惯量与接触表观惯量：</text>
+  <text x="50" y="167.5" font-size="13" fill="#4f46e5">Lambda<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = (J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> M</tspan><tspan dy="-5" font-size="10.3">-1</tspan><tspan dy="5"> J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">)</tspan><tspan dy="-5" font-size="10.3">-1</tspan></text>
+  <text x="37.5" y="200" font-size="12.4" font-weight="700" fill="#1e293b">2. 力矩零空间投影矩阵：</text>
+  <text x="50" y="225" font-size="13" fill="#4f46e5">N<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = I - J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> Lambda</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> M</tspan><tspan dy="-5" font-size="10.3">-1</tspan></text>
+  <rect x="27.5" y="242.5" width="402.5" height="55" rx="7.5" fill="#f1f5f9" />
+  <text x="42.5" y="267.5" font-size="12.4" font-weight="700" fill="#0f172a">核心性质：J<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> M</tspan><tspan dy="-5" font-size="10.3">-1</tspan><tspan dy="5"> N</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = 0</tspan></text>
+  <text x="42.5" y="287.5" font-size="12.4" fill="#475569">投影力矩在接触点产生零滑移加速度</text>
+  <rect x="470" y="70" width="402.5" height="45" rx="7.5" fill="#ccfbf1" />
+  <text x="671.25" y="98.75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">路线 B：QR 分解消元（Mistry-Righetti）</text>
+  <text x="480" y="142.5" font-size="12.4" font-weight="700" fill="#1e293b">1. 对 J<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> 做完全 QR 分解：</tspan></text>
+  <text x="492.5" y="167.5" font-size="13" fill="#0f766e">J<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> = [Q</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">, Q</tspan><tspan dy="3.75" font-size="10.3">u</tspan><tspan dy="-3.75">] [R; 0],   Q</tspan><tspan dy="3.75" font-size="10.3">u</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> = 0</tspan></text>
+  <text x="480" y="200" font-size="12.4" font-weight="700" fill="#1e293b">2. 左乘 Q<tspan dy="3.75" font-size="10.3">u</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> 消去 F</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">，左乘 Q</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> 回代：</tspan></text>
+  <text x="492.5" y="225" font-size="13" fill="#0f766e">Q<tspan dy="3.75" font-size="10.3">u</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">(M ddq + h) = Q</tspan><tspan dy="3.75" font-size="10.3">u</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> S</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> tau</tspan></text>
+  <rect x="470" y="242.5" width="402.5" height="55" rx="7.5" fill="#f0fdfa" />
+  <text x="485" y="267.5" font-size="12.4" font-weight="700" fill="#0f766e">工程优势：免显式求逆 M<tspan dy="-5" font-size="10.3">-1</tspan><tspan dy="5"> 与 Lambda</tspan><tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <text x="485" y="287.5" font-size="12.4" fill="#115e59">多足支撑或接近奇异时数值条件数更优</text>
+</svg>

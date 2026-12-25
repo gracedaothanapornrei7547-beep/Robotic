@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arr-g4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-b4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="30" font-size="14" font-weight="700" fill="#0f172a">局部可观测性对比：为何只有运动起来（或加航向传感器）才能约束 Yaw 与漂移</text>
+
+  <!-- Card 1: v > 0 observable -->
+  <rect x="20" y="48" width="218" height="178" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="129" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">1. 车辆前进 (v != 0)</text>
+  <line x1="40" y1="126" x2="208" y2="96" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-g4)"/>
+  <circle cx="52" cy="124" r="3.5" fill="#059669"/>
+  <circle cx="110" cy="113" r="3.5" fill="#059669"/>
+  <circle cx="168" cy="103" r="3.5" fill="#059669"/>
+  <text x="129" y="146" text-anchor="middle" font-size="11.5" fill="#047857">连续 GPS 点列暴露偏航趋势</text>
+  <text x="129" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">det(O) = -v<tspan dy="-4" font-size="9">2</tspan><tspan dy="4"> dt</tspan><tspan dy="-4" font-size="9">3</tspan><tspan dy="4"> != 0</tspan></text>
+  <text x="129" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">rank(O) = 3 (理论可观)</text>
+  <text x="129" y="212" text-anchor="middle" font-size="11.5" fill="#047857">v 越快，航向与漂移越易辨识</text>
+
+  <!-- Card 2: v = 0 unobservable -->
+  <rect x="251" y="48" width="218" height="178" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="360" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">2. 车辆静止 (v = 0)</text>
+  <circle cx="360" cy="112" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="360" cy="112" r="4" fill="#dc2626"/>
+  <line x1="360" y1="112" x2="378" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="360" y1="112" x2="342" y2="98" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="360" y="146" text-anchor="middle" font-size="11.5" fill="#b91c1c">原地旋转不改变 GPS 位置</text>
+  <text x="360" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">det(O) = 0 (满秩失效)</text>
+  <text x="360" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Yaw 与漂移 b<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> 不可观</tspan></text>
+  <text x="360" y="212" text-anchor="middle" font-size="11.5" fill="#b91c1c">仅调 Q/R 无法凭空造出信息</text>
+
+  <!-- Card 3: Add heading sensor -->
+  <rect x="482" y="48" width="218" height="178" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="591" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">3. 增配独立航向观测</text>
+  <circle cx="591" cy="112" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="591" y1="112" x2="607" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b4)"/>
+  <text x="591" y="146" text-anchor="middle" font-size="11.5" fill="#1d4ed8">双天线 GNSS 直接测 psi</text>
+  <text x="591" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">det(O) = -dt != 0</text>
+  <text x="591" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">静止也能观测 Yaw 与 b<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"></tspan></text>
+  <text x="591" y="212" text-anchor="middle" font-size="11.5" fill="#1d4ed8">注：六轴重力无法提供绝对 Yaw</text>
+</svg>

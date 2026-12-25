@@ -1,0 +1,18 @@
+[project]
+name = "robotics-kb"
+version = "0.1.0"
+description = "机器人运动控制个人研究型知识库"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.8",
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["code"]
+addopts = "-p no:launch_testing -p no:launch_ros -p no:ament_lint -p no:ament_xmllint -p no:ament_flake8 -p no:ament_copyright -p no:ament_pep257"

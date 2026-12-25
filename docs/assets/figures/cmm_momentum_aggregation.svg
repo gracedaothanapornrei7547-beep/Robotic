@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" width="900" height="336" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="cm-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="cm-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+    <marker id="cm-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="330" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">质心动力学 CMM：全身连杆动量聚合至整机总质心</text>
+  <rect x="30" y="70" width="400" height="102.5" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="230" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">h<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> = A</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">(q) v  (6 x 18)</tspan></text>
+  <text x="230" y="130" text-anchor="middle" font-size="13" fill="#0f766e">dh<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">/dt = [sum F</tspan><tspan dy="3.75" font-size="9.7">k</tspan><tspan dy="-3.75"> + mg ; sum r</tspan><tspan dy="3.75" font-size="9.7">k</tspan><tspan dy="-3.75"> x F</tspan><tspan dy="3.75" font-size="9.7">k</tspan><tspan dy="-3.75">]</tspan></text>
+  <text x="230" y="157.5" text-anchor="middle" font-size="12.4" fill="#475569">内力与内力矩、重力矩全部成对抵消</text>
+  <rect x="30" y="187.5" width="400" height="107.5" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+  <text x="230" y="217.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">列分块反解机身任务 (A<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> = [A</tspan><tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75">, A</tspan><tspan dy="3.75" font-size="9.7">j</tspan><tspan dy="-3.75">])</tspan></text>
+  <text x="230" y="248.75" text-anchor="middle" font-size="13" fill="#1e293b">v<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-8.75" font-size="9.7">d</tspan><tspan dy="5"> = A</tspan><tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-8.75" font-size="9.7">-1</tspan><tspan dy="5"> (m h</tspan><tspan dy="3.75" font-size="9.7">com</tspan><tspan dy="-8.75" font-size="9.7">d</tspan><tspan dy="5"> - A</tspan><tspan dy="3.75" font-size="9.7">j</tspan><tspan dy="-3.75"> v</tspan><tspan dy="3.75" font-size="9.7">j</tspan><tspan dy="-8.75" font-size="9.7">d</tspan><tspan dy="5">)</tspan></text>
+  <text x="230" y="278.75" text-anchor="middle" font-size="13" fill="#1e293b">a<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-8.75" font-size="9.7">d</tspan><tspan dy="5"> = A</tspan><tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-8.75" font-size="9.7">-1</tspan><tspan dy="5"> (dh</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-8.75" font-size="9.7">d</tspan><tspan dy="5">/dt - dA</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">/dt v</tspan><tspan dy="-5" font-size="9.7">d</tspan><tspan dy="5"> - A</tspan><tspan dy="3.75" font-size="9.7">j</tspan><tspan dy="-3.75"> a</tspan><tspan dy="3.75" font-size="9.7">j</tspan><tspan dy="-8.75" font-size="9.7">d</tspan><tspan dy="5">)</tspan></text>
+  <line x1="477.5" y1="277.5" x2="865" y2="277.5" stroke="#475569" stroke-width="2" />
+  <rect x="577.5" y="125" width="187.5" height="40" rx="8.75" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2" />
+  <line x1="597.5" y1="165" x2="567.5" y2="220" stroke="#475569" stroke-width="4.2" stroke-linecap="round" />
+  <line x1="567.5" y1="220" x2="552.5" y2="277.5" stroke="#64748b" stroke-width="3.8" stroke-linecap="round" />
+  <line x1="745" y1="165" x2="775" y2="220" stroke="#475569" stroke-width="4.2" stroke-linecap="round" />
+  <line x1="775" y1="220" x2="790" y2="277.5" stroke="#64748b" stroke-width="3.8" stroke-linecap="round" />
+  <circle cx="671.25" cy="145" r="8.75" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
+  <text x="671.25" y="112.5" text-anchor="middle" font-size="12.4" font-weight="700" fill="#92400e">总质心 p<tspan dy="3.75" font-size="9.7">G</tspan></text>
+  <circle cx="567.5" cy="220" r="5.62" fill="#0d9488" />
+  <line x1="671.25" y1="145" x2="567.5" y2="220" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#cm-teal)" />
+  <text x="632.5" y="212.5" font-size="12.4" font-weight="700" fill="#0f766e">r<tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> = p</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> - p</tspan><tspan dy="3.75" font-size="9.7">G</tspan></text>
+  <line x1="552.5" y1="277.5" x2="572.5" y2="227.5" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cm-blue)" />
+  <line x1="790" y1="277.5" x2="772.5" y2="227.5" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cm-blue)" />
+  <text x="537.5" y="257.5" text-anchor="end" font-size="12.4" font-weight="700" fill="#1e40af">F<tspan dy="3.75" font-size="9.7">1</tspan></text>
+  <text x="807.5" y="257.5" font-size="12.4" font-weight="700" fill="#1e40af">F<tspan dy="3.75" font-size="9.7">2</tspan></text>
+  <line x1="682.5" y1="141.25" x2="742.5" y2="105" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#cm-purple)" />
+  <text x="752.5" y="100" font-size="12.4" font-weight="700" fill="#5b21b6">h<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> = (P, L)</tspan></text>
+</svg>

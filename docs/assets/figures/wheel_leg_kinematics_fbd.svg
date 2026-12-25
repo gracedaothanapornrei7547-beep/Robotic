@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" width="960" height="436" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <filter id="wl-shadow" x="-5%" y="-6%" width="110%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="wl-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb" />
+    </marker>
+    <marker id="wl-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <!-- Clean borderless canvas -->
+  <rect x="0" y="0" width="960" height="436" fill="#ffffff" />
+
+  <!-- Header -->
+  <text x="24" y="32" font-size="18.5" font-weight="700" fill="#0f172a">六状态轮腿纵向平面几何：广义坐标 (s, θ, φ) 与双电机输入</text>
+  <text x="936" y="32" text-anchor="end" font-size="12.5" fill="#64748b">固定腿长 L · 矢状面三自由度等效模型</text>
+  <line x1="24" y1="46" x2="936" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- ==================== LEFT: EXACT MECHANICAL FBD ==================== -->
+  <!-- Ground line & hatch -->
+  <line x1="42" y1="368" x2="452" y2="368" stroke="#334155" stroke-width="2" />
+  <g stroke="#94a3b8" stroke-width="1.2">
+    <line x1="68" y1="368" x2="58" y2="378" />
+    <line x1="118" y1="368" x2="108" y2="378" />
+    <line x1="168" y1="368" x2="158" y2="378" />
+    <line x1="218" y1="368" x2="208" y2="378" />
+    <line x1="268" y1="368" x2="258" y2="378" />
+    <line x1="318" y1="368" x2="308" y2="378" />
+    <line x1="368" y1="368" x2="358" y2="378" />
+    <line x1="418" y1="368" x2="408" y2="378" />
+  </g>
+
+  <!-- Forward displacement s arrow -->
+  <line x1="180" y1="398" x2="292" y2="398" stroke="#2563eb" stroke-width="2" marker-end="url(#wl-blue)" />
+  <text x="304" y="403" font-size="13.5" font-weight="700" fill="#1e40af">s (前进为正)</text>
+
+  <!-- Vertical reference lines (at W and at H) -->
+  <line x1="180" y1="322" x2="180" y2="156" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4" />
+  <line x1="235" y1="187" x2="235" y2="66" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4" />
+
+  <!-- Wheel (center W = 180, 322; r = 46; touches ground y=368) -->
+  <circle cx="180" cy="322" r="46" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4" />
+  <circle cx="180" cy="322" r="28" fill="none" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="3,3" />
+  <!-- Wheel torque Tw (clockwise = forward rolling) -->
+  <path d="M 132 292 A 56 56 0 0 1 186 266" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#wl-amber)" />
+  <text x="122" y="284" text-anchor="end" font-size="14" font-weight="700" fill="#b45309">Tw</text>
+
+  <!-- Wheel axle W & radius labels -->
+  <text x="124" y="327" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e40af">轮轴 W</text>
+  <text x="236" y="346" font-size="13" fill="#334155">r, mw, Iw</text>
+
+  <!-- Body tilted axis (H=235,187 -> b=249,131 -> top=263,74; phi=14 deg) -->
+  <line x1="235" y1="187" x2="263" y2="74" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,3" />
+
+  <!-- Body Chassis Rectangle centered at b=(249, 131), rotated +14 deg -->
+  <g transform="rotate(14 249 131)" filter="url(#wl-shadow)">
+    <rect x="175" y="106" width="148" height="50" rx="11" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" />
+  </g>
+
+  <!-- Hip mount link from H(235,187) to body COM b(249,131) -->
+  <line x1="235" y1="187" x2="249" y2="131" stroke="#6d28d9" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Equivalent Leg link W(180,322) to H(235,187) (L=146, theta=22 deg) -->
+  <line x1="180" y1="322" x2="235" y2="187" stroke="#0d9488" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Wheel center dot W -->
+  <circle cx="180" cy="322" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+
+  <!-- Leg COM l = (209, 250) -->
+  <circle cx="209" cy="250" r="6.5" fill="#14b8a6" stroke="#0f172a" stroke-width="1.6" />
+  <text x="224" y="255" font-size="13.5" font-weight="700" fill="#0f766e">腿质心 (a, ml)</text>
+
+  <!-- Hip joint H = (235, 187) -->
+  <circle cx="235" cy="187" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
+  <text x="220" y="186" text-anchor="end" font-size="13.5" font-weight="700" fill="#0f172a">髋 H</text>
+
+  <!-- Body COM b = (249, 131) -->
+  <circle cx="249" cy="131" r="6.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6" />
+  <line x1="257" y1="131" x2="340" y2="112" stroke="#6d28d9" stroke-width="1.2" stroke-dasharray="3,2" />
+  <text x="346" y="116" font-size="13.5" font-weight="700" fill="#6d28d9">机身质心 (b, mb, Ib)</text>
+
+  <!-- Angle theta arc (r=102 from W(180,322): vertical (180,220) to leg (218,227)) -->
+  <path d="M 180 220 A 102 102 0 0 1 218 227" fill="none" stroke="#0d9488" stroke-width="1.8" />
+  <text x="197" y="213" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">θ</text>
+
+  <!-- Leg length L hint -->
+  <text x="192" y="286" text-anchor="end" font-size="13" font-weight="700" fill="#0f766e">L</text>
+
+  <!-- Angle phi arc (r=102 from H(235,187): vertical (235,85) to body axis (260,88)) -->
+  <path d="M 235 85 A 102 102 0 0 1 260 88" fill="none" stroke="#6d28d9" stroke-width="1.8" />
+  <text x="250" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6d28d9">φ</text>
+
+  <!-- Hip torque Tp arrow around H(235, 187) -->
+  <path d="M 264 196 A 30 30 0 0 1 232 217" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#wl-amber)" />
+  <text x="272" y="212" font-size="14" font-weight="700" fill="#b45309">Tp</text>
+
+  <!-- ==================== RIGHT: ENGINEERING SUMMARY CARD ==================== -->
+  <g filter="url(#wl-shadow)">
+    <rect x="498" y="66" width="438" height="338" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  </g>
+  <path d="M 498 76 Q 498 66 508 66 L 926 66 Q 936 66 936 76 L 936 112 L 498 112 Z" fill="#0f172a" />
+  <text x="518" y="95" font-size="14.5" font-weight="700" fill="#ffffff">锁死状态次序与虚功输入约定</text>
+
+  <!-- Row 1 -->
+  <rect x="514" y="126" width="406" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+  <text x="528" y="152" font-size="13.5" font-weight="700" fill="#1e40af">广义坐标：</text>
+  <text x="614" y="152" font-size="13.5" font-weight="700" fill="#0f172a">q = [s, θ, φ]ᵀ</text>
+
+  <!-- Row 2 -->
+  <rect x="514" y="176" width="406" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+  <text x="528" y="202" font-size="13.5" font-weight="700" fill="#0f766e">六维状态：</text>
+  <text x="614" y="202" font-size="13.5" font-weight="700" fill="#0f172a">x = [θ, θ̇, s, ṡ, φ, φ̇]ᵀ</text>
+
+  <!-- Row 3 -->
+  <rect x="514" y="226" width="406" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+  <text x="528" y="252" font-size="13.5" font-weight="700" fill="#475569">轮等效质量：</text>
+  <text x="626" y="252" font-size="13.5" fill="#0f172a">me = mw + Iw / r² = 5.044 kg</text>
+
+  <!-- Row 4 -->
+  <rect x="514" y="276" width="406" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+  <text x="528" y="302" font-size="13.5" font-weight="700" fill="#b45309">虚功广义力：</text>
+  <text x="626" y="302" font-size="13.5" fill="#0f172a">Qs = Tw/r,  Qθ = −Tw + Tp,  Qφ = −Tp</text>
+
+  <!-- Row 5 -->
+  <rect x="514" y="326" width="406" height="42" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1" />
+  <text x="528" y="352" font-size="13.5" font-weight="700" fill="#6d28d9">二阶线性化：</text>
+  <text x="626" y="352" font-size="13.5" font-weight="700" fill="#4c1d95">M₀ q̈ = Kgrav q + Bu u + b₀</text>
+
+  <!-- Footnote -->
+  <text x="518" y="392" font-size="12.5" fill="#64748b">注：φ 为机身相对竖直轴的绝对 Pitch 角，并非相对髋关节角</text>
+</svg>

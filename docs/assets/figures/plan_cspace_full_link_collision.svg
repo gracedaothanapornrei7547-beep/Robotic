@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="18" y="44" width="428" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="474" y="44" width="428" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5"/>
+  <text x="232" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1. 2R 机械臂全连杆穿柱反例 (仅查 TCP 漏检)</text>
+  <text x="688" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2. 离散边加密步距与二分递归防穿墙判据</text>
+  <line x1="56.0" y1="290.0" x2="379.2" y2="290.0" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+  <line x1="80.0" y1="314.0" x2="80.0" y2="61.2" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+  <circle cx="190.0" cy="290.0" r="35.2" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="80.0" y1="290.0" x2="300.0" y2="290.0" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+  <line x1="300.0" y1="290.0" x2="300.0" y2="114.0" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+  <line x1="190.0" y1="290.0" x2="300.0" y2="114.0" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <circle cx="80.0" cy="290.0" r="6" fill="#0f172a"/>
+  <circle cx="300.0" cy="290.0" r="5.5" fill="#0f172a"/>
+  <circle cx="300.0" cy="114.0" r="6" fill="#0d9488"/>
+  <text x="80.0" y="326.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">基座 (0,0)</text>
+  <text x="190.0" y="342.0" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">立柱 (0.25, 0) 被连杆1穿心</text>
+  <text x="300.0" y="314.0" text-anchor="middle" font-size="12" fill="#334155">肘部 (0.5, 0)</text>
+  <text x="300.0" y="100.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">TCP (0.5, 0.4)</text>
+  <text x="194.4" y="175.6" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">距柱 0.472 m</text>
+  <text x="194.4" y="193.6" text-anchor="middle" font-size="12" fill="#0f766e">(看似安全)</text>
+  <text x="688" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">粗步长校验：两端无碰但直接跨墙漏检</text>
+  <rect x="676" y="102" width="24" height="66" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="524" y1="135" x2="852" y2="135" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <circle cx="524" cy="135" r="5.5" fill="#0d9488"/>
+  <circle cx="852" cy="135" r="5.5" fill="#0d9488"/>
+  <text x="524" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">q_near</text>
+  <text x="852" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">q_new</text>
+  <text x="768" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">薄障碍穿墙</text>
+  <text x="688" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">加密步距 + 二分递归：先查中点 s=0.5 立即拦截</text>
+  <rect x="676" y="228" width="24" height="66" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="524" y1="261" x2="852" y2="261" stroke="#0d9488" stroke-width="2.4"/>
+  <circle cx="524.0" cy="261" r="5.2" fill="#0d9488"/>
+  <circle cx="606.0" cy="261" r="5.2" fill="#2563eb"/>
+  <circle cx="688.0" cy="261" r="5.2" fill="#dc2626"/>
+  <circle cx="770.0" cy="261" r="5.2" fill="#2563eb"/>
+  <circle cx="852.0" cy="261" r="5.2" fill="#0d9488"/>
+  <text x="688" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">s = 0.5 命中即中止</text>
+  <rect x="498" y="334" width="380" height="46" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="688" y="353" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">N_chk = ⌈2·L_max·‖Δq‖ / r_min⌉</text>
+  <text x="688" y="372" text-anchor="middle" font-size="12" fill="#4c1d95">算例：L_max = 0.9, r_min = 0.08, ‖Δq‖ = 0.5 ⇒ N_chk = 12</text>
+  <rect x="18" y="405" width="884" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="460" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">避障必须检查全连杆包络体而非仅末端 TCP；边校验步距需满足 L_max·Δq_chk ≤ r_min / 2</text>
+</svg>

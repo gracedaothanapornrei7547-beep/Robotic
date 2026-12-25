@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="262" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">
+    二自由度前馈+反馈闭环与灵敏度通道 (S / T / G<tspan dy="3" font-size="10">d</tspan><tspan dy="-3"> 映射)</tspan>
+  </text>
+
+  <!-- Feedforward branch -->
+  <polyline fill="none" stroke="#0f766e" stroke-width="1.8" points="64,132 64,70 184,70" marker-end="url(#arrTeal)"/>
+  <circle cx="64" cy="132" r="3" fill="#0f766e"/>
+  <rect x="186" y="48" width="120" height="44" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="246" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">前馈 G<tspan dy="3" font-size="9.5">ff</tspan><tspan dy="-3">(s)</tspan></text>
+  <text x="246" y="83" text-anchor="middle" font-size="11.5" fill="#115e59">逆动力学 ≈ P<tspan dy="-3" font-size="9.5">-1</tspan><tspan dy="3">(s)</tspan></text>
+  <polyline fill="none" stroke="#0f766e" stroke-width="1.8" points="306,70 368,70 368,117" marker-end="url(#arrTeal)"/>
+  <text x="380" y="112" font-size="11.5" font-weight="700" fill="#0f766e">+</text>
+
+  <!-- Main forward path -->
+  <line x1="22" y1="132" x2="89" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="42" y="123" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">R(s)</text>
+
+  <!-- Sum 1 -->
+  <circle cx="104" cy="132" r="13" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="104" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Σ</text>
+  <text x="86" y="125" font-size="11.5" font-weight="700" fill="#334155">+</text>
+  <text x="112" y="156" font-size="12" font-weight="700" fill="#dc2626">-</text>
+
+  <line x1="117" y1="132" x2="184" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="150" y="123" text-anchor="middle" font-size="12" fill="#334155">E(s)</text>
+
+  <!-- Controller C(s) -->
+  <rect x="186" y="110" width="120" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="246" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">控制器 C(s)</text>
+  <text x="246" y="145" text-anchor="middle" font-size="11.5" fill="#1e40af">反馈抑扰 (PID)</text>
+
+  <line x1="306" y1="132" x2="353" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="348" y="125" font-size="11.5" font-weight="700" fill="#334155">+</text>
+
+  <!-- Sum 2 -->
+  <circle cx="368" cy="132" r="13" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="368" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Σ</text>
+
+  <line x1="381" y1="132" x2="421" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="401" y="123" text-anchor="middle" font-size="12" fill="#334155">U(s)</text>
+
+  <!-- Disturbance D(s) -->
+  <line x1="436" y1="74" x2="436" y2="117" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <text x="436" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">外扰 D(s)</text>
+  <text x="448" y="112" font-size="11.5" font-weight="700" fill="#dc2626">+</text>
+
+  <!-- Sum 3 -->
+  <circle cx="436" cy="132" r="13" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="436" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Σ</text>
+
+  <line x1="449" y1="132" x2="486" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Plant P(s) -->
+  <rect x="488" y="110" width="124" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="550" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">对象 P(s)</text>
+  <text x="550" y="145" text-anchor="middle" font-size="11.5" fill="#475569">1 / (ms<tspan dy="-3" font-size="9.5">2</tspan><tspan dy="3">+bs+k)</tspan></text>
+
+  <!-- Output Y(s) -->
+  <line x1="612" y1="132" x2="694" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="676" y="123" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Y(s)</text>
+
+  <!-- Feedback loop with measurement noise N(s) -->
+  <circle cx="648" cy="132" r="3" fill="#334155"/>
+  <polyline fill="none" stroke="#334155" stroke-width="1.8" points="648,132 648,190 451,190" marker-end="url(#arr)"/>
+
+  <!-- Sum 4 (Noise) -->
+  <circle cx="436" cy="190" r="13" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="436" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Σ</text>
+  <line x1="436" y1="226" x2="436" y2="205" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="450" y="220" font-size="11.5" font-weight="600" fill="#b45309">测量噪声 N(s)</text>
+
+  <polyline fill="none" stroke="#334155" stroke-width="1.8" points="423,190 104,190 104,147" marker-end="url(#arr)"/>
+
+  <!-- Bottom formula strip -->
+  <rect x="24" y="234" width="672" height="24" rx="4" fill="#f1f5f9"/>
+  <text x="360" y="250" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">
+    L=PC   |   S=1/(1+L) 抑扰   |   T=L/(1+L) 跟踪与噪传   |   S+T=1   |   G<tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3">=PS</tspan>
+  </text>
+</svg>

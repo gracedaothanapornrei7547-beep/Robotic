@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">七大足式 RL 框架全景分工图：优化底座 × 信息表征 × 奖励风格</text>
+
+  <rect x="24" y="54" width="212" height="338" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+  <text x="130" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4c1d95">第一层：策略优化底座</text>
+  <rect x="40" y="100" width="180" height="122" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="130" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">PPO-Clip + GAE</text>
+  <text x="130" y="150" text-anchor="middle" font-size="12" fill="#334155">解决：如何用交互数据</text>
+  <text x="130" y="170" text-anchor="middle" font-size="12" fill="#334155">稳健更新连续控制策略</text>
+  <text x="130" y="194" text-anchor="middle" font-size="12" fill="#6d28d9">不限定单帧/多帧输入</text>
+  <text x="130" y="212" text-anchor="middle" font-size="12" fill="#6d28d9">绕开不可微物理仿真</text>
+
+  <rect x="40" y="242" width="180" height="132" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="130" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">底层物理与部署接口</text>
+  <text x="130" y="290" text-anchor="middle" font-size="12" fill="#334155">50 Hz 策略 → 200 Hz PD</text>
+  <text x="130" y="312" text-anchor="middle" font-size="12" fill="#334155">六重 Sim-to-Real 对齐</text>
+  <text x="130" y="334" text-anchor="middle" font-size="12" fill="#334155">观测归一化 / 关节方向</text>
+  <text x="130" y="356" text-anchor="middle" font-size="12" fill="#0f766e">默认角 / 缩放 / 限幅</text>
+
+  <rect x="262" y="54" width="396" height="338" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="460" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">第二层：受限传感下的信息表征（同层选型）</text>
+
+  <rect x="278" y="96" width="364" height="50" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="292" y="117" font-size="12.5" font-weight="700" fill="#0f766e">HiMLoco</text>
+  <text x="372" y="117" font-size="12" fill="#334155">步后速度 MSE + SwAV 双向原型（无教师路径）</text>
+  <text x="292" y="137" font-size="12" fill="#475569">部署留：Source Encoder + Actor（极低延迟 &lt;0.2 ms）</text>
+
+  <rect x="278" y="154" width="364" height="50" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="292" y="175" font-size="12.5" font-weight="700" fill="#1e40af">CTS</text>
+  <text x="372" y="175" font-size="12" fill="#334155">并发特权教师 + 同状态学生对齐（降漂移至 O(εT)）</text>
+  <text x="292" y="195" font-size="12" fill="#475569">部署留：Student Encoder + 共享 Actor（剥离 Teacher）</text>
+
+  <rect x="278" y="212" width="364" height="50" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="292" y="233" font-size="12.5" font-weight="700" fill="#1e40af">MoE-CTS</text>
+  <text x="372" y="233" font-size="12" fill="#334155">CTS 升级多专家软融合 + 批次均衡 L_A（防 64× 误用）</text>
+  <text x="292" y="253" font-size="12" fill="#475569">部署留：StudentMoEEncoder + 共享 Actor</text>
+
+  <rect x="278" y="270" width="364" height="50" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="292" y="291" font-size="12.5" font-weight="700" fill="#4c1d95">DreamWaQ</text>
+  <text x="372" y="291" font-size="12" fill="#334155">CENet 速度 + VAE 重建 + AdaBoot 平滑过渡</text>
+  <text x="292" y="311" font-size="12" fill="#475569">部署留：CENet 编码分支 + Actor（剥离 Decoder）</text>
+
+  <rect x="278" y="328" width="364" height="50" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="292" y="349" font-size="12.5" font-weight="700" fill="#92400e">DreamWaQ++</text>
+  <text x="378" y="349" font-size="12" fill="#334155">叠加 10 Hz 点云 + HEM SE(3) + 高度正锚对比</text>
+  <text x="292" y="369" font-size="12" fill="#475569">部署留：HEM + 多模态 Mixer + Actor（前瞻几何）</text>
+
+  <rect x="684" y="54" width="212" height="338" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="790" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">第三层：行为目标与风格</text>
+
+  <rect x="700" y="100" width="180" height="122" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="790" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">五层手工奖励 + 课程</text>
+  <text x="790" y="150" text-anchor="middle" font-size="12" fill="#334155">任务 / 稳定 / 动作质量</text>
+  <text x="790" y="170" text-anchor="middle" font-size="12" fill="#334155">步态接触 / 终止安全</text>
+  <text x="790" y="194" text-anchor="middle" font-size="12" fill="#92400e">滞回带课程防振荡</text>
+  <text x="790" y="212" text-anchor="middle" font-size="12" fill="#92400e">排查 Scale 与 Hacking</text>
+
+  <rect x="700" y="242" width="180" height="132" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="790" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">AMP 对抗运动先验</text>
+  <text x="790" y="290" text-anchor="middle" font-size="12" fill="#334155">LSGAN 判别器提取</text>
+  <text x="790" y="310" text-anchor="middle" font-size="12" fill="#334155">非负风格奖励 r_t^S</text>
+  <text x="790" y="334" text-anchor="middle" font-size="12" fill="#991b1b">可叠加在表征框架之上</text>
+  <text x="790" y="356" text-anchor="middle" font-size="12" fill="#475569">但需权衡风格与越障冲突</text>
+
+  <line x1="236" y1="220" x2="260" y2="220" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+  <line x1="682" y1="220" x2="660" y2="220" stroke="#64748b" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+  <text x="460" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">结论：七大框架分工协作而非单向覆盖；表征与风格可跨层组合，但始终受限于物理可观测性下界</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">ESKF 核心几何：SO(3) 流形名义轨迹、误差指数注入与切空间重置</text>
+  <line x1="468" y1="54" x2="468" y2="346" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,5"/>
+
+  <!-- Left panel: SO(3) manifold & tangent planes -->
+  <rect x="20" y="54" width="434" height="292" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <text x="237" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">(a) 球面流形与局部切平面切换</text>
+
+  <!-- Manifold arc -->
+  <polyline points="96.7,192.5 99.2,189.1 101.6,185.8 104.2,182.6 106.9,179.4 109.6,176.3 112.4,173.3 115.3,170.3 118.2,167.4 121.2,164.6 124.3,161.8 127.4,159.2 130.7,156.6 133.9,154.1 137.3,151.6 140.7,149.3 144.1,147.0 147.6,144.8 151.2,142.7 154.8,140.7 158.4,138.7 162.1,136.9 165.9,135.1 169.6,133.5 173.5,131.9 177.3,130.4 181.2,129.1 185.1,127.8 189.1,126.6 193.1,125.5 197.1,124.5 201.1,123.6 205.2,122.8 209.3,122.1 213.3,121.5 217.4,121.0 221.6,120.6 225.7,120.3 229.8,120.1 233.9,120.0 238.1,120.0 242.2,120.1 246.3,120.3 250.4,120.6 254.6,121.0 258.7,121.5 262.7,122.1 266.8,122.8 270.9,123.6 274.9,124.5 278.9,125.5 282.9,126.6 286.9,127.8 290.8,129.1 294.7,130.4 298.5,131.9 302.4,133.5 306.1,135.1 309.9,136.9 313.6,138.7 317.2,140.7 320.8,142.7 324.4,144.8 327.9,147.0 331.3,149.3 334.7,151.6 338.1,154.1 341.3,156.6 344.6,159.2 347.7,161.8 350.8,164.6 353.8,167.4 356.7,170.3 359.6,173.3 362.4,176.3 365.1,179.4 367.8,182.6 370.4,185.8 372.8,189.1 375.3,192.5" fill="none" stroke="#6d28d9" stroke-width="3.2"/>
+  <text x="86" y="216" font-size="12.5" font-weight="700" fill="#4c1d95">SO(3) 旋转流形</text>
+
+  <!-- Old tangent plane at q_bar -->
+  <line x1="109.3" y1="152.4" x2="271.0" y2="99.9" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <circle cx="183.5" cy="128.3" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="148" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">名义姿态 q̄⁻</text>
+
+  <!-- Error vector on old tangent plane -->
+  <line x1="183.5" y1="128.3" x2="246.2" y2="107.9" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-amber)"/>
+  <text x="218" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">切空间误差 δθ̂ ∈ ℝ³</text>
+
+  <!-- Exp injection curved arrow -->
+  <path d="M 246.2 107.9 Q 311.7 104.4 301.7 125.4" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="342" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Exp 指数注入</text>
+
+  <!-- New tangent plane at q_plus -->
+  <line x1="240.3" y1="108.4" x2="379.4" y2="164.6" stroke="#0d9488" stroke-width="2.4"/>
+  <circle cx="299.7" cy="132.4" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="336" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">新名义姿态 q̄⁺</text>
+
+  <text x="237" y="326" text-anchor="middle" font-size="12.5" fill="#475569">误差始终在 3 维局部切平面内线性更新，永不破坏 ‖q̄‖ = 1</text>
+
+  <!-- Right panel: 3-step algebraic cycle -->
+  <rect x="484" y="54" width="416" height="292" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+  <text x="692" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">(b) 为什么更新后必须做“注入 + 重置”？</text>
+
+  <rect x="504" y="98" width="376" height="68" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="520" y="122" font-size="13" font-weight="700" fill="#1e40af">1. 观测更新只算出微小偏差 δx̂</text>
+  <text x="520" y="146" font-size="12.5" fill="#1e3a8a">δx̂ = K (z − h(x̄⁻)) ∈ ℝ¹⁵，名义状态 x̄⁻ 尚未修正</text>
+
+  <rect x="504" y="180" width="376" height="68" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="520" y="204" font-size="13" font-weight="700" fill="#0f766e">2. 误差注入名义状态（流形乘法保模长）</text>
+  <text x="520" y="228" font-size="12.5" fill="#0f766e">p̄⁺ = p̄⁻ + δp̂， q̄⁺ = q̄⁻ ⊗ Exp_q(δθ̂)</text>
+
+  <rect x="504" y="262" width="376" height="68" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="520" y="286" font-size="13" font-weight="700" fill="#4c1d95">3. 切空间重置（归零均值 + Γ 旋转对齐 P）</text>
+  <text x="520" y="310" font-size="12.5" fill="#4c1d95">δx̂ ← 0， P_reset = Γ P_upd Γᵀ（对齐新切平面）</text>
+
+  <text x="460" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">总结：名义轨迹承载大角度非线性，15 维误差状态始终贴近原点，彻底避开四元数奇异与万向节死锁</text>
+</svg>

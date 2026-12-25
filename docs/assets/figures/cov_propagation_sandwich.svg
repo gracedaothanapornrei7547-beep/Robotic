@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 309" width="920" height="309">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="301" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">协方差三明治传播律：线性拉伸 + 独立噪声叠加</text>
+
+  
+  <rect x="31.54" y="57.83" width="218.17" height="160.34" rx="9.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.39" />
+  <text x="140.63" y="84.11" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">1. 上一拍误差 P<tspan dy="3.94" font-size="12.5">k−1</tspan><tspan dy="-3.94" /></text>
+  <line x1="70.97" y1="155.09" x2="210.29" y2="155.09" stroke="#cbd5e1" stroke-width="1.16" />
+  <line x1="140.63" y1="102.51" x2="140.63" y2="205.03" stroke="#cbd5e1" stroke-width="1.16" />
+  <ellipse cx="140.63" cy="155.09" rx="44.69" ry="26.29" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.08" />
+  <text x="140.63" y="205.03" text-anchor="middle" font-size="15" fill="#475569">位置–速度尚未耦合</text>
+
+  
+  <line x1="252.34" y1="138" x2="323.31" y2="138" stroke="#2563eb" stroke-width="2.31" marker-end="url(#arr-b)" />
+  <text x="287.83" y="122.23" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">F P F<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26" /></text>
+  <text x="287.83" y="160.34" text-anchor="middle" font-size="15" fill="#64748b">线性剪切</text>
+
+  
+  <rect x="328.57" y="57.83" width="257.6" height="160.34" rx="9.2" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="457.37" y="84.11" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">2. 预测协方差 P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> = FPF</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> + Q</tspan></text>
+  <line x1="368" y1="155.09" x2="546.74" y2="155.09" stroke="#cbd5e1" stroke-width="1.16" />
+  <line x1="457.37" y1="102.51" x2="457.37" y2="205.03" stroke="#cbd5e1" stroke-width="1.16" />
+  
+  <ellipse cx="457.37" cy="155.09" rx="70.97" ry="36.8" transform="rotate(-24 457.37 155.09)" fill="#bfdbfe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.85" stroke-dasharray="5.26,3.94" />
+  
+  <ellipse cx="457.37" cy="155.09" rx="57.83" ry="23.66" transform="rotate(-24 457.37 155.09)" fill="#93c5fd" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.85" />
+  <text x="457.37" y="206.34" text-anchor="middle" font-size="15" fill="#1e40af">椭圆拉长倾斜 + Q 向外膨胀</text>
+
+  
+  <line x1="588.8" y1="138" x2="657.14" y2="138" stroke="#0d9488" stroke-width="2.31" marker-end="url(#arr-t)" />
+  <text x="622.97" y="122.23" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">H P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26" /></text>
+  <text x="622.97" y="160.34" text-anchor="middle" font-size="15" fill="#64748b">+ R 投影</text>
+
+  
+  <rect x="662.4" y="57.83" width="226.06" height="160.34" rx="9.2" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+  <text x="775.43" y="84.11" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">3. 创新协方差 S</text>
+  <text x="775.43" y="120.91" text-anchor="middle" font-size="16.5" font-weight="700" fill="#047857">S = H P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> + R</tspan></text>
+  <line x1="683.43" y1="139.31" x2="867.43" y2="139.31" stroke="#99f6e4" stroke-width="1.16" />
+  <text x="775.43" y="166.91" text-anchor="middle" font-size="15" fill="#115e59">先验投影误差 (HP<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">)</tspan></text>
+  <text x="775.43" y="194.51" text-anchor="middle" font-size="15" fill="#115e59">+ 独立测量噪声 (R)</text>
+
+  
+  <rect x="31.54" y="233.94" width="856.91" height="49.94" rx="7.89" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.27" />
+  <text x="460" y="265.49" text-anchor="middle" font-size="15" font-weight="600" fill="#92400e">为何右侧必带转置：E[(Ax)(Ax)<tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">] = E[A x x</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> A</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">] = A Σ</tspan><tspan dy="3.94" font-size="12.5">x</tspan><tspan dy="-3.94"> A</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">（严格源自乘积转置律 (AB)</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> = B</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">A</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">）</tspan></text>
+</svg>

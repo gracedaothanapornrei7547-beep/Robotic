@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 341" width="920" height="341" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="333" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">IPM 四块约化与 HPIPM 加速：消去 (Δs, Δη) 后保持时间块对角，实现 O(N) Riccati 消元</text>
+  <rect x="25.6" y="75.9" width="237.7" height="224.9" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="144.4" y="104" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. 四块非对称系统</text>
+  <rect x="40.9" y="119.3" width="207" height="97.1" rx="4.8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+  <path d="M 60 126 L 54 126 L 54 211 L 60 211 M 176 126 L 182 126 L 182 211 L 176 211" fill="none" stroke="#334155" stroke-width="1.4" />
+  <path d="M 196 126 L 191 126 L 191 211 L 196 211 M 226 126 L 231 126 L 231 211 L 226 211" fill="none" stroke="#334155" stroke-width="1.4" />
+  <text x="72" y="142" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">H</text>
+  <text x="102" y="142" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">A<tspan dy="-4.2" font-size="9">T</tspan></text>
+  <text x="134" y="142" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">C<tspan dy="-4.2" font-size="9">T</tspan></text>
+  <text x="164" y="142" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">0</text>
+  <text x="211" y="142" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">Δx</text>
+  <text x="72" y="164" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">A</text>
+  <text x="102" y="164" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">0</text>
+  <text x="134" y="164" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">0</text>
+  <text x="164" y="164" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">0</text>
+  <text x="211" y="164" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">Δλ</text>
+  <text x="72" y="185" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">C</text>
+  <text x="102" y="185" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">0</text>
+  <text x="134" y="185" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">0</text>
+  <text x="164" y="185" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">I</text>
+  <text x="211" y="185" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">Δη</text>
+  <text x="72" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">0</text>
+  <text x="102" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">0</text>
+  <text x="134" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">S</text>
+  <text x="164" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">Λ</text>
+  <text x="211" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#e11d48">Δs</text>
+  <text x="144.4" y="244.6" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">维度: n + m<tspan dy="3.4" font-size="9.8">e</tspan><tspan dy="-3.4"> + 2m</tspan><tspan dy="3.4" font-size="9.8">i</tspan></text>
+  <text x="144.4" y="272.7" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">两步消去 Δs 与 Δη</text>
+  <line x1="263.2" y1="188.3" x2="299" y2="188.3" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arr-blue)" />
+  <rect x="309.2" y="75.9" width="273.4" height="224.9" rx="7.2" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="445.9" y="104" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">2. 对称约化 KKT 系统</text>
+  <rect x="324.6" y="121.9" width="242.8" height="69" rx="4.8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+  <path d="M 342 129 L 336 129 L 336 184 L 342 184 M 506 129 L 512 129 L 512 184 L 506 184" fill="none" stroke="#1d4ed8" stroke-width="1.4" />
+  <path d="M 526 129 L 521 129 L 521 184 L 526 184 M 552 129 L 557 129 L 557 184 L 552 184" fill="none" stroke="#1d4ed8" stroke-width="1.4" />
+  <text x="408" y="150" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">H + C<tspan dy="-4.2" font-size="9">T</tspan><tspan dy="4.2">S</tspan><tspan dy="-4.2" font-size="9">-1</tspan><tspan dy="4.2">ΛC</tspan></text>
+  <text x="488" y="150" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">A<tspan dy="-4.2" font-size="9.5">T</tspan></text>
+  <text x="539" y="150" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">Δx</text>
+  <text x="408" y="177" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">A</text>
+  <text x="488" y="177" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="539" y="177" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">Δλ</text>
+  <text x="445.9" y="219" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48" font-weight="600">对角权 S<tspan dy="-4.6" font-size="9.8">-1</tspan><tspan dy="4.6">Λ 每步剧变</tspan></text>
+  <text x="445.9" y="244.6" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">故 IPM 每轮必须重分解</text>
+  <text x="445.9" y="272.7" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#1e40af">但严格保留时间块对角结构</text>
+  <line x1="582.7" y1="188.3" x2="618.4" y2="188.3" stroke="#0d9488" stroke-width="2.0" marker-end="url(#arr-green)" />
+  <rect x="628.7" y="75.9" width="265.8" height="224.9" rx="7.2" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <text x="761.6" y="104" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f766e">3. HPIPM 时间链 Riccati</text>
+  <rect x="672.1" y="119.3" width="178.9" height="92" rx="4.8" fill="#ffffff" stroke="#99f6e4" stroke-width="1" />
+  <rect x="684.9" y="129.6" width="30.7" height="17.9" rx="2.4" fill="#2563eb" />
+  <rect x="720.7" y="150" width="30.7" height="17.9" rx="2.4" fill="#2563eb" />
+  <rect x="756.4" y="170.4" width="30.7" height="17.9" rx="2.4" fill="#2563eb" />
+  <rect x="792.2" y="189.6" width="30.7" height="15.3" rx="2.4" fill="#0d9488" />
+  <line x1="715.6" y1="147.4" x2="720.7" y2="150" stroke="#d97706" stroke-width="2" />
+  <line x1="751.3" y1="167.9" x2="756.4" y2="170.4" stroke="#d97706" stroke-width="2" />
+  <line x1="787.1" y1="188.3" x2="792.2" y2="189.6" stroke="#d97706" stroke-width="2" />
+  <text x="846" y="138" text-anchor="end" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#1d4ed8">k=0..N</text>
+  <text x="761.6" y="239.4" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">复杂度: O(N<tspan dy="-4.6" font-size="9.8">3</tspan><tspan dy="4.6">) → O(N)</tspan></text>
+  <text x="761.6" y="265" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f766e">IPM 生成方程，Riccati 高速消元</text>
+  <text x="761.6" y="288" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">5–15 步高精度收敛</text>
+</svg>

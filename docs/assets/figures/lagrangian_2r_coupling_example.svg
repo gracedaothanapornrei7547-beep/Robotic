@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="lc-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="lc-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="lc-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="lc-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="349" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">数值算例：直角构型 q = [0, pi/2]<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> 的重力、正动力学甩尾与逆动力学耦合</tspan></text>
+  <line x1="417.5" y1="62.5" x2="417.5" y2="322.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <line x1="60" y1="262.5" x2="365" y2="262.5" stroke="#64748b" stroke-width="1.3" marker-end="url(#lc-slate)" />
+  <line x1="100" y1="302.5" x2="100" y2="80" stroke="#64748b" stroke-width="1.3" marker-end="url(#lc-slate)" />
+  <text x="372.5" y="267.5" font-size="13" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="82.5" y="90" font-size="13" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <path d="M 247.50 262.50 L 247.50 247.50 L 262.50 247.50" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+  <line x1="100" y1="262.5" x2="262.5" y2="262.5" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" />
+  <line x1="262.5" y1="262.5" x2="262.5" y2="130" stroke="#334155" stroke-width="5.2" stroke-linecap="round" />
+  <line x1="181.25" y1="267.5" x2="181.25" y2="315" stroke="#d97706" stroke-width="2" marker-end="url(#lc-amber)" />
+  <text x="191.25" y="311.25" font-size="12.4" font-weight="700" fill="#b45309">m<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75">g</tspan></text>
+  <line x1="262.5" y1="200" x2="262.5" y2="245" stroke="#d97706" stroke-width="2" marker-end="url(#lc-amber)" />
+  <text x="275" y="230" font-size="12.4" font-weight="700" fill="#b45309">m<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75">g (过 O</tspan><tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75">)</tspan></text>
+  <path d="M 137.50 252.50 A 38.75 38.75 0 0 0 115.00 227.50" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#lc-indigo)" />
+  <text x="112.5" y="205" font-size="12.4" font-weight="700" fill="#4f46e5">ddq<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = +2.4</tspan></text>
+  <path d="M 272.50 130.00 A 45.00 45.00 0 0 1 306.25 152.50" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#lc-rose)" />
+  <text x="280" y="115" font-size="12.4" font-weight="700" fill="#be123c">ddq<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = -2.4</tspan></text>
+  <text x="311.25" y="170" font-size="12.4" fill="#be123c">惯性甩尾</text>
+  <circle cx="100" cy="262.5" r="6.25" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="262.5" cy="262.5" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="262.5" cy="130" r="5" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+  <circle cx="181.25" cy="262.5" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+  <circle cx="262.5" cy="196.25" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+  <text x="80" y="282.5" font-size="12.4" font-weight="700" fill="#0f172a">O<tspan dy="3.75" font-size="10.3">1</tspan></text>
+  <text x="273.75" y="282.5" font-size="12.4" font-weight="700" fill="#0f172a">O<tspan dy="3.75" font-size="10.3">2</tspan></text>
+  <text x="181.25" y="248.75" text-anchor="middle" font-size="12.4" fill="#334155">L<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 0.5 m</tspan></text>
+  <text x="247.5" y="182.5" text-anchor="end" font-size="12.4" fill="#334155">L<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = 0.4 m</tspan></text>
+  <rect x="437.5" y="67.5" width="437.5" height="72.5" rx="7.5" fill="#fef3c7" />
+  <text x="455" y="93.75" font-size="13" font-weight="700" fill="#b45309">1. 重力项：G = [9.81,  0]<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> N·m</tspan></text>
+  <text x="455" y="121.25" font-size="12.4" fill="#78350f">连杆 2 竖直向上，m<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75">g 作用线过关节 O</tspan><tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75">，力臂为 0，故 G</tspan><tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = 0</tspan></text>
+  <rect x="437.5" y="152.5" width="437.5" height="77.5" rx="7.5" fill="#eef2ff" />
+  <text x="455" y="178.75" font-size="13" font-weight="700" fill="#3730a3">2. 正动力学：tau<tspan dy="3.75" font-size="10.3">net</tspan><tspan dy="-3.75"> = [1, 0]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> ⇒ ddq = [+2.4, -2.4]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> rad/s</tspan><tspan dy="-5" font-size="10.3">2</tspan></text>
+  <text x="455" y="208.75" font-size="12.4" fill="#334155">仅驱动关节 1 时，非对角耦合元 M<tspan dy="3.75" font-size="10.3">21</tspan><tspan dy="-3.75"> 导致连杆 2 反向甩尾</tspan></text>
+  <rect x="437.5" y="242.5" width="437.5" height="77.5" rx="7.5" fill="#ccfbf1" />
+  <text x="455" y="268.75" font-size="13" font-weight="700" fill="#0f766e">3. 逆动力学：ddq = [2, 0]<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> ⇒ tau = [10.75, 0.1067]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> N·m</tspan></text>
+  <text x="455" y="298.75" font-size="12.4" fill="#115e59">即使保持 ddq<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = 0，关节 2 仍须输出 M</tspan><tspan dy="3.75" font-size="10.3">21</tspan><tspan dy="-3.75"> ddq</tspan><tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> 抵抗耦合反作用</tspan></text>
+</svg>

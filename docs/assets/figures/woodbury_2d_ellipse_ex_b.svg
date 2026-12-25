@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 315" width="920" height="315">
+  <defs>
+    <marker id="arr-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="307" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">算例 B：二维相关系统协方差椭圆收缩与 Woodbury 核验</text>
+
+  
+  
+  <line x1="78.86" y1="170.86" x2="423.2" y2="170.86" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-ax)" />
+  <line x1="243.14" y1="276" x2="243.14" y2="57.83" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-ax)" />
+  <text x="431.09" y="176.11" font-size="15" fill="#475569">x<tspan dy="3.94" font-size="12.5">1</tspan><tspan dy="-3.94" /></text>
+  <text x="253.66" y="70.97" font-size="15" fill="#475569">x<tspan dy="3.94" font-size="12.5">2</tspan><tspan dy="-3.94" /></text>
+
+  
+  <ellipse cx="243.14" cy="170.86" rx="93.84" ry="67.29" transform="rotate(-31.7 243.14 170.86)" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.08" stroke-dasharray="6.57,3.94" />
+
+  
+  <ellipse cx="243.14" cy="170.86" rx="67.55" ry="47.45" transform="rotate(-114.1 243.14 170.86)" fill="#a7f3d0" fill-opacity="0.65" stroke="#059669" stroke-width="2.55" />
+
+  
+  <line x1="243.14" y1="170.86" x2="350.91" y2="116.97" stroke="#d97706" stroke-width="2.55" marker-end="url(#arr-o)" />
+  <text x="358.8" y="115.66" font-size="15" font-weight="700" fill="#b45309">观测方向 H</text>
+  <text x="358.8" y="136.69" font-size="15" fill="#b45309">[1, 0.5]</text>
+
+  
+  <text x="55.2" y="84.11" font-size="15" font-weight="600" fill="#1d4ed8">先验 1σ 椭圆 P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26" /></text>
+  <text x="55.2" y="106.46" font-size="15" fill="#1e40af">半轴 0.68 × 0.49</text>
+
+  <text x="55.2" y="260.23" font-size="15" font-weight="700" fill="#047857">后验 1σ 椭圆 P</text>
+  <text x="55.2" y="281.26" font-size="15" fill="#047857">沿 H 方向显著压扁</text>
+
+  
+  <rect x="496.8" y="55.2" width="396.91" height="228.69" rx="9.2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.39" />
+  <text x="695.26" y="84.11" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">双精度机器误差核验（算例 B）</text>
+  <line x1="515.2" y1="97.26" x2="875.31" y2="97.26" stroke="#e2e8f0" stroke-width="1.16" />
+
+  <text x="515.2" y="123.54" font-size="15" font-weight="600" fill="#0f766e">KF 协方差路径（1×1 求逆）：</text>
+  <text x="525.71" y="145.89" font-size="15" fill="#334155">S = 0.775，K<tspan dy="3.94" font-size="12.5">KF</tspan><tspan dy="-3.94"> = [0.5806, 0.3226]</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26" /></text>
+
+  <text x="515.2" y="173.49" font-size="15" font-weight="600" fill="#1d4ed8">WLS 信息路径（2×2 求逆）：</text>
+  <text x="525.71" y="195.83" font-size="15" fill="#334155">Λ<tspan dy="3.94" font-size="12.5">post</tspan><tspan dy="-3.94"> = (P</tspan><tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> + H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">R</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26">H</tspan></text>
+
+  <line x1="515.2" y1="210.29" x2="875.31" y2="210.29" stroke="#e2e8f0" stroke-width="1.16" />
+
+  <text x="515.2" y="235.26" font-size="15" font-weight="700" fill="#047857">||K<tspan dy="3.94" font-size="12.5">KF</tspan><tspan dy="-3.94"> − K</tspan><tspan dy="3.94" font-size="12.5">info</tspan><tspan dy="-3.94">||</tspan><tspan dy="3.94" font-size="12.5">2</tspan><tspan dy="-3.94"> = 2.29 × 10</tspan><tspan dy="-5.26" font-size="12.5">−16</tspan><tspan dy="5.26" /></text>
+  <text x="515.2" y="260.23" font-size="15" font-weight="700" fill="#047857">||P<tspan dy="3.94" font-size="12.5">KF</tspan><tspan dy="-3.94"> − P</tspan><tspan dy="3.94" font-size="12.5">info</tspan><tspan dy="-3.94">||</tspan><tspan dy="3.94" font-size="12.5">F</tspan><tspan dy="-3.94"> = 7.63 × 10</tspan><tspan dy="-5.26" font-size="12.5">−17</tspan><tspan dy="5.26" /></text>
+  <text x="515.2" y="278.63" font-size="15" fill="#475569">Joseph 误差 7.76 × 10<tspan dy="-5.26" font-size="12.5">−17</tspan><tspan dy="5.26">（三者完全一致）</tspan></text>
+</svg>

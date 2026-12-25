@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <rect x="4" y="4" width="872" height="322" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">2R 直角构型惯性耦合对照：仅关节 1 存在误差 e = [0.1, 0]ᵀ rad</text>
+
+  <!-- Left panel: Scheme B / Torque PD -->
+  <rect x="20" y="52" width="410" height="236" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="225" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">方案 B / 力矩 PD（反馈未乘 M）</text>
+  <text x="225" y="102" text-anchor="middle" font-size="12.5" fill="#475569">净力矩 τ = [1.00, 0.00]ᵀ N·m → 经 M⁻¹ 耦合</text>
+
+  <!-- Zero axis at x=210 -->
+  <line x1="210" y1="122" x2="210" y2="236" stroke="#475569" stroke-width="1.5"/>
+  <text x="210" y="254" text-anchor="middle" font-size="12" fill="#64748b">0 rad/s²</text>
+
+  <!-- Joint 1: +2.4 -> scale 42 px per rad/s^2 -> width=100.8 -->
+  <text x="198" y="156" text-anchor="end" font-size="13" font-weight="600" fill="#1e293b">关节 1 加速度</text>
+  <rect x="210" y="136" width="101" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="319" y="155" font-size="13" font-weight="700" fill="#1d4ed8">+2.40</text>
+
+  <!-- Joint 2: -2.4 -> left of 210 -->
+  <text x="222" y="210" text-anchor="start" font-size="13" font-weight="600" fill="#b91c1c">关节 2 寄生甩动</text>
+  <rect x="109" y="190" width="101" height="28" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="101" y="209" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">-2.40</text>
+
+  <text x="225" y="276" text-anchor="middle" font-size="12.5" fill="#991b1b">非对角元 (M⁻¹)₂₁ = -2.4 把关节 1 误差甩给关节 2</text>
+
+  <!-- Right panel: CTC -->
+  <rect x="450" y="52" width="410" height="236" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="655" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">计算力矩控制 CTC（反馈左乘 M）</text>
+  <text x="655" y="102" text-anchor="middle" font-size="12.5" fill="#475569">净力矩 τ = M u = [0.47, 0.053]ᵀ N·m → 精确解耦</text>
+
+  <!-- Zero axis at x=640 -->
+  <line x1="640" y1="122" x2="640" y2="236" stroke="#475569" stroke-width="1.5"/>
+  <text x="640" y="254" text-anchor="middle" font-size="12" fill="#64748b">0 rad/s²</text>
+
+  <!-- Joint 1: +1.0 -> unified scale 42 px per rad/s^2 -> width=42 -->
+  <text x="628" y="156" text-anchor="end" font-size="13" font-weight="600" fill="#1e293b">关节 1 加速度</text>
+  <rect x="640" y="136" width="42" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="690" y="155" font-size="13" font-weight="700" fill="#0f766e">+1.00 rad/s²</text>
+
+  <!-- Joint 2: 0.0 -->
+  <text x="628" y="210" text-anchor="end" font-size="13" font-weight="600" fill="#0f766e">关节 2 加速度</text>
+  <rect x="640" y="190" width="8" height="28" rx="3" fill="#0d9488"/>
+  <text x="656" y="209" font-size="13" font-weight="700" fill="#0f766e">0.00（完全静止）</text>
+
+  <text x="655" y="276" text-anchor="middle" font-size="12.5" fill="#0f766e">关节 2 主动出力 0.0533 N·m 精确抵消惯性耦合</text>
+
+  <!-- Bottom takeaway -->
+  <text x="440" y="312" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">同比例尺对比：CTC 先在加速度层求 u = Kₚe，再乘 M(q) 生成耦合力矩，彻底切断关节 2 串扰</text>
+</svg>

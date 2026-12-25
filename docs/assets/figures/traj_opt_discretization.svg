@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 348" width="920" height="348" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">连续轨迹优化的三大离散化范式：从单次射击到多重射击与直接配点</text>
+  <rect x="25.6" y="70.8" width="278.6" height="242.8" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="164.8" y="98.9" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#e11d48">1. Single Shooting</text>
+  <line x1="46" y1="213.9" x2="283.7" y2="213.9" stroke="#94a3b8" stroke-width="1.1" />
+  <path d="M 53.7 193.4 Q 127.8 178.1 191.7 155.1 T 273.4 116.8" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)" />
+  <path d="M 53.7 193.4 Q 140.6 190.9 204.4 175.6 T 273.4 201.1" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4,3" />
+  <circle cx="53.7" cy="193.4" r="4.6" fill="#0f172a" />
+  <text x="46" y="233.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">x<tspan dy="3.4" font-size="9.8">0</tspan></text>
+  <text x="163.6" y="134.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">初值误差放大</text>
+  <text x="43.4" y="262.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">变量: 仅控制 u<tspan dy="3.4" font-size="9.8">0..N-1</tspan></text>
+  <text x="43.4" y="288" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">结构: 稠密，长时域敏感</text>
+  <rect x="320.7" y="70.8" width="278.6" height="242.8" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="460" y="98.9" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">2. Multiple Shooting</text>
+  <line x1="341.2" y1="213.9" x2="578.8" y2="213.9" stroke="#94a3b8" stroke-width="1.1" />
+  <path d="M 347.6 196.0 Q 380.8 183.2 411.4 173.0" fill="none" stroke="#2563eb" stroke-width="2.2" />
+  <path d="M 416.6 155.1 Q 452.3 142.3 485.6 134.7" fill="none" stroke="#2563eb" stroke-width="2.2" />
+  <path d="M 490.7 150.0 Q 526.4 132.1 564.8 119.3" fill="none" stroke="#2563eb" stroke-width="2.2" />
+  <line x1="414" y1="173" x2="414" y2="155.1" stroke="#e11d48" stroke-width="2.6" />
+  <line x1="488.1" y1="134.7" x2="488.1" y2="150" stroke="#e11d48" stroke-width="2.6" />
+  <circle cx="347.6" cy="196" r="4.4" fill="#0f172a" />
+  <circle cx="416.6" cy="155.1" r="4.4" fill="#0f172a" />
+  <circle cx="490.7" cy="150" r="4.4" fill="#0f172a" />
+  <text x="393.6" y="196" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">缺陷 x<tspan dy="3.4" font-size="9.8">k+1</tspan><tspan dy="-3.4">-F</tspan><tspan dy="3.4" font-size="9.8">k</tspan><tspan dy="-3.4">=0</tspan></text>
+  <text x="338.6" y="262.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">变量: 状态+控制 [x<tspan dy="3.4" font-size="9.8">k</tspan><tspan dy="-3.4">, u</tspan><tspan dy="3.4" font-size="9.8">k</tspan><tspan dy="-3.4">]</tspan></text>
+  <text x="338.6" y="288" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb" font-weight="600">结构: 块带状，支持 O(N) Riccati</text>
+  <rect x="615.9" y="70.8" width="278.6" height="242.8" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="755.2" y="98.9" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">3. Direct Collocation</text>
+  <line x1="636.3" y1="213.9" x2="874" y2="213.9" stroke="#94a3b8" stroke-width="1.1" />
+  <path d="M 649.1 193.4 C 696.4 188.3 721.9 155.1 755.2 147.4 C 789.7 139.8 820.3 132.1 858.7 121.9" fill="none" stroke="#0d9488" stroke-width="2.2" />
+  <line x1="729.6" y1="155.1" x2="780.7" y2="139.8" stroke="#d97706" stroke-width="2.0" />
+  <circle cx="649.1" cy="193.4" r="4.6" fill="#0f172a" />
+  <circle cx="755.2" cy="147.4" r="4.6" fill="#d97706" />
+  <circle cx="858.7" cy="121.9" r="4.6" fill="#0f172a" />
+  <text x="641.4" y="233.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">x<tspan dy="3.4" font-size="9.8">k</tspan></text>
+  <text x="743.7" y="233.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#b45309">x<tspan dy="3.4" font-size="9.8">c</tspan><tspan dy="-3.4"> (中点)</tspan></text>
+  <text x="843.3" y="233.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">x<tspan dy="3.4" font-size="9.8">k+1</tspan></text>
+  <text x="718.1" y="129.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#b45309">配点斜率 f<tspan dy="3.4" font-size="9.8">c</tspan></text>
+  <text x="633.8" y="262.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">无前向积分，多项式配点</text>
+  <text x="633.8" y="288" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0d9488" font-weight="600">结构: 极稀疏，适合离线规划</text>
+</svg>

@@ -1,0 +1,293 @@
+"""第七批（七、机器人学习与强化学习）核心算法、梯度路径与数值手算单元测试。"""
+
+from __future__ import annotations
+
+import math
+import numpy as np
+
+
+# ---------------------------------------------------------------------------
+# 1. TD 误差与 GAE 边界双开关 (b_t, c_t)
+# ---------------------------------------------------------------------------
+def _compute_gae(
+    rewards: np.ndarray,
+    values: np.ndarray,
+    next_values: np.ndarray,
+    bootstrap_mask: np.ndarray,
+    continue_mask: np.ndarray,
+    gamma: float = 0.99,
+    lam: float = 0.95,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """按附录 B 双开关 (b_t, c_t) 计算 TD 误差、原始 GAE 与 Critic 回报目标。"""
+    n = len(rewards)
+    deltas = rewards + gamma * bootstrap_mask * next_values - values
+    adv = np.zeros(n)
+    gae = 0.0
+    for t in reversed(range(n)):
+        gae = deltas[t] + gamma * lam * continue_mask[t] * gae
+        adv[t] = gae
+    ret_target = adv + values
+    return deltas, adv, ret_target
+
+
+def test_td_error_and_gae_boundary_switches() -> None:
+    # 第 1.4 节单步 TD 手算例: V_old(x_t)=50, r=-2, V_old(x_{t+1})=60, gamma=0.9 => delta=+2
+    delta_1 = -2.0 + 0.9 * 60.0 - 50.0
+    assert math.isclose(delta_1, 2.0, abs_tol=1e-12)
+
+    # 3 步轨迹比较真终止 vs 外加时间截断
+    r = np.array([1.0, 1.0, 2.0])
+    v = np.array([10.0, 11.0, 12.0])
+    v_next = np.array([11.0, 12.0, 20.0])  # t=2 时最后重置前状态估计为 20.0
+    gamma, lam = 0.9, 0.8
+
+    # 情况 A：第 2 步真摔倒终止 (b_2=0, c_2=0)
+    d_term, a_term, ret_term = _compute_gae(
+        r, v, v_next, np.array([1.0, 1.0, 0.0]), np.array([1.0, 1.0, 0.0]), gamma, lam
+    )
+    assert math.isclose(d_term[2], 2.0 - 12.0, abs_tol=1e-12)
+    assert math.isclose(a_term[2], -10.0, abs_tol=1e-12)
+    assert math.isclose(ret_term[2], 2.0, abs_tol=1e-12)
+
+    # 情况 B：外加时间上限截断 (b_2=1 bootstrap 下一估值, 但 c_2=0 不跨回合接力)
+    d_trunc, a_trunc, ret_trunc = _compute_gae(
+        r, v, v_next, np.array([1.0, 1.0, 1.0]), np.array([1.0, 1.0, 0.0]), gamma, lam
+    )
+    assert math.isclose(d_trunc[2], 2.0 + 0.9 * 20.0 - 12.0, abs_tol=1e-12)
+    assert math.isclose(d_trunc[2], 8.0, abs_tol=1e-12)
+    # 回看 t=1 时，c_1=1 正常传递 t=2 截断优势，未污染其他回合
+    assert math.isclose(a_trunc[1], d_trunc[1] + gamma * lam * a_trunc[2], abs_tol=1e-12)
+    assert np.allclose(ret_trunc, a_trunc + v)
+
+
+# ---------------------------------------------------------------------------
+# 2. PPO-Clip 目标截断与零梯度平台
+# ---------------------------------------------------------------------------
+def _ppo_actor_loss_scalar(rho: float, adv: float, eps: float = 0.2) -> float:
+    rho_c = min(max(rho, 1.0 - eps), 1.0 + eps)
+    return -min(rho * adv, rho_c * adv)
+
+
+def test_ppo_clip_surrogate_and_zero_gradient_plateau() -> None:
+    eps = 0.2
+    # 正优势 A=+1.0：rho 从 1.0->1.2 目标减小(收益增), 超出 1.2 后完全变平
+    assert math.isclose(_ppo_actor_loss_scalar(1.0, 1.0, eps), -1.0)
+    assert math.isclose(_ppo_actor_loss_scalar(1.2, 1.0, eps), -1.2)
+    assert math.isclose(_ppo_actor_loss_scalar(2.0, 1.0, eps), -1.2)
+    assert math.isclose(_ppo_actor_loss_scalar(0.6, 1.0, eps), -0.6)  # 低于 0.8 时仍拉回
+
+    # 负优势 A=-1.0：rho 减小(<1) 降低动作倾向，低于 1-eps=0.8 后进入平顶不再激励继续拉低
+    assert math.isclose(_ppo_actor_loss_scalar(1.0, -1.0, eps), 1.0)
+    assert math.isclose(_ppo_actor_loss_scalar(0.8, -1.0, eps), 0.8)
+    assert math.isclose(_ppo_actor_loss_scalar(0.4, -1.0, eps), 0.8)
+    assert math.isclose(_ppo_actor_loss_scalar(1.4, -1.0, eps), 1.4)
+
+
+# ---------------------------------------------------------------------------
+# 3. 位置型四足 PD 控制链 + HiMLoco Sinkhorn 双向原型交叉熵
+# ---------------------------------------------------------------------------
+def _sinkhorn(logits: np.ndarray, temp: float = 0.1, n_iters: int = 5) -> np.ndarray:
+    """简化 SwAV Sinkhorn 软均衡分配矩阵 Q (shape: B x K, 每行和为 1)。"""
+    B, K = logits.shape
+    Q = np.exp((logits - np.max(logits)) / temp).T  # K x B
+    Q /= np.sum(Q)
+    for _ in range(n_iters):
+        Q /= np.sum(Q, axis=1, keepdims=True)
+        Q /= K
+        Q /= np.sum(Q, axis=0, keepdims=True)
+        Q /= B
+    Q *= B
+    return Q.T  # 每行(样本)之和为 1
+
+
+def test_pd_position_torque_and_him_swav_loss() -> None:
+    # 12 维动作到 PD 力矩
+    q_default = np.tile([0.0, 0.8, -1.5], 4)
+    q = q_default.copy()
+    qd = np.zeros(12)
+    alpha = 0.25
+    kp, kd = 20.0, 0.5
+    # 零动作严格输出默认站姿且静平衡零误差力矩为零
+    a_zero = np.zeros(12)
+    q_des_0 = q_default + alpha * a_zero
+    assert np.allclose(q_des_0, q_default)
+    assert np.allclose(kp * (q_des_0 - q) - kd * qd, 0.0)
+
+    a_step = np.ones(12) * 0.4
+    tau = kp * (q_default + alpha * a_step - q) - kd * (np.ones(12) * 2.0)
+    assert np.allclose(tau, 20.0 * 0.1 - 1.0)
+
+    # Sinkhorn + 双向原型损失 L_swap = -0.5 * mean(Q_s log P_n + Q_n log P_s)
+    rng = np.random.default_rng(11)
+    B, K = 32, 8
+    logits_s = rng.normal(0.0, 0.5, size=(B, K))
+    logits_n_aligned = logits_s + rng.normal(0.0, 0.02, size=(B, K))
+    logits_n_random = rng.normal(0.0, 0.5, size=(B, K))
+
+    def softmax(x: np.ndarray) -> np.ndarray:
+        e = np.exp(x - np.max(x, axis=1, keepdims=True))
+        return e / np.sum(e, axis=1, keepdims=True)
+
+    def swap_loss(ls: np.ndarray, ln: np.ndarray) -> float:
+        Qs = _sinkhorn(ls, temp=0.1, n_iters=6)
+        Qn = _sinkhorn(ln, temp=0.1, n_iters=6)
+        assert np.allclose(np.sum(Qs, axis=1), 1.0, atol=1e-4)
+        Ps = np.clip(softmax(ls / 0.1), 1e-12, 1.0)
+        Pn = np.clip(softmax(ln / 0.1), 1e-12, 1.0)
+        return float(-0.5 * np.mean(Qs * np.log(Pn) + Qn * np.log(Ps)))
+
+    loss_aligned = swap_loss(logits_s, logits_n_aligned)
+    loss_random = swap_loss(logits_s, logits_n_random)
+    assert loss_aligned < loss_random
+
+
+# ---------------------------------------------------------------------------
+# 4. MoE 软融合与两种负载均衡公式 L_B = K^2 L_A + 1 恒等验证
+# ---------------------------------------------------------------------------
+def test_moe_soft_fusion_and_load_balance_identity() -> None:
+    K = 8
+    # 软融合权重示例 [0.6, 0.3, 0.08, 0.02, 0...]
+    w = np.array([0.6, 0.3, 0.08, 0.02, 0.0, 0.0, 0.0, 0.0])
+    assert math.isclose(np.sum(w), 1.0)
+    rng = np.random.default_rng(42)
+    experts = rng.normal(size=(K, 32))
+    z_raw = w @ experts
+    z_S = z_raw / np.linalg.norm(z_raw)
+    assert math.isclose(np.linalg.norm(z_S), 1.0, abs_tol=1e-12)
+
+    # 随机 5 组批次门控平均权重检验代数恒等式 L_B = K^2 * L_A + 1
+    for _ in range(5):
+        logits = rng.normal(scale=1.5, size=(64, K))
+        probs = np.exp(logits - np.max(logits, axis=1, keepdims=True))
+        probs /= np.sum(probs, axis=1, keepdims=True)
+        w_bar = np.mean(probs, axis=0)
+        L_A = float(np.mean((w_bar - 1.0 / K) ** 2))
+        L_B = float(K * np.sum(w_bar**2))
+        assert math.isclose(L_B, (K**2) * L_A + 1.0, abs_tol=1e-12)
+
+        # 验证偏导数尺度严格相差 K^2 = 64 倍
+        grad_A = (2.0 / K) * (w_bar - 1.0 / K)
+        grad_B = 2.0 * K * w_bar
+        # 注意 sum w_bar = 1 加上单纯形切空间投影后梯度比例严格 = K^2 = 64
+        proj_A = grad_A - np.mean(grad_A)
+        proj_B = grad_B - np.mean(grad_B)
+        assert np.allclose(proj_B, (K**2) * proj_A, atol=1e-12)
+
+    # 完全均衡时 L_A = 0, L_B = 1
+    w_uni = np.full(K, 1.0 / K)
+    assert math.isclose(float(np.mean((w_uni - 1.0 / K) ** 2)), 0.0, abs_tol=1e-15)
+    assert math.isclose(float(K * np.sum(w_uni**2)), 1.0, abs_tol=1e-15)
+
+
+# ---------------------------------------------------------------------------
+# 5. DreamWaQ 重参数化反向传播手算、对角高斯 KL 与 AdaBoot
+# ---------------------------------------------------------------------------
+def test_dreamwaq_reparam_backprop_kl_and_adaboot() -> None:
+    # 第 7.5 节手算教学算例
+    mu, sigma, eps = 1.0, 0.5, 0.2
+    w, y = 2.0, 3.0
+    z = mu + sigma * eps
+    y_hat = w * z
+    L = (y_hat - y) ** 2
+    assert math.isclose(z, 1.1, abs_tol=1e-12)
+    assert math.isclose(y_hat, 2.2, abs_tol=1e-12)
+    assert math.isclose(L, 0.64, abs_tol=1e-12)
+
+    dL_dyhat = 2.0 * (y_hat - y)
+    dL_dw = dL_dyhat * z
+    dL_dz = dL_dyhat * w
+    dL_dmu = dL_dz
+    dL_dsigma = dL_dz * eps
+    ell = math.log(sigma**2)
+    dL_dell = 0.5 * dL_dz * sigma * eps
+    w_new = w - 0.01 * dL_dw
+
+    assert math.isclose(dL_dyhat, -1.6, abs_tol=1e-12)
+    assert math.isclose(dL_dw, -1.76, abs_tol=1e-12)
+    assert math.isclose(dL_dz, -3.2, abs_tol=1e-12)
+    assert math.isclose(dL_dmu, -3.2, abs_tol=1e-12)
+    assert math.isclose(dL_dsigma, -0.64, abs_tol=1e-12)
+    assert math.isclose(dL_dell, -0.16, abs_tol=1e-12)
+    assert math.isclose(w_new, 2.0176, abs_tol=1e-12)
+
+    # 有限差分核对重参数化梯度
+    h = 1e-6
+    def fwd(m: float, s: float, w_v: float) -> float:
+        return (w_v * (m + s * eps) - y) ** 2
+
+    assert math.isclose((fwd(mu + h, sigma, w) - fwd(mu - h, sigma, w)) / (2 * h), dL_dmu, rel_tol=1e-7)
+    assert math.isclose((fwd(mu, sigma + h, w) - fwd(mu, sigma - h, w)) / (2 * h), dL_dsigma, rel_tol=1e-7)
+    assert math.isclose((fwd(mu, math.exp(0.5 * (ell + h)), w) - fwd(mu, math.exp(0.5 * (ell - h)), w)) / (2 * h), dL_dell, rel_tol=1e-7)
+    assert math.isclose((fwd(mu, sigma, w + h) - fwd(mu, sigma, w - h)) / (2 * h), dL_dw, rel_tol=1e-7)
+
+    # 对角高斯 KL
+    def kl_std_normal(m: float, s: float) -> float:
+        return 0.5 * (m**2 + s**2 - math.log(s**2) - 1.0)
+
+    assert math.isclose(kl_std_normal(0.0, 1.0), 0.0, abs_tol=1e-15)
+    assert kl_std_normal(1.0, 0.5) > 0.8
+
+    # AdaBoot p_boot = 1 - tanh(CV)
+    p_low_cv = 1.0 - math.tanh(0.1)
+    p_high_cv = 1.0 - math.tanh(1.0)
+    assert math.isclose(p_low_cv, 0.9003320053750443, abs_tol=1e-6)
+    assert math.isclose(p_high_cv, 0.23840584404423515, abs_tol=1e-6)
+    assert p_low_cv > p_high_cv
+
+
+# ---------------------------------------------------------------------------
+# 6. DreamWaQ++ HEM SE(3) 对齐、PointNet tanh 置信滤波与自适应 beta
+# ---------------------------------------------------------------------------
+def test_dreamwaq_pp_hem_filter_and_contrastive_beta() -> None:
+    # HEM SE(3) 包含旋转+平移（区分单纯仅做平移的误差）
+    ang = math.radians(30.0)
+    R_delta = np.array([[math.cos(ang), -math.sin(ang), 0.0], [math.sin(ang), math.cos(ang), 0.0], [0.0, 0.0, 1.0]])
+    t_delta = np.array([0.2, 0.0, 0.0])
+    p_prev = np.array([1.0, 0.5, -0.2])
+    p_aligned_se3 = R_delta @ p_prev + t_delta
+    p_pure_trans = p_prev + t_delta
+    assert np.linalg.norm(p_aligned_se3 - p_pure_trans) > 0.4
+
+    # PointNet 置信过滤 C(P) = psi * (1 - tanh(sigma))
+    psi = np.array([2.0, 2.0])
+    sig = np.array([0.0, 2.0])  # 低方差可靠点 vs 高波动点
+    C = psi * (1.0 - np.tanh(sig))
+    assert math.isclose(C[0], 2.0, abs_tol=1e-12)
+    assert math.isclose(C[1], 2.0 * (1.0 - math.tanh(2.0)), abs_tol=1e-12)
+    assert C[1] < 0.08 < C[0]
+
+    # 自适应 beta: 重建差太大 (L_rec > tau_rec) -> beta 下降放开表示空间; 反之上调正则
+    beta, eta_b, tau_rec = 0.05, 0.5, 0.10
+    beta_high_err = float(np.clip(beta * math.exp(eta_b * (tau_rec - 0.50)), 1e-4, 1.0))
+    beta_low_err = float(np.clip(beta * math.exp(eta_b * (tau_rec - 0.02)), 1e-4, 1.0))
+    assert beta_high_err < beta < beta_low_err
+
+
+# ---------------------------------------------------------------------------
+# 7. AMP LSGAN 风格奖励与指数奖励区分度分析
+# ---------------------------------------------------------------------------
+def test_amp_lsgan_reward_blend_and_exp_tracking_snr() -> None:
+    def style_reward(d: float) -> float:
+        return max(0.0, 1.0 - 0.25 * ((d - 1.0) ** 2))
+
+    # 原论文表算例: d=+1 -> 1.0, d=0 -> 0.75, d=-1 -> 0.0, d=3 -> 0.0 (非负输出)
+    assert math.isclose(style_reward(1.0), 1.0)
+    assert math.isclose(style_reward(0.0), 0.75)
+    assert math.isclose(style_reward(-1.0), 0.0)
+    assert math.isclose(style_reward(-2.5), 0.0)
+
+    # 总奖励对比：僵硬高任务分(0.9, 0.2) vs 自然协调(0.85, 0.9)
+    r_stiff = 0.5 * 0.9 + 0.5 * 0.2
+    r_nat = 0.5 * 0.85 + 0.5 * 0.9
+    assert math.isclose(r_stiff, 0.55)
+    assert math.isclose(r_nat, 0.875)
+    assert r_nat > r_stiff
+
+    # 指数跟踪奖励在高误差区极平坦（信噪差弱，而非可微反传穿环境梯度）
+    sigma_v = 0.05
+    r_close_a = math.exp(-(0.1**2) / sigma_v)
+    r_close_b = math.exp(-(0.2**2) / sigma_v)
+    r_far_a = math.exp(-(1.0**2) / sigma_v)
+    r_far_b = math.exp(-(1.1**2) / sigma_v)
+    assert (r_close_a - r_close_b) > 0.35
+    assert abs(r_far_a - r_far_b) < 1e-8

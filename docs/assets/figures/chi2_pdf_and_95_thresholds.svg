@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 315" width="920" height="315">
+  <defs>
+    <marker id="arr-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="307" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">卡方分布 χ<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26">(m) 密度曲线与 95% 上侧门限</tspan></text>
+
+  
+  <line x1="84.11" y1="178.74" x2="557.26" y2="178.74" stroke="#f1f5f9" stroke-width="1.16" />
+  <line x1="84.11" y1="113.03" x2="557.26" y2="113.03" stroke="#f1f5f9" stroke-width="1.16" />
+
+  
+  <line x1="84.11" y1="244.46" x2="573.03" y2="244.46" stroke="#64748b" stroke-width="1.62" marker-end="url(#arr-ax)" />
+  <line x1="84.11" y1="244.46" x2="84.11" y2="55.2" stroke="#64748b" stroke-width="1.62" marker-end="url(#arr-ax)" />
+
+  
+  <text x="73.6" y="249.71" text-anchor="end" font-size="15" fill="#475569">0</text>
+  <text x="73.6" y="184" text-anchor="end" font-size="15" fill="#475569">0.2</text>
+  <text x="73.6" y="118.29" text-anchor="end" font-size="15" fill="#475569">0.4</text>
+  <text x="31.54" y="152.46" text-anchor="middle" font-size="15" font-weight="600" fill="#334155" transform="rotate(-90 31.54 152.46)">密度 f(t)</text>
+
+  
+  <line x1="202.4" y1="244.46" x2="202.4" y2="251.03" stroke="#64748b" stroke-width="1.39" />
+  <line x1="320.69" y1="244.46" x2="320.69" y2="251.03" stroke="#64748b" stroke-width="1.39" />
+  <line x1="438.97" y1="244.46" x2="438.97" y2="251.03" stroke="#64748b" stroke-width="1.39" />
+  <line x1="557.26" y1="244.46" x2="557.26" y2="251.03" stroke="#64748b" stroke-width="1.39" />
+  <text x="84.11" y="269.43" text-anchor="middle" font-size="15" fill="#475569">0</text>
+  <text x="202.4" y="269.43" text-anchor="middle" font-size="15" fill="#475569">4</text>
+  <text x="320.69" y="269.43" text-anchor="middle" font-size="15" fill="#475569">8</text>
+  <text x="438.97" y="269.43" text-anchor="middle" font-size="15" fill="#475569">12</text>
+  <text x="557.26" y="269.43" text-anchor="middle" font-size="15" fill="#475569">16</text>
+
+  
+  <line x1="197.67" y1="186.63" x2="197.67" y2="244.46" stroke="#2563eb" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+  <line x1="261.28" y1="194.51" x2="261.28" y2="244.46" stroke="#0d9488" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+  <line x1="315.17" y1="194.51" x2="315.17" y2="244.46" stroke="#d97706" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+  <line x1="456.45" y1="194.51" x2="456.45" y2="244.46" stroke="#7c3aed" stroke-width="1.39" stroke-dasharray="3.94,2.63" />
+
+  
+  <polyline points="99.36,102.91 114.87,168.1 130.51,196.62 146.02,212.65 161.66,222.64 177.3,229.21 192.81,233.55 208.45,236.7 223.95,238.81 239.59,240.38 255.23,241.43 270.74,242.22 286.38,242.88 301.89,243.27 317.53,243.54 333.17,243.8 348.68,243.93 364.32,244.06 379.83,244.19 395.47,244.19 411.11,244.33 426.62,244.33 442.26,244.33 457.77,244.33 473.41,244.46 489.05,244.46 504.55,244.46 520.19,244.46 535.7,244.46 551.34,244.46" fill="none" stroke="#2563eb" stroke-width="2.55" />
+  <polyline points="85.56,84.25 101.33,121.7 117.23,150.49 133.01,172.57 148.78,189.39 164.55,202.27 180.32,212.13 196.09,219.75 211.86,225.53 227.63,230 243.54,233.42 259.31,235.91 275.08,237.89 290.85,239.46 306.62,240.65 322.39,241.57 338.17,242.22 353.94,242.75 369.84,243.14 385.61,243.41 401.38,243.67 417.15,243.93 432.93,244.06 448.7,244.06 464.47,244.19 480.24,244.19 496.14,244.33 511.91,244.33 527.69,244.33 543.46,244.33" fill="none" stroke="#0d9488" stroke-width="2.55" />
+  <polyline points="85.56,215.81 101.33,169.67 117.23,165.21 133.01,170.73 148.78,179.53 164.55,188.99 180.32,197.93 196.09,206.08 211.86,213.05 227.63,218.96 243.54,223.95 259.31,227.9 275.08,231.31 290.85,233.94 306.62,236.05 322.39,237.89 338.17,239.2 353.94,240.38 369.84,241.17 385.61,241.96 401.38,242.49 417.15,242.88 432.93,243.27 448.7,243.54 464.47,243.67 480.24,243.93 496.14,243.93 511.91,244.06 527.69,244.19 543.46,244.19" fill="none" stroke="#d97706" stroke-width="2.55" />
+  <polyline points="85.56,244.46 101.33,239.2 117.23,229.74 133.01,219.88 148.78,211.6 164.55,205.42 180.32,201.74 196.09,200.17 211.86,200.3 227.63,201.74 243.54,204.11 259.31,207.13 275.08,210.55 290.85,213.97 306.62,217.38 322.39,220.8 338.17,223.82 353.94,226.58 369.84,229.21 385.61,231.45 401.38,233.42 417.15,235.13 432.93,236.57 448.7,237.89 464.47,238.94 480.24,239.86 496.14,240.65 511.91,241.3 527.69,241.96 543.46,242.35" fill="none" stroke="#7c3aed" stroke-width="2.78" />
+
+  
+  <line x1="339.09" y1="70.97" x2="368" y2="70.97" stroke="#2563eb" stroke-width="2.55" />
+  <text x="375.89" y="76.23" font-size="15" font-weight="600" fill="#1d4ed8">m=1（95%: 3.84）</text>
+  <line x1="339.09" y1="95.94" x2="368" y2="95.94" stroke="#0d9488" stroke-width="2.55" />
+  <text x="375.89" y="101.2" font-size="15" font-weight="600" fill="#0f766e">m=2（95%: 5.99）</text>
+  <line x1="339.09" y1="120.91" x2="368" y2="120.91" stroke="#d97706" stroke-width="2.55" />
+  <text x="375.89" y="126.17" font-size="15" font-weight="600" fill="#b45309">m=3（95%: 7.81）</text>
+  <line x1="339.09" y1="145.89" x2="368" y2="145.89" stroke="#7c3aed" stroke-width="2.78" />
+  <text x="375.89" y="151.14" font-size="15" font-weight="600" fill="#6d28d9">m=6（95%: 12.59）</text>
+
+  
+  <rect x="596.69" y="55.2" width="297.03" height="215.54" rx="9.2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.39" />
+  <text x="745.2" y="84.11" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">MGF 导出矩与工程门限</text>
+  <line x1="615.09" y1="97.26" x2="875.31" y2="97.26" stroke="#e2e8f0" stroke-width="1.16" />
+
+  <text x="615.09" y="126.17" font-size="16" font-weight="700" fill="#1d4ed8">均值：E[χ<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26">(m)] = m</tspan></text>
+  <text x="615.09" y="153.77" font-size="16" font-weight="700" fill="#0f766e">方差：Var[χ<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26">(m)] = 2m</tspan></text>
+
+  <line x1="615.09" y1="170.86" x2="875.31" y2="170.86" stroke="#e2e8f0" stroke-width="1.16" />
+
+  <text x="615.09" y="197.14" font-size="15" font-weight="600" fill="#334155">自由度 m 越大：</text>
+  <text x="615.09" y="222.11" font-size="15" fill="#475569">• 峰值右移（趋近正态）</text>
+  <text x="615.09" y="247.09" font-size="15" fill="#475569">• 门限随残差维数 m 增大</text>
+
+  
+  <text x="460" y="297.03" text-anchor="middle" font-size="15" fill="#475569">注意：NIS 查表自由度必须取有效测量残差维度 m，绝不能错用滤波器状态维度 n</text>
+</svg>

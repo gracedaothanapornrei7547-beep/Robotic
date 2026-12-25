@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270">
+  <rect x="0.5" y="0.5" width="719" height="269" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">连续 LQR（双积分器）：权重比 q/r 对瞬态响应与闭环 s 平面极点的影响</text>
+
+  <!-- Left panel: Step/IC response e1(t) -->
+  <text x="200" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">位置误差 e<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">(t) 衰减（初值 e(0)=[1, 0]</tspan><tspan dy="-4" font-size="9">T</tspan><tspan dy="4">）</tspan></text>
+  <line x1="55" y1="50" x2="55" y2="215" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="55" y1="194.4" x2="350" y2="194.4" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="55" y1="56.9" x2="345" y2="56.9" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="55" y1="125.6" x2="345" y2="125.6" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Y ticks -->
+  <text x="48" y="61" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">1.0</text>
+  <text x="48" y="130" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">0.5</text>
+  <text x="48" y="198" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">0</text>
+  <!-- X ticks -->
+  <text x="55" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+  <text x="151.7" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">2</text>
+  <text x="248.3" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">4</text>
+  <text x="345" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">6 s</text>
+
+  <!-- Curves -->
+  <path d="M 55.0,56.9 L 59.8,62.8 L 64.7,77.1 L 69.5,95.6 L 74.3,115.3 L 79.2,134.3 L 84.0,151.2 L 88.8,165.5 L 93.7,176.9 L 98.5,185.6 L 103.3,191.9 L 108.2,196.1 L 113.0,198.6 L 117.8,199.9 L 122.7,200.3 L 127.5,200.1 L 132.3,199.5 L 137.2,198.7 L 142.0,197.8 L 146.8,197.0 L 151.7,196.3 L 156.5,195.7 L 161.3,195.2 L 166.2,194.8 L 171.0,194.5 L 175.8,194.3 L 180.7,194.2 L 185.5,194.1 L 190.3,194.1 L 195.2,194.1 L 200.0,194.2 L 204.8,194.2 L 209.7,194.2 L 214.5,194.3 L 219.3,194.3 L 224.2,194.3 L 229.0,194.3 L 233.8,194.4 L 238.7,194.4 L 243.5,194.4 L 248.3,194.4 L 253.2,194.4 L 258.0,194.4 L 262.8,194.4 L 267.7,194.4 L 272.5,194.4 L 277.3,194.4 L 282.2,194.4 L 287.0,194.4 L 291.8,194.4 L 296.7,194.4 L 301.5,194.4 L 306.3,194.4 L 311.2,194.4 L 316.0,194.4 L 320.8,194.4 L 325.7,194.4 L 330.5,194.4 L 335.3,194.4 L 340.2,194.4 L 345.0,194.4" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <path d="M 55.0,56.9 L 59.8,57.5 L 64.7,59.4 L 69.5,62.2 L 74.3,65.9 L 79.2,70.4 L 84.0,75.4 L 88.8,80.8 L 93.7,86.6 L 98.5,92.6 L 103.3,98.8 L 108.2,105.0 L 113.0,111.3 L 117.8,117.5 L 122.7,123.6 L 127.5,129.6 L 132.3,135.4 L 137.2,140.9 L 142.0,146.3 L 146.8,151.3 L 151.7,156.1 L 156.5,160.7 L 161.3,164.9 L 166.2,168.9 L 171.0,172.6 L 175.8,175.9 L 180.7,179.1 L 185.5,181.9 L 190.3,184.5 L 195.2,186.8 L 200.0,189.0 L 204.8,190.8 L 209.7,192.5 L 214.5,193.9 L 219.3,195.2 L 224.2,196.3 L 229.0,197.2 L 233.8,198.0 L 238.7,198.7 L 243.5,199.2 L 248.3,199.6 L 253.2,199.9 L 258.0,200.1 L 262.8,200.3 L 267.7,200.3 L 272.5,200.3 L 277.3,200.2 L 282.2,200.1 L 287.0,200.0 L 291.8,199.8 L 296.7,199.6 L 301.5,199.4 L 306.3,199.1 L 311.2,198.9 L 316.0,198.6 L 320.8,198.4 L 325.7,198.1 L 330.5,197.8 L 335.3,197.5 L 340.2,197.3 L 345.0,197.0" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M 55.0,56.9 L 59.8,57.0 L 64.7,57.4 L 69.5,58.0 L 74.3,58.9 L 79.2,60.0 L 84.0,61.2 L 88.8,62.7 L 93.7,64.3 L 98.5,66.0 L 103.3,68.0 L 108.2,70.0 L 113.0,72.1 L 117.8,74.4 L 122.7,76.7 L 127.5,79.2 L 132.3,81.7 L 137.2,84.3 L 142.0,86.9 L 146.8,89.6 L 151.7,92.3 L 156.5,95.0 L 161.3,97.8 L 166.2,100.6 L 171.0,103.4 L 175.8,106.2 L 180.7,109.0 L 185.5,111.8 L 190.3,114.6 L 195.2,117.3 L 200.0,120.1 L 204.8,122.8 L 209.7,125.5 L 214.5,128.2 L 219.3,130.8 L 224.2,133.4 L 229.0,135.9 L 233.8,138.4 L 238.7,140.9 L 243.5,143.3 L 248.3,145.7 L 253.2,148.0 L 258.0,150.3 L 262.8,152.5 L 267.7,154.6 L 272.5,156.7 L 277.3,158.8 L 282.2,160.8 L 287.0,162.7 L 291.8,164.6 L 296.7,166.4 L 301.5,168.1 L 306.3,169.8 L 311.2,171.5 L 316.0,173.1 L 320.8,174.6 L 325.7,176.1 L 330.5,177.5 L 335.3,178.9 L 340.2,180.2 L 345.0,181.5" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,3"/>
+
+  <!-- Left Legend -->
+  <rect x="175" y="55" width="166" height="58" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <line x1="183" y1="68" x2="201" y2="68" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="206" y="72" font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">q/r=100 (|u<tspan dy="2" font-size="9">0</tspan><tspan dy="-2">|=10)</tspan></text>
+  <line x1="183" y1="85" x2="201" y2="85" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="206" y="89" font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">q/r=1 (|u<tspan dy="2" font-size="9">0</tspan><tspan dy="-2">|=1)</tspan></text>
+  <line x1="183" y1="102" x2="201" y2="102" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="206" y="106" font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">q/r=0.04 (|u<tspan dy="2" font-size="9">0</tspan><tspan dy="-2">|=0.2)</tspan></text>
+
+  <!-- Right panel: s-plane pole migration -->
+  <text x="545" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">s 平面闭环极点沿 45° 恒阻尼射线迁移</text>
+  <!-- Stable LHP shading -->
+  <rect x="405" y="52" width="245" height="161" fill="#f0fdf4" opacity="0.65"/>
+  <!-- Axes -->
+  <line x1="405" y1="132.5" x2="688" y2="132.5" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="650" y1="52" x2="650" y2="213" stroke="#64748b" stroke-width="1.2"/>
+  <text x="684" y="147" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">Re</text>
+  <text x="658" y="63" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Im</text>
+  <!-- 45 deg constant damping rays -->
+  <line x1="650" y1="132.5" x2="430" y2="52.7" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="650" y1="132.5" x2="430" y2="212.3" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+
+  <!-- Pole markers (X) -->
+  <!-- q/r = 0.04 -->
+  <g stroke="#059669" stroke-width="2.2">
+    <line x1="617.8" y1="118.0" x2="626.8" y2="127.0"/><line x1="626.8" y1="118.0" x2="617.8" y2="127.0"/>
+    <line x1="617.8" y1="138.0" x2="626.8" y2="147.0"/><line x1="626.8" y1="138.0" x2="617.8" y2="147.0"/>
+  </g>
+  <!-- q/r = 1 -->
+  <g stroke="#2563eb" stroke-width="2.2">
+    <line x1="583.6" y1="105.6" x2="592.6" y2="114.6"/><line x1="592.6" y1="105.6" x2="583.6" y2="114.6"/>
+    <line x1="583.6" y1="150.4" x2="592.6" y2="159.4"/><line x1="592.6" y1="150.4" x2="583.6" y2="159.4"/>
+  </g>
+  <!-- q/r = 100 -->
+  <g stroke="#dc2626" stroke-width="2.4">
+    <line x1="449.8" y1="57.0" x2="458.8" y2="66.0"/><line x1="458.8" y1="57.0" x2="449.8" y2="66.0"/>
+    <line x1="449.8" y1="199.0" x2="458.8" y2="208.0"/><line x1="458.8" y1="199.0" x2="449.8" y2="208.0"/>
+  </g>
+
+  <!-- Labels on s-plane -->
+  <text x="466" y="65" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">q/r=100 (-2.24±2.24j)</text>
+  <text x="530" y="102" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end">q/r=1 (-0.71±0.71j)</text>
+  <text x="580" y="185" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#059669" text-anchor="end">q/r=0.04 (-0.32±0.32j)</text>
+  <text x="415" y="126" font-family="system-ui, sans-serif" font-size="11.5" fill="#15803d">恒定阻尼比 ζ = 0.707</text>
+
+  <!-- Bottom takeaway -->
+  <text x="360" y="255" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">调大 q/r 使自然频率 ω<tspan dy="2" font-size="9">n</tspan><tspan dy="-2">=(q/r)</tspan><tspan dy="-4" font-size="9">1/4</tspan><tspan dy="4"> 与初始力矩 |u</tspan><tspan dy="2" font-size="9">0</tspan><tspan dy="-2">| 同步增大，但超调率与阻尼比 ζ 保持恒定</tspan></text>
+</svg>

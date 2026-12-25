@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 322" width="920" height="322">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="314" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">Woodbury 恒等式：信息形态（WLS/因子图）与协方差形态（KF）严格等价</text>
+
+  
+  <rect x="31.54" y="55.2" width="197.14" height="76.23" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+  <text x="130.11" y="84.11" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">信息形态（WLS）</text>
+  <text x="130.11" y="111.71" text-anchor="middle" font-size="15" fill="#1e40af">信息阵累加（n×n）</text>
+
+  <line x1="228.69" y1="93.31" x2="270.74" y2="93.31" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-b)" />
+
+  <rect x="276" y="55.2" width="304.91" height="76.23" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+  <text x="428.46" y="85.43" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">P = ((P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26"> + H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">R</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26">H)</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26" /></text>
+  <text x="428.46" y="113.03" text-anchor="middle" font-size="15" fill="#1e40af">状态空间求逆：O(n<tspan dy="-5.26" font-size="12.5">3</tspan><tspan dy="5.26">)（稀疏时近 O(n)）</tspan></text>
+
+  <line x1="580.91" y1="93.31" x2="622.97" y2="93.31" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-b)" />
+
+  <rect x="628.23" y="55.2" width="260.23" height="76.23" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+  <text x="758.34" y="85.43" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">K<tspan dy="3.94" font-size="12.5">info</tspan><tspan dy="-3.94"> = P H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> R</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26" /></text>
+  <text x="758.34" y="113.03" text-anchor="middle" font-size="15" fill="#1e40af">适合多传感器/滑窗优化</text>
+
+  
+  <line x1="428.46" y1="135.37" x2="428.46" y2="166.91" stroke="#d97706" stroke-width="2.31" marker-start="url(#arr-o)" marker-end="url(#arr-o)" />
+  <line x1="758.34" y1="135.37" x2="758.34" y2="166.91" stroke="#d97706" stroke-width="2.31" marker-start="url(#arr-o)" marker-end="url(#arr-o)" />
+  <text x="449.49" y="157.71" font-size="15" font-weight="700" fill="#b45309">Woodbury 恒等式：P<tspan dy="3.94" font-size="12.5">info</tspan><tspan dy="-3.94"> ≡ P</tspan><tspan dy="3.94" font-size="12.5">KF</tspan><tspan dy="-3.94" /></text>
+  <text x="775.43" y="157.71" font-size="15" font-weight="700" fill="#b45309">K<tspan dy="3.94" font-size="12.5">info</tspan><tspan dy="-3.94"> ≡ K</tspan><tspan dy="3.94" font-size="12.5">KF</tspan><tspan dy="-3.94" /></text>
+
+  
+  <rect x="31.54" y="170.86" width="197.14" height="76.23" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+  <text x="130.11" y="199.77" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">协方差形态（KF）</text>
+  <text x="130.11" y="227.37" text-anchor="middle" font-size="15" fill="#115e59">创新协方差（m×m）</text>
+
+  <line x1="228.69" y1="208.97" x2="270.74" y2="208.97" stroke="#0d9488" stroke-width="2.08" marker-end="url(#arr-t)" />
+
+  <rect x="276" y="170.86" width="304.91" height="76.23" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+  <text x="428.46" y="201.09" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">S = H P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> + R</tspan></text>
+  <text x="428.46" y="228.69" text-anchor="middle" font-size="15" fill="#115e59">观测空间求逆：O(m<tspan dy="-5.26" font-size="12.5">3</tspan><tspan dy="5.26">)（m ≪ n 极快）</tspan></text>
+
+  <line x1="580.91" y1="208.97" x2="622.97" y2="208.97" stroke="#0d9488" stroke-width="2.08" marker-end="url(#arr-t)" />
+
+  <rect x="628.23" y="170.86" width="260.23" height="76.23" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+  <text x="758.34" y="201.09" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">K<tspan dy="3.94" font-size="12.5">KF</tspan><tspan dy="-3.94"> = P</tspan><tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> H</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> S</tspan><tspan dy="-5.26" font-size="12.5">−1</tspan><tspan dy="5.26" /></text>
+  <text x="758.34" y="228.69" text-anchor="middle" font-size="15" fill="#115e59">P = (I − K H) P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26" /></text>
+
+  
+  <rect x="31.54" y="260.23" width="856.91" height="42.06" rx="6.57" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.27" />
+  <text x="460" y="287.83" text-anchor="middle" font-size="15" font-weight="600" fill="#92400e">工程数值稳定（Joseph 形式）：P = (I − KH)P<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26">(I − KH)</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26"> + K R K</tspan><tspan dy="-5.26" font-size="12.5">T</tspan><tspan dy="5.26">（避免浮点减法丢失正定性）</tspan></text>
+</svg>

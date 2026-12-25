@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 315" width="920" height="315">
+  <defs>
+    <marker id="arr-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="307" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">算例 A：一维位置融合二次代价叠加（先验 2.5 m 与观测 3.0 m）</text>
+
+  
+  <line x1="89.37" y1="191.89" x2="552" y2="191.89" stroke="#f1f5f9" stroke-width="1.16" />
+  <line x1="89.37" y1="139.31" x2="552" y2="139.31" stroke="#f1f5f9" stroke-width="1.16" />
+  <line x1="89.37" y1="86.74" x2="552" y2="86.74" stroke="#f1f5f9" stroke-width="1.16" />
+
+  
+  <line x1="89.37" y1="244.46" x2="567.77" y2="244.46" stroke="#64748b" stroke-width="1.62" marker-end="url(#arr-ax)" />
+  <line x1="89.37" y1="244.46" x2="89.37" y2="52.57" stroke="#64748b" stroke-width="1.62" marker-end="url(#arr-ax)" />
+
+  
+  <text x="78.86" y="249.71" text-anchor="end" font-size="15" fill="#475569">0</text>
+  <text x="78.86" y="197.14" text-anchor="end" font-size="15" fill="#475569">4</text>
+  <text x="78.86" y="144.57" text-anchor="end" font-size="15" fill="#475569">8</text>
+  <text x="78.86" y="92" text-anchor="end" font-size="15" fill="#475569">12</text>
+  <text x="34.17" y="152.46" text-anchor="middle" font-size="15" font-weight="600" fill="#334155" transform="rotate(-90 34.17 152.46)">代价 J(x)</text>
+
+  
+  <line x1="181.37" y1="244.46" x2="181.37" y2="251.03" stroke="#2563eb" stroke-width="1.62" />
+  <line x1="365.37" y1="244.46" x2="365.37" y2="251.03" stroke="#059669" stroke-width="1.85" />
+  <line x1="411.37" y1="244.46" x2="411.37" y2="251.03" stroke="#0d9488" stroke-width="1.62" />
+  <text x="181.37" y="270.74" text-anchor="middle" font-size="15" font-weight="600" fill="#1d4ed8">2.5</text>
+  <text x="362.74" y="270.74" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">2.9</text>
+  <text x="415.31" y="270.74" text-anchor="middle" font-size="15" font-weight="600" fill="#0f766e">3.0</text>
+  <text x="546.74" y="270.74" text-anchor="middle" font-size="15" fill="#475569">x (m)</text>
+
+  
+  <polyline points="89.37,237.89 100.81,239.46 112.37,240.78 123.94,241.83 135.37,242.88 146.94,243.54 158.37,244.06 169.81,244.33 181.37,244.46 192.94,244.33 204.37,244.06 215.81,243.54 227.37,242.88 238.94,241.83 250.37,240.78 261.81,239.46 273.37,237.89 284.81,236.18 296.37,234.21 307.94,231.97 319.37,229.74 330.81,227.11 342.37,224.35 353.94,221.33 365.37,218.17 376.94,214.75 388.37,211.21 399.81,207.39 411.37,203.45 422.94,199.11 434.37,194.78 445.81,190.18 457.37,185.31 468.94,180.32 480.37,175.06 491.81,169.54 503.37,164.02 514.81,158.11 526.37,152.06 537.94,145.75 549.37,139.31" fill="none" stroke="#2563eb" stroke-width="2.31" stroke-dasharray="6.57,3.94" />
+
+  <polyline points="169.81,63.35 181.37,80.17 192.94,96.21 204.37,111.32 215.81,125.78 227.37,139.31 238.94,152.06 250.37,163.89 261.81,175.06 273.37,185.31 284.81,194.78 296.37,203.45 307.94,211.21 319.37,218.17 330.81,224.35 342.37,229.61 353.94,234.21 365.37,237.89 376.94,240.78 388.37,242.88 399.81,244.06 411.37,244.46 422.94,244.06 434.37,242.88 445.81,240.78 457.37,237.89 468.94,234.21 480.37,229.74 491.81,224.35 503.37,218.17 514.81,211.21 526.37,203.45 537.94,194.78 549.37,185.31" fill="none" stroke="#0d9488" stroke-width="2.31" stroke-dasharray="6.57,3.94" />
+
+  <polyline points="169.81,63.22 181.37,80.17 192.94,96.07 204.37,110.93 215.81,124.86 227.37,137.61 238.94,149.43 250.37,160.21 261.81,170.07 273.37,178.74 284.81,186.5 296.37,193.07 307.94,198.72 319.37,203.32 330.81,207 342.37,209.5 353.94,211.07 365.37,211.6 376.94,211.07 388.37,209.5 399.81,207 411.37,203.45 422.94,198.72 434.37,193.07 445.81,186.5 457.37,178.74 468.94,170.07 480.37,160.21 491.81,149.43 503.37,137.74 514.81,124.86 526.37,110.93 537.94,96.07 549.37,80.17" fill="none" stroke="#059669" stroke-width="3.24" />
+
+  
+  <line x1="365.37" y1="211.6" x2="365.37" y2="244.46" stroke="#059669" stroke-width="1.5" stroke-dasharray="3.94,2.63" />
+  <circle cx="365.37" cy="211.6" r="5.91" fill="#059669" stroke="#ffffff" stroke-width="1.39" />
+  <text x="365.37" y="182.69" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">极小点 x* = 2.9</text>
+
+  
+  <line x1="223.43" y1="70.97" x2="254.97" y2="70.97" stroke="#059669" stroke-width="3.01" />
+  <text x="262.86" y="76.23" font-size="15" font-weight="700" fill="#047857">总代价 J<tspan dy="3.94" font-size="12.5">MAP</tspan><tspan dy="-3.94">（曲率 125）</tspan></text>
+  <line x1="223.43" y1="95.94" x2="254.97" y2="95.94" stroke="#0d9488" stroke-width="2.31" stroke-dasharray="5.26,2.63" />
+  <text x="262.86" y="101.2" font-size="15" fill="#0f766e">观测代价（权 100，更陡）</text>
+  <line x1="223.43" y1="120.91" x2="254.97" y2="120.91" stroke="#2563eb" stroke-width="2.31" stroke-dasharray="5.26,2.63" />
+  <text x="262.86" y="126.17" font-size="15" fill="#1d4ed8">先验代价（权 25，较缓）</text>
+
+  
+  <rect x="596.69" y="55.2" width="297.03" height="215.54" rx="9.2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.39" />
+  <text x="745.2" y="84.11" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">三条路径严格交汇于同解</text>
+  <line x1="615.09" y1="97.26" x2="875.31" y2="97.26" stroke="#e2e8f0" stroke-width="1.16" />
+
+  <text x="615.09" y="124.86" font-size="15" font-weight="600" fill="#1d4ed8">1. WLS 正规方程：</text>
+  <text x="628.23" y="147.2" font-size="15" fill="#334155">125 x* = 362.5 → 2.9 m</text>
+
+  <text x="615.09" y="174.8" font-size="15" font-weight="600" fill="#0f766e">2. 增量 Gauss-Newton：</text>
+  <text x="628.23" y="197.14" font-size="15" fill="#334155">2.5 + 50/125 = 2.9 m</text>
+
+  <text x="615.09" y="224.74" font-size="15" font-weight="600" fill="#047857">3. Kalman 标量增益：</text>
+  <text x="628.23" y="247.09" font-size="15" fill="#334155">2.5 + 0.8×0.5 = 2.9 m</text>
+
+  
+  <text x="460" y="297.03" text-anchor="middle" font-size="15" fill="#475569">融合后验方差 P<tspan dy="3.94" font-size="12.5">post</tspan><tspan dy="-3.94"> = 1/125 = 0.008 m</tspan><tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26">（σ = 0.0894 m，严格小于先验 0.20 m 与 GPS 0.10 m）</tspan></text>
+</svg>

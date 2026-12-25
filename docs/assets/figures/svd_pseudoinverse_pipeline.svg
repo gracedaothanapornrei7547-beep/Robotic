@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="292" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="460" y="31.94" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">SVD 伪逆 x* = Vⱼ Σ† Uⱼᵀ b 的三步解耦机制（秩 r ≤ min(m, n)）</text>
+
+    
+    <rect x="25.56" y="79.22" width="107.33" height="135.44" rx="7.67" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.59" />
+    <text x="79.22" y="112.44" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">目标向量 b</text>
+    <text x="79.22" y="138" text-anchor="middle" font-size="14" fill="#64748b">∈ ℝᵐ</text>
+    <text x="79.22" y="171.22" text-anchor="middle" font-size="13.5" fill="#475569">原任务空间</text>
+    <text x="79.22" y="191.67" text-anchor="middle" font-size="13.5" fill="#475569">各分量耦合</text>
+
+    
+    <line x1="132.89" y1="146.94" x2="194.22" y2="146.94" stroke="#2563eb" stroke-width="2.28" marker-end="url(#arr-blue)" />
+    <text x="163.56" y="134.17" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2563eb">Uⱼᵀ</text>
+    <text x="163.56" y="168.67" text-anchor="middle" font-size="13" fill="#64748b">正交旋转</text>
+
+    
+    <rect x="199.33" y="61.33" width="184" height="84.33" rx="7.67" fill="#eff6ff" stroke="#2563eb" stroke-width="1.59" />
+    <text x="291.33" y="86.89" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d4ed8">有效分量 c₁, …, cᵣ</text>
+    <text x="291.33" y="109.89" text-anchor="middle" font-size="13.5" fill="#334155">位于列空间 R(J)</text>
+    <text x="291.33" y="130.33" text-anchor="middle" font-size="13.5" fill="#1d4ed8">可被 σᵢ yᵢ 精确抵消</text>
+
+    <rect x="199.33" y="155.89" width="184" height="74.11" rx="7.67" fill="#fef2f2" stroke="#dc2626" stroke-width="1.48" stroke-dasharray="5.11,3.83" />
+    <text x="291.33" y="181.44" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b91c1c">不可达分量 cᵣ₊₁, …, cₘ</text>
+    <text x="291.33" y="204.44" text-anchor="middle" font-size="13.5" fill="#991b1b">形成最小残差下界 ∑ cᵢ²</text>
+
+    
+    <line x1="383.33" y1="103.5" x2="470.22" y2="103.5" stroke="#0d9488" stroke-width="2.28" marker-end="url(#arr-teal)" />
+    <text x="426.78" y="90.72" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0d9488">Σ†</text>
+    <text x="426.78" y="125.22" text-anchor="middle" font-size="13.5" fill="#0d9488">× (1 / σᵢ)</text>
+
+    
+    <text x="426.78" y="196.78" text-anchor="middle" font-size="13.5" font-weight="600" fill="#dc2626">舍弃（×0）</text>
+
+    
+    <rect x="475.33" y="61.33" width="204.44" height="84.33" rx="7.67" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.59" />
+    <text x="577.56" y="86.89" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">yᵢ* = cᵢ / σᵢ（i = 1…r）</text>
+    <text x="577.56" y="109.89" text-anchor="middle" font-size="13.5" fill="#334155">令 σᵢ yᵢ − cᵢ = 0</text>
+    <text x="577.56" y="130.33" text-anchor="middle" font-size="13.5" fill="#0f766e">实现最小残差</text>
+
+    <rect x="475.33" y="155.89" width="204.44" height="74.11" rx="7.67" fill="#fffbeb" stroke="#d97706" stroke-width="1.59" />
+    <text x="577.56" y="181.44" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b45309">yᵢ* = 0（i = r+1…n）</text>
+    <text x="577.56" y="204.44" text-anchor="middle" font-size="13.5" fill="#92400e">零奇异值方向强制置零</text>
+    <text x="577.56" y="222.33" text-anchor="middle" font-size="13" fill="#92400e">保证 ‖x‖₂ = ‖y‖₂ 最小</text>
+
+    
+    <line x1="679.78" y1="146.94" x2="746.22" y2="146.94" stroke="#2563eb" stroke-width="2.28" marker-end="url(#arr-blue)" />
+    <text x="713" y="134.17" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2563eb">Vⱼ</text>
+    <text x="713" y="168.67" text-anchor="middle" font-size="13" fill="#64748b">还原坐标</text>
+
+    
+    <rect x="751.33" y="79.22" width="143.11" height="135.44" rx="7.67" fill="#eff6ff" stroke="#2563eb" stroke-width="1.82" />
+    <text x="822.89" y="112.44" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d4ed8">最优解 x*</text>
+    <text x="822.89" y="138" text-anchor="middle" font-size="14" fill="#64748b">∈ ℝⁿ</text>
+    <text x="822.89" y="168.67" text-anchor="middle" font-size="13.5" fill="#1e40af">残差最小</text>
+    <text x="822.89" y="191.67" text-anchor="middle" font-size="13.5" fill="#1e40af">且范数最小</text>
+
+    
+    <text x="460" y="268.33" text-anchor="middle" font-size="14" fill="#475569">正交阵 Uⱼᵀ、Vⱼ 不改变欧氏范数，把耦合求解拆成了 r 个标量除法与 (n − r) 个零空间置零</text>
+  </g>
+</svg>

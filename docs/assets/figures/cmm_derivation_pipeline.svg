@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 244" width="900" height="244" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="cp-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+    <marker id="cp-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="238" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="25" y="35" width="265" height="72.5" rx="7.5" fill="#eef2ff" />
+  <text x="450" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1. 单连杆空间动量</text>
+  <text x="157.5" y="88.75" text-anchor="middle" font-size="12.4" fill="#1e293b">h<tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> = I</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> v</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> = I</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> J</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> dq</tspan></text>
+  <line x1="290" y1="71.25" x2="312.5" y2="71.25" stroke="#64748b" stroke-width="1.8" marker-end="url(#cp-slate)" />
+  <rect x="317.5" y="35" width="265" height="72.5" rx="7.5" fill="#f5f3ff" />
+  <text x="450" y="62.5" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">2. 力变换聚合至总质心</text>
+  <text x="450" y="88.75" text-anchor="middle" font-size="12.4" fill="#334155">h<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> = sum X</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-7.5" font-size="9.7">T</tspan><tspan dy="3.75"> I</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> J</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> dq</tspan></text>
+  <line x1="582.5" y1="71.25" x2="605" y2="71.25" stroke="#64748b" stroke-width="1.8" marker-end="url(#cp-slate)" />
+  <rect x="610" y="35" width="265" height="72.5" rx="7.5" fill="#e0f2fe" />
+  <text x="742.5" y="62.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">3. 质心动量矩阵 CMM</text>
+  <text x="742.5" y="88.75" text-anchor="middle" font-size="12.4" fill="#0c4a6e">h<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> = A</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">(q) dq = [A</tspan><tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75">, A</tspan><tspan dy="3.75" font-size="9.7">j</tspan><tspan dy="-3.75">] dq</tspan></text>
+  <line x1="742.5" y1="107.5" x2="742.5" y2="130" stroke="#0f766e" stroke-width="1.8" marker-end="url(#cp-teal)" />
+  <rect x="610" y="135" width="265" height="72.5" rx="7.5" fill="#ccfbf1" />
+  <text x="742.5" y="162.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">4. 锁定惯量与平均速度</text>
+  <text x="742.5" y="188.75" text-anchor="middle" font-size="12.4" fill="#115e59">v<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> = I</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-7.5" font-size="9.7">-1</tspan><tspan dy="3.75"> h</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">（块对角解耦）</tspan></text>
+  <line x1="610" y1="171.25" x2="587.5" y2="171.25" stroke="#0f766e" stroke-width="1.8" marker-end="url(#cp-teal)" />
+  <rect x="317.5" y="135" width="265" height="72.5" rx="7.5" fill="#fef3c7" />
+  <text x="450" y="162.5" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">5. 质心动量变化率定理</text>
+  <text x="450" y="188.75" text-anchor="middle" font-size="12.4" fill="#78350f">dh<tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">/dt = A</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> ddq + dA</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75">/dt dq</tspan></text>
+  <line x1="317.5" y1="171.25" x2="295" y2="171.25" stroke="#0f766e" stroke-width="1.8" marker-end="url(#cp-teal)" />
+  <rect x="25" y="135" width="265" height="72.5" rx="7.5" fill="#dcfce7" />
+  <text x="157.5" y="162.5" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">6. NMPC -&gt; WBC 接口</text>
+  <text x="157.5" y="188.75" text-anchor="middle" font-size="12.4" fill="#14532d">分块反解 dq<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-7.5" font-size="9.7">d</tspan><tspan dy="3.75">, ddq</tspan><tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-7.5" font-size="9.7">d</tspan></text>
+</svg>

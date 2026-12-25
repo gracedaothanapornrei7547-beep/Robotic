@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 341" width="920" height="341" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="333" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">二维不等式 QP 边界 KKT 平衡：x<tspan dy="3.4" font-size="10.9">1</tspan><tspan dy="-3.4"> + x</tspan><tspan dy="3.4" font-size="10.9">2</tspan><tspan dy="-3.4"> ≤ 3，无约束解 (3, 2) 被拉回 (2, 1)</tspan></text>
+  <polygon points="89.4,282.9 434.4,282.9 89.4,68.2" fill="#eff6ff" stroke="none" />
+  <line x1="89.4" y1="68.2" x2="434.4" y2="282.9" stroke="#2563eb" stroke-width="2.2" />
+  <text x="138" y="252.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#1e40af">可行域 x<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> + x</tspan><tspan dy="3.4" font-size="10.3">2</tspan><tspan dy="-3.4"> ≤ 3</tspan></text>
+  <line x1="83.1" y1="282.9" x2="523.9" y2="282.9" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-g)" />
+  <line x1="89.4" y1="290.6" x2="89.4" y2="63.1" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-g)" />
+  <text x="531.6" y="288" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">x<tspan dy="3.4" font-size="10.3">1</tspan></text>
+  <text x="69" y="70.8" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">x<tspan dy="3.4" font-size="10.3">2</tspan></text>
+  <ellipse cx="434.4" cy="139.8" rx="115" ry="71.6" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3" />
+  <ellipse cx="434.4" cy="139.8" rx="162.3" ry="100.9" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+  <line x1="319.4" y1="211.3" x2="411.4" y2="153.8" stroke="#e11d48" stroke-width="2.1" marker-end="url(#arr-red)" />
+  <text x="332" y="136" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">-∇J = [1, 1]<tspan dy="-4.6" font-size="10.3">T</tspan></text>
+  <line x1="319.4" y1="211.3" x2="235.1" y2="263.7" stroke="#0d9488" stroke-width="2.1" marker-end="url(#arr-g)" />
+  <text x="191.7" y="220.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">-η a = [-1, -1]<tspan dy="-4.6" font-size="10.3">T</tspan></text>
+  <circle cx="434.4" cy="139.8" r="5.8" fill="#e11d48" />
+  <text x="446" y="132" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">x<tspan dy="3.4" font-size="10.3">unc</tspan><tspan dy="-3.4"> (3, 2)</tspan></text>
+  <circle cx="319.4" cy="211.3" r="6.3" fill="#2563eb" />
+  <text x="329.7" y="230.5" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">x* = (2, 1)</text>
+  <rect x="572" y="73.3" width="330" height="219.8" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="598" y="104" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">五条 KKT 物理语义核验</text>
+  <text x="584" y="137.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">1. 驻点: ∇J + η a = [-1,-1]<tspan dy="-4.6" font-size="10.3">T</tspan><tspan dy="4.6"> + [1,1]</tspan><tspan dy="-4.6" font-size="10.3">T</tspan><tspan dy="4.6"> = 0</tspan></text>
+  <text x="598" y="170.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">2. 原始可行: 2 + 1 = 3 ≤ 3</text>
+  <text x="598" y="203.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0d9488" font-weight="600">3. 对偶可行: η = +1 ≥ 0 (推回)</text>
+  <text x="598" y="236.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">4. 互补松弛: η(x<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4">+x</tspan><tspan dy="3.4" font-size="10.3">2</tspan><tspan dy="-3.4">-3) = 1 × 0 = 0</tspan></text>
+  <text x="598" y="270.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">单向墙壁只能顶回，不能拉住</text>
+</svg>

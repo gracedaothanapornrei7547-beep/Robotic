@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 341" width="920" height="341" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="333" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">鲁棒核函数与 IRLS 等价权重（以 Huber 核 δ<tspan dy="3.4" font-size="10.9">H</tspan><tspan dy="-3.4"> = 1.0 为例）</tspan></text>
+  <text x="249.2" y="79.7" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">1. 损失函数对比：二次 vs Huber</text>
+  <rect x="191.7" y="91.2" width="115" height="182.7" fill="#eff6ff" />
+  <line x1="66.4" y1="273.9" x2="437" y2="273.9" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <line x1="249.2" y1="282.9" x2="249.2" y2="88.7" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <text x="442.1" y="279.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">r</text>
+  <text x="219.8" y="98.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">ρ(r)</text>
+  <text x="181.4" y="295.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb">-δ<tspan dy="3.4" font-size="9.8">H</tspan></text>
+  <text x="299" y="295.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb">+δ<tspan dy="3.4" font-size="9.8">H</tspan></text>
+  <polyline fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5,3" points="76.7,101.4 105.4,154.2 134.2,197.3 162.9,230.8 191.7,254.8 220.4,269.2 249.2,273.9 277.9,269.2 306.7,254.8 335.4,230.8 364.2,197.3 392.9,154.2 421.7,101.4" />
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.4" points="76.7,178.1 134.2,216.4 191.7,254.8 220.4,269.2 249.2,273.9 277.9,269.2 306.7,254.8 364.2,216.4 421.7,178.1" />
+  <circle cx="191.7" cy="254.8" r="4" fill="#2563eb" />
+  <circle cx="306.7" cy="254.8" r="4" fill="#2563eb" />
+  <text x="322" y="119.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">二次 0.5r<tspan dy="-4.6" font-size="10.3">2</tspan><tspan dy="4.6"> (外点爆炸)</tspan></text>
+  <text x="316.9" y="167.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">Huber (线性增长)</text>
+  <line x1="470.2" y1="73.3" x2="470.2" y2="303.3" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />
+  <text x="687.4" y="79.7" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">2. IRLS 等价权重 w(r) = ρ'(r) / r</text>
+  <rect x="626.1" y="91.2" width="115" height="182.7" fill="#eff6ff" />
+  <line x1="500.9" y1="273.9" x2="871.4" y2="273.9" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <line x1="683.6" y1="282.9" x2="683.6" y2="88.7" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <text x="876.6" y="279.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">r</text>
+  <text x="651.7" y="98.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">w(r)</text>
+  <text x="615.9" y="295.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb">-δ<tspan dy="3.4" font-size="9.8">H</tspan></text>
+  <text x="733.4" y="295.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb">+δ<tspan dy="3.4" font-size="9.8">H</tspan></text>
+  <line x1="511.1" y1="127" x2="856.1" y2="127" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5,3" />
+  <text x="753.9" y="116.8" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">L2: w ≡ 1.0</text>
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.4" points="511.1,225.0 539.9,215.2 568.6,200.5 597.4,175.9 626.1,127.0 741.1,127.0 769.9,175.9 798.6,200.5 827.4,215.2 856.1,225.0" />
+  <circle cx="626.1" cy="127" r="4" fill="#2563eb" />
+  <circle cx="741.1" cy="127" r="4" fill="#2563eb" />
+  <text x="751.3" y="167.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">w = δ<tspan dy="3.4" font-size="9.8">H</tspan><tspan dy="-3.4"> / |r|</tspan></text>
+  <text x="751.3" y="189.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">自动压低外点权重</text>
+  <text x="530.3" y="262.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#1e40af">内点区保持 w=1</text>
+</svg>

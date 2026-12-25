@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="18" y="44" width="428" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="474" y="44" width="428" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5"/>
+  <text x="232" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1. 前轴参考几何、航向误差与横向投影</text>
+  <text x="688" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2. CT_SIGN 符号铁律（防正反馈发散）</text>
+  <line x1="48" y1="282.0" x2="416" y2="282.0" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <text x="366" y="302.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">参考路径 ψ_path</text>
+  <line x1="128.0" y1="186.0" x2="268.0" y2="146.0" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="128.0" cy="186.0" r="5.5" fill="#64748b"/>
+  <circle cx="268.0" cy="146.0" r="6" fill="#2563eb"/>
+  <line x1="268.0" y1="146.0" x2="366" y2="118" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="268.0" y1="146.0" x2="364" y2="188" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-red)"/>
+  <line x1="268.0" y1="282.0" x2="268.0" y2="154.0" stroke="#6d28d9" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <circle cx="268.0" cy="282.0" r="4.5" fill="#0d9488"/>
+  <text x="128.0" y="210.0" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">后轴 (x, y)</text>
+  <text x="196" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">轴距 L</text>
+  <text x="268.0" y="130.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">前轴 (x_f, y_f)</text>
+  <text x="380" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">前轮方向 δ</text>
+  <text x="318" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">e_left &gt; 0</text>
+  <text x="268.0" y="302.0" text-anchor="middle" font-size="12" fill="#0f766e">(x₀, y₀)</text>
+  <rect x="44" y="336" width="376" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="232" y="355" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">δ = ψ_e + arctan(K·e / v)</text>
+  <text x="232" y="373" text-anchor="middle" font-size="12" fill="#1e40af">e_left = -(x_f-x₀)sinψ + (y_f-y₀)cosψ</text>
+  <rect x="498" y="72" width="380" height="128" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="688" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">正确约定：CT_SIGN = -1.0（负反馈收敛）</text>
+  <text x="516" y="122" font-size="12" fill="#1e293b">1. 车辆位于路径左侧：e_left &gt; 0</text>
+  <text x="516" y="146" font-size="12" fill="#1e293b">2. 转换右偏为正：e = -e_left &lt; 0</text>
+  <text x="516" y="170" font-size="12" font-weight="700" fill="#0f766e">3. 右手系左转为正 ⇒ 输出 δ &lt; 0（右打舵回中线）</text>
+  <rect x="498" y="218" width="380" height="106" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="688" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">符号接反：直接代入 e_left（正反馈发散）</text>
+  <text x="516" y="268" font-size="12" fill="#1e293b">车辆在左侧 (e_left &gt; 0) 反而输出 δ &gt; 0（继续左转）</text>
+  <text x="516" y="294" font-size="12" font-weight="700" fill="#dc2626">实车首测：手推偏离 20 cm，若越跑越偏立刻翻转符号</text>
+  <rect x="498" y="340" width="380" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="688" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">航向差必须 wrap 到 (-π, π]，严防跨 ±π 猛打一圈</text>
+  <rect x="18" y="405" width="884" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="460" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Stanley 锚定前轴 (x_f, y_f) 消除入弯相位滞后；左转为正时左偏必须右打舵 (CT_SIGN = -1)</text>
+</svg>

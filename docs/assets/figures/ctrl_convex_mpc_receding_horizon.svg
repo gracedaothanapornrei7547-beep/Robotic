@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" width="720" height="275">
+  <rect x="0.5" y="0.5" width="719" height="274" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Convex MPC 核心机制：硬约束跨步重分配（三步算例）与摩擦锥线性近似</text>
+
+  <!-- Left Panel: 3-step MPC control reallocation -->
+  <text x="195" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">三步控制量对比（硬界 |u<tspan dy="2" font-size="9">k</tspan><tspan dy="-2">| ≤ 0.8）</tspan></text>
+  <line x1="55" y1="54" x2="55" y2="215" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="55" y1="215" x2="345" y2="215" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="55" y1="91" x2="345" y2="91" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="343" y="85" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626" text-anchor="end">硬上限 u = 0.8</text>
+  <text x="48" y="64" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">1.0</text>
+  <text x="48" y="95" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626" text-anchor="end">0.8</text>
+  <text x="48" y="156" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">0.4</text>
+  <text x="48" y="218" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">0</text>
+
+  <rect x="75" y="71.9" width="20" height="143.1" fill="#94a3b8" rx="2"/>
+  <rect x="97" y="91.0" width="20" height="124.0" fill="#f59e0b" rx="2"/>
+  <rect x="119" y="91.0" width="20" height="124.0" fill="#2563eb" rx="2"/>
+  <text x="107" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">步 k=0</text>
+
+  <rect x="165" y="83.9" width="20" height="131.1" fill="#94a3b8" rx="2"/>
+  <rect x="187" y="91.0" width="20" height="124.0" fill="#f59e0b" rx="2"/>
+  <rect x="209" y="91.0" width="20" height="124.0" fill="#2563eb" rx="2"/>
+  <text x="197" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">步 k=1</text>
+
+  <rect x="255" y="119.6" width="20" height="95.4" fill="#94a3b8" rx="2"/>
+  <rect x="277" y="119.6" width="20" height="95.4" fill="#f59e0b" rx="2"/>
+  <rect x="299" y="106.5" width="20" height="108.5" fill="#2563eb" rx="2"/>
+  <text x="287" y="232" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">步 k=2</text>
+  <text x="309" y="102" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">0.700</text>
+  <text x="275" y="115" font-family="system-ui, sans-serif" font-size="11.5" fill="#b45309" text-anchor="middle">0.615</text>
+
+  <rect x="65" y="54" width="205" height="22" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="71" y="60" width="10" height="10" fill="#94a3b8" rx="1"/>
+  <text x="84" y="69" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">无约束</text>
+  <rect x="128" y="60" width="10" height="10" fill="#f59e0b" rx="1"/>
+  <text x="141" y="69" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">粗暴截断</text>
+  <rect x="195" y="60" width="10" height="10" fill="#2563eb" rx="1"/>
+  <text x="208" y="69" font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">QP 最优解</text>
+
+  <!-- Right Panel: Friction cone cross section -->
+  <text x="540" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">摩擦锥水平截面（F<tspan dy="2" font-size="9">z</tspan><tspan dy="-2">=100 N, μ</tspan><tspan dy="2" font-size="9">f</tspan><tspan dy="-2">=0.5）</tspan></text>
+  <rect x="484" y="86" width="112" height="112" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="540" cy="142" r="56" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="500.4" y="102.4" width="79.2" height="79.2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="455" y1="142" x2="635" y2="142" stroke="#64748b" stroke-width="1.1"/>
+  <line x1="540" y1="68" x2="540" y2="216" stroke="#64748b" stroke-width="1.1"/>
+  <text x="633" y="156" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">F<tspan dy="2" font-size="9">x</tspan></text>
+  <text x="547" y="77" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">F<tspan dy="2" font-size="9">y</tspan></text>
+
+  <circle cx="596" cy="86" r="3.5" fill="#dc2626"/>
+  <text x="603" y="84" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">角点 70.7 N</text>
+  <text x="603" y="99" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">（超额 √2）</text>
+  <text x="478" y="82" font-family="system-ui, sans-serif" font-size="11.5" fill="#2563eb" text-anchor="end">真圆 R=50 N</text>
+  <text x="540" y="138" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">内切正方形</text>
+  <text x="540" y="154" font-family="system-ui, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle">±35.4 N</text>
+
+  <text x="360" y="259" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">QP 触界时自动抬升后续自由步 u<tspan dy="2" font-size="9">2</tspan><tspan dy="-2">（0.615→0.700）以补偿前两步欠冲；外近似摩擦盒角点有打滑风险，保守工程须用内切棱锥</tspan></text>
+</svg>

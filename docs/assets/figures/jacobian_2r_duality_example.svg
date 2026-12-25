@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="jd-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="jd-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="jd-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="349" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">算例：直角构型速度、外力与虚功功率守恒（q = [0°, 90°]）</text>
+  <line x1="81.25" y1="290" x2="431.25" y2="290" stroke="#64748b" stroke-width="1.4" marker-end="url(#jd-slate)" />
+  <line x1="143.75" y1="312.5" x2="143.75" y2="80" stroke="#64748b" stroke-width="1.4" marker-end="url(#jd-slate)" />
+  <text x="440" y="295" font-size="13.5" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="125" y="87.5" font-size="13.5" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <line x1="143.75" y1="290" x2="293.75" y2="290" stroke="#1e293b" stroke-width="5" stroke-linecap="round" />
+  <line x1="293.75" y1="290" x2="293.75" y2="190" stroke="#334155" stroke-width="4.2" stroke-linecap="round" />
+  <line x1="293.75" y1="190" x2="193.75" y2="140" stroke="#2563eb" stroke-width="2.6" marker-end="url(#jd-blue)" />
+  <line x1="293.75" y1="190" x2="343.75" y2="90" stroke="#d97706" stroke-width="2.6" marker-end="url(#jd-amber)" />
+  <path d="M 282.62 184.38 L 288.12 173.25 L 299.38 178.88" fill="none" stroke="#0d9488" stroke-width="1.3" />
+  <circle cx="143.75" cy="290" r="6.25" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="293.75" cy="290" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="293.75" cy="190" r="6.25" fill="#0f172a" />
+  <text x="125" y="312.5" font-size="13" font-weight="700" fill="#334155">O</text>
+  <text x="302.5" y="312.5" font-size="13" font-weight="700" fill="#334155">P<tspan dy="3.75" font-size="9.7">1</tspan></text>
+  <text x="218.75" y="275" text-anchor="middle" font-size="13" fill="#1e293b">l<tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75">=0.3</tspan></text>
+  <text x="307.5" y="247.5" font-size="13" fill="#1e293b">l<tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75">=0.2</tspan></text>
+  <text x="310" y="195" font-size="13" font-weight="700" fill="#0f172a">P<tspan dy="3.75" font-size="9.7">e</tspan><tspan dy="-3.75">(0.3, 0.2)</tspan></text>
+  <text x="185" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">v = [-0.6, 0.3]<tspan dy="-5" font-size="9.7">T</tspan></text>
+  <text x="355" y="87.5" font-size="13" font-weight="700" fill="#b45309">F = [10, 20]<tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5"> N</tspan></text>
+  <line x1="477.5" y1="70" x2="477.5" y2="307.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="505" y="95" font-size="14" font-weight="700" fill="#0f172a">对偶与功率核验</text>
+  <text x="505" y="132.5" font-size="13" fill="#334155">q = [0°, 90°]<tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5">,  dq/dt = [1, 2]</tspan><tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5"> rad/s</tspan></text>
+  <text x="505" y="170" font-size="13.5" font-weight="700" fill="#1d4ed8">v = J(dq/dt) = [-0.6, 0.3]<tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5"> m/s</tspan></text>
+  <text x="505" y="205" font-size="13.5" font-weight="700" fill="#b45309">tau = J<tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5">F = [4, -2]</tspan><tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5"> N·m</tspan></text>
+  <line x1="505" y1="230" x2="855" y2="230" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="505" y="265" font-size="13.5" font-weight="700" fill="#0f766e">F 正交 v  -&gt;  F<tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5">v = tau</tspan><tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5">(dq/dt) = 0 W</tspan></text>
+  <text x="505" y="300" font-size="13" fill="#475569">非正交 F' = [10, 0]<tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5">  -&gt;  两侧均为 -6.0 W</tspan></text>
+</svg>

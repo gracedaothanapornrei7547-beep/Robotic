@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">四足 RL 局部高程图三大部署契约：水平投影、相对高度与自遮挡滤除</text>
+
+  <!-- Left: Side view of quadruped + step + self-occlusion -->
+  <rect x="18" y="44" width="350" height="190" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="193" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">侧视几何：正运动学包围盒滤除前腿自遮挡</text>
+
+  <!-- Ground + 12cm step -->
+  <polyline points="34,196 248,196 248,166 352,166" fill="none" stroke="#334155" stroke-width="2.5"/>
+  <text x="302" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">真实台阶 (+12 cm)</text>
+
+  <!-- Quadruped body (tilted slightly) -->
+  <rect x="92" y="108" width="96" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="140" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">base_link</text>
+
+  <!-- MID360 sensor on front -->
+  <circle cx="192" cy="112" r="6" fill="#ea580c"/>
+  <text x="206" y="106" font-size="11.5" font-weight="600" fill="#c2410c">MID360</text>
+
+  <!-- Legs + CropBox around front leg -->
+  <line x1="106" y1="134" x2="98" y2="196" stroke="#475569" stroke-width="3.5"/>
+  <line x1="176" y1="134" x2="196" y2="188" stroke="#dc2626" stroke-width="3.5"/>
+  <!-- Red dashed CropBox -->
+  <rect x="164" y="138" width="44" height="54" rx="4" fill="#fee2e2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="186" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">CropBox 剔除前腿点云</text>
+
+  <!-- Horizontal projection reference line -->
+  <line x1="42" y1="121" x2="344" y2="121" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="344" y="114" text-anchor="end" font-size="11.5" font-weight="600" fill="#15803d">z<tspan dy="3" font-size="9">base</tspan><tspan dy="-3"> 水平面</tspan></text>
+
+  <!-- Right: Three contract cards -->
+  <rect x="384" y="44" width="318" height="56" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="398" y="64" font-size="12" font-weight="700" fill="#1d4ed8">1. 机身水平投影系（仅跟随 Yaw）</text>
+  <text x="398" y="84" font-size="11.5" fill="#1e3a8a">与重力水平面正交，避免晃动倾斜错算阶梯高度</text>
+
+  <rect x="384" y="110" width="318" height="56" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="398" y="130" font-size="12" font-weight="700" fill="#15803d">2. 相对高度基准 h<tspan dy="3" font-size="9">rel</tspan><tspan dy="-3"> = z</tspan><tspan dy="3" font-size="9">terrain</tspan><tspan dy="-3"> - z</tspan><tspan dy="3" font-size="9">base</tspan></text>
+  <text x="398" y="150" font-size="11.5" fill="#14532d">严禁输入世界绝对海拔，防止上二楼后策略超界</text>
+
+  <rect x="384" y="176" width="318" height="58" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="398" y="196" font-size="12" font-weight="700" fill="#b91c1c">3. 自遮挡滤除 + 机体系 twist 对齐</text>
+  <text x="398" y="216" font-size="11.5" fill="#7f1d1d">滤除大腿防投影出虚假障碍墙；核对 lin_vel 参考系</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arr-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="30" font-size="14" font-weight="700" fill="#0f172a">缩放无迹变换（SUT）：2n+1 个确定性 Sigma 点直接穿过非线性函数并捕获二阶曲率</text>
+
+  <!-- Step 1: Input Gaussian ellipse with 5 Sigma points (left) -->
+  <rect x="20" y="50" width="198" height="176" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="119" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">1. 输入端对称采样</text>
+  <ellipse cx="119" cy="134" rx="54" ry="34" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <circle cx="119" cy="134" r="4.5" fill="#dc2626"/>
+  <circle cx="173" cy="134" r="4" fill="#2563eb"/>
+  <circle cx="65" cy="134" r="4" fill="#2563eb"/>
+  <circle cx="119" cy="100" r="4" fill="#2563eb"/>
+  <circle cx="119" cy="168" r="4" fill="#2563eb"/>
+  <text x="119" y="192" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">X_i = x_hat +/- sqrt(n+lam)*L</text>
+  <text x="119" y="212" text-anchor="middle" font-size="11.5" fill="#2563eb">无损还原均值与协方差 P</text>
+
+  <!-- Arrow 1 -->
+  <line x1="220" y1="138" x2="262" y2="138" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b1)"/>
+  <text x="241" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">g(X_i)</text>
+
+  <!-- Step 2: Nonlinear Black-box transform (center) -->
+  <rect x="266" y="74" width="146" height="128" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="339" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">2. 真实非线性映射</text>
+  <text x="339" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Y_i = f(X_i) / h(X_i)</text>
+  <text x="339" y="152" text-anchor="middle" font-size="11.5" fill="#78350f">视作黑盒前向求值</text>
+  <text x="339" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">免求解析雅可比 F, H</text>
+  <text x="339" y="190" text-anchor="middle" font-size="11.5" fill="#78350f">仅需 2n+1 次调用</text>
+
+  <!-- Arrow 2 -->
+  <line x1="414" y1="138" x2="456" y2="138" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-g1)"/>
+  <text x="435" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">加权重构</text>
+
+  <!-- Step 3: Output curved banana distribution & moment recovery (right) -->
+  <rect x="460" y="50" width="240" height="176" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="580" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">3. 输出统计矩重构</text>
+  <!-- Curved banana cloud -->
+  <path d="M 510 144 Q 580 96, 650 144 Q 580 124, 510 144 Z" fill="#bbf7d0" stroke="#059669" stroke-width="1.6"/>
+  <circle cx="580" cy="116" r="4" fill="#dc2626"/>
+  <circle cx="520" cy="140" r="3.5" fill="#059669"/>
+  <circle cx="640" cy="140" r="3.5" fill="#059669"/>
+  <circle cx="580" cy="108" r="3.5" fill="#059669"/>
+  <circle cx="580" cy="128" r="3.5" fill="#059669"/>
+  <!-- Shifted mean dot -->
+  <circle cx="580" cy="124" r="4.5" fill="#047857"/>
+  <text x="580" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">对称消去 1/3 阶奇次项</text>
+  <text x="580" y="186" text-anchor="middle" font-size="11.5" fill="#047857">自动捕获 0.5 tr(Hessian * P)</text>
+  <text x="580" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">均值达 2 阶 (高斯达 3 阶) 精度</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/></marker>
+  </defs>
+  <rect x="4" y="4" width="752" height="692" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <rect x="20" y="16" width="720" height="314" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="380" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. 2R 打磨手臂受限 WBC（|τ₂| ≤ 0.2 N·m）与一维伸缩四足三模式对照</text>
+
+  <rect x="40" y="68" width="330" height="238" rx="8" fill="#f8fafc" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="205" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">2R 打磨臂：硬约束 QP vs 粗暴截断</text>
+  <text x="56" y="128" font-size="14" fill="#334155">无力矩限幅：a_x = 2.0 m/s², λ_c = 5.0 N</text>
+  <text x="56" y="152" font-size="14" fill="#dc2626">   → 需 τ₂ = −0.267 N·m（超出 0.2 上限）</text>
+  <text x="56" y="186" font-size="14" font-weight="700" fill="#0f766e">WBC-QP 约束重分配：</text>
+  <text x="56" y="210" font-size="14" fill="#334155">   主任务 λ_c = 5.0 N 严格守住</text>
+  <text x="56" y="234" font-size="14" fill="#334155">   次任务 a_x 退让至 1.5 m/s²（|q̈₂|=3.75）</text>
+  <text x="56" y="260" font-size="14" font-weight="700" fill="#1d4ed8">   τ* = [12.11, −0.200]ᵀ N·m</text>
+  <text x="56" y="288" font-size="14" fill="#475569">不破坏动力学等式与接触压紧力</text>
+
+  <rect x="390" y="68" width="330" height="238" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="555" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">一维四足（a_z≈1 与 F≈40 冲突）</text>
+  <text x="406" y="128" font-size="14" font-weight="700" fill="#b45309">模式 1：无界 Weighted QP</text>
+  <text x="406" y="152" font-size="14" fill="#334155">   a=0.10, F=40.3 N, t=30.3 N（折中泄漏）</text>
+  <text x="406" y="186" font-size="14" font-weight="700" fill="#0f766e">模式 2：受限 QP（t ≤ 30.15 N）</text>
+  <text x="406" y="210" font-size="14" fill="#334155">   a*=0.05, F*=40.15 N, 对偶乘子 η=1/6</text>
+  <text x="406" y="244" font-size="14" font-weight="700" fill="#1d4ed8">模式 3：严格层级 HQP（a_z 优先）</text>
+  <text x="406" y="268" font-size="14" fill="#334155">   无界时 a=1.0, F=43 N；受限时 a=0.05</text>
+  <text x="406" y="292" font-size="14" fill="#475569">保护第 1 级实际最优输出 L₁ξ⁽¹⁾</text>
+
+  <rect x="20" y="344" width="720" height="340" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <text x="380" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2. 字典序 HQP 几何投影：高级任务 x₁ + x₂ = 4 叠加物理硬盒 0 ≤ x₁, x₂ ≤ 2.5</text>
+
+  <rect x="72.0" y="466.9" width="214.3" height="157.1" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="166.3" y="554.9" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">物理硬可行域 C</text>
+  <text x="166.3" y="580.0" text-anchor="middle" font-size="14" fill="#0f766e">[0, 2.5] × [0, 2.5]</text>
+
+  <line x1="72" y1="624" x2="386" y2="624" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="72" y1="624" x2="72" y2="394" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="382" y="616" text-anchor="end" font-size="14" fill="#334155">x₁</text>
+  <text x="80" y="404" font-size="14" fill="#334155">x₂</text>
+  <text x="200.6" y="644" text-anchor="middle" font-size="14" fill="#64748b">1.5</text>
+  <text x="286.3" y="644" text-anchor="middle" font-size="14" fill="#64748b">2.5</text>
+  <text x="64" y="471.9" text-anchor="end" font-size="14" fill="#64748b">2.5</text>
+  <text x="64" y="440.4" text-anchor="end" font-size="14" fill="#64748b">3.0</text>
+
+  <line x1="114.9" y1="404.0" x2="372.0" y2="592.6" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="200.6" y1="466.9" x2="286.3" y2="529.7" stroke="#2563eb" stroke-width="3.4"/>
+
+  <circle cx="157.7" cy="435.4" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="170.6" y="432.3" font-size="14" font-weight="700" fill="#dc2626">无界解 (1, 3) 越界</text>
+
+  <circle cx="200.6" cy="466.9" r="6.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="213.4" y="463.7" font-size="14" font-weight="700" fill="#1d4ed8">HQP 最优 (1.5, 2.5)</text>
+
+  <rect x="430" y="396" width="294" height="238" rx="8" fill="#f8fafc" stroke="#ddd6fe" stroke-width="1.3"/>
+  <text x="446" y="424" font-size="15" font-weight="700" fill="#0f172a">HQP 零空间与松弛传递</text>
+  <text x="446" y="456" font-size="14" font-weight="700" fill="#dc2626">• 纯零空间解 (1, 3)：违反 x₂ ≤ 2.5</text>
+  <text x="446" y="484" font-size="14" font-weight="700" fill="#1d4ed8">• HQP 交集线段：x₁+x₂=4 ∩ C</text>
+  <text x="446" y="510" font-size="14" fill="#334155">   在零空间段内尽量靠近 x₂=3</text>
+  <text x="446" y="534" font-size="14" fill="#334155">   得唯一合法解 (1.5, 2.5)</text>
+  <text x="446" y="570" font-size="14" font-weight="700" fill="#0f766e">HoQp 不等式松弛传递律：</text>
+  <text x="446" y="596" font-size="14" fill="#475569">w*_j &gt; 0 紧约束冻结为等式</text>
+  <text x="446" y="620" font-size="14" fill="#475569">未激活约束继续留作不等式</text>
+  <text x="380" y="668" text-anchor="middle" font-size="14" fill="#475569">严禁靠 10⁸ 极端权重模拟严格优先级，以免撕裂 Hessian 条件数导致主动集误判</text>
+</svg>

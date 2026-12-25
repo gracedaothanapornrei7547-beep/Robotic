@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="4" y="4" width="712" height="262" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">MoE-CTS 负载均衡 64&#215; 尺度恒等式与路由熵健康象限 (K = 8)</text>
+
+  <!-- Left Panel: L_A vs L_B 64x scale -->
+  <rect x="20" y="44" width="332" height="206" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="186" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">L<tspan baseline-shift="sub" font-size="9">B</tspan> = K<tspan baseline-shift="super" font-size="9">2</tspan>L<tspan baseline-shift="sub" font-size="9">A</tspan> + 1 恒等式 (K=8 梯度差 64&#215;)</text>
+
+  <!-- Comparison bars / table visual -->
+  <rect x="36" y="80" width="300" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="48" y="98" font-size="11.5" font-weight="700" fill="#1e40af">源码启用 L<tspan baseline-shift="sub" font-size="9">A</tspan> = (1/K)&#8721;(&#969;&#772;<tspan baseline-shift="sub" font-size="9">k</tspan> - 1/K)<tspan baseline-shift="super" font-size="9">2</tspan></text>
+  <text x="48" y="116" font-size="11.5" fill="#334155">均匀: 0.000 &#160;|&#160; 偏置: 0.0201 &#160;|&#160; 坍缩: 0.1094</text>
+
+  <rect x="36" y="134" width="300" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="48" y="152" font-size="11.5" font-weight="700" fill="#991b1b">论文常见 L<tspan baseline-shift="sub" font-size="9">B</tspan> = K&#8721;&#969;&#772;<tspan baseline-shift="sub" font-size="9">k</tspan><tspan baseline-shift="super" font-size="9">2</tspan> (同点梯度 64&#215;)</text>
+  <text x="48" y="170" font-size="11.5" fill="#334155">均匀: 1.000 &#160;|&#160; 偏置: 2.2857 &#160;|&#160; 坍缩: 8.0000</text>
+
+  <!-- Worked numeric check -->
+  <rect x="36" y="188" width="300" height="50" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="186" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">验算 &#969;&#772; = [0.50, 0.0714, &#8230;, 0.0714]</text>
+  <text x="186" y="224" text-anchor="middle" font-size="11.5" fill="#78350f">64 &#215; 0.020089 + 1 = 2.285714 (精确吻合)</text>
+
+  <!-- Right Panel: 2D Entropy Health Quadrant -->
+  <rect x="368" y="44" width="332" height="206" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="534" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">路由熵健康象限 (ln 8 &#8776; 2.08)</text>
+
+  <!-- Axes -->
+  <line x1="416" y1="202" x2="676" y2="202" stroke="#475569" stroke-width="1.5"/>
+  <line x1="416" y1="202" x2="416" y2="82" stroke="#475569" stroke-width="1.5"/>
+  <text x="546" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">批平均熵 H<tspan baseline-shift="sub" font-size="9">batch</tspan> (0 &#8594; 2.08)</text>
+  <text x="392" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 392 144)">单样本熵 H<tspan baseline-shift="sub" font-size="9">sample</tspan></text>
+
+  <!-- Collapse Zone (Left) -->
+  <rect x="420" y="136" width="96" height="62" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="468" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">专家坍缩</text>
+  <text x="468" y="177" text-anchor="middle" font-size="11" fill="#7f1d1d">H<tspan baseline-shift="sub" font-size="8.5">batch</tspan> &lt; 0.8</text>
+  <text x="468" y="192" text-anchor="middle" font-size="10.5" fill="#7f1d1d">少数通吃</text>
+
+  <!-- Over-uniform Zone (Top Right) -->
+  <rect x="546" y="84" width="126" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="609" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">过度均摊 (&#946; 过大)</text>
+  <text x="609" y="120" text-anchor="middle" font-size="11" fill="#78350f">H<tspan baseline-shift="sub" font-size="8.5">sample</tspan> &#8776; 2.08 失判别</text>
+
+  <!-- Healthy Zone (Middle-Bottom Right) -->
+  <rect x="546" y="136" width="126" height="62" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="609" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">健康路由区</text>
+  <text x="609" y="175" text-anchor="middle" font-size="11" fill="#064e3b">H<tspan baseline-shift="sub" font-size="8.5">batch</tspan> &#8712; [1.8, 2.08]</text>
+  <text x="609" y="191" text-anchor="middle" font-size="11" fill="#064e3b">H<tspan baseline-shift="sub" font-size="8.5">sample</tspan> &#8712; [0.8, 1.5]</text>
+
+  <text x="534" y="241" text-anchor="middle" font-size="11.5" fill="#475569">并查专家两两余弦 &lt; 0.9，防范输出复制型“伪分工”</text>
+</svg>

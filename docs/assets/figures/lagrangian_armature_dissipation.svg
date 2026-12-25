@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 318" width="900" height="318" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="la-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="la-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="312" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">真实关节传动链：转子折算惯量、耗散摩擦与环境外力映射</text>
+  <rect x="27.5" y="70" width="180" height="115" rx="7.5" fill="#eef2ff" />
+  <text x="117.5" y="97.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">电机转子</text>
+  <text x="117.5" y="125" text-anchor="middle" font-size="12.4" fill="#334155">自身惯量 I<tspan dy="3.75" font-size="10.3">r,i</tspan></text>
+  <text x="117.5" y="148.75" text-anchor="middle" font-size="12.4" fill="#334155">角速度 N<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75"> dq</tspan><tspan dy="3.75" font-size="10.3">i</tspan></text>
+  <text x="117.5" y="172.5" text-anchor="middle" font-size="12.4" font-weight="700" fill="#4f46e5">输入力矩 tau</text>
+  <line x1="207.5" y1="127.5" x2="242.5" y2="127.5" stroke="#475569" stroke-width="1.8" marker-end="url(#la-slate)" />
+  <rect x="247.5" y="70" width="170" height="115" rx="7.5" fill="#f5f3ff" />
+  <text x="332.5" y="97.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6d28d9">减速器 (N<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75">)</tspan></text>
+  <text x="332.5" y="125" text-anchor="middle" font-size="12.4" fill="#334155">转子动能折算至输出端</text>
+  <text x="332.5" y="151.25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6d28d9">I<tspan dy="3.75" font-size="10.3">a,i</tspan><tspan dy="-3.75"> = I</tspan><tspan dy="3.75" font-size="10.3">r,i</tspan><tspan dy="-3.75"> N</tspan><tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-7.5" font-size="10.3">2</tspan></text>
+  <text x="332.5" y="173.75" text-anchor="middle" font-size="12.4" fill="#475569">叠加到 M(q) 对角元</text>
+  <line x1="417.5" y1="127.5" x2="452.5" y2="127.5" stroke="#475569" stroke-width="1.8" marker-end="url(#la-slate)" />
+  <rect x="457.5" y="70" width="192.5" height="115" rx="7.5" fill="#fef3c7" />
+  <text x="553.75" y="97.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">关节耗散与摩擦</text>
+  <text x="553.75" y="125" text-anchor="middle" font-size="12.4" fill="#78350f">Rayleigh 粘性：B dq</text>
+  <text x="553.75" y="148.75" text-anchor="middle" font-size="12.4" fill="#78350f">库仑摩擦：tau<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> sign(dq)</tspan></text>
+  <text x="553.75" y="172.5" text-anchor="middle" font-size="12.4" fill="#92400e">持续耗散能量 (P &gt;= 0)</text>
+  <line x1="650" y1="127.5" x2="685" y2="127.5" stroke="#0f766e" stroke-width="1.8" marker-end="url(#la-teal)" />
+  <rect x="690" y="70" width="182.5" height="115" rx="7.5" fill="#ccfbf1" />
+  <text x="781.25" y="97.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">连杆与环境接触</text>
+  <text x="781.25" y="125" text-anchor="middle" font-size="12.4" fill="#115e59">刚体项：M ddq + C dq + G</text>
+  <text x="781.25" y="148.75" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f766e">外力映射：+ J<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> F</tspan><tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <text x="781.25" y="172.5" text-anchor="middle" font-size="12.4" fill="#115e59">虚功原理等价广义力矩</text>
+  <rect x="27.5" y="205" width="845" height="42.5" rx="7.5" fill="#f8fafc" />
+  <text x="450" y="231.25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a"><tspan fill="#0f766e">(M(q) + </tspan><tspan fill="#6d28d9">I</tspan><tspan dy="3.75" font-size="10.3" fill="#6d28d9">a</tspan><tspan dy="-3.75" fill="#0f766e">) ddq + C(q, dq) dq + G(q)</tspan><tspan fill="#b45309"> + B dq + tau</tspan><tspan dy="3.75" font-size="10.3" fill="#b45309">c</tspan><tspan dy="-3.75" fill="#b45309"> sign(dq)</tspan><tspan fill="#0f172a"> = </tspan><tspan fill="#4f46e5">tau</tspan><tspan fill="#0f766e"> + J</tspan><tspan dy="3.75" font-size="10.3" fill="#0f766e">c</tspan><tspan dy="-7.5" font-size="10.3" fill="#0f766e">T</tspan><tspan dy="3.75" fill="#0f766e"> F</tspan><tspan dy="3.75" font-size="10.3" fill="#0f766e">c</tspan></text>
+  <text x="30" y="276.25" font-size="12.4" fill="#334155">工程要点：高减速比（如 N = 50，N<tspan dy="-5" font-size="10.3">2</tspan><tspan dy="5"> = 2500）下，转子折算惯量 I</tspan><tspan dy="3.75" font-size="10.3">a</tspan><tspan dy="-3.75"> 常与连杆惯量同量级，仿真须正确设置 armature 参数。</tspan></text>
+</svg>

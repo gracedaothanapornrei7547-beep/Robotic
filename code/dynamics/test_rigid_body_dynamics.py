@@ -1,0 +1,290 @@
+"""刚体动力学（拉格朗日、RNEA、CRBA、ABA）与浮动基座（SRBD、CMM）数值验证。"""
+
+from __future__ import annotations
+
+import numpy as np
+
+# 统一 2R 物理参数（对应 机械臂.md 第 3–5 章）
+L1_2R, L2_2R = 0.5, 0.4
+M1_2R, M2_2R = 2.0, 1.0
+LC1_2R, LC2_2R = L1_2R / 2.0, L2_2R / 2.0
+I1_2R = M1_2R * L1_2R**2 / 12.0
+I2_2R = M2_2R * L2_2R**2 / 12.0
+G_ACC = 9.81
+
+A_2R = I1_2R + I2_2R + M1_2R * LC1_2R**2 + M2_2R * (L1_2R**2 + LC2_2R**2)
+B_2R = M2_2R * L1_2R * LC2_2R
+D_2R = I2_2R + M2_2R * LC2_2R**2
+
+
+def lagrangian_matrices_2r(
+    q: np.ndarray, dq: np.ndarray, g: float = G_ACC
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """返回 2R 动力学 M(q), C(q, dq), G(q)。"""
+    q1, q2 = float(q[0]), float(q[1])
+    dq1, dq2 = float(dq[0]), float(dq[1])
+    c2, s2 = np.cos(q2), np.sin(q2)
+
+    M = np.array(
+        [[A_2R + 2.0 * B_2R * c2, D_2R + B_2R * c2], [D_2R + B_2R * c2, D_2R]],
+        dtype=float,
+    )
+    C = np.array(
+        [[-B_2R * s2 * dq2, -B_2R * s2 * (dq1 + dq2)], [B_2R * s2 * dq1, 0.0]],
+        dtype=float,
+    )
+    G = np.array(
+        [
+            (M1_2R * LC1_2R + M2_2R * L1_2R) * g * np.cos(q1)
+            + M2_2R * g * LC2_2R * np.cos(q1 + q2),
+            M2_2R * g * LC2_2R * np.cos(q1 + q2),
+        ],
+        dtype=float,
+    )
+    return M, C, G
+
+
+def rnea_2r_vector(
+    q: np.ndarray, dq: np.ndarray, ddq: np.ndarray, g: float = G_ACC
+) -> np.ndarray:
+    """三维向量形式平面 2R 牛顿-欧拉逆动力学（XY 平面，Y 向上）。"""
+    q1, q2 = float(q[0]), float(q[1])
+    dq1, dq2 = float(dq[0]), float(dq[1])
+    ddq1, ddq2 = float(ddq[0]), float(ddq[1])
+
+    z = np.array([0.0, 0.0, 1.0])
+    g0 = np.array([0.0, -g, 0.0])
+
+    O1 = np.array([0.0, 0.0, 0.0])
+    O2 = np.array([L1_2R * np.cos(q1), L1_2R * np.sin(q1), 0.0])
+    pc1 = np.array([LC1_2R * np.cos(q1), LC1_2R * np.sin(q1), 0.0])
+    pc2 = O2 + np.array([LC2_2R * np.cos(q1 + q2), LC2_2R * np.sin(q1 + q2), 0.0])
+
+    # 正向运动递推
+    w1 = z * dq1
+    a1_ang = z * ddq1
+    w2 = w1 + z * dq2
+    a2_ang = a1_ang + z * ddq2 + np.cross(w1, z * dq2)
+
+    r12 = O2 - O1
+    aO1 = np.zeros(3)
+    aO2 = aO1 + np.cross(a1_ang, r12) + np.cross(w1, np.cross(w1, r12))
+    ac1 = aO1 + np.cross(a1_ang, pc1 - O1) + np.cross(w1, np.cross(w1, pc1 - O1))
+    ac2 = aO2 + np.cross(a2_ang, pc2 - O2) + np.cross(w2, np.cross(w2, pc2 - O2))
+
+    F1 = M1_2R * (ac1 - g0)
+    F2 = M2_2R * (ac2 - g0)
+    N1 = I1_2R * a1_ang
+    N2 = I2_2R * a2_ang
+
+    # 反向负载递推
+    f2 = F2
+    n2 = N2 + np.cross(pc2 - O2, F2)
+    tau2 = float(z @ n2)
+
+    f1 = F1 + f2
+    n1 = N1 + np.cross(pc1 - O1, F1) + n2 + np.cross(O2 - O1, f2)
+    tau1 = float(z @ n1)
+
+    return np.array([tau1, tau2], dtype=float)
+
+
+def _planar_spatial_inertia(m: float, ic: float, lc: float) -> np.ndarray:
+    """平面空间向量 [wz, vx, vy] 表达的连杆空间惯量（关节原点处，质心位于 (lc, 0)）。"""
+    return np.array(
+        [[ic + m * lc * lc, 0.0, m * lc], [0.0, m, 0.0], [m * lc, 0.0, m]],
+        dtype=float,
+    )
+
+
+def _planar_spatial_xform(theta: float, dx: float, dy: float = 0.0) -> np.ndarray:
+    """父系到子系的平面运动变换矩阵 X（子系原点在父系 (dx, dy)，转角 theta）。"""
+    c, s = np.cos(theta), np.sin(theta)
+    # 先平移 (dx, dy) 再旋转 theta:
+    # v_child_rot = R^T (v_parent + w x (-r) -> v_x_p + w*dy, v_y_p - w*dx? 注意线速度关系: v_child = v_parent + w x r = [vx - wy*... -> [-dy*w, dx*w]] )
+    # 对平面向量 [w, vx, vy]: v_O2 = v_O1 + w x r_12 = [vx1 - w*dy, vy1 + w*dx], 再乘 R(theta)^T
+    x_trans = np.array([[1.0, 0.0, 0.0], [-dy, 1.0, 0.0], [dx, 0.0, 1.0]], dtype=float)
+    r_inv = np.array([[1.0, 0.0, 0.0], [0.0, c, s], [0.0, -s, c]], dtype=float)
+    return r_inv @ x_trans
+
+
+def _planar_crm(v: np.ndarray) -> np.ndarray:
+    w, vx, vy = float(v[0]), float(v[1]), float(v[2])
+    return np.array([[0.0, 0.0, 0.0], [vy, 0.0, -w], [-vx, w, 0.0]], dtype=float)
+
+
+def crba_2r_spatial(q: np.ndarray) -> np.ndarray:
+    """平面 2R 空间 CRBA 复合刚体质量矩阵计算。"""
+    q2 = float(q[1])
+    I1_sp = _planar_spatial_inertia(M1_2R, I1_2R, LC1_2R)
+    I2_sp = _planar_spatial_inertia(M2_2R, I2_2R, LC2_2R)
+    S = np.array([1.0, 0.0, 0.0], dtype=float)
+    X2 = _planar_spatial_xform(q2, L1_2R, 0.0)
+
+    Ic2 = I2_sp.copy()
+    Ic1 = I1_sp + X2.T @ Ic2 @ X2
+
+    M = np.zeros((2, 2), dtype=float)
+    F2 = Ic2 @ S
+    M[1, 1] = float(S @ F2)
+    F1_from_2 = X2.T @ F2
+    M[0, 1] = float(S @ F1_from_2)
+    M[1, 0] = M[0, 1]
+    M[0, 0] = float(S @ (Ic1 @ S))
+    return M
+
+
+def aba_2r_spatial(
+    q: np.ndarray, dq: np.ndarray, tau: np.ndarray, g: float = G_ACC
+) -> np.ndarray:
+    """平面 2R 空间 ABA 三次递推正动力学。"""
+    q1, q2 = float(q[0]), float(q[1])
+    dq1, dq2 = float(dq[0]), float(dq[1])
+    S = np.array([1.0, 0.0, 0.0], dtype=float)
+
+    I1_sp = _planar_spatial_inertia(M1_2R, I1_2R, LC1_2R)
+    I2_sp = _planar_spatial_inertia(M2_2R, I2_2R, LC2_2R)
+
+    X1 = _planar_spatial_xform(q1, 0.0, 0.0)
+    X2 = _planar_spatial_xform(q2, L1_2R, 0.0)
+
+    # 1. 正向速度与偏置项
+    v1 = S * dq1
+    c1 = np.zeros(3)
+    v2 = X2 @ v1 + S * dq2
+    c2 = _planar_crm(v2) @ (S * dq2)
+
+    p1_A = -_planar_crm(v1).T @ (I1_sp @ v1)
+    p2_A = -_planar_crm(v2).T @ (I2_sp @ v2)
+
+    # 2. 反向消元
+    U2 = I2_sp @ S
+    d2 = float(S @ U2)
+    u2 = float(tau[1] - S @ p2_A)
+    I2_bar = I2_sp - np.outer(U2, U2) / d2
+    p2_bar = p2_A + I2_bar @ c2 + U2 * (u2 / d2)
+
+    I1_A = I1_sp + X2.T @ I2_bar @ X2
+    p1_A = p1_A + X2.T @ p2_bar
+
+    U1 = I1_A @ S
+    d1 = float(S @ U1)
+    u1 = float(tau[0] - S @ p1_A)
+
+    # 3. 正向回代（基座虚拟向上加速度 = +g）
+    a0 = np.array([0.0, 0.0, g], dtype=float)
+    a1_prime = X1 @ a0 + c1
+    ddq1 = (u1 - float(U1 @ a1_prime)) / d1
+    a1 = a1_prime + S * ddq1
+
+    a2_prime = X2 @ a1 + c2
+    ddq2 = (u2 - float(U2 @ a2_prime)) / d2
+    return np.array([ddq1, ddq2], dtype=float)
+
+
+def test_2r_lagrangian_matrices_and_skew_symmetry() -> None:
+    assert np.isclose(A_2R, 0.47, atol=1e-6)
+    assert np.isclose(B_2R, 0.1, atol=1e-12)
+    assert np.isclose(D_2R, 0.0533333, atol=1e-6)
+
+    M_rt, _, G_rt = lagrangian_matrices_2r(np.array([0.0, np.pi / 2.0]), np.zeros(2))
+    assert np.allclose(M_rt, [[0.47, 0.0533333], [0.0533333, 0.0533333]], atol=1e-6)
+    assert np.allclose(G_rt, [9.81, 0.0], atol=1e-12)
+
+    # 检验 dM/dt - 2C 反对称性
+    rng = np.random.default_rng(seed=9)
+    for _ in range(10):
+        q = rng.uniform(-np.pi, np.pi, size=2)
+        dq = rng.normal(size=2)
+        _, C, _ = lagrangian_matrices_2r(q, dq)
+        s2, dq2 = np.sin(q[1]), dq[1]
+        dM = np.array(
+            [[-2.0 * B_2R * s2 * dq2, -B_2R * s2 * dq2], [-B_2R * s2 * dq2, 0.0]]
+        )
+        skew_mat = dM - 2.0 * C
+        assert np.allclose(skew_mat + skew_mat.T, np.zeros((2, 2)), atol=1e-12)
+
+
+def test_2r_rnea_matches_lagrangian() -> None:
+    tau_ex = rnea_2r_vector(np.array([0.0, np.pi / 2.0]), np.zeros(2), np.array([2.0, 0.0]))
+    assert np.allclose(tau_ex, [10.75, 0.1066667], atol=1e-6)
+
+    rng = np.random.default_rng(seed=11)
+    for _ in range(15):
+        q = rng.uniform(-np.pi, np.pi, size=2)
+        dq = rng.normal(size=2)
+        ddq = rng.normal(size=2)
+        M, C, G = lagrangian_matrices_2r(q, dq)
+        tau_lag = M @ ddq + C @ dq + G
+        tau_rnea = rnea_2r_vector(q, dq, ddq)
+        assert np.allclose(tau_rnea, tau_lag, atol=1e-11)
+
+
+def test_2r_crba_and_aba_match_lagrangian() -> None:
+    # 直角无重力算例：锁定惯量 0.47 vs 自由惯量 0.4166667，净力矩 [1, 0] -> ddq = [2.4, -2.4]
+    q_rt = np.array([0.0, np.pi / 2.0])
+    M_crba = crba_2r_spatial(q_rt)
+    assert np.allclose(M_crba, [[0.47, 0.0533333], [0.0533333, 0.0533333]], atol=1e-6)
+
+    schur_i1 = M_crba[0, 0] - M_crba[0, 1] ** 2 / M_crba[1, 1]
+    assert np.isclose(schur_i1, 0.4166667, atol=1e-6)
+
+    # 核验 ABA 中间矩阵 I2_bar = diag(0, 1, 0.25) 与 I1_A
+    S = np.array([1.0, 0.0, 0.0])
+    I1_sp = _planar_spatial_inertia(M1_2R, I1_2R, LC1_2R)
+    I2_sp = _planar_spatial_inertia(M2_2R, I2_2R, LC2_2R)
+    X2 = _planar_spatial_xform(float(q_rt[1]), L1_2R, 0.0)
+    U2 = I2_sp @ S
+    d2 = float(S @ U2)
+    I2_bar = I2_sp - np.outer(U2, U2) / d2
+    I1_A = I1_sp + X2.T @ I2_bar @ X2
+    assert np.allclose(I2_bar, np.diag([0.0, 1.0, 0.25]), atol=1e-12)
+    assert np.allclose(
+        I1_A,
+        [[0.4166667, 0.0, 1.0], [0.0, 2.25, 0.0], [1.0, 0.0, 3.0]],
+        atol=1e-6,
+    )
+
+    ddq_rt = aba_2r_spatial(q_rt, np.zeros(2), np.array([1.0, 0.0]), g=0.0)
+    assert np.allclose(ddq_rt, [2.4, -2.4], atol=1e-11)
+
+    # 随机状态 + 重力 全量交叉核对 ABA == M^{-1}(tau - C dq - G)
+    rng = np.random.default_rng(seed=23)
+    for _ in range(15):
+        q = rng.uniform(-np.pi, np.pi, size=2)
+        dq = rng.normal(size=2)
+        tau = rng.normal(scale=5.0, size=2)
+        M, C, G = lagrangian_matrices_2r(q, dq)
+        assert np.allclose(crba_2r_spatial(q), M, atol=1e-12)
+        ddq_lag = np.linalg.solve(M, tau - C @ dq - G)
+        ddq_aba = aba_2r_spatial(q, dq, tau, g=G_ACC)
+        assert np.allclose(ddq_aba, ddq_lag, atol=1e-11)
+
+
+def test_srbd_and_cmm_two_mass_examples() -> None:
+    # 1. 惯量坐标变换: I_B=diag(1,2,3), yaw 90° -> I_W=diag(2,1,3)
+    I_B = np.diag([1.0, 2.0, 3.0])
+    Rz = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+    I_W = Rz @ I_B @ Rz.T
+    assert np.allclose(I_W, np.diag([2.0, 1.0, 3.0]), atol=1e-12)
+
+    # 2. 双足 SRBD 小案例: m=10, I_yy=0.5, g=10, F1z=55, F2z=45 -> dwy=-4
+    r1 = np.array([0.2, 0.0, -0.3])
+    r2 = np.array([-0.2, 0.0, -0.3])
+    F1 = np.array([0.0, 0.0, 55.0])
+    F2 = np.array([0.0, 0.0, 45.0])
+    net_force = F1 + F2 + np.array([0.0, 0.0, -10.0 * 10.0])
+    net_torque = np.cross(r1, F1) + np.cross(r2, F2)
+    assert np.allclose(net_force, np.zeros(3))
+    assert np.isclose(net_torque[1], -2.0, atol=1e-12)
+    assert np.isclose(net_torque[1] / 0.5, -4.0, atol=1e-12)
+
+    # 3. 两质量 (3 kg + 1 kg) 三种动力学对照
+    M_two = np.array([[4.0, 1.0], [1.0, 1.0]])
+    A_G = np.array([[4.0, 1.0]])
+    a_full = np.linalg.solve(M_two, np.array([10.0, 4.0]))
+    assert np.allclose(a_full, [2.0, 2.0], atol=1e-12)
+    a_b_cmm = (10.0 - A_G[0, 1] * a_full[1]) / A_G[0, 0]
+    a_srbd_locked = 10.0 / 4.0
+    assert np.isclose(a_b_cmm, 2.0, atol=1e-12)
+    assert np.isclose(a_srbd_locked, 2.5, atol=1e-12)

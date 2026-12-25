@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" style="font-family: 'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="916" height="386" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="34" font-size="16" font-weight="700" fill="#0f172a">前馈力矩 + 高频 PD 混合执行器控制与动态力矩包络限幅</text>
+  <text x="26" y="54" font-size="12" fill="#64748b">将低频 WBC 动力学前馈与电机端 20 kHz 高频位置阻尼解耦，在电流环前执行统一物理边界裁切</text>
+  <rect x="24" y="70" width="872" height="260" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="44" y="102" width="168" height="122" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="128" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">上位机 WBC / RL</text>
+  <text x="128" y="146" text-anchor="middle" font-size="12" fill="#64748b">500 Hz ~ 1 kHz</text>
+  <text x="128" y="172" text-anchor="middle" font-size="12" fill="#334155">前馈 τWBC = 12.0</text>
+  <text x="128" y="192" text-anchor="middle" font-size="12" fill="#334155">目标 qᵈ, q̇ᵈ, Kp, Kd</text>
+  <text x="128" y="212" text-anchor="middle" font-size="12" fill="#334155">(MIT 5 参数协议)</text>
+  <line x1="212" y1="163" x2="256" y2="163" stroke="#6d28d9" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <text x="234" y="152" text-anchor="middle" font-size="12" fill="#64748b">CAN</text>
+  <rect x="262" y="102" width="194" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="359" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">驱动器高频混合律</text>
+  <text x="359" y="146" text-anchor="middle" font-size="12" fill="#64748b">20 kHz 本地编码器反馈</text>
+  <text x="359" y="172" text-anchor="middle" font-size="12" fill="#334155">τraw = τWBC + KpΔq + KdΔq̇</text>
+  <text x="359" y="194" text-anchor="middle" font-size="12" fill="#334155">12.0 + 0 + 3.0×0.5</text>
+  <text x="359" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">= 13.5 N·m (未限幅)</text>
+  <line x1="456" y1="163" x2="496" y2="163" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="502" y="102" width="186" height="122" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="595" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">动态包络硬限幅</text>
+  <text x="595" y="146" text-anchor="middle" font-size="12" fill="#64748b">clip(τraw, ±τmax(ω, T))</text>
+  <text x="595" y="172" text-anchor="middle" font-size="12" fill="#334155">当前边界 τmax = 13.0</text>
+  <text x="595" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">13.5 → 13.0 N·m</text>
+  <text x="595" y="214" text-anchor="middle" font-size="12" fill="#92400e">防止过流与电压饱和</text>
+  <line x1="688" y1="163" x2="726" y2="163" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="732" y="102" width="144" height="122" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="804" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">FOC 电流环</text>
+  <text x="804" y="146" text-anchor="middle" font-size="12" fill="#64748b">20 ~ 40 kHz</text>
+  <text x="804" y="174" text-anchor="middle" font-size="12" fill="#334155">iq* = τcmd / (N·Kt)</text>
+  <text x="804" y="196" text-anchor="middle" font-size="12" fill="#334155">id* = 0 (MTPA)</text>
+  <text x="804" y="216" text-anchor="middle" font-size="12" fill="#0f766e">SVPWM 驱动三相</text>
+  <rect x="44" y="246" width="832" height="66" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="270" font-size="12.5" font-weight="700" fill="#0f172a">为什么必须在电机端合成 PD 并统一限幅？</text>
+  <text x="60" y="294" font-size="12" fill="#334155">1) 消除总线 1~2 ms 往返延迟对微分阻尼 Kd 的相位侵蚀； 2) 防止 WBC 前馈叠加高频阻尼后突破母线电压与热限。</text>
+  <rect x="24" y="344" width="872" height="34" rx="7" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="38" y="365" font-size="12" font-weight="700" fill="#4c1d95">Sim2Real 规范：</text>
+  <text x="148" y="365" font-size="12" fill="#334155">仿真器中必须复现相同的混合控制律与限幅顺序（先叠加再 clip），否则大冲击工况会出现真机力矩截断失配。</text>
+</svg>

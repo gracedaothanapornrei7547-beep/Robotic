@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="716" height="266" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">约束流形切空间与 KKT 驻点正交性（∇J + J_cᵀλ = 0）</text>
+
+  <!-- Objective contours centered at (410, 92) -->
+  <ellipse cx="410" cy="92" rx="126" ry="52" transform="rotate(-10 410 92)" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <ellipse cx="410" cy="92" rx="76" ry="32" transform="rotate(-10 410 92)" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <circle cx="410" cy="92" r="4" fill="#64748b"/>
+  <text x="422" y="96" font-size="13" fill="#475569">无约束极小点</text>
+
+  <!-- Feasible manifold c(z)=0 passing through x* = (340, 154) -->
+  <path d="M 90 214 Q 340 104 620 206" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="96" y="236" font-size="13" font-weight="600" fill="#1e293b">可行曲线 c(z) = 0</text>
+
+  <!-- Tangent line & vector at x*=(340, 154) -->
+  <line x1="175" y1="154" x2="505" y2="154" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="340" y1="154" x2="452" y2="154" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <text x="462" y="159" font-size="13" font-weight="700" fill="#0f766e">切方向 d ∈ ker(J_c)</text>
+
+  <!-- Normal vectors -->
+  <line x1="340" y1="154" x2="340" y2="68" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="326" y="80" text-anchor="end" font-size="13" font-weight="700" fill="#1d4ed8">−∇J（目标下降）</text>
+
+  <line x1="340" y1="154" x2="340" y2="234" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <text x="354" y="232" font-size="13" font-weight="700" fill="#b45309">∇J = −J_cᵀλ ∈ R(J_cᵀ)</text>
+
+  <!-- Right-angle marker at (340, 154) -->
+  <polyline points="340,141 353,141 353,154" fill="none" stroke="#475569" stroke-width="1.3"/>
+
+  <!-- Optimal point x* -->
+  <circle cx="340" cy="154" r="5.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="324" y="176" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">最优点 x*</text>
+</svg>

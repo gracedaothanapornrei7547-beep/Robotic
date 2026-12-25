@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/></marker>
+  </defs>
+  <rect x="4" y="4" width="752" height="692" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <rect x="20" y="16" width="720" height="314" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="380" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. 二维平面中点积分（RK2）与欧拉积分轨迹误差对比</text>
+
+  <line x1="68" y1="280" x2="404" y2="280" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="68" y1="280" x2="68" y2="72" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="398" y="300" text-anchor="end" font-size="14" fill="#334155">世界位置 pₓ (m)</text>
+  <text x="78" y="82" font-size="14" fill="#334155">pᵧ (m)</text>
+  <polyline points="100.0,248.0 109.2,247.8 118.4,247.3 127.6,246.3 136.8,245.0 145.9,243.4 154.9,241.4 163.8,239.0 172.6,236.2 181.3,233.2 189.9,229.7 198.3,225.9 206.6,221.8 214.7,217.4 222.6,212.6 230.3,207.5 237.8,202.2 245.1,196.5 252.1,190.5 258.9,184.3 265.4,177.8 271.7,171.0 277.7,164.0 283.4,156.7 288.9,149.3 294.0,141.6 298.8,133.7 303.3,125.6 307.4,117.4 311.2,109.0 314.7,100.4" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+  <line x1="100" y1="248" x2="348" y2="248" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <line x1="100" y1="248" x2="314" y2="122" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <circle cx="100" cy="248" r="5" fill="#1e293b"/>
+  <text x="150" y="138" font-size="14" font-weight="700" fill="#0f172a">真实圆弧</text>
+  <text x="276" y="186" font-size="14" font-weight="700" fill="#0f766e">中点积分 (ψ̄)</text>
+  <text x="276" y="238" font-size="14" font-weight="700" fill="#dc2626">欧拉积分（直飞偏离）</text>
+  <rect x="424" y="68" width="298" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="440" y="96" font-size="15" font-weight="700" fill="#0f172a">中点积分（五维状态）</text>
+  <text x="440" y="128" font-size="14" fill="#1e293b">ψ̄ = ψ + ½(ω − b_d)Δt</text>
+  <text x="440" y="156" font-size="14" fill="#1e293b">pₓ⁺ = pₓ + v̄ cos(ψ̄)Δt</text>
+  <text x="440" y="184" font-size="14" fill="#1e293b">pᵧ⁺ = pᵧ + v̄ sin(ψ̄)Δt</text>
+  <text x="440" y="220" font-size="14" font-weight="700" fill="#0f766e">雅可比耦合项（∂p/∂b_d）</text>
+  <text x="440" y="246" font-size="14" fill="#334155">F₁₅ = +½ v̄ sin(ψ̄)Δt²</text>
+  <text x="440" y="272" font-size="14" fill="#334155">F₂₅ = −½ v̄ cos(ψ̄)Δt²</text>
+  <rect x="20" y="344" width="720" height="314" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <text x="380" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2. 局部可观测性：前进运动 vs 静止时的秩退化机理</text>
+
+  <rect x="42" y="396" width="324" height="238" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="204" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">工况 A：车辆前进（v ≠ 0）</text>
+  <text x="58" y="458" font-size="14" fill="#1e293b">• 仅测 GPS (pₓ, pᵧ) 时：</text>
+  <text x="58" y="484" font-size="14" fill="#1e293b">  位置变化 Δp 显含 v·cosψ, v·sinψ</text>
+  <text x="58" y="514" font-size="14" font-weight="700" fill="#0f766e">• 可观测矩阵满秩（rank(O) = 5）</text>
+  <text x="58" y="542" font-size="14" fill="#334155">• 位置序列经 F 的交叉耦合</text>
+  <text x="58" y="568" font-size="14" fill="#334155">  间接收敛航向 ψ、速度 v 与零偏 b_d</text>
+  <text x="58" y="608" font-size="14" font-weight="600" fill="#1d4ed8">→ 位置观测可反推内部航向状态</text>
+  <rect x="394" y="396" width="324" height="238" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="556" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">工况 B：车辆静止（v = 0）</text>
+  <text x="410" y="458" font-size="14" fill="#1e293b">• 仅测 GPS (pₓ, pᵧ) 时：</text>
+  <text x="410" y="484" font-size="14" fill="#1e293b">  −v̄ s Δt = 0，位置对 ψ 偏导归零</text>
+  <text x="410" y="514" font-size="14" font-weight="700" fill="#dc2626">• 秩退化（rank(O) &lt; 5）</text>
+  <text x="410" y="542" font-size="14" fill="#334155">• 绝对航向 ψ 与陀螺零偏 b_d 不可观</text>
+  <text x="410" y="568" font-size="14" fill="#334155">• 协方差沿不可观方向持续发散</text>
+  <text x="410" y="608" font-size="14" font-weight="600" fill="#b45309">→ 须补双天线 GNSS / 磁力计 / ZUPT</text>
+  <text x="380" y="684" text-anchor="middle" font-size="14" fill="#334155">总结：中点积分提升转弯预测精度；可观测性取决于运动激励，静止时仅靠位置无法约束航向</text>
+</svg>

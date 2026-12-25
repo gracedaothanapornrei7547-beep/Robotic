@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" style="font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="248" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">四足控制中的 POMDP 信息分层：状态 s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> vs 单帧观测 o<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> vs 历史窗 H<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="360" y="47" text-anchor="middle" font-size="11.5" fill="#475569">典型工况：指令 v<tspan dy="-4" font-size="9.5">cmd</tspan><tspan dy="4">&#8203;</tspan> = 0.7 m/s，左前脚打滑导致实际仅 0.4 m/s 且机身前倾</text>
+
+  <rect x="20" y="64" width="212" height="142" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="126" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">物理完全状态 s<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>（仿真可见）</text>
+  <text x="32" y="110" font-size="11.5" fill="#334155">• 真实机身线速度 v = 0.4 m/s</text>
+  <text x="32" y="131" font-size="11.5" fill="#334155">• 地面摩擦系数、局部高程图</text>
+  <text x="32" y="152" font-size="11.5" fill="#334155">• 四足真实接触力与打滑状态</text>
+  <text x="32" y="175" font-size="11.5" font-weight="700" fill="#0f766e">训练期 Critic / 教师可用</text>
+  <text x="32" y="194" font-size="11.5" font-weight="700" fill="#b91c1c">真机部署阶段不可直接读取</text>
+
+  <line x1="232" y1="135" x2="258" y2="135" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+
+  <rect x="262" y="64" width="196" height="142" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="360" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">单帧本体观测 o<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="274" y="110" font-size="11.5" fill="#1e3a8a">• IMU 角速度与重力投影</text>
+  <text x="274" y="131" font-size="11.5" fill="#1e3a8a">• 关节角 q、角速度 dq/dt</text>
+  <text x="274" y="152" font-size="11.5" fill="#1e3a8a">• 速度指令 v<tspan dy="-4" font-size="9.5">cmd</tspan><tspan dy="4">&#8203;</tspan> 与上拍动作</text>
+  <text x="274" y="175" font-size="11.5" font-weight="700" fill="#b45309">单帧难辨是否打滑或受阻</text>
+  <text x="274" y="194" font-size="11.5" fill="#475569">属于部分可观测 POMDP</text>
+
+  <line x1="458" y1="135" x2="484" y2="135" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <rect x="488" y="64" width="212" height="142" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="594" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">本体历史窗 H<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan> = [o<tspan dy="3" font-size="9.5">t-H+1</tspan><tspan dy="-3">&#8203;</tspan>..o<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>]</text>
+  <text x="500" y="110" font-size="11.5" fill="#134e4a">• 可辨识：动作发出但机身未跟</text>
+  <text x="500" y="128" font-size="11.5" fill="#134e4a">  上的打滑、负载与接触偏差</text>
+  <text x="500" y="154" font-size="11.5" font-weight="700" fill="#b91c1c">• 物理上限（不可违背）：</text>
+  <text x="500" y="173" font-size="11.5" fill="#991b1b">  无法凭空“看见”前方 1 m</text>
+  <text x="500" y="192" font-size="11.5" fill="#991b1b">  未接触的远端深坑与台阶</text>
+
+  <text x="360" y="232" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">历史窗提供“已发生动力学响应”的实时反馈辨识；远端几何预判必须依赖外部视觉/雷达</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="270" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Left Panel: Cross-axis inertia coupling -->
+  <rect x="14" y="14" width="338" height="242" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="183" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">方案 B 瓶颈一：M<tspan dy="-4" font-size="9.5">-1</tspan><tspan dy="4">(q) 引发的多轴惯性耦合</tspan></text>
+  <text x="183" y="54" text-anchor="middle" font-size="11.5" fill="#475569">M<tspan dy="3" font-size="9">11</tspan><tspan dy="-3">=2.5, M</tspan><tspan dy="3" font-size="9">22</tspan><tspan dy="-3">=0.8, M</tspan><tspan dy="3" font-size="9">12</tspan><tspan dy="-3">=0.6 (det M = 1.64)</tspan></text>
+
+  <!-- Input torque bar box -->
+  <rect x="28" y="72" width="114" height="62" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="85" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">单轴纠偏力矩</text>
+  <text x="85" y="110" text-anchor="middle" font-size="11.5" fill="#1E293B">τ<tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> = +10.0 N·m</tspan></text>
+  <text x="85" y="126" text-anchor="middle" font-size="11.5" fill="#64748B">τ<tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> = 0.0 N·m</tspan></text>
+
+  <!-- Arrow with M^-1 -->
+  <line x1="142" y1="103" x2="188" y2="103" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="165" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">M<tspan dy="-4" font-size="9">-1</tspan><tspan dy="4">(q)</tspan></text>
+
+  <!-- Output acceleration bar chart -->
+  <line x1="202" y1="138" x2="338" y2="138" stroke="#64748B" stroke-width="1.2"/>
+  <text x="200" y="142" text-anchor="end" font-size="11" fill="#64748B">0</text>
+  <!-- qdd1 positive bar (+4.88) -->
+  <rect x="218" y="80" width="42" height="58" rx="3" fill="#2563EB"/>
+  <text x="239" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">+4.88</text>
+  <text x="239" y="155" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">q̈<tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> (rad/s</tspan><tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4">)</tspan></text>
+  <!-- qdd2 negative bar (-3.66) -->
+  <rect x="282" y="138" width="42" height="44" rx="3" fill="#DC2626"/>
+  <text x="303" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">-3.66</text>
+  <text x="303" y="131" text-anchor="middle" font-size="11.5" font-weight="600" fill="#DC2626">q̈<tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> 寄生耦合</tspan></text>
+
+  <!-- Bottom callout -->
+  <rect x="28" y="212" width="310" height="32" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="183" y="232" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B91C1C">关节 2 力矩为零，却被 (M<tspan dy="-4" font-size="8.5">-1</tspan><tspan dy="4">)</tspan><tspan dy="3" font-size="8.5">21</tspan><tspan dy="-3">=-0.3659 激出反向加速</tspan></text>
+
+  <!-- Right Panel: Configuration-dependent pole/frequency drift -->
+  <rect x="366" y="14" width="340" height="242" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="536" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">方案 B 瓶颈二：构型变化引发闭环频带漂移</text>
+  <text x="536" y="54" text-anchor="middle" font-size="11.5" fill="#475569">固定力矩层 K<tspan dy="3" font-size="9">p</tspan><tspan dy="-3">=20I，M</tspan><tspan dy="-4" font-size="9">-1</tspan><tspan dy="4">(q)K</tspan><tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> 固有频率 ω</tspan><tspan dy="3" font-size="9">n</tspan><tspan dy="-3">(q) 随肘角漂移</tspan></text>
+
+  <!-- Axes -->
+  <line x1="415" y1="65" x2="415" y2="215" stroke="#475569" stroke-width="1.3"/>
+  <line x1="415" y1="215" x2="688" y2="215" stroke="#475569" stroke-width="1.3"/>
+
+  <!-- Gridlines & Y ticks (0, 10, 20, 30) -->
+  <line x1="415" y1="172.1" x2="685" y2="172.1" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="415" y1="129.3" x2="685" y2="129.3" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="415" y1="86.4" x2="685" y2="86.4" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="408" y="219" text-anchor="end" font-size="11" fill="#475569">0</text>
+  <text x="408" y="176" text-anchor="end" font-size="11" fill="#475569">10</text>
+  <text x="408" y="133" text-anchor="end" font-size="11" fill="#475569">20</text>
+  <text x="408" y="90" text-anchor="end" font-size="11" fill="#475569">30</text>
+  <text x="380" y="142" text-anchor="middle" font-size="11.5" fill="#334155" transform="rotate(-90 380 142)">ω<tspan dy="3" font-size="9">n</tspan><tspan dy="-3"> (rad/s)</tspan></text>
+
+  <!-- X ticks -->
+  <text x="415" y="232" text-anchor="middle" font-size="11" fill="#475569">0°(伸直)</text>
+  <text x="577" y="232" text-anchor="middle" font-size="11" fill="#475569">90°</text>
+  <text x="680" y="232" text-anchor="middle" font-size="11" fill="#475569">150°(收回)</text>
+  <text x="550" y="249" text-anchor="middle" font-size="11.5" fill="#334155">肘关节角 q<tspan dy="3" font-size="9">2</tspan></text>
+
+  <!-- Curves (Python-verified) -->
+  <polyline fill="none" stroke="#D97706" stroke-width="2.4" points="415.0,69.3 424.0,69.9 433.0,71.5 442.0,74.0 451.0,77.2 460.0,81.1 469.0,85.2 478.0,89.6 487.0,94.0 496.0,98.4 505.0,102.5 514.0,106.5 523.0,110.2 532.0,113.6 541.0,116.7 550.0,119.5 559.0,122.1 568.0,124.3 577.0,126.2 586.0,127.9 595.0,129.3 604.0,130.4 613.0,131.2 622.0,131.7 631.0,132.0 640.0,132.0 649.0,131.7 658.0,131.1 667.0,130.4 676.0,129.4 685.0,128.3"/>
+  <polyline fill="none" stroke="#0D9488" stroke-width="2.4" points="415.0,192.2 424.0,192.2 433.0,192.1 442.0,192.1 451.0,192.0 460.0,191.8 469.0,191.7 478.0,191.5 487.0,191.3 496.0,191.0 505.0,190.7 514.0,190.4 523.0,190.0 532.0,189.7 541.0,189.2 550.0,188.8 559.0,188.3 568.0,187.8 577.0,187.2 586.0,186.7 595.0,186.1 604.0,185.4 613.0,184.8 622.0,184.1 631.0,183.5 640.0,182.8 649.0,182.2 658.0,181.6 667.0,181.1 676.0,180.5 685.0,180.1"/>
+
+  <!-- End dots & labels -->
+  <circle cx="415" cy="69.3" r="3.5" fill="#D97706"/>
+  <circle cx="685" cy="128.3" r="3.5" fill="#D97706"/>
+  <text x="424" y="76" font-size="11.5" font-weight="700" fill="#B45309">ω<tspan dy="3" font-size="9">n,max</tspan><tspan dy="-3">: 34.0 → 20.2</tspan></text>
+
+  <circle cx="415" cy="192.2" r="3.5" fill="#0D9488"/>
+  <circle cx="685" cy="180.1" r="3.5" fill="#0D9488"/>
+  <text x="498" y="174" font-size="11.5" font-weight="700" fill="#0F766E">ω<tspan dy="3" font-size="9">n,min</tspan><tspan dy="-3">: 5.32 → 8.15 (+53%)</tspan></text>
+</svg>

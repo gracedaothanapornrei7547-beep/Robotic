@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 305" width="920" height="305">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="297" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="460" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">复合映射链式法则：微扰传播与 Jacobian 左乘顺序</text>
+
+    
+    <text x="63.09" y="85.43" text-anchor="middle" font-size="15" font-weight="600" fill="#64748b">原映射</text>
+
+    <rect x="120.91" y="57.83" width="126.17" height="47.31" rx="7.89" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="184" y="88.06" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">x ∈ ℝ<tspan dy="-5.26" font-size="12.5">n</tspan><tspan dy="5.26" /></text>
+
+    <line x1="247.09" y1="81.49" x2="386.4" y2="81.49" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-blue)" />
+    <text x="316.74" y="70.97" text-anchor="middle" font-size="16" font-weight="700" fill="#2563eb">y = f(x)</text>
+
+    <rect x="391.66" y="57.83" width="126.17" height="47.31" rx="7.89" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="454.74" y="88.06" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">y ∈ ℝ<tspan dy="-5.26" font-size="12.5">m</tspan><tspan dy="5.26" /></text>
+
+    <line x1="517.83" y1="81.49" x2="657.14" y2="81.49" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-blue)" />
+    <text x="587.49" y="70.97" text-anchor="middle" font-size="16" font-weight="700" fill="#2563eb">w = g(y)</text>
+
+    <rect x="662.4" y="57.83" width="147.2" height="47.31" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.62" />
+    <text x="736" y="88.06" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d4ed8">w ∈ ℝ<tspan dy="-5.26" font-size="12.5">p</tspan><tspan dy="5.26" /></text>
+
+    
+    <text x="63.09" y="177.43" text-anchor="middle" font-size="15" font-weight="600" fill="#0f766e">局部线性</text>
+
+    <rect x="120.91" y="144.57" width="126.17" height="55.2" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+    <text x="184" y="177.43" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">δx（dx/dt）</text>
+
+    <line x1="247.09" y1="172.17" x2="386.4" y2="172.17" stroke="#0d9488" stroke-width="2.31" marker-end="url(#arr-teal)" />
+    <text x="316.74" y="157.71" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">左乘 J<tspan dy="3.94" font-size="12.5">f</tspan><tspan dy="-3.94">(x)</tspan></text>
+    <text x="316.74" y="194.51" text-anchor="middle" font-size="14.5" fill="#64748b">m × n</text>
+
+    <rect x="391.66" y="144.57" width="126.17" height="55.2" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+    <text x="454.74" y="177.43" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">δy = J<tspan dy="3.94" font-size="12.5">f</tspan><tspan dy="-3.94"> δx</tspan></text>
+
+    <line x1="517.83" y1="172.17" x2="657.14" y2="172.17" stroke="#0d9488" stroke-width="2.31" marker-end="url(#arr-teal)" />
+    <text x="587.49" y="157.71" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">左乘 J<tspan dy="3.94" font-size="12.5">g</tspan><tspan dy="-3.94">(y)</tspan></text>
+    <text x="587.49" y="194.51" text-anchor="middle" font-size="14.5" fill="#64748b">p × m</text>
+
+    <rect x="662.4" y="144.57" width="220.8" height="55.2" rx="7.89" fill="#fffbeb" stroke="#d97706" stroke-width="1.74" />
+    <text x="772.8" y="177.43" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">δw = J<tspan dy="3.94" font-size="12.5">g</tspan><tspan dy="-3.94">(f(x)) J</tspan><tspan dy="3.94" font-size="12.5">f</tspan><tspan dy="-3.94">(x) δx</tspan></text>
+
+    
+    <rect x="34.17" y="226.06" width="851.66" height="52.57" rx="7.89" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="460" y="258.91" text-anchor="middle" font-size="15" fill="#334155">分子布局：外层导数在左、内层在右（J<tspan dy="3.94" font-size="12.5">g∘f</tspan><tspan dy="-3.94"> = J</tspan><tspan dy="3.94" font-size="12.5">g</tspan><tspan dy="-3.94">·J</tspan><tspan dy="3.94" font-size="12.5">f</tspan><tspan dy="-3.94"> ∈ ℝ</tspan><tspan dy="-5.26" font-size="12.5">p×n</tspan><tspan dy="5.26">），第 i 行为 ∇f</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">ᵀ，第 j 列为 ∂f/∂x</tspan><tspan dy="3.94" font-size="12.5">j</tspan></text>
+  </g>
+</svg>

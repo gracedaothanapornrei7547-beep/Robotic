@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 324" width="900" height="324" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="sc-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="sc-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+    <marker id="sc-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="318" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">空间加速度 a<tspan dy="3.75" font-size="10.3">sp</tspan><tspan dy="-3.75"> 与经典质点加速度 a</tspan><tspan dy="3.75" font-size="10.3">cl</tspan><tspan dy="-3.75"> 的物理差异（定常旋转刚体示例）</tspan></text>
+  <line x1="420" y1="62.5" x2="420" y2="292.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <circle cx="182.5" cy="200" r="77.5" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="182.5" y1="200" x2="182.5" y2="122.5" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+  <path d="M 220.00 200.00 A 37.50 37.50 0 0 0 195.00 165.00" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#sc-slate)" />
+  <text x="228.75" y="205" font-size="12.4" font-weight="700" fill="#334155">w = 常数</text>
+  <line x1="182.5" y1="122.5" x2="102.5" y2="122.5" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#sc-indigo)" />
+  <text x="92.5" y="140" text-anchor="end" font-size="13" font-weight="700" fill="#4f46e5">v<tspan dy="3.75" font-size="10.3">Oi</tspan></text>
+  <line x1="197.5" y1="127.5" x2="197.5" y2="182.5" stroke="#e11d48" stroke-width="2.2" marker-end="url(#sc-rose)" />
+  <text x="210" y="157.5" font-size="13" font-weight="700" fill="#be123c">a<tspan dy="3.75" font-size="10.3">cl</tspan><tspan dy="-3.75"> = w x v</tspan><tspan dy="3.75" font-size="10.3">Oi</tspan></text>
+  <circle cx="182.5" cy="200" r="6.25" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="182.5" cy="122.5" r="6.25" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6" />
+  <text x="168.75" y="220" text-anchor="end" font-size="12.4" font-weight="700" fill="#0f172a">转轴 O<tspan dy="3.75" font-size="10.3">0</tspan></text>
+  <text x="182.5" y="92" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f172a">物质点 O<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75">（该空间点 a</tspan><tspan dy="3.75" font-size="10.3">sp</tspan><tspan dy="-3.75"> = 0）</tspan></text>
+  <text x="27.5" y="290" font-size="12.4" fill="#475569">定常转动下空间速度场恒定，但物质点仍受向心加速度</text>
+  <rect x="440" y="67.5" width="432.5" height="67.5" rx="7.5" fill="#eef2ff" />
+  <text x="457.5" y="93.75" font-size="13" font-weight="700" fill="#3730a3">空间加速度 a<tspan dy="3.75" font-size="10.3">sp,i</tspan><tspan dy="-3.75">（固定空间点视角）</tspan></text>
+  <text x="457.5" y="120" font-size="12.4" fill="#334155">描述通过该空间点的刚体速度场变化率，不含 w<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75"> x v</tspan><tspan dy="3.75" font-size="10.3">Oi</tspan></text>
+  <rect x="440" y="145" width="432.5" height="67.5" rx="7.5" fill="#fff1f2" />
+  <text x="457.5" y="171.25" font-size="13" font-weight="700" fill="#be123c">经典加速度 a<tspan dy="3.75" font-size="10.3">cl,i</tspan><tspan dy="-3.75">（固连物质点 / IMU 视角）</tspan></text>
+  <text x="457.5" y="197.5" font-size="12.4" fill="#881337">跟随刚体物质点的真实线加速度，须补全向心项 w<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75"> x v</tspan><tspan dy="3.75" font-size="10.3">Oi</tspan></text>
+  <rect x="440" y="222.5" width="432.5" height="67.5" rx="7.5" fill="#ccfbf1" />
+  <text x="457.5" y="250" font-size="13.5" font-weight="700" fill="#0f766e">精确换算：a<tspan dy="3.75" font-size="10.3">cl,i</tspan><tspan dy="-3.75"> = a</tspan><tspan dy="3.75" font-size="10.3">sp,i</tspan><tspan dy="-3.75"> + w</tspan><tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75"> x v</tspan><tspan dy="3.75" font-size="10.3">Oi</tspan></text>
+  <text x="457.5" y="276.25" font-size="12.4" fill="#115e59">OSC 偏置加速度 (dJ/dt) dq 必须取经典加速度 [alpha; a<tspan dy="3.75" font-size="10.3">cl</tspan><tspan dy="-3.75">]</tspan></text>
+</svg>

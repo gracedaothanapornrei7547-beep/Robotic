@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" width="900" height="336" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="cb-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="330" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">正动力学复杂度标度对比：CRBA + Cholesky O(n<tspan dy="-5" font-size="10.3">3</tspan><tspan dy="5">) vs ABA O(n)</tspan></text>
+  <line x1="90" y1="262.5" x2="540" y2="262.5" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="90" y1="215" x2="540" y2="215" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="90" y1="167.5" x2="540" y2="167.5" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="90" y1="120" x2="540" y2="120" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="90" y1="72.5" x2="540" y2="72.5" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="90" y1="262.5" x2="555" y2="262.5" stroke="#334155" stroke-width="1.5" marker-end="url(#cb-dark)" />
+  <line x1="90" y1="262.5" x2="90" y2="62.5" stroke="#334155" stroke-width="1.5" marker-end="url(#cb-dark)" />
+  <text x="565" y="267.5" font-size="13" font-weight="700" fill="#334155">n</text>
+  <text x="100" y="72.5" font-size="12.4" fill="#475569">相对运算量</text>
+  <text x="165" y="285" text-anchor="middle" font-size="12.4" fill="#64748b">6</text>
+  <text x="240" y="285" text-anchor="middle" font-size="12.4" fill="#64748b">12</text>
+  <text x="315" y="285" text-anchor="middle" font-size="12.4" fill="#64748b">18</text>
+  <text x="390" y="285" text-anchor="middle" font-size="12.4" fill="#64748b">24</text>
+  <text x="465" y="285" text-anchor="middle" font-size="12.4" fill="#64748b">30</text>
+  <text x="540" y="285" text-anchor="middle" font-size="12.4" fill="#64748b">36</text>
+  <text x="80" y="267.5" text-anchor="end" font-size="12.4" fill="#64748b">0</text>
+  <text x="80" y="220" text-anchor="end" font-size="12.4" fill="#64748b">2k</text>
+  <text x="80" y="172.5" text-anchor="end" font-size="12.4" fill="#64748b">4k</text>
+  <text x="80" y="125" text-anchor="end" font-size="12.4" fill="#64748b">6k</text>
+  <text x="80" y="77.5" text-anchor="end" font-size="12.4" fill="#64748b">8k</text>
+  <polyline points="90.00,257.50 165.00,245.00 240.00,232.50 315.00,218.75 390.00,206.25 465.00,193.75 540.00,181.25" fill="none" stroke="#0d9488" stroke-width="2.8" />
+  <polyline points="90.00,261.25 127.50,260.00 165.00,257.50 202.50,252.50 240.00,242.50 277.50,226.25 315.00,202.50 352.50,167.50 390.00,122.50 422.50,72.50" fill="none" stroke="#6d28d9" stroke-width="2.8" />
+  <line x1="277.5" y1="262.5" x2="277.5" y2="226.25" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,4" />
+  <circle cx="277.5" cy="226.25" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
+  <text x="285" y="248.75" font-size="12.4" font-weight="700" fill="#92400e">交叉点 n ≈ 15</text>
+  <text x="412.5" y="90" text-anchor="end" font-size="12.4" font-weight="700" fill="#5b21b6">CRBA + Cholesky</text>
+  <text x="530" y="172.5" text-anchor="end" font-size="12.4" font-weight="700" fill="#0f766e">ABA O(n)</text>
+  <line x1="595" y1="70" x2="595" y2="287.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="620" y="95" font-size="14" font-weight="700" fill="#0f172a">工程选型直觉</text>
+  <text x="620" y="132.5" font-size="13" font-weight="700" fill="#5b21b6">n ≤ 12（如 6 轴机械臂）</text>
+  <text x="620" y="160" font-size="12.4" fill="#334155">CRBA+Cholesky 开销小且</text>
+  <text x="620" y="182.5" font-size="12.4" fill="#334155">可直接输出 M(q) 给 OSC/WBC</text>
+  <text x="620" y="225" font-size="13" font-weight="700" fill="#0f766e">n ≥ 18（四足/人形仿真）</text>
+  <text x="620" y="252.5" font-size="12.4" fill="#334155">ABA 线性复杂度全面胜出，</text>
+  <text x="620" y="275" font-size="12.4" fill="#334155">无须显式组装与求逆 M(q)</text>
+</svg>

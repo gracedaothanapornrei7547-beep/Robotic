@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 322" width="920" height="322">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="314" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="241.83" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">点到平面残差几何（r<tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94"> = n</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">ᵀ(Rp</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94"> + t − q</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">)）</tspan></text>
+
+    
+    <polygon points="44.69,257.6 139.31,189.26 444.23,189.26 349.6,257.6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.74" />
+    <text x="365.37" y="241.83" font-size="15" font-weight="700" fill="#0f766e">地图局部平面</text>
+
+    
+    <circle cx="170.86" cy="231.31" r="5.26" fill="#0d9488" />
+    <text x="152.46" y="252.34" font-size="15" font-weight="700" fill="#0f766e">q<tspan dy="3.94" font-size="12.5">i</tspan></text>
+
+    
+    <line x1="170.86" y1="231.31" x2="170.86" y2="139.31" stroke="#0d9488" stroke-width="2.55" marker-end="url(#arr-teal)" />
+    <text x="141.94" y="168.23" font-size="16" font-weight="700" fill="#0f766e">n<tspan dy="3.94" font-size="12.5">i</tspan></text>
+
+    
+    <circle cx="318.06" cy="97.26" r="5.91" fill="#2563eb" />
+    <text x="318.06" y="77.54" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">p<tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26"> = R p</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94"> + t</tspan></text>
+
+    
+    <circle cx="318.06" cy="218.17" r="3.94" fill="#dc2626" />
+    <line x1="318.06" y1="218.17" x2="318.06" y2="105.14" stroke="#dc2626" stroke-width="2.55" stroke-dasharray="5.26,3.94" marker-end="url(#arr-red)" />
+    <text x="331.2" y="157.71" font-size="16" font-weight="700" fill="#dc2626">残差 r<tspan dy="3.94" font-size="12.5">i</tspan></text>
+
+    
+    <line x1="170.86" y1="231.31" x2="312.8" y2="102.51" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3.94,3.94" />
+
+    
+    <polyline points="304.91,218.17 304.91,205.03 318.06,205.03" fill="none" stroke="#334155" stroke-width="1.39" />
+
+    <text x="241.83" y="289.14" text-anchor="middle" font-size="14.5" fill="#475569">前提：点 p<tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94"> 必须已变换到被扰动的机身坐标系 B</tspan></text>
+
+    
+    <rect x="488.91" y="36.8" width="402.17" height="254.97" rx="7.89" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="690" y="65.71" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">右扰动 vs 左扰动解析雅可比</text>
+    <line x1="509.94" y1="78.86" x2="870.06" y2="78.86" stroke="#e2e8f0" stroke-width="1.16" />
+
+    <rect x="507.31" y="92" width="365.37" height="81.49" rx="6.57" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+    <text x="690" y="118.29" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">右扰动（机身系 B，T⁺ = T Exp(δξ^)）</text>
+    <text x="690" y="149.83" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">J<tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94"> = n</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">ᵀ [ R ,  −R [p</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94"> ]</tspan></text>
+
+    <rect x="507.31" y="189.26" width="365.37" height="81.49" rx="6.57" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+    <text x="690" y="215.54" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">左扰动（世界系 W，T⁺ = Exp(δξ^) T）</text>
+    <text x="690" y="247.09" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">J<tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94"> = n</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">ᵀ [ I</tspan><tspan dy="3.94" font-size="12.5">3</tspan><tspan dy="-3.94"> ,  −[R p</tspan><tspan dy="3.94" font-size="12.5">i</tspan><tspan dy="-3.94">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94"> ]</tspan></text>
+  </g>
+</svg>

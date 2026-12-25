@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 255" width="720" height="255" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arr-k5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="247" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="30" font-size="14" font-weight="700" fill="#0f172a">卡方一致性检验：二维自由度 chi<tspan dy="-4" font-size="10">2</tspan><tspan dy="4">(2) 密度曲线与 95% 门限 5.99</tspan></text>
+
+  <!-- Plot axes: x in [72, 412] (t in [0, 10]), scale = 34 px/unit; y in [204, 64] (f in [0, 0.50]), scale = 280 px/unit -->
+  <!-- Points: t=0(72,64), t=1(106,119), t=2(140,152.5), t=4(208,185), t=5.99(275.7,197), t=8(344,201.4), t=10(412,203) -->
+  <line x1="72" y1="204" x2="426" y2="204" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-k5)"/>
+  <line x1="72" y1="204" x2="72" y2="52" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-k5)"/>
+  <text x="432" y="208" font-size="12" font-weight="600" fill="#334155">NIS</text>
+  <text x="64" y="48" font-size="12" font-weight="600" fill="#334155">f(t)</text>
+
+  <!-- Shaded 95% acceptance region (t=0 to 5.99) -->
+  <path d="M 72 204 L 72 64 C 106 119, 140 152.5, 208 185 L 276 197 L 276 204 Z" fill="#dbeafe" fill-opacity="0.6"/>
+  <!-- Shaded 5% tail (t=5.99 to 10) -->
+  <path d="M 276 204 L 276 197 L 344 201.4 L 412 203 L 412 204 Z" fill="#fecaca" fill-opacity="0.85"/>
+
+  <!-- Main curve -->
+  <path d="M 72 64 C 106 119, 140 152.5, 208 185 Q 242 193, 276 197 Q 344 201.5, 412 203" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+
+  <!-- Mean E[chi2(2)] = 2 at x=140 -->
+  <line x1="140" y1="204" x2="140" y2="152.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <circle cx="140" cy="152.5" r="4" fill="#059669"/>
+  <text x="140" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">均值 2.0</text>
+  <text x="150" y="138" font-size="11.5" font-weight="700" fill="#059669">E[NIS] = m = 2</text>
+
+  <!-- 95% threshold t = 5.99 at x=276 -->
+  <line x1="276" y1="204" x2="276" y2="96" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="276" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">5.99 (95%)</text>
+  <text x="284" y="114" font-size="11.5" font-weight="700" fill="#dc2626">5% 尾部异常区</text>
+  <text x="284" y="130" font-size="11.5" fill="#b91c1c">超门限须触发诊断</text>
+  <text x="284" y="146" font-size="11.5" fill="#b91c1c">而非直接判传感器坏</text>
+
+  <!-- 5-state worked example dot at t=0.0556 (x=74) -->
+  <circle cx="75" cy="204" r="4" fill="#059669"/>
+  <text x="72" y="222" text-anchor="middle" font-size="11.5" fill="#475569">0</text>
+
+  <!-- Right summary card -->
+  <rect x="454" y="52" width="242" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="575" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">NIS 与 NEES 核心分工</text>
+
+  <rect x="468" y="88" width="214" height="46" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="478" y="106" font-size="11.5" font-weight="700" fill="#1e40af">NIS = y^T S^-1 y (在线/无真值)</text>
+  <text x="478" y="124" font-size="11.5" fill="#1e3a8a">自由度 = 观测维数 m，长期均值 m</text>
+
+  <rect x="468" y="142" width="214" height="46" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="478" y="160" font-size="11.5" font-weight="700" fill="#991b1b">NEES = e^T P^-1 e (仿真/需真值)</text>
+  <text x="478" y="178" font-size="11.5" fill="#7f1d1d">自由度 = 状态维数 n，查“过度自信”</text>
+
+  <text x="575" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">反例：错 2m 却报 std=0.1m</text>
+  <text x="575" y="226" text-anchor="middle" font-size="11.5" fill="#475569">NEES = 400 (严重低估协方差 P)</text>
+</svg>

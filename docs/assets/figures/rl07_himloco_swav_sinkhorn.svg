@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">HiMLoco 混合内部模型：SwAV 双向原型交叉预测与梯度隔离边界</text>
+
+  <rect x="20" y="46" width="124" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="82" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Source Encoder</text>
+  <text x="82" y="83" text-anchor="middle" font-size="11.5" fill="#064e3b">H<tspan baseline-shift="sub" font-size="9">t</tspan> &#8594; (v&#770;, z<tspan baseline-shift="sub" font-size="9">H</tspan>)</text>
+
+  <rect x="20" y="108" width="124" height="42" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="82" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Actor &#960;<tspan baseline-shift="sub" font-size="9">&#952;</tspan> (部署保留)</text>
+  <text x="82" y="142" text-anchor="middle" font-size="11.5" fill="#475569">[o<tspan baseline-shift="sub" font-size="9">t</tspan>, sg(v&#770;, z<tspan baseline-shift="sub" font-size="9">H</tspan>)]</text>
+  <line x1="82" y1="92" x2="82" y2="106" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <rect x="92" y="92" width="46" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="115" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">detach</text>
+
+  <rect x="20" y="170" width="124" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="82" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Target Encoder</text>
+  <text x="82" y="207" text-anchor="middle" font-size="11.5" fill="#1e3a8a">步后切片 &#8594; z<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+
+  <rect x="184" y="102" width="112" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="240" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">原型矩阵 C</text>
+  <text x="240" y="141" text-anchor="middle" font-size="11.5" fill="#78350f">L2 归一化内积</text>
+  <text x="240" y="155" text-anchor="middle" font-size="11.5" fill="#92400e">S = Z<tspan baseline-shift="super" font-size="9">T</tspan>C &#8712; R<tspan baseline-shift="super" font-size="9">B&#215;K</tspan></text>
+
+  <path d="M 144 69 L 240 69 L 240 100" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <path d="M 144 193 L 240 193 L 240 162" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+
+  <rect x="332" y="46" width="152" height="68" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="408" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Source 侧打分 S<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <text x="408" y="85" text-anchor="middle" font-size="11.5" fill="#334155">预测：P<tspan baseline-shift="sub" font-size="9">s</tspan> = Softmax(S<tspan baseline-shift="sub" font-size="9">s</tspan>/&#964;)</text>
+  <text x="408" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">目标：Q<tspan baseline-shift="sub" font-size="9">s</tspan> = sg(Sinkhorn)</text>
+
+  <rect x="332" y="148" width="152" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="408" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Target 侧打分 S<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+  <text x="408" y="187" text-anchor="middle" font-size="11.5" fill="#334155">预测：P<tspan baseline-shift="sub" font-size="9">n</tspan> = Softmax(S<tspan baseline-shift="sub" font-size="9">n</tspan>/&#964;)</text>
+  <text x="408" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">目标：Q<tspan baseline-shift="sub" font-size="9">n</tspan> = sg(Sinkhorn)</text>
+
+  <path d="M 296 118 L 314 118 L 314 80 L 330 80" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <path d="M 296 144 L 314 144 L 314 182 L 330 182" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+  <rect x="520" y="66" width="180" height="130" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text x="610" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">双向交叉预测 L<tspan baseline-shift="sub" font-size="9">swap</tspan></text>
+  <text x="610" y="111" text-anchor="middle" font-size="11.5" fill="#7c2d12">P<tspan baseline-shift="sub" font-size="9">s</tspan> 预测 Q<tspan baseline-shift="sub" font-size="9">n</tspan> &#160;+&#160; P<tspan baseline-shift="sub" font-size="9">n</tspan> 预测 Q<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+  <line x1="534" y1="122" x2="686" y2="122" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="610" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">3 步 Sinkhorn 防塌缩算例</text>
+  <text x="610" y="158" text-anchor="middle" font-size="11.5" fill="#475569">原打分双双偏向原型 0：</text>
+  <text x="610" y="174" text-anchor="middle" font-size="11.5" fill="#475569">[0.90, 0.40], [0.75, 0.55]</text>
+  <text x="610" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">分配：[0.68, 0.32], [0.32, 0.68]</text>
+
+  <line x1="484" y1="88" x2="518" y2="112" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <line x1="484" y1="176" x2="518" y2="152" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-o)"/>
+
+  <rect x="20" y="230" width="680" height="44" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="360" y="249" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">关键防误区：sg 仅锁定软分配目标 Q<tspan baseline-shift="sub" font-size="9">s</tspan>, Q<tspan baseline-shift="sub" font-size="9">n</tspan>，绝非冻结 Target Encoder！</text>
+  <text x="360" y="266" text-anchor="middle" font-size="11.5" fill="#334155">L<tspan baseline-shift="sub" font-size="9">swap</tspan> 梯度同时更新 Source、Target 与原型 C；L<tspan baseline-shift="sub" font-size="9">vel</tspan> 监督速度头；PPO 经入口 detach 仅更新 Actor/Critic</text>
+</svg>

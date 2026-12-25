@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" width="720" height="265" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="716" height="261" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">对称 S 曲线四分支加速度 a(t) 退化形态与临界门槛</text>
+  <text x="99.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">分支1：4 段退化</text>
+  <line x1="26" y1="142.0" x2="172" y2="142.0" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="26" y1="91.6" x2="172" y2="91.6" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="26" y1="192.4" x2="172" y2="192.4" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="26.0,142.0 62.5,114.3 99.0,142.0 135.5,169.7 172.0,142.0" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="99.0" y="222.0" text-anchor="middle" font-size="11.5" fill="#334155">t<tspan dy="3" font-size="9">b</tspan><tspan dy="-3">=0, t</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">=0 (D=2°)</tspan></text>
+  <text x="271.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706">分支2：5 段退化</text>
+  <line x1="198" y1="142.0" x2="344" y2="142.0" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="198" y1="91.6" x2="344" y2="91.6" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="198" y1="192.4" x2="344" y2="192.4" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="198.0,142.0 221.4,105.7 244.7,142.0 297.3,142.0 320.6,178.3 344.0,142.0" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <text x="271.0" y="222.0" text-anchor="middle" font-size="11.5" fill="#334155">t<tspan dy="3" font-size="9">b</tspan><tspan dy="-3">=0, 达 v</tspan><tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> (低速限)</tspan></text>
+  <text x="443.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">分支3：6 段退化</text>
+  <line x1="370" y1="142.0" x2="516" y2="142.0" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="370" y1="91.6" x2="516" y2="91.6" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="370" y1="192.4" x2="516" y2="192.4" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="370.0,142.0 396.3,91.6 416.7,91.6 443.0,142.0 469.3,192.4 489.7,192.4 516.0,142.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="443.0" y="222.0" text-anchor="middle" font-size="11.5" fill="#334155">t<tspan dy="3" font-size="9">c</tspan><tspan dy="-3">=0, 达 a</tspan><tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> (D=35°)</tspan></text>
+  <text x="615.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d9488">分支4：标准 7 段</text>
+  <line x1="542" y1="142.0" x2="688" y2="142.0" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="542" y1="91.6" x2="688" y2="91.6" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="542" y1="192.4" x2="688" y2="192.4" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="542.0,142.0 558.1,91.6 574.1,91.6 590.2,142.0 639.8,142.0 655.9,192.4 671.9,192.4 688.0,142.0" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="615.0" y="222.0" text-anchor="middle" font-size="11.5" fill="#334155">t<tspan dy="3" font-size="9">b</tspan><tspan dy="-3">&gt;0, t</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">&gt;0 (D=90°)</tspan></text>
+  <text x="360" y="246" text-anchor="middle" font-size="12" fill="#475569">虚线为 ±a<tspan dy="3" font-size="9.5">m</tspan><tspan dy="-3"> 上下限；第六轴门槛 D</tspan><tspan dy="3" font-size="9.5">min,am</tspan><tspan dy="-3"> = 15.0°，D</tspan><tspan dy="3" font-size="9.5">min,vm</tspan><tspan dy="-3"> = 45.0°（无负时长闭式解）</tspan></text>
+</svg>

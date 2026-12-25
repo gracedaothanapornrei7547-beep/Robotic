@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="18" y="44" width="884" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="460" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">六轴共享标量时间律 s(t)：第 6 轴瓶颈同步降速柱状对比</text>
+  <line x1="92.0" y1="318.0" x2="856.0" y2="318.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="82.0" y="322.0" text-anchor="end" font-size="12" fill="#475569">0</text>
+  <line x1="92.0" y1="255.2" x2="856.0" y2="255.2" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="82.0" y="259.2" text-anchor="end" font-size="12" fill="#475569">20</text>
+  <line x1="92.0" y1="192.4" x2="856.0" y2="192.4" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="82.0" y="196.4" text-anchor="end" font-size="12" fill="#475569">40</text>
+  <line x1="92.0" y1="129.7" x2="856.0" y2="129.7" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="82.0" y="133.7" text-anchor="end" font-size="12" fill="#475569">60</text>
+  <line x1="92.0" y1="129.7" x2="856.0" y2="129.7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="104.0" y="121.7" font-size="12" font-weight="700" fill="#dc2626">各轴统一速度上限 v_m = 60°/s</text>
+  <line x1="92.0" y1="318.0" x2="866.0" y2="318.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="92.0" y1="318.0" x2="92.0" y2="78.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <text x="100.0" y="80.0" font-size="12" font-weight="600" fill="#334155">同步峰值速度 (°/s)</text>
+  <rect x="126.7" y="192.4" width="58.0" height="125.6" rx="5" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="155.7" y="184.4" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">40°/s</text>
+  <text x="155.7" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">J1</text>
+  <text x="155.7" y="356.0" text-anchor="middle" font-size="12" fill="#475569">Δq = +60°</text>
+  <rect x="254.0" y="255.2" width="58.0" height="62.8" rx="5" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="283.0" y="247.2" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">20°/s</text>
+  <text x="283.0" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">J2</text>
+  <text x="283.0" y="356.0" text-anchor="middle" font-size="12" fill="#475569">Δq = +30°</text>
+  <rect x="381.3" y="223.8" width="58.0" height="94.2" rx="5" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="410.3" y="215.8" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">30°/s</text>
+  <text x="410.3" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">J3</text>
+  <text x="410.3" y="356.0" text-anchor="middle" font-size="12" fill="#475569">Δq = -45°</text>
+  <rect x="508.7" y="294.0" width="58.0" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+  <text x="537.7" y="310.0" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">跳过</text>
+  <text x="537.7" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">J4</text>
+  <text x="537.7" y="356.0" text-anchor="middle" font-size="12" fill="#475569">Δq = +0°</text>
+  <rect x="636.0" y="192.4" width="58.0" height="125.6" rx="5" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="665.0" y="184.4" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">40°/s</text>
+  <text x="665.0" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">J5</text>
+  <text x="665.0" y="356.0" text-anchor="middle" font-size="12" fill="#475569">Δq = +60°</text>
+  <rect x="763.3" y="129.7" width="58.0" height="188.3" rx="5" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="792.3" y="121.7" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">60°/s (瓶颈)</text>
+  <text x="792.3" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">J6</text>
+  <text x="792.3" y="356.0" text-anchor="middle" font-size="12" fill="#475569">Δq = +90°</text>
+  <rect x="278" y="138" width="290" height="50" rx="7" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2"/>
+  <text x="423" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">瓶颈轴 J6 决定全局进度上限</text>
+  <text x="423" y="178" text-anchor="middle" font-size="12" fill="#4c1d95">ṡ_max = 60/90 = 2/3 s⁻¹，其余轴等比降速</text>
+  <rect x="18" y="405" width="884" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="460" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">J4 零位移轴必须掩码跳过除法；公共上限 ṡ_max = 2/3 s⁻¹，全轴同步耗时 T = 2.25 s</text>
+</svg>

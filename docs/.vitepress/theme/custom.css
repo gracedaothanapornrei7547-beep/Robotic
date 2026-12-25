@@ -1,0 +1,625 @@
+/* ==========================================================================
+   机器人运动控制知识库 - 学术教材风 VitePress 主题定制（方案 A）
+   ========================================================================== */
+
+:root {
+  --vp-layout-max-width: 1680px;
+  --vp-sidebar-width: 268px;
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas,
+    'Courier New', monospace;
+
+  --vp-c-brand-1: #3b5bdb;
+  --vp-c-brand-2: #4c6ef5;
+  --vp-c-brand-3: #364fc7;
+  --vp-c-brand-soft: rgba(59, 91, 219, 0.11);
+
+  --kb-surface-card: #ffffff;
+  --kb-border-subtle: rgba(15, 23, 42, 0.09);
+  --kb-shadow-soft: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --vp-c-brand-1: #748ffc;
+  --vp-c-brand-2: #91a7ff;
+  --vp-c-brand-3: #5c7cfa;
+  --vp-c-brand-soft: rgba(116, 143, 252, 0.16);
+
+  --kb-surface-card: #1e2330;
+  --kb-border-subtle: rgba(255, 255, 255, 0.1);
+  --kb-shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* 1. 真正铺宽正文阅读区（兼容笔记本 125%/150% 缩放，不再受 1280px 断点限制） */
+.VPDoc {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+.VPDoc .container {
+  max-width: 100% !important;
+}
+
+.VPDoc .content {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.VPDoc .content-container {
+  max-width: 980px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* 2. 中英文学术排版节奏 */
+.vp-doc {
+  font-size: 16px;
+  line-height: 1.82;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc p {
+  margin: 14px 0;
+}
+
+.vp-doc strong {
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+/* 3. 教材级标题层级（去掉 VitePress 默认生硬的 h2 顶灰线） */
+.vp-doc h1 {
+  font-size: 2rem;
+  line-height: 1.35;
+  font-weight: 750;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--vp-c-divider);
+}
+
+.vp-doc h2 {
+  border-top: none !important;
+  margin: 2.4rem 0 1rem !important;
+  padding: 0.15rem 0 0.15rem 0.75rem !important;
+  border-left: 3.5px solid var(--vp-c-brand-1);
+  font-size: 1.42rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.vp-doc h2 .header-anchor {
+  top: 0.15rem !important;
+}
+
+.vp-doc h3 {
+  margin: 1.85rem 0 0.75rem;
+  font-size: 1.16rem;
+  line-height: 1.45;
+  font-weight: 680;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc h4 {
+  margin: 1.35rem 0 0.55rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--vp-c-text-2);
+}
+
+/* 主体推导大章标题（{: .derivation-heading }） */
+.vp-doc h2.derivation-heading {
+  border-left: 4px solid #6d28d9 !important;
+  padding: 0.48rem 0.9rem !important;
+  background: linear-gradient(90deg, rgba(109, 40, 217, 0.09) 0%, transparent 82%);
+  border-radius: 0 8px 8px 0;
+}
+
+.dark .vp-doc h2.derivation-heading {
+  border-left-color: #a78bfa !important;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.16) 0%, transparent 82%);
+}
+
+/* 4. 左侧目录与右侧本页目录优化（参考 Vue / Vite / Linear 极简对齐） */
+.VPSidebar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.VPSidebar:hover {
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.VPSidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.VPSidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.VPSidebar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+}
+
+.VPSidebar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+}
+
+.VPSidebar .group {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+/* 顶部“全局入口”与下方“知识体系”之间保留一条极淡细线，其余组仅靠呼吸留白 */
+.VPSidebar .group + .group {
+  border-top: none !important;
+  margin-top: 14px;
+  padding-top: 4px !important;
+}
+
+.VPSidebar .group:nth-child(2) {
+  border-top: 1px solid var(--vp-c-divider) !important;
+  margin-top: 8px;
+  padding-top: 14px !important;
+}
+
+/* 统一全栏左侧对齐基准线（10px） */
+.VPSidebarItem.level-0 > .item > .link {
+  padding: 4px 10px;
+}
+
+.VPSidebarItem.level-0 > .item > .link > .text {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+/* 顶部外层分组标签：保持安静的浅灰小号，不因 has-active 突然变纯黑 */
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-text-3) !important;
+  line-height: 1.4;
+  padding: 2px 0 4px 10px;
+}
+
+.VPSidebarItem.level-0.has-active > .item > .text {
+  color: var(--vp-c-text-2) !important;
+}
+
+/* 一级章标题：整行统一 flex 容器，激活态连同右侧箭头一起高亮 */
+.VPSidebarItem.level-1 > .item {
+  border-radius: 6px;
+  padding: 0 4px 0 10px;
+  transition: background-color 0.15s ease;
+}
+
+.VPSidebarItem.level-1 > .item:hover {
+  background-color: var(--vp-c-default-soft);
+}
+
+.VPSidebarItem.level-1 > .item > .link,
+.VPSidebarItem.level-1 > .item > .text {
+  padding: 4.5px 4px 4.5px 0;
+}
+
+.VPSidebarItem.level-1 > .item > .link > .text,
+.VPSidebarItem.level-1 > .item > .text {
+  font-weight: 500;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.VPSidebarItem.level-1 > .item > .caret {
+  margin-right: -2px;
+  width: 24px;
+  height: 24px;
+}
+
+.VPSidebarItem.level-2 > .item > .link > .text,
+.VPSidebarItem.level-2 > .item > .text {
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
+.VPSidebarItem.level-3 > .item > .link > .text {
+  font-size: 0.81rem;
+  color: var(--vp-c-text-2);
+}
+
+/* 激活态：整行浅底（包含右侧箭头）+ 左侧 2px 品牌色指示条 */
+.VPSidebarItem.is-active > .item {
+  background-color: var(--vp-c-brand-soft) !important;
+  border-left: 2px solid var(--vp-c-brand-1);
+  border-radius: 0 6px 6px 0;
+  padding-left: 8px;
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background-color: transparent !important;
+  border-left: none !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
+}
+
+.VPSidebarItem.is-active > .item > .caret .caret-icon {
+  color: var(--vp-c-brand-1);
+}
+
+.VPSidebarItem > .item > .link:hover .text {
+  color: var(--vp-c-brand-1);
+}
+
+/* 5. 三线学术表格（100% 满宽、无杂乱竖线、清爽表头与悬停行） */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.35rem 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  border-top: 2px solid var(--vp-c-text-2);
+  border-bottom: 2px solid var(--vp-c-text-2);
+}
+
+.vp-doc thead tr {
+  background-color: var(--vp-c-bg-soft);
+  border-bottom: 1.5px solid var(--vp-c-divider);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none !important;
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vp-doc th {
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+
+.vp-doc tbody tr:nth-child(2n) {
+  background-color: rgba(125, 125, 125, 0.035);
+}
+
+.vp-doc tbody tr:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 6. Obsidian / Nolebase 风格左侧强调条 Callout 卡片 */
+.vp-doc .custom-block {
+  border: 1px solid var(--kb-border-subtle);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 0.9rem 1.15rem;
+  margin: 1.35rem 0;
+  box-shadow: var(--kb-shadow-soft);
+}
+
+.vp-doc .custom-block.info {
+  border-left-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.vp-doc .custom-block.tip {
+  border-left-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.055);
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.065);
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.06);
+}
+
+.vp-doc .custom-block.derivation {
+  border-left-color: #6d28d9;
+  color: var(--vp-c-text-1);
+  background-color: rgba(109, 40, 217, 0.05);
+}
+
+.vp-doc .custom-block.derivation .custom-block-title {
+  color: #4c1d95;
+}
+
+.dark .vp-doc .custom-block.derivation {
+  border-left-color: #a78bfa;
+  background-color: rgba(167, 139, 250, 0.09);
+}
+
+.dark .vp-doc .custom-block.derivation .custom-block-title {
+  color: #ddd6fe;
+}
+
+/* 独立数值算例卡片（!!! example） */
+.vp-doc .custom-block.example {
+  border-left-color: #0d9488;
+  color: var(--vp-c-text-1);
+  background-color: rgba(13, 148, 136, 0.045);
+}
+
+.vp-doc .custom-block.example .custom-block-title {
+  color: #0f766e;
+}
+
+.dark .vp-doc .custom-block.example {
+  border-left-color: #2dd4bf;
+  background-color: rgba(45, 212, 191, 0.08);
+}
+
+.dark .vp-doc .custom-block.example .custom-block-title {
+  color: #5eead4;
+}
+
+.vp-doc .custom-block-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.vp-doc details.custom-block {
+  border-left-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc details.custom-block summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--vp-c-brand-1);
+  user-select: none;
+}
+
+/* 7. 行内核心机理重点标注（<span class="ekf-key">） */
+.vp-doc .ekf-key {
+  color: #0f766e;
+  background-color: rgba(13, 148, 136, 0.09);
+  border-bottom: 1.5px solid rgba(13, 148, 136, 0.35);
+  padding: 0.06em 0.34em;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.dark .vp-doc .ekf-key {
+  color: #5eead4;
+  background-color: rgba(45, 212, 191, 0.14);
+  border-bottom-color: rgba(94, 234, 212, 0.45);
+}
+
+/* MathJax SVG 全局共享样式（配合 fastMathjaxPlugin 取代逐公式 juice 内联样式） */
+.kb-math-inline {
+  display: inline;
+}
+
+.kb-math-block {
+  display: block;
+}
+
+.kb-math-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line],
+svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame],
+svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed,
+svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted,
+svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0, 140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: 0.2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #f8f8f8;
+  color: black;
+  box-shadow: 2px 2px 5px #aaaaaa;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: 0.2em 0.4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #f8f8f8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c],
+mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+
+/* 8. MathJax 行间公式浅底推导卡（区分正文与中间计算过程） */
+.vp-doc mjx-container[display='true'] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  margin: 1.15rem 0;
+  padding: 0.72rem 1rem;
+  background-color: #f8fafc;
+  border-left: 3px solid rgba(59, 91, 219, 0.35);
+  border-radius: 0 8px 8px 0;
+}
+
+.dark .vp-doc mjx-container[display='true'] {
+  background-color: rgba(30, 41, 59, 0.55);
+  border-left-color: rgba(116, 143, 252, 0.45);
+}
+
+.vp-doc .custom-block mjx-container[display='true'] {
+  background-color: rgba(255, 255, 255, 0.78);
+  border-left-color: rgba(13, 148, 136, 0.38);
+}
+
+.dark .vp-doc .custom-block mjx-container[display='true'] {
+  background-color: rgba(15, 23, 42, 0.42);
+  border-left-color: rgba(45, 212, 191, 0.42);
+}
+
+.vp-doc mjx-container svg {
+  display: inline-block;
+  max-width: none;
+}
+
+/* 9. SVG 与插图全宽无损铺满 + 自动图注 + 点击放大提示 */
+.vp-doc .kb-figure {
+  margin: 1.5rem auto;
+  text-align: center;
+}
+
+.vp-doc .kb-figure img,
+.vp-doc p > img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--kb-shadow-soft);
+  cursor: zoom-in;
+  transition: box-shadow 0.16s ease;
+}
+
+.vp-doc .kb-figure img:hover,
+.vp-doc p > img:hover {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+}
+
+.vp-doc .kb-figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+/* 10. 行内荧光笔高亮（==核心结论==） */
+.vp-doc mark.kb-mark {
+  background: linear-gradient(180deg, transparent 32%, rgba(251, 191, 36, 0.36) 32%);
+  color: inherit;
+  padding: 0.02em 0.24em;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.dark .vp-doc mark.kb-mark {
+  background: rgba(251, 191, 36, 0.22);
+  color: #fef3c7;
+}

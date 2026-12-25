@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 349" width="900" height="349" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="343" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#0f172a">三维几何 Jacobian 叉乘杠杆直观与三种参考系对比</text>
+  <rect x="25" y="62.5" width="400" height="252.5" rx="7.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="225" y="88.75" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">第 i 转动关节列：J<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75"> = [z</tspan><tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75"> × (p</tspan><tspan dy="3.75" font-size="10.3">e</tspan><tspan dy="-3.75"> - p</tspan><tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75">); z</tspan><tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75">]</tspan></text>
+  <ellipse cx="122.5" cy="237.5" rx="22.5" ry="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+  <line x1="122.5" y1="237.5" x2="122.5" y2="130" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)" />
+  <text x="90" y="142.5" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">z<tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75" /></text>
+  <text x="122.5" y="267.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#475569">关节原点 p<tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75" /></text>
+  <path d="M 100.00 165.00 A 27.50 11.25 0 1 0 145.00 165.00" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 2" />
+  <text x="152.5" y="170" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#1d4ed8">dq<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75">/dt</tspan></text>
+  <line x1="122.5" y1="237.5" x2="317.5" y2="185" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-g)" />
+  <text x="235" y="230" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" font-weight="600" fill="#047857">力臂 r = p<tspan dy="3.75" font-size="10.3">e</tspan><tspan dy="-3.75"> - p</tspan><tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75" /></text>
+  <circle cx="322.5" cy="183.75" r="6.25" fill="#dc2626" />
+  <text x="337.5" y="188.75" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0f172a">p<tspan dy="3.75" font-size="10.3">e</tspan><tspan dy="-3.75" /></text>
+  <line x1="322.5" y1="183.75" x2="360" y2="127.5" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-r)" />
+  <text x="302.5" y="122.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" font-weight="700" fill="#b91c1c">v<tspan dy="3.75" font-size="10.3">i</tspan><tspan dy="-3.75"> = z</tspan><tspan dy="3.75" font-size="10.3">i-1</tspan><tspan dy="-3.75"> × r</tspan></text>
+  <text x="225" y="300" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#475569">冻结其余关节，仅转动第 i 轴产生的末端切向线速度</text>
+  <rect x="445" y="62.5" width="430" height="252.5" rx="7.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="660" y="88.75" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Pinocchio / MuJoCo 三种参考系约定</text>
+  <rect x="462.5" y="103.75" width="395" height="60" rx="6.25" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="477.5" y="128.75" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1e40af">LOCAL（末端随体系）</text>
+  <text x="477.5" y="152.5" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#334155">原点在末端、轴随末端转 → 腕力传感器 / 装配柔顺控制</text>
+  <rect x="462.5" y="173.75" width="395" height="60" rx="6.25" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4" />
+  <text x="477.5" y="198.75" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#065f46">LOCAL_WORLD_ALIGNED（WBC 首选）</text>
+  <text x="477.5" y="222.5" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#334155">原点在末端、轴对齐世界 → 直接对接 τ = J<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-8.75" font-size="10.3">T</tspan><tspan dy="5"> F</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75" /></text>
+  <rect x="462.5" y="243.75" width="395" height="60" rx="6.25" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2" />
+  <text x="477.5" y="268.75" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9a3412">WORLD（空间旋量系）</text>
+  <text x="477.5" y="292.5" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#334155">原点在世界、轴对齐世界 → 线速度含 p<tspan dy="3.75" font-size="10.3">e</tspan><tspan dy="-3.75">×ω（PoE 推导）</tspan></text>
+</svg>

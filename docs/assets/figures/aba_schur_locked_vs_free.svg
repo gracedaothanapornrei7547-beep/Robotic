@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" width="900" height="336" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="sf-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="sf-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="sf-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="330" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">锁定惯量 vs 自由铰接惯量（Schur 补物理直观，无重力直角 2R 施加 tau<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 1 N·m）</tspan></text>
+  <line x1="450" y1="62.5" x2="450" y2="305" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="27.5" y="77.5" font-size="13.5" font-weight="700" fill="#475569">1. CRBA 视角：锁定关节 2（刚性整体）</text>
+  <line x1="97.5" y1="207.5" x2="262.5" y2="207.5" stroke="#334155" stroke-width="6.5" stroke-linecap="round" />
+  <line x1="262.5" y1="207.5" x2="262.5" y2="102.5" stroke="#334155" stroke-width="5.5" stroke-linecap="round" />
+  <rect x="245" y="190" width="35" height="35" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+  <text x="262.5" y="212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">锁</text>
+  <path d="M 137.50 195.00 A 40.00 40.00 0 0 0 110.00 170.00" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#sf-indigo)" />
+  <text x="72.5" y="162.5" font-size="12.4" font-weight="700" fill="#4f46e5">tau<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 1</tspan></text>
+  <line x1="272.5" y1="102.5" x2="225" y2="102.5" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#sf-slate)" />
+  <text x="282.5" y="108.75" font-size="12.4" fill="#475569">随整臂刚性加速</text>
+  <circle cx="97.5" cy="207.5" r="6.25" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <rect x="27.5" y="237.5" width="400" height="62.5" rx="7.5" fill="#f1f5f9" />
+  <text x="45" y="263.75" font-size="13" font-weight="700" fill="#1e293b">锁定表观惯量：M<tspan dy="3.75" font-size="10.3">11</tspan><tspan dy="-3.75"> = 0.4700 kg·m</tspan><tspan dy="-5" font-size="10.3">2</tspan></text>
+  <text x="45" y="287.5" font-size="12.4" fill="#475569">肩关节加速度：ddq<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 1 / 0.47 = </tspan><tspan font-weight="700">2.128 rad/s</tspan><tspan dy="-5" font-size="10.3">2</tspan></text>
+  <text x="475" y="77.5" font-size="13.5" font-weight="700" fill="#0f766e">2. ABA 视角：释放关节 2（Schur 补消元）</text>
+  <line x1="545" y1="207.5" x2="710" y2="207.5" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" />
+  <line x1="710" y1="207.5" x2="710" y2="102.5" stroke="#0f766e" stroke-width="5.5" stroke-linecap="round" />
+  <circle cx="710" cy="207.5" r="7.5" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text x="727.5" y="212.5" font-size="12.4" font-weight="700" fill="#0f766e">自由铰接</text>
+  <path d="M 585.00 195.00 A 40.00 40.00 0 0 0 557.50 170.00" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#sf-indigo)" />
+  <text x="520" y="162.5" font-size="12.4" font-weight="700" fill="#4f46e5">tau<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 1</tspan></text>
+  <path d="M 722.50 107.50 A 47.50 47.50 0 0 1 756.25 135.00" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#sf-rose)" />
+  <text x="762.5" y="130" font-size="12.4" font-weight="700" fill="#be123c">顺势甩尾</text>
+  <text x="762.5" y="152.5" font-size="12.4" fill="#881337">ddq<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = -2.4</tspan></text>
+  <circle cx="545" cy="207.5" r="6.25" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <rect x="475" y="237.5" width="400" height="62.5" rx="7.5" fill="#ccfbf1" />
+  <text x="492.5" y="263.75" font-size="13" font-weight="700" fill="#0f766e">Schur 补惯量：d<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 0.4167 &lt; 0.4700 kg·m</tspan><tspan dy="-5" font-size="10.3">2</tspan></text>
+  <text x="492.5" y="287.5" font-size="12.4" fill="#115e59">肩关节加速更大：ddq<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 1 / 0.4167 = </tspan><tspan font-weight="700">2.400 rad/s</tspan><tspan dy="-5" font-size="10.3">2</tspan></text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="tm-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="tm-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="tm-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="324" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">两质量算例（3 kg 机身 + 1 kg 滑块）：三种动力学模型与腾空反冲对比</text>
+  <line x1="27.5" y1="167.5" x2="400" y2="167.5" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3" />
+  <rect x="82.5" y="100" width="135" height="67.5" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8" />
+  <text x="150" y="130" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">机身 m<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 3 kg</tspan></text>
+  <text x="150" y="152.5" text-anchor="middle" font-size="12.4" fill="#475569">位置 x<tspan dy="3.75" font-size="10.3">b</tspan></text>
+  <rect x="272.5" y="110" width="82.5" height="47.5" rx="7.5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6" />
+  <text x="313.75" y="138.75" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f766e">m<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = 1 kg</tspan></text>
+  <line x1="217.5" y1="133.75" x2="272.5" y2="133.75" stroke="#0f766e" stroke-width="3" />
+  <text x="245" y="122.5" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f766e">tau<tspan dy="3.75" font-size="9.7">s</tspan></text>
+  <line x1="30" y1="133.75" x2="75" y2="133.75" stroke="#d97706" stroke-width="2.6" marker-end="url(#tm-amber)" />
+  <text x="52.5" y="118.75" text-anchor="middle" font-size="12.4" font-weight="700" fill="#b45309">F<tspan dy="3.75" font-size="9.7">ext</tspan><tspan dy="-3.75">=10 N</tspan></text>
+  <rect x="27.5" y="195" width="372.5" height="92.5" rx="7.5" fill="#fff1f2" />
+  <text x="45" y="222.5" font-size="13" font-weight="700" fill="#be123c">零外力腾空反冲（F<tspan dy="3.75" font-size="9.7">ext</tspan><tspan dy="-3.75"> = 0,  P = 0）</tspan></text>
+  <text x="45" y="248.75" font-size="12.4" fill="#881337">滑块前移 ds/dt = +2.0 m/s 时，</text>
+  <text x="45" y="272.5" font-size="12.4" fill="#881337">机身反冲 dx<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75">/dt = -0.5 m/s，v</tspan><tspan dy="3.75" font-size="9.7">G</tspan><tspan dy="-3.75"> 恒为 0</tspan></text>
+  <line x1="420" y1="62.5" x2="420" y2="297.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="440" y="70" width="432.5" height="65" rx="7.5" fill="#eef2ff" />
+  <text x="457.5" y="97.5" font-size="13" font-weight="700" fill="#3730a3">1. 全身动力学：4a<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75"> + a</tspan><tspan dy="3.75" font-size="9.7">s</tspan><tspan dy="-3.75"> = 10,  a</tspan><tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75"> + a</tspan><tspan dy="3.75" font-size="9.7">s</tspan><tspan dy="-3.75"> = 4</tspan></text>
+  <text x="457.5" y="122.5" font-size="12.4" fill="#1e293b">精确解：<tspan font-weight="700" fill="#4f46e5">a<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75"> = 2.0 m/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></tspan>,  a<tspan dy="3.75" font-size="9.7">s</tspan><tspan dy="-3.75"> = 2.0 m/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></text>
+  <rect x="440" y="145" width="432.5" height="65" rx="7.5" fill="#ccfbf1" />
+  <text x="457.5" y="172.5" font-size="13" font-weight="700" fill="#0f766e">2. 质心动力学 CMM：4a<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75"> + a</tspan><tspan dy="3.75" font-size="9.7">s</tspan><tspan dy="-3.75"> = 10</tspan></text>
+  <text x="457.5" y="197.5" font-size="12.4" fill="#115e59">代入 a<tspan dy="3.75" font-size="9.7">s</tspan><tspan dy="-3.75"> = 2.0 反解：</tspan><tspan font-weight="700">a<tspan dy="3.75" font-size="9.7">b</tspan><tspan dy="-3.75"> = 2.0 m/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></tspan>（与全身一致）</text>
+  <rect x="440" y="220" width="432.5" height="67.5" rx="7.5" fill="#fef3c7" />
+  <text x="457.5" y="247.5" font-size="13" font-weight="700" fill="#b45309">3. 锁定 SRBD：忽略滑块相对加速 (a<tspan dy="3.75" font-size="9.7">s</tspan><tspan dy="-3.75"> = 0)</tspan></text>
+  <text x="457.5" y="273.75" font-size="12.4" fill="#78350f">预测：<tspan font-weight="700">a<tspan dy="3.75" font-size="9.7">com</tspan><tspan dy="-3.75"> = 10 / 4 = 2.5 m/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></tspan>（偏差 +0.5 m/s<tspan dy="-5" font-size="9.7">2</tspan><tspan dy="5">）</tspan></text>
+</svg>

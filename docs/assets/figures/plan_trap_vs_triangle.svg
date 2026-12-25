@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="18" y="44" width="428" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="474" y="44" width="428" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5"/>
+  <text x="232" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1. 长行程标准梯形 (D = 90° ≥ 30°, T = 2.00 s)</text>
+  <text x="688" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2. 短行程退化：对称 vs 非对称三角形 (D = 20°)</text>
+  <line x1="68.0" y1="326.0" x2="424.0" y2="326.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="60.0" y="330.0" text-anchor="end" font-size="12" fill="#475569">0</text>
+  <line x1="68.0" y1="263.6" x2="424.0" y2="263.6" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="60.0" y="267.6" text-anchor="end" font-size="12" fill="#475569">20</text>
+  <line x1="68.0" y1="201.2" x2="424.0" y2="201.2" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="60.0" y="205.2" text-anchor="end" font-size="12" fill="#475569">40</text>
+  <line x1="68.0" y1="138.8" x2="424.0" y2="138.8" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="60.0" y="142.8" text-anchor="end" font-size="12" fill="#475569">60</text>
+  <line x1="68.0" y1="326.0" x2="68.0" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="68.0" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0</text>
+  <line x1="148.9" y1="326.0" x2="148.9" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="148.9" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0.5</text>
+  <line x1="229.8" y1="326.0" x2="229.8" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="229.8" y="344.0" text-anchor="middle" font-size="12" fill="#475569">1</text>
+  <line x1="310.7" y1="326.0" x2="310.7" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="310.7" y="344.0" text-anchor="middle" font-size="12" fill="#475569">1.5</text>
+  <line x1="391.6" y1="326.0" x2="391.6" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="391.6" y="344.0" text-anchor="middle" font-size="12" fill="#475569">2</text>
+  <polygon points="68.0,326.0 148.9,138.8 310.7,138.8 391.6,326.0" fill="#eff6ff" stroke="none"/>
+  <polyline points="68.0,326.0 148.9,138.8 310.7,138.8 391.6,326.0" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <line x1="148.9" y1="326.0" x2="148.9" y2="138.8" stroke="#93c5fd" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="310.7" y1="326.0" x2="310.7" y2="138.8" stroke="#93c5fd" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="68.0" y1="326.0" x2="432.0" y2="326.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <line x1="68.0" y1="326.0" x2="68.0" y2="80.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <text x="76.0" y="82.0" font-size="12" font-weight="600" fill="#334155">速度 v (°/s)</text>
+  <text x="424.0" y="364.0" text-anchor="end" font-size="12" fill="#475569">t (s)</text>
+  <text x="229.8" y="126.3" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">匀速巡航 v_m = 60°/s (t_c = 1.0 s)</text>
+  <text x="229.8" y="232.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">面积 = D = 90°</text>
+  <text x="108.5" y="288.6" text-anchor="middle" font-size="12" fill="#475569">t_a=0.5</text>
+  <text x="351.2" y="288.6" text-anchor="middle" font-size="12" fill="#475569">t_d=0.5</text>
+  <line x1="532.0" y1="326.0" x2="880.0" y2="326.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="524.0" y="330.0" text-anchor="end" font-size="12" fill="#475569">0</text>
+  <line x1="532.0" y1="259.1" x2="880.0" y2="259.1" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="524.0" y="263.1" text-anchor="end" font-size="12" fill="#475569">20</text>
+  <line x1="532.0" y1="192.3" x2="880.0" y2="192.3" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="524.0" y="196.3" text-anchor="end" font-size="12" fill="#475569">40</text>
+  <line x1="532.0" y1="125.4" x2="880.0" y2="125.4" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="524.0" y="129.4" text-anchor="end" font-size="12" fill="#475569">60</text>
+  <line x1="532.0" y1="326.0" x2="532.0" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="532.0" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0</text>
+  <line x1="598.3" y1="326.0" x2="598.3" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="598.3" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0.2</text>
+  <line x1="664.6" y1="326.0" x2="664.6" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="664.6" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0.4</text>
+  <line x1="730.9" y1="326.0" x2="730.9" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="730.9" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0.6</text>
+  <line x1="797.1" y1="326.0" x2="797.1" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="797.1" y="344.0" text-anchor="middle" font-size="12" fill="#475569">0.8</text>
+  <line x1="863.4" y1="326.0" x2="863.4" y2="92.0" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="863.4" y="344.0" text-anchor="middle" font-size="12" fill="#475569">1</text>
+  <line x1="532.0" y1="125.4" x2="880.0" y2="125.4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="876.0" y="119.4" text-anchor="end" font-size="12" fill="#64748b">未触及 v_m = 60°/s</text>
+  <polyline points="532.0,326.0 667.3,162.2 802.6,326.0" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+  <polyline points="532.0,326.0 653.0,179.5 834.6,326.0" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <line x1="532.0" y1="326.0" x2="888.0" y2="326.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <line x1="532.0" y1="326.0" x2="532.0" y2="80.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <text x="540.0" y="82.0" font-size="12" font-weight="600" fill="#334155">速度 v (°/s)</text>
+  <text x="880.0" y="364.0" text-anchor="end" font-size="12" fill="#475569">t (s)</text>
+  <circle cx="667.3" cy="162.2" r="4.2" fill="#0d9488"/>
+  <text x="677.3" y="158.2" font-size="12" font-weight="700" fill="#0f766e">对称 49.0°/s (T=0.816 s)</text>
+  <circle cx="653.0" cy="179.5" r="4.2" fill="#d97706"/>
+  <text x="667.0" y="201.5" font-size="12" font-weight="700" fill="#b45309">非对称 43.8°/s (T=0.913 s)</text>
+  <rect x="18" y="405" width="884" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="460" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">当位移小于门槛 D_thresh 时必须拦截负巡航时间 t_c &lt; 0，自动退化为对称或非对称三角形</text>
+</svg>

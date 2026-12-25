@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="349" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">算例 B：DLS 奇异谱滤波曲线（λ = 0.02）与普通伪逆 1/σ 对比</text>
+  <line x1="97.5" y1="214.25" x2="612.5" y2="214.25" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="97.5" y1="153.5" x2="612.5" y2="153.5" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="97.5" y1="92.75" x2="612.5" y2="92.75" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="183.38" y1="77.5" x2="183.38" y2="275" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="269.12" y1="77.5" x2="269.12" y2="275" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="355" y1="77.5" x2="355" y2="275" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="440.88" y1="77.5" x2="440.88" y2="275" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="526.62" y1="77.5" x2="526.62" y2="275" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="97.5" y1="275" x2="622.5" y2="275" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-s)" />
+  <line x1="97.5" y1="275" x2="97.5" y2="70" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-s)" />
+  <text x="632.5" y="280" font-size="13" font-style="italic" fill="#334155">σ</text>
+  <text x="90" y="280" text-anchor="end" font-size="12.4" fill="#64748b">0</text>
+  <text x="90" y="219.25" text-anchor="end" font-size="12.4" fill="#64748b">20</text>
+  <text x="90" y="158.5" text-anchor="end" font-size="12.4" fill="#64748b">40</text>
+  <text x="90" y="97.75" text-anchor="end" font-size="12.4" fill="#64748b">60</text>
+  <text x="97.5" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0</text>
+  <text x="183.38" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0.02</text>
+  <text x="269.12" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0.04</text>
+  <text x="355" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0.06</text>
+  <text x="440.88" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0.08</text>
+  <text x="526.62" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0.10</text>
+  <text x="612.5" y="296.25" text-anchor="middle" font-size="12.4" fill="#64748b">0.12</text>
+  <polyline fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" points="163.50,77.50 169.62,87.88 173.50,103.50 177.88,118.75 183.38,123.12 191.88,135.75 204.75,153.50 226.25,173.75 247.75,188.12 269.12,199.00 312.12,214.25 355.00,224.38 397.88,231.62 440.88,237.00 483.75,241.25 526.62,244.62 569.62,247.38 612.50,249.62" />
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="97.50,275.00 106.12,260.50 114.62,247.38 123.25,235.88 131.88,226.38 140.38,218.62 149.00,212.62 157.62,208.00 166.12,204.50 173.50,199.62 183.38,199.00 191.88,199.75 204.75,202.12 226.25,208.25 247.75,215.38 269.12,222.25 312.12,233.75 355.00,242.38 397.88,248.88 440.88,253.62 483.75,257.38 526.62,260.38 569.62,262.75 612.50,264.75" />
+  <line x1="173.5" y1="103.5" x2="173.5" y2="275" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3" />
+  <circle cx="173.5" cy="103.5" r="5.62" fill="#d97706" stroke="#ffffff" stroke-width="1.4" />
+  <circle cx="173.5" cy="199.62" r="5.62" fill="#2563eb" stroke="#ffffff" stroke-width="1.4" />
+  <circle cx="183.38" cy="199" r="5.25" fill="#0d9488" stroke="#ffffff" stroke-width="1.4" />
+  <text x="187.5" y="100" font-size="12.4" font-weight="700" fill="#b45309">伪逆 1/σ<tspan dy="2.5" font-size="9.2">2</tspan><tspan dy="-2.5"> = 56.45</tspan></text>
+  <text x="200" y="187.5" font-size="12.4" font-weight="700" fill="#1d4ed8">DLS 峰值 1/(2λ) = 25.0</text>
+  <text x="202.5" y="222.5" font-size="12.4" font-weight="700" fill="#0f766e">σ<tspan dy="2.5" font-size="9.2">2</tspan><tspan dy="-2.5"> 处降至 24.82</tspan></text>
+  <rect x="655" y="90" width="215" height="177.5" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="762.5" y="120" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">算例 B 关键数值</text>
+  <text x="672.5" y="152.5" font-size="12.4" fill="#334155">构型：q = [0°, 5°]<tspan dy="-5" font-size="9.2">T</tspan></text>
+  <text x="672.5" y="182.5" font-size="12.4" fill="#334155">σ<tspan dy="2.5" font-size="9.2">1</tspan><tspan dy="-2.5"> = 0.9840（正常）</tspan></text>
+  <text x="672.5" y="207.5" font-size="12" fill="#64748b">1.0163 → 1.0159</text>
+  <text x="672.5" y="235" font-size="12.4" font-weight="700" fill="#b91c1c">σ<tspan dy="2.5" font-size="9.2">2</tspan><tspan dy="-2.5"> = 0.0177（近奇异）</tspan></text>
+  <text x="672.5" y="257.5" font-size="12" font-weight="700" fill="#1d4ed8">56.45 → 24.82</text>
+  <text x="450" y="322.5" text-anchor="middle" font-size="12.4" fill="#64748b">σ ≫ λ 时两者几乎重合；σ → 0 时 DLS 按 σ/λ<tspan dy="-5" font-size="9.2">2</tspan><tspan dy="5"> 平滑归零，消除关节速度爆炸</tspan></text>
+</svg>

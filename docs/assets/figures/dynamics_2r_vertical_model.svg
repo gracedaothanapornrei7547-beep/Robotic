@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="dm-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="dm-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="349" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">竖直平面 2R 刚体动力学统一基准模型（Y 轴向上）</text>
+  <line x1="75" y1="295" x2="431.25" y2="295" stroke="#64748b" stroke-width="1.4" marker-end="url(#dm-slate)" />
+  <line x1="135" y1="315" x2="135" y2="77.5" stroke="#64748b" stroke-width="1.4" marker-end="url(#dm-slate)" />
+  <text x="440" y="300" font-size="13.5" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="116.25" y="85" font-size="13.5" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <line x1="420" y1="82.5" x2="420" y2="137.5" stroke="#d97706" stroke-width="2.2" marker-end="url(#dm-amber)" />
+  <text x="407.5" y="115" text-anchor="end" font-size="13" font-weight="700" fill="#b45309">g<tspan dy="3.75" font-size="9.7">0</tspan><tspan dy="-3.75"> = [0, -g, 0]</tspan><tspan dy="-5" font-size="9.7">T</tspan></text>
+  <line x1="135" y1="295" x2="272.5" y2="232.5" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" />
+  <line x1="272.5" y1="232.5" x2="302.5" y2="117.5" stroke="#334155" stroke-width="5.2" stroke-linecap="round" />
+  <line x1="203.75" y1="263.75" x2="203.75" y2="317.5" stroke="#d97706" stroke-width="2" marker-end="url(#dm-amber)" />
+  <line x1="287.5" y1="175" x2="287.5" y2="227.5" stroke="#d97706" stroke-width="2" marker-end="url(#dm-amber)" />
+  <text x="215" y="320" font-size="12.4" font-weight="700" fill="#b45309">m<tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75">g</tspan></text>
+  <text x="300" y="225" font-size="12.4" font-weight="700" fill="#b45309">m<tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75">g</tspan></text>
+  <circle cx="135" cy="295" r="6.25" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="272.5" cy="232.5" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="302.5" cy="117.5" r="5.25" fill="#475569" stroke="#0f172a" stroke-width="1.6" />
+  <circle cx="203.75" cy="263.75" r="6.25" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6" />
+  <circle cx="287.5" cy="175" r="6.25" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6" />
+  <text x="107.5" y="280" font-size="13" font-weight="700" fill="#5b21b6">tau<tspan dy="3.75" font-size="9.7">1</tspan></text>
+  <text x="287.5" y="242.5" font-size="13" font-weight="700" fill="#0f766e">tau<tspan dy="3.75" font-size="9.7">2</tspan></text>
+  <text x="193.75" y="246.25" text-anchor="end" font-size="12.4" font-weight="700" fill="#0f172a">p<tspan dy="3.75" font-size="9.7">c1</tspan><tspan dy="-3.75"> (m</tspan><tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75">, I</tspan><tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75">)</tspan></text>
+  <text x="275" y="165" text-anchor="end" font-size="12.4" font-weight="700" fill="#0f172a">p<tspan dy="3.75" font-size="9.7">c2</tspan><tspan dy="-3.75"> (m</tspan><tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75">, I</tspan><tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75">)</tspan></text>
+  <line x1="477.5" y1="70" x2="477.5" y2="307.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="505" y="95" font-size="14" font-weight="700" fill="#0f172a">全书统一 2R 物理参数</text>
+  <text x="505" y="132.5" font-size="13" fill="#334155">连杆 1：L<tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75"> = 0.5 m,  m</tspan><tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75"> = 2 kg,  l</tspan><tspan dy="3.75" font-size="9.7">c1</tspan><tspan dy="-3.75"> = 0.25 m</tspan></text>
+  <text x="505" y="165" font-size="13" fill="#334155">连杆 2：L<tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75"> = 0.4 m,  m</tspan><tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75"> = 1 kg,  l</tspan><tspan dy="3.75" font-size="9.7">c2</tspan><tspan dy="-3.75"> = 0.20 m</tspan></text>
+  <text x="505" y="197.5" font-size="13" fill="#334155">均匀细杆：I<tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> = m</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75">L</tspan><tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-5" font-size="9.7">2</tspan><tspan dy="5"> / 12,  g = 9.81 m/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></text>
+  <line x1="505" y1="222.5" x2="855" y2="222.5" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="505" y="257.5" font-size="13.5" font-weight="700" fill="#5b21b6">集总常数：a = 0.47,  b = 0.10 kg·m<tspan dy="-5" font-size="9.7">2</tspan></text>
+  <text x="505" y="290" font-size="13.5" font-weight="700" fill="#0f766e">          d = 0.05333 kg·m<tspan dy="-5" font-size="9.7">2</tspan></text>
+</svg>

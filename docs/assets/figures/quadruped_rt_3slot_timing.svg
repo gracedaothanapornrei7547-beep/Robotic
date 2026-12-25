@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5" />
+
+  <!-- LEFT: 500 Hz SINGLE-TICK TIMELINE -->
+  <text x="232" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">1. 500 Hz 单拍 2000 μs 与 3-Slot 时序</text>
+
+  <rect x="28" y="54" width="404" height="46" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="230" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">SCHED_FIFO(80) · mlockall · CPU 3 绑核</text>
+  <text x="230" y="92" text-anchor="middle" font-size="12" fill="#334155">CLOCK_MONOTONIC + TIMER_ABSTIME</text>
+
+  <!-- Axis ticks -->
+  <line x1="40" y1="204" x2="436" y2="204" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-dark)" />
+  <line x1="40" y1="198" x2="40" y2="210" stroke="#334155" stroke-width="1.4" />
+  <line x1="166.7" y1="198" x2="166.7" y2="210" stroke="#d97706" stroke-width="1.4" />
+  <line x1="293.3" y1="198" x2="293.3" y2="210" stroke="#d97706" stroke-width="1.4" />
+  <line x1="420" y1="198" x2="420" y2="210" stroke="#334155" stroke-width="1.4" />
+  <text x="40" y="226" text-anchor="middle" font-size="12" fill="#475569">0</text>
+  <text x="166.7" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">667 μs</text>
+  <text x="293.3" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1333 μs</text>
+  <text x="412" y="226" text-anchor="middle" font-size="12" fill="#475569">2000</text>
+
+  <!-- Vertical slot guides -->
+  <line x1="166.7" y1="126" x2="166.7" y2="198" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" />
+  <line x1="293.3" y1="126" x2="293.3" y2="198" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" />
+  <line x1="420" y1="126" x2="420" y2="198" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3" />
+
+  <!-- Read + Compute + MPC dashed envelope -->
+  <rect x="40" y="138" width="14" height="50" rx="3" fill="#0d9488" />
+  <rect x="56" y="138" width="48" height="50" rx="3" fill="#6d28d9" />
+  <rect x="104" y="138" width="28" height="50" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1" stroke-dasharray="3,2" />
+
+  <!-- S0 right after update(), clear sleep gap before S1, clear sleep gap before S2 -->
+  <rect x="105" y="138" width="11" height="50" rx="2" fill="#2563eb" />
+  <rect x="119" y="152" width="45" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="166.7" y="138" width="11" height="50" rx="2" fill="#2563eb" />
+  <rect x="181" y="152" width="109" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="293.3" y="138" width="11" height="50" rx="2" fill="#2563eb" />
+  <rect x="307.5" y="152" width="109" height="22" rx="3" fill="#e2e8f0" />
+
+  <!-- Labels above bars (spaced cleanly) -->
+  <text x="47" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">读</text>
+  <text x="80" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">计算</text>
+  <text x="111" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">S0</text>
+  <text x="172" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">S1</text>
+  <text x="299" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">S2</text>
+
+  <!-- Sleep labels -->
+  <text x="141.5" y="167" text-anchor="middle" font-size="12" fill="#475569">休眠</text>
+  <text x="235.5" y="167" text-anchor="middle" font-size="12" fill="#475569">休眠至 2dt/3</text>
+  <text x="362" y="167" text-anchor="middle" font-size="12" fill="#475569">休眠至 dt</text>
+  <text x="230" y="246" text-anchor="middle" font-size="12" fill="#64748b">虚线框示意第 0 拍含 MPC（示意比例，非实测值）</text>
+
+  <!-- Detail cards -->
+  <rect x="28" y="260" width="404" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="42" y="282" font-size="12" font-weight="700" fill="#0f172a">3-Slot 分片发包 (write_slot)</text>
+  <text x="42" y="302" font-size="12" fill="#1e40af">S0: 4腿θ₃ ｜ S1: +667μs θ₁ ｜ S2: +1333μs θ₂</text>
+  <text x="42" y="319" font-size="12" fill="#475569">单拍总线帧分散为 3 波，削平 USB-CAN 峰流</text>
+
+  <rect x="28" y="336" width="404" height="58" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" />
+  <text x="42" y="357" font-size="12" font-weight="700" fill="#92400e">主循环超限监控指标</text>
+  <text x="42" y="379" font-size="12" fill="#78350f">over_slot &gt; 667 μs · over_2slot &gt; 1333 μs</text>
+
+  <!-- RIGHT: MULTI-RATE & MTTL v5 SPSC -->
+  <text x="690" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">2. 41.7 Hz 分频与无锁遥测队列</text>
+
+  <!-- Multi-rate bar -->
+  <rect x="484" y="54" width="406" height="122" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <text x="687" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">SRBD-MPC 分频复用 (update_div = 12)</text>
+  <rect x="502" y="92" width="42" height="32" rx="4" fill="#d97706" />
+  <text x="523" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">M</text>
+  <rect x="548" y="92" width="324" height="32" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+  <text x="710" y="113" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">11 拍零阶保持复用 f_ref_world</text>
+  <text x="687" y="145" text-anchor="middle" font-size="12" fill="#78350f">每 24 ms 求解 1 次 (96×160 QP)</text>
+  <text x="687" y="165" text-anchor="middle" font-size="12" fill="#78350f">均摊预算: t_dyn + t_wbc + t_mpc/12 ≤ 2000 μs</text>
+
+  <!-- SPSC Ring Buffer diagram -->
+  <rect x="484" y="192" width="406" height="202" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2" />
+  <text x="687" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">MTTL v5 无锁 SPSC 环形遥测 (16 MB)</text>
+
+  <rect x="502" y="232" width="112" height="58" rx="6" fill="#0f172a" />
+  <text x="558" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">500 Hz RT</text>
+  <text x="558" y="276" text-anchor="middle" font-size="12" fill="#cbd5e1">仅 memcpy</text>
+
+  <line x1="614" y1="261" x2="636" y2="261" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-purple)" />
+
+  <rect x="640" y="232" width="96" height="58" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2" />
+  <text x="688" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">65536 槽</text>
+  <text x="688" y="276" text-anchor="middle" font-size="12" fill="#4c1d95">× 256 B</text>
+
+  <line x1="736" y1="261" x2="758" y2="261" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-purple)" />
+
+  <rect x="762" y="232" width="110" height="58" rx="6" fill="#0d9488" />
+  <text x="817" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">写盘线程</text>
+  <text x="817" y="276" text-anchor="middle" font-size="12" fill="#ccfbf1">1MB 全缓冲</text>
+
+  <text x="502" y="316" font-size="12" fill="#334155">• 文件头: 32 B ("MTTL", v5, 256 B, rate_x100)</text>
+  <text x="502" y="339" font-size="12" fill="#334155">• 内存序: head_ release / tail_ acquire</text>
+  <text x="502" y="362" font-size="12" fill="#334155">• 满队列不阻塞: 丢弃并累加 dropped_</text>
+  <text x="502" y="384" font-size="12" fill="#4c1d95">• 满容量可存约 131 s 500 Hz 连续波形</text>
+
+  <text x="460" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">绝对定时与 3-Slot 削平总线瞬态峰值；SPSC 环形缓冲彻底隔离磁盘 I/O 抖动</text>
+</svg>

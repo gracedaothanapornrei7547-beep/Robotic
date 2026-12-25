@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 384" width="940" height="384" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="uf-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="uf-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+    </marker>
+    <marker id="uf-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="uf-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  
+  <rect x="7.62" y="7.62" width="925" height="368" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="30.49" y="38.11" font-size="18" font-weight="700" fill="#0f172a">机械臂 12 课核心公式依赖拓扑：四列横向因果链</text>
+  <text x="906.97" y="38.11" text-anchor="end" font-size="14.5" fill="#64748b">下游异常沿箭头逐列向上游排障</text>
+
+  
+  <rect x="22.86" y="53.35" width="195.62" height="307.41" rx="11.43" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2" />
+  <text x="120.68" y="76.22" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e40af">① 几何与微分运动学</text>
+
+  <rect x="243.89" y="53.35" width="200.7" height="307.41" rx="11.43" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+  <text x="344.24" y="76.22" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">② 刚体动力学与递推</text>
+
+  <rect x="470" y="53.35" width="213.41" height="307.41" rx="11.43" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2" />
+  <text x="576.7" y="76.22" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6d28d9">③ 关节与操作空间控制</text>
+
+  <rect x="708.81" y="53.35" width="208.32" height="307.41" rx="11.43" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" />
+  <text x="812.97" y="76.22" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b45309">④ 柔顺交互与执行</text>
+
+  
+  <rect x="35.57" y="91.46" width="170.22" height="55.89" rx="8.89" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="120.68" y="115.59" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">正运动学 FK</text>
+  <text x="120.68" y="137.19" text-anchor="middle" font-size="13.5" fill="#475569">T<tspan dy="2.54" font-size="11">0n</tspan><tspan dy="-2.54"> = Π A</tspan><tspan dy="2.54" font-size="11">i</tspan><tspan dy="-2.54"> 位姿递推</tspan></text>
+
+  <rect x="35.57" y="172.76" width="170.22" height="66.05" rx="8.89" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3" />
+  <text x="120.68" y="196.89" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">Jacobian J</text>
+  <text x="120.68" y="218.49" text-anchor="middle" font-size="13.5" fill="#475569">V = J·dq, τ = J<tspan dy="-3.81" font-size="11">T</tspan><tspan dy="3.81">F</tspan></text>
+  <text x="120.68" y="233.73" text-anchor="middle" font-size="12.5" fill="#64748b">速度与虚功静力对偶</text>
+
+  <rect x="35.57" y="266.76" width="170.22" height="71.14" rx="8.89" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3" />
+  <text x="120.68" y="292.16" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">DLS IK 与路径规划</text>
+  <text x="120.68" y="315.03" text-anchor="middle" font-size="13.5" fill="#475569">RRT + S 曲线时间化</text>
+  <text x="120.68" y="331.54" text-anchor="middle" font-size="12.5" fill="#64748b">输出参考轨迹 q<tspan dy="2.54" font-size="10">d</tspan><tspan dy="-2.54">(t)</tspan></text>
+
+  
+  <line x1="120.68" y1="147.35" x2="120.68" y2="170.22" stroke="#2563eb" stroke-width="1.5" marker-end="url(#uf-blue)" />
+  <line x1="120.68" y1="238.81" x2="120.68" y2="264.22" stroke="#2563eb" stroke-width="1.5" marker-end="url(#uf-blue)" />
+
+  
+  <rect x="256.59" y="91.46" width="175.3" height="58.43" rx="8.89" fill="#ffffff" stroke="#0d9488" stroke-width="1.3" />
+  <text x="344.24" y="116.86" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">质心与势能 G(q)</text>
+  <text x="344.24" y="138.46" text-anchor="middle" font-size="13.5" fill="#475569">各连杆重心高度梯度</text>
+
+  <rect x="256.59" y="175.3" width="175.3" height="63.51" rx="8.89" fill="#ffffff" stroke="#0d9488" stroke-width="1.4" />
+  <text x="344.24" y="200.7" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">Lagrange M, C, G</text>
+  <text x="344.24" y="223.57" text-anchor="middle" font-size="13.5" fill="#475569">M·ddq + h = τ + J<tspan dy="-3.81" font-size="11">T</tspan><tspan dy="3.81">F</tspan><tspan dy="2.54" font-size="10">ext</tspan></text>
+
+  <rect x="256.59" y="266.76" width="175.3" height="71.14" rx="8.89" fill="#ffffff" stroke="#0d9488" stroke-width="1.5" />
+  <text x="344.24" y="292.16" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">RNEA / CRBA / ABA</text>
+  <text x="344.24" y="315.03" text-anchor="middle" font-size="13.5" fill="#475569">O(n) 逆/正动力学递推</text>
+  <text x="344.24" y="331.54" text-anchor="middle" font-size="12.5" fill="#64748b">Pinocchio / MuJoCo</text>
+
+  
+  <line x1="344.24" y1="149.89" x2="344.24" y2="172.76" stroke="#0d9488" stroke-width="1.5" marker-end="url(#uf-teal)" />
+  <line x1="344.24" y1="238.81" x2="344.24" y2="264.22" stroke="#0d9488" stroke-width="1.5" marker-end="url(#uf-teal)" />
+
+  
+  <line x1="205.78" y1="119.41" x2="254.05" y2="119.41" stroke="#2563eb" stroke-width="1.6" marker-end="url(#uf-blue)" />
+  <line x1="205.78" y1="205.78" x2="254.05" y2="205.78" stroke="#2563eb" stroke-width="1.6" marker-end="url(#uf-blue)" />
+
+  
+  <rect x="482.7" y="106.7" width="188" height="86.38" rx="8.89" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" />
+  <text x="576.7" y="133.38" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5b21b6">关节空间控制</text>
+  <text x="576.7" y="156.24" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">PD+G / 计算力矩 CTC</text>
+  <text x="576.7" y="179.11" text-anchor="middle" font-size="13.5" fill="#475569">τ = M(ddq<tspan dy="2.54" font-size="10">d</tspan><tspan dy="-2.54">+K</tspan><tspan dy="2.54" font-size="10">p</tspan><tspan dy="-2.54">e+K</tspan><tspan dy="2.54" font-size="10">d</tspan><tspan dy="-2.54">de)+h</tspan></text>
+
+  <rect x="482.7" y="233.73" width="188" height="99.08" rx="8.89" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" />
+  <text x="576.7" y="260.41" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5b21b6">操作空间控制 OSC</text>
+  <text x="576.7" y="283.27" text-anchor="middle" font-size="13.5" fill="#475569">Λ = (J M<tspan dy="-3.81" font-size="11">-1</tspan><tspan dy="3.81"> J</tspan><tspan dy="-3.81" font-size="11">T</tspan><tspan dy="3.81">)</tspan><tspan dy="-3.81" font-size="11">-1</tspan></text>
+  <text x="576.7" y="306.14" text-anchor="middle" font-size="13.5" fill="#475569">动态一致零空间 N<tspan dy="-3.81" font-size="11">T</tspan></text>
+  <text x="576.7" y="323.92" text-anchor="middle" font-size="12.5" fill="#64748b">主任务追踪 + 冗余次任务</text>
+
+  
+  <path d="M 431.89 287.08 C 454.76 287.08 454.76 149.89 480.16 149.89" fill="none" stroke="#0d9488" stroke-width="1.6" marker-end="url(#uf-teal)" />
+  <line x1="431.89" y1="302.32" x2="480.16" y2="302.32" stroke="#0d9488" stroke-width="1.6" marker-end="url(#uf-teal)" />
+
+  
+  <path d="M 205.78 320.11 L 228.65 320.11 L 228.65 348.05 L 459.84 348.05 L 459.84 167.68 L 480.16 167.68" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#uf-blue)" />
+
+  
+  <rect x="721.51" y="106.7" width="182.92" height="96.54" rx="8.89" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="812.97" y="133.38" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b45309">交互与全身优化</text>
+  <text x="812.97" y="157.51" text-anchor="middle" font-size="13.5" fill="#92400e">阻抗 / 导纳 / 力位混控</text>
+  <text x="812.97" y="180.38" text-anchor="middle" font-size="13.5" fill="#92400e">分层 QP / HQP WBC</text>
+  <text x="812.97" y="195.62" text-anchor="middle" font-size="12" fill="#64748b">硬约束与接触力协调</text>
+
+  <rect x="721.51" y="243.89" width="182.92" height="88.92" rx="8.89" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+  <text x="812.97" y="274.38" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">关节驱动执行</text>
+  <text x="812.97" y="298.51" text-anchor="middle" font-size="13.5" fill="#047857">饱和限幅与物理反馈</text>
+  <text x="812.97" y="320.11" text-anchor="middle" font-size="12.5" fill="#059669">(q, dq, F<tspan dy="2.54" font-size="10">ext</tspan><tspan dy="-2.54">) 闭环</tspan></text>
+
+  
+  <line x1="670.7" y1="149.89" x2="718.97" y2="149.89" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#uf-purple)" />
+  <path d="M 670.7 269.3 C 693.57 269.3 693.57 175.3 718.97 175.3" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#uf-purple)" />
+  <line x1="812.97" y1="203.24" x2="812.97" y2="241.35" stroke="#d97706" stroke-width="1.8" marker-end="url(#uf-amber)" />
+</svg>

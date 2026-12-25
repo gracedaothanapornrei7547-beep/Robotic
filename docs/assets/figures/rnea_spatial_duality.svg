@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="rs-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="rs-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="324" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Featherstone 6D 空间对偶：运动变换 X、力变换 X<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> 与叉乘算子 crf = -crm</tspan><tspan dy="-5" font-size="10.3">T</tspan></text>
+  <rect x="27.5" y="70" width="242.5" height="142.5" rx="7.5" fill="#eef2ff" />
+  <text x="148.75" y="97.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">父连杆局部系 {p}</text>
+  <text x="148.75" y="127.5" text-anchor="middle" font-size="12.4" fill="#1e293b">运动旋量 v<tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75"> = [w</tspan><tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75">; v</tspan><tspan dy="3.75" font-size="10.3">Op</tspan><tspan dy="-3.75">]</tspan></text>
+  <text x="148.75" y="155" text-anchor="middle" font-size="12.4" fill="#1e293b">力旋量 f<tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75"> = [n</tspan><tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75">; F</tspan><tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75">]</tspan></text>
+  <text x="148.75" y="187.5" text-anchor="middle" font-size="12.4" font-weight="700" fill="#4f46e5">虚功率 P = f<tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> v</tspan><tspan dy="3.75" font-size="10.3">p</tspan></text>
+  <rect x="630" y="70" width="242.5" height="142.5" rx="7.5" fill="#ccfbf1" />
+  <text x="751.25" y="97.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">子连杆局部系 {c}</text>
+  <text x="751.25" y="127.5" text-anchor="middle" font-size="12.4" fill="#134e4a">运动旋量 v<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = [w</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">; v</tspan><tspan dy="3.75" font-size="10.3">Oc</tspan><tspan dy="-3.75">]</tspan></text>
+  <text x="751.25" y="155" text-anchor="middle" font-size="12.4" fill="#134e4a">力旋量 f<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = [n</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">; F</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">]</tspan></text>
+  <text x="751.25" y="187.5" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f766e">常量空间惯量 I<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> (免每步旋转)</tspan></text>
+  <line x1="280" y1="110" x2="617.5" y2="110" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#rs-indigo)" />
+  <text x="450" y="96.25" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">正向运动：v<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = X v</tspan><tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75"> + S dq</tspan></text>
+  <text x="450" y="132.5" text-anchor="middle" font-size="12.4" fill="#475569">X = Ad<tspan dy="3.75" font-size="10.3">T_cp</tspan><tspan dy="-3.75">（逆位姿伴随矩阵）</tspan></text>
+  <line x1="620" y1="177.5" x2="282.5" y2="177.5" stroke="#0f766e" stroke-width="2.2" marker-end="url(#rs-teal)" />
+  <text x="450" y="163.75" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">反向传力：f<tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75"> += X</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> f</tspan><tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <text x="450" y="200" text-anchor="middle" font-size="12.4" fill="#475569">虚功不变性 f<tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75"> v</tspan><tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75"> = f</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">(X v</tspan><tspan dy="3.75" font-size="10.3">p</tspan><tspan dy="-3.75">) 严格导出 X</tspan><tspan dy="-5" font-size="10.3">T</tspan></text>
+  <rect x="27.5" y="230" width="845" height="67.5" rx="7.5" fill="#fef3c7" />
+  <text x="45" y="257.5" font-size="13" font-weight="700" fill="#b45309">1. 叉乘对偶：由 d/dt(f<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> v) = 0 导出 crf(v) = -crm(v)</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5">，其中 crm(v) 即 se(3) 伴随算子 ad</tspan><tspan dy="3.75" font-size="10.3">v</tspan></text>
+  <text x="45" y="283.75" font-size="12.4" fill="#78350f">2. 等效原理：固定基座初始化 v<tspan dy="3.75" font-size="10.3">0</tspan><tspan dy="-3.75"> = 0、a</tspan><tspan dy="3.75" font-size="10.3">0</tspan><tspan dy="-3.75"> = [0; -g</tspan><tspan dy="3.75" font-size="10.3">0</tspan><tspan dy="-3.75">] 统一计入重力，连杆方程中不再重复减重力</tspan></text>
+</svg>

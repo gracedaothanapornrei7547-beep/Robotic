@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="312" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">多传感器异步融合时间线：高频 IMU 预测与事件驱动分时更新</text>
+
+  <rect x="20" y="52" width="880" height="214" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- GPS dropout band -->
+  <rect x="600" y="68" width="266" height="108" rx="8" fill="#fef3c7" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="733" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">GPS 遮挡丢失区间</text>
+  <text x="733" y="116" text-anchor="middle" font-size="12.5" fill="#78350f">持续 IMU 预测 + 仅融合有效轮速</text>
+
+  <!-- Main timeline axis -->
+  <line x1="48" y1="176" x2="868" y2="176" stroke="#475569" stroke-width="2.0" marker-end="url(#arr-dark)"/>
+  <text x="878" y="181" font-size="13" font-weight="700" fill="#334155">t</text>
+
+    <circle cx="86" cy="176" r="6" fill="#2563eb"/>
+  <text x="86" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="160" cy="176" r="6" fill="#2563eb"/>
+  <text x="160" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="234" cy="176" r="6" fill="#2563eb"/>
+  <text x="234" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="308" cy="176" r="6" fill="#2563eb"/>
+  <text x="308" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="382" cy="176" r="6" fill="#2563eb"/>
+  <text x="382" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="456" cy="176" r="6" fill="#2563eb"/>
+  <text x="456" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="530" cy="176" r="6" fill="#2563eb"/>
+  <text x="530" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="604" cy="176" r="6" fill="#2563eb"/>
+  <text x="604" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="678" cy="176" r="6" fill="#2563eb"/>
+  <text x="678" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+  <circle cx="752" cy="176" r="6" fill="#2563eb"/>
+  <text x="752" y="202" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e40af">IMU</text>
+
+  <!-- Wheel updates -->
+  <line x1="234" y1="118" x2="234" y2="168" stroke="#0d9488" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="172" y="84" width="124" height="32" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="234" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">轮速 H<tspan dy="3" font-size="9.5">w</tspan><tspan dy="-3">=[0,1]</tspan></text>
+
+  <line x1="530" y1="118" x2="530" y2="168" stroke="#0d9488" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="468" y="84" width="124" height="32" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="530" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">轮速 H<tspan dy="3" font-size="9.5">w</tspan><tspan dy="-3">=[0,1]</tspan></text>
+
+  <rect x="698" y="124" width="108" height="28" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="752" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">轮速更新</text>
+  <line x1="752" y1="152" x2="752" y2="168" stroke="#0d9488" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+
+  <!-- GPS update -->
+  <line x1="382" y1="118" x2="382" y2="168" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="318" y="84" width="128" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="382" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">GPS H<tspan dy="3" font-size="9.5">g</tspan><tspan dy="-3">=[1,0]</tspan></text>
+
+  <!-- Legend bar -->
+  <text x="460" y="242" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">蓝点：高频 IMU 预测 (200–1000 Hz)   ｜   青框：轮速更新 (50–200 Hz)   ｜   琥珀框：GPS 更新 (5–20 Hz)</text>
+
+  <text x="460" y="294" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">工程纪律：按时间戳顺序推进，GPS 断流时跳过该分支，严禁重复喂入过期旧读数导致协方差虚假塌缩</text>
+</svg>

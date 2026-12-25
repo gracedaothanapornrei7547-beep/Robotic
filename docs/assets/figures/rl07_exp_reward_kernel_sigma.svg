@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 342" width="920" height="342" style="font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'Segoe UI', sans-serif;" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
+  </defs>
+  <rect x="1.28" y="1.28" width="917.44" height="339.89" rx="10.22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="460" y="31.94" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">指数核速度跟踪奖励 f(e) = exp(−e² / σ) 的灵敏区与平坦死区</text>
+  <text x="460" y="54.94" text-anchor="middle" font-size="13.5" fill="#475569">最大斜率拐点 |e*| = √(σ/2)；σ 过窄会令同批探索全落入平坦死区、优势信噪比塌陷</text>
+
+  
+  <rect x="356.5" y="81.78" width="269.61" height="191.67" fill="#fef2f2" fill-opacity="0.55" />
+  <text x="491.94" y="104.78" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">平坦死区（回报差极小）</text>
+
+  
+  <line x1="86.89" y1="273.44" x2="638.89" y2="273.44" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)" />
+  <line x1="86.89" y1="273.44" x2="86.89" y2="69" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)" />
+  <text x="77.94" y="86.89" text-anchor="end" font-size="13.5" fill="#64748b">1.0</text>
+  <text x="77.94" y="162.28" text-anchor="end" font-size="13.5" fill="#64748b">0.61</text>
+  <text x="77.94" y="277.28" text-anchor="end" font-size="13.5" fill="#64748b">0</text>
+  <text x="86.89" y="293.89" text-anchor="middle" font-size="13.5" fill="#64748b">0</text>
+  <text x="221.69" y="293.89" text-anchor="middle" font-size="13.5" fill="#64748b">0.3</text>
+  <text x="356.5" y="293.89" text-anchor="middle" font-size="13.5" fill="#64748b">0.6</text>
+  <text x="491.31" y="293.89" text-anchor="middle" font-size="13.5" fill="#64748b">0.9</text>
+  <text x="626.11" y="293.89" text-anchor="middle" font-size="13.5" fill="#64748b">1.2</text>
+  <text x="641.44" y="264" text-anchor="end" font-size="13.5" fill="#475569">|e| (m/s)</text>
+
+  
+  <line x1="86.89" y1="157.17" x2="268.33" y2="157.17" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4" />
+
+  
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.6" points="86.89,81.78 109.38,83.69 131.87,89.32 154.36,98.26 176.72,110.14 199.21,124.2 221.69,139.66 245.72,157.17 277.92,180.42 311.52,202.91 345.26,222.33 378.99,238.05 412.72,250.06 446.33,258.62 480.06,264.5 513.79,268.21 547.53,270.63 581.13,271.91 626.11,272.81" />
+  <polyline fill="none" stroke="#d97706" stroke-width="2.3" points="86.89,81.78 98.13,84.21 109.38,91.11 120.62,102.22 131.87,116.53 143.11,133.27 157.93,157.17 176.72,187.32 199.21,218.5 221.69,241.76 244.18,256.96 277.92,268.33 311.52,272.17 345.26,273.19 390.23,273.44 626.11,273.44" />
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,3" points="86.89,81.78 98.13,93.41 109.38,124.2 118.71,157.17 131.87,202.91 143.11,233.32 165.47,264.5 187.96,272.29 221.69,273.44 626.11,273.44" />
+
+  
+  <circle cx="245.72" cy="157.17" r="5.75" fill="#2563eb" />
+  <circle cx="157.93" cy="157.17" r="5.37" fill="#d97706" />
+  <circle cx="118.71" cy="157.17" r="5.11" fill="#dc2626" />
+
+  
+  <rect x="656.78" y="76.67" width="240.22" height="207" rx="8.94" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+  <text x="776.89" y="103.5" text-anchor="middle" font-size="14.1" font-weight="700" fill="#0f172a">σ 选型与数值对照</text>
+  <text x="672.11" y="131.61" font-size="13.5" font-weight="700" fill="#2563eb">— σ = 0.25（推荐基线）</text>
+  <text x="672.11" y="154.61" font-size="13.5" fill="#334155">|e*| = 0.354，f(0.6) = 0.237</text>
+  <text x="672.11" y="182.72" font-size="13.5" font-weight="700" fill="#d97706">— σ = 0.05（偏窄）</text>
+  <text x="672.11" y="205.72" font-size="13.5" fill="#334155">Δ(0.1→0.2) = 0.369</text>
+  <text x="672.11" y="226.17" font-size="13.5" fill="#334155">Δ(1.0→1.1) &lt; 10⁻⁸</text>
+  <text x="672.11" y="254.28" font-size="13.5" font-weight="700" fill="#dc2626">--- σ = 0.01（过窄死区）</text>
+  <text x="672.11" y="274.72" font-size="13.5" fill="#334155">|e*| = 0.071，f(0.6) ≈ 2e-16</text>
+
+  <text x="460" y="322" text-anchor="middle" font-size="13.5" fill="#334155">PPO 不存在穿过物理仿真的 ∂r/∂a 梯度；σ 过窄失灵的本质是优势 Â<tspan dy="3" font-size="11.2">t</tspan><tspan dy="-3">​</tspan> 信噪比塌陷</text>
+</svg>

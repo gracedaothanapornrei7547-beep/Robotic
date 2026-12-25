@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 322" width="920" height="322">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="314" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="257.6" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">SO(3) 流形、切空间与 Exp / Log 映射</text>
+
+    
+    <path d="M 63.09,244.46 Q 233.94,97.26 438.97,228.69" fill="#eff6ff" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.78" />
+    <text x="94.63" y="257.6" font-size="16" font-weight="700" fill="#1d4ed8">旋转群流形 SO(3)</text>
+    <text x="94.63" y="279.94" font-size="14.5" fill="#64748b">满足 RᵀR = I，det(R) = +1</text>
+
+    
+    
+    <line x1="89.37" y1="193.2" x2="431.09" y2="127.49" stroke="#94a3b8" stroke-width="1.62" stroke-dasharray="6.57,3.94" />
+    <text x="113.03" y="149.83" font-size="15" font-weight="700" fill="#475569">切空间 so(3)</text>
+
+    
+    <circle cx="205.03" cy="170.86" r="6.57" fill="#2563eb" stroke="#ffffff" stroke-width="1.74" />
+    <text x="194.51" y="199.77" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">当前 R</text>
+
+    
+    <line x1="205.03" y1="170.86" x2="386.4" y2="135.37" stroke="#dc2626" stroke-width="2.55" marker-end="url(#arr-red)" />
+    <circle cx="391.66" cy="134.06" r="5.91" fill="#dc2626" />
+    <text x="286" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">一阶近似 R(I + [δθ]<tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">)</tspan></text>
+    <text x="414" y="136" font-size="14" fill="#b91c1c">离开流形</text>
+
+    
+    
+    <path d="M 210.29,169.54 Q 286.51,155.09 352.23,184" fill="none" stroke="#0d9488" stroke-width="3.24" marker-end="url(#arr-teal)" />
+    <circle cx="358.8" cy="187.94" r="6.57" fill="#0d9488" stroke="#ffffff" stroke-width="1.74" />
+    <text x="361.43" y="218.17" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">R⁺ = R Exp([δθ]<tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">)</tspan></text>
+
+    
+    <line x1="389.03" y1="140.63" x2="365.37" y2="181.37" stroke="#d97706" stroke-width="1.85" stroke-dasharray="3.94,2.63" />
+    <text x="396.91" y="168.23" font-size="14.5" font-weight="700" fill="#b45309">O(‖δθ‖²)</text>
+
+    
+    <rect x="504.69" y="36.8" width="386.4" height="249.71" rx="7.89" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="697.89" y="65.71" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">流形更新与求导分工</text>
+    <line x1="525.71" y1="78.86" x2="870.06" y2="78.86" stroke="#e2e8f0" stroke-width="1.16" />
+
+    <text x="525.71" y="107.77" font-size="15" font-weight="700" fill="#0f766e">1. Exp 映射（切空间 → 流形）</text>
+    <text x="525.71" y="130.11" font-size="14.5" fill="#475569">Rodrigues 闭式解严格保持 RᵀR = I</text>
+
+    <text x="525.71" y="162.97" font-size="15" font-weight="700" fill="#1d4ed8">2. Log 映射（流形 → 切空间）</text>
+    <text x="525.71" y="185.31" font-size="14.5" fill="#475569">把姿态误差 R<tspan dy="3.94" font-size="12.5">d</tspan><tspan dy="-3.94">Rᵀ 映回 ℝ³ 误差向量</tspan></text>
+
+    <text x="525.71" y="218.17" font-size="15" font-weight="700" fill="#dc2626">3. 一阶近似的唯一用途</text>
+    <text x="525.71" y="240.51" font-size="14.5" fill="#475569">仅用于求 Jacobian；直接更新会导致</text>
+    <text x="525.71" y="261.54" font-size="14.5" fill="#475569">(I + [δθ]<tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">)ᵀ(I + [δθ]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">) = I − [δθ]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">² ≠ I</tspan></text>
+  </g>
+</svg>

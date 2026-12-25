@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296" width="920" height="296">
+  <defs>
+    <marker id="arr-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="912" height="288" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <text x="460" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">算例 A：一维位置跳变 NIS 异常门控判定（m = 1）</text>
+
+  
+  <rect x="31.54" y="55.2" width="381.14" height="165.6" rx="9.2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.39" />
+  <text x="222.11" y="84.11" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">1. 构造创新残差与总方差</text>
+  <line x1="49.94" y1="97.26" x2="394.29" y2="97.26" stroke="#e2e8f0" stroke-width="1.16" />
+  <text x="49.94" y="124.86" font-size="15" fill="#1d4ed8">预测：p<tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> = 10.9 m，P</tspan><tspan dy="-5.26" font-size="12.5">−</tspan><tspan dy="5.26"> = 0.04 m</tspan><tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26" /></text>
+  <text x="49.94" y="152.46" font-size="15" fill="#0f766e">GPS ：z = 10.0 m，R = 0.09 m<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26" /></text>
+  <text x="49.94" y="180.06" font-size="15" font-weight="600" fill="#334155">残差 y = −0.9 m，S = 0.13 m<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26" /></text>
+  <text x="49.94" y="206.34" font-size="15" font-weight="700" fill="#dc2626">NIS = (−0.9)<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26"> / 0.13 = 6.2308</tspan></text>
+
+  
+  <rect x="438.97" y="55.2" width="449.49" height="165.6" rx="9.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.39" />
+  <text x="663.71" y="84.11" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">2. 与 χ<tspan dy="-5.26" font-size="12.5">2</tspan><tspan dy="5.26">(1) 的 95% 门限比对</tspan></text>
+
+  
+  
+  <rect x="473.14" y="126.17" width="181.63" height="28.91" rx="3.94" fill="#dcfce7" stroke="#059669" stroke-width="1.39" />
+  <text x="563.83" y="145.89" text-anchor="middle" font-size="15" font-weight="600" fill="#047857">95% 接受区</text>
+
+  
+  <rect x="654.78" y="126.17" width="196.88" height="28.91" rx="3.94" fill="#fee2e2" stroke="#dc2626" stroke-width="1.39" />
+  <text x="753.09" y="145.89" text-anchor="middle" font-size="15" font-weight="600" fill="#b91c1c">5% 拒绝/降权区</text>
+
+  
+  <line x1="654.78" y1="110.4" x2="654.78" y2="168.23" stroke="#0f172a" stroke-width="1.85" stroke-dasharray="3.94,2.63" />
+  <text x="654.78" y="189.26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">门限 3.84</text>
+
+  
+  <line x1="767.94" y1="99.89" x2="767.94" y2="124.86" stroke="#dc2626" stroke-width="2.31" marker-end="url(#arr-r)" />
+  <circle cx="767.94" cy="140.63" r="5.91" fill="#dc2626" stroke="#ffffff" stroke-width="1.39" />
+  <text x="767.94" y="207.66" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">NIS = 6.23 &gt; 3.84（触发告警）</text>
+
+  
+  <rect x="31.54" y="233.94" width="856.91" height="42.06" rx="6.57" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.27" />
+  <text x="460" y="261.54" text-anchor="middle" font-size="15" font-weight="600" fill="#92400e">工程判读：越界仅说明预测模型与 GPS 测量存在显著冲突，需结合多帧趋势与鲁棒核（Huber/Cauchy）综合处置</text>
+</svg>

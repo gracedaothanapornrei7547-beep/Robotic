@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="700" fill="#f8fafc"/>
+  <rect x="16" y="14" width="728" height="328" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. 电机稳态摩擦前馈辨识与零速平滑对比</text>
+  <line x1="96" y1="266.9" x2="704" y2="266.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="271.9" text-anchor="end" font-size="14" fill="#475569">-2.0</text>
+  <line x1="96" y1="221.5" x2="704" y2="221.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="226.5" text-anchor="end" font-size="14" fill="#475569">-1.0</text>
+  <line x1="96" y1="176.0" x2="704" y2="176.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="181.0" text-anchor="end" font-size="14" fill="#475569">+0.0</text>
+  <line x1="96" y1="130.5" x2="704" y2="130.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="135.5" text-anchor="end" font-size="14" fill="#475569">+1.0</text>
+  <line x1="96" y1="85.1" x2="704" y2="85.1" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="90.1" text-anchor="end" font-size="14" fill="#475569">+2.0</text>
+  <line x1="146.7" y1="76" x2="146.7" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="146.7" y="296" text-anchor="middle" font-size="14" fill="#475569">-10</text>
+  <line x1="273.3" y1="76" x2="273.3" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="273.3" y="296" text-anchor="middle" font-size="14" fill="#475569">-5</text>
+  <line x1="400.0" y1="76" x2="400.0" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="400.0" y="296" text-anchor="middle" font-size="14" fill="#475569">0</text>
+  <line x1="526.7" y1="76" x2="526.7" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="526.7" y="296" text-anchor="middle" font-size="14" fill="#475569">5</text>
+  <line x1="653.3" y1="76" x2="653.3" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="653.3" y="296" text-anchor="middle" font-size="14" fill="#475569">10</text>
+  <line x1="96" y1="176" x2="716" y2="176" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <line x1="400" y1="276" x2="400" y2="62" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <text x="714" y="166" text-anchor="end" font-size="14" font-weight="600" fill="#1e293b">角速度 v_d (rad/s)</text>
+  <text x="410" y="74" font-size="14" font-weight="600" fill="#1e293b">稳态前馈 u (V)</text>
+  <line x1="108.7" y1="254.0" x2="397.5" y2="197.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="402.5" y1="155.0" x2="691.3" y2="98.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="400" y1="196.5" x2="400" y2="155.5" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="108.7,254.0 118.4,252.0 128.1,250.1 137.8,248.2 147.5,246.3 157.2,244.4 166.9,242.5 176.6,240.5 186.4,238.6 196.1,236.7 205.8,234.8 215.5,232.9 225.2,231.0 234.9,229.0 244.6,227.1 254.3,225.2 264.0,223.3 273.8,221.4 283.5,219.5 293.2,217.5 302.9,215.6 312.6,213.7 322.3,211.8 332.0,209.8 341.7,207.8 351.4,205.7 361.2,203.3 370.9,200.0 380.6,195.0 390.3,187.0 400.0,176.0 409.7,165.0 419.4,157.0 429.1,152.0 438.8,148.7 448.6,146.3 458.3,144.2 468.0,142.2 477.7,140.2 487.4,138.3 497.1,136.4 506.8,134.5 516.5,132.5 526.2,130.6 536.0,128.7 545.7,126.8 555.4,124.9 565.1,123.0 574.8,121.0 584.5,119.1 594.2,117.2 603.9,115.3 613.6,113.4 623.4,111.5 633.1,109.5 642.8,107.6 652.5,105.7 662.2,103.8 671.9,101.9 681.6,100.0 691.3,98.0"/>
+  <circle cx="146.7" cy="247.8" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="197.3" cy="235.5" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="248.0" cy="227.4" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="298.7" cy="216.0" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="344.3" cy="206.5" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="455.7" cy="143.7" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="501.3" cy="136.5" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="552.0" cy="124.2" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="602.7" cy="114.6" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="653.3" cy="106.5" r="4.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="106" y="64" width="248" height="82" rx="8" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1.2"/>
+  <circle cx="124" cy="84" r="4.2" fill="#0d9488"/>
+  <text x="138" y="89" font-size="14" fill="#1e293b">实测稳态点（QR/SVD 拟合）</text>
+  <line x1="114" y1="108" x2="134" y2="108" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+  <text x="142" y="113" font-size="14" fill="#b91c1c">阶跃 sgn(v)（零速震颤）</text>
+  <line x1="114" y1="132" x2="134" y2="132" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="142" y="137" font-size="14" fill="#1d4ed8">平滑 tanh(v/ε) + kv·v</text>
+  <text x="380" y="326" text-anchor="middle" font-size="14" fill="#475569">零速区以 tanh(v/ε) 抑制翻转；线性区辨识 θ=[ks, kv, ka]^T 避开饱和段</text>
+  <rect x="16" y="356" width="728" height="330" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="384" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2. 嵌入式定时中断 vs 工控机多频异步调度</text>
+  <text x="36" y="408" font-size="14" font-weight="700" fill="#1e3a8a">范式 A：嵌入式分频中断（t = 0 ~ 12 ms）</text>
+  <line x1="156.0" y1="418" x2="156.0" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="156.0" y="520" text-anchor="middle" font-size="14" fill="#64748b">0ms</text>
+  <line x1="249.3" y1="418" x2="249.3" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="249.3" y="520" text-anchor="middle" font-size="14" fill="#64748b">2ms</text>
+  <line x1="342.7" y1="418" x2="342.7" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="342.7" y="520" text-anchor="middle" font-size="14" fill="#64748b">4ms</text>
+  <line x1="389.3" y1="418" x2="389.3" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="389.3" y="520" text-anchor="middle" font-size="14" fill="#64748b">5ms</text>
+  <line x1="436.0" y1="418" x2="436.0" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="436.0" y="520" text-anchor="middle" font-size="14" fill="#64748b">6ms</text>
+  <line x1="529.3" y1="418" x2="529.3" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="529.3" y="520" text-anchor="middle" font-size="14" fill="#64748b">8ms</text>
+  <line x1="622.7" y1="418" x2="622.7" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="622.7" y="520" text-anchor="middle" font-size="14" fill="#64748b">10ms</text>
+  <line x1="716.0" y1="418" x2="716.0" y2="504" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="716.0" y="520" text-anchor="middle" font-size="14" fill="#64748b">12ms</text>
+  <text x="146" y="439" text-anchor="end" font-size="14" fill="#334155">1ms 采样</text>
+  <rect x="156" y="422" width="560" height="22" rx="4" fill="#f1f5f9"/>
+  <rect x="156.0" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="202.7" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="249.3" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="296.0" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="342.7" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="389.3" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="436.0" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="482.7" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="529.3" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="576.0" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="622.7" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <rect x="669.3" y="424" width="11.7" height="18" rx="3" fill="#0d9488" opacity="0.88"/>
+  <text x="146" y="467" text-anchor="end" font-size="14" fill="#334155">5ms 平衡</text>
+  <rect x="156" y="450" width="560" height="22" rx="4" fill="#f1f5f9"/>
+  <rect x="156.0" y="452" width="56.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="389.3" y="452" width="56.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="622.7" y="452" width="56.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <text x="146" y="495" text-anchor="end" font-size="14" fill="#334155">10ms 速度</text>
+  <rect x="156" y="478" width="560" height="22" rx="4" fill="#f1f5f9"/>
+  <rect x="156.0" y="480" width="93.3" height="18" rx="3" fill="#d97706" opacity="0.88"/>
+  <rect x="622.7" y="480" width="93.3" height="18" rx="3" fill="#d97706" opacity="0.88"/>
+  <line x1="36" y1="534" x2="724" y2="534" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="556" font-size="14" font-weight="700" fill="#1e3a8a">范式 B：NMPC + WBC 异步多线程（t = 0 ~ 15 ms）</text>
+  <line x1="156.0" y1="566" x2="156.0" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="156.0" y="666" text-anchor="middle" font-size="14" fill="#64748b">0ms</text>
+  <line x1="268.0" y1="566" x2="268.0" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="268.0" y="666" text-anchor="middle" font-size="14" fill="#64748b">3ms</text>
+  <line x1="380.0" y1="566" x2="380.0" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="380.0" y="666" text-anchor="middle" font-size="14" fill="#64748b">6ms</text>
+  <line x1="454.7" y1="566" x2="454.7" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="454.7" y="666" text-anchor="middle" font-size="14" fill="#64748b">8ms</text>
+  <line x1="492.0" y1="566" x2="492.0" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="492.0" y="666" text-anchor="middle" font-size="14" fill="#64748b">9ms</text>
+  <line x1="604.0" y1="566" x2="604.0" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="604.0" y="666" text-anchor="middle" font-size="14" fill="#64748b">12ms</text>
+  <line x1="716.0" y1="566" x2="716.0" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="716.0" y="666" text-anchor="middle" font-size="14" fill="#64748b">15ms</text>
+  <text x="146" y="587" text-anchor="end" font-size="14" fill="#334155">100Hz MPC</text>
+  <rect x="156" y="570" width="560" height="22" rx="4" fill="#f1f5f9"/>
+  <rect x="156.0" y="572" width="328.5" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <rect x="529.3" y="572" width="179.2" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="146" y="615" text-anchor="end" font-size="14" fill="#334155">500Hz WBC</text>
+  <rect x="156" y="598" width="560" height="22" rx="4" fill="#f1f5f9"/>
+  <rect x="156.0" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="230.7" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="305.3" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="380.0" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="454.7" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="529.3" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="604.0" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <rect x="678.7" y="600" width="28.0" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <text x="146" y="643" text-anchor="end" font-size="14" fill="#334155">1kHz 混合环</text>
+  <rect x="156" y="626" width="560" height="22" rx="4" fill="#f1f5f9"/>
+  <rect x="156.0" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="193.3" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="230.7" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="268.0" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="305.3" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="342.7" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="380.0" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="417.3" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="454.7" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="492.0" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="529.3" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="566.7" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="604.0" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="641.3" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <rect x="678.7" y="628" width="14.2" height="18" rx="3" fill="#16a34a" opacity="0.88"/>
+  <line x1="454.7" y1="566" x2="454.7" y2="650" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <rect x="460.7" y="572" width="108" height="20" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#fca5a5" stroke-width="1"/>
+  <text x="514.7" y="587" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">α=8/15 插值</text>
+</svg>

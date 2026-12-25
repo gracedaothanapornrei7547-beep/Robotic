@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 255" width="720" height="255" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <rect x="4" y="4" width="712" height="247" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">四类滤波算法核心定位与误差传播机理对照</text>
+
+  <!-- Card 1: KF -->
+  <rect x="20" y="44" width="160" height="192" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="100" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">经典 KF</text>
+  <line x1="34" y1="75" x2="166" y2="75" stroke="#bfdbfe" stroke-width="1"/>
+  <!-- Mini linear ellipse -->
+  <ellipse cx="100" cy="112" rx="34" ry="16" transform="rotate(-18 100 112)" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="100" cy="112" r="3" fill="#1d4ed8"/>
+  <text x="100" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">线性精确传播</text>
+  <text x="100" y="170" text-anchor="middle" font-size="11.5" fill="#334155">F P F<tspan dy="-4" font-size="9">T</tspan><tspan dy="4"> + Q</tspan></text>
+  <text x="100" y="194" text-anchor="middle" font-size="11.5" fill="#475569">适用：线性高斯系统</text>
+  <text x="100" y="214" text-anchor="middle" font-size="11.5" fill="#475569">例：匀速跟踪/1D融合</text>
+
+  <!-- Card 2: EKF -->
+  <rect x="193" y="44" width="160" height="192" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="273" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">扩展 EKF</text>
+  <line x1="207" y1="75" x2="339" y2="75" stroke="#bbf7d0" stroke-width="1"/>
+  <!-- Curve + tangent -->
+  <path d="M 225 128 Q 273 88 321 116" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <line x1="232" y1="110" x2="314" y2="100" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="273" cy="105" r="3" fill="#dc2626"/>
+  <text x="273" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14532d">局部一阶切线近似</text>
+  <text x="273" y="170" text-anchor="middle" font-size="11.5" fill="#334155">雅可比 F, H + Joseph</text>
+  <text x="273" y="194" text-anchor="middle" font-size="11.5" fill="#475569">适用：2D弱非线性</text>
+  <text x="273" y="214" text-anchor="middle" font-size="11.5" fill="#475569">例：平面差速/轮腿</text>
+
+  <!-- Card 3: ESKF / IEKF -->
+  <rect x="366" y="44" width="160" height="192" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="446" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">ESKF / IEKF</text>
+  <line x1="380" y1="75" x2="512" y2="75" stroke="#fed7aa" stroke-width="1"/>
+  <!-- Manifold arc + tangent plane -->
+  <path d="M 398 124 Q 446 92 494 124" fill="none" stroke="#c2410c" stroke-width="2"/>
+  <line x1="406" y1="106" x2="486" y2="106" stroke="#0284c7" stroke-width="1.8"/>
+  <circle cx="446" cy="106" r="3.2" fill="#0284c7"/>
+  <text x="446" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c2d12">名义积分 + 切空间误差</text>
+  <text x="446" y="170" text-anchor="middle" font-size="11.5" fill="#334155">SO(3) 乘法 + 重置</text>
+  <text x="446" y="194" text-anchor="middle" font-size="11.5" fill="#475569">适用：3D IMU/LIO/VIO</text>
+  <text x="446" y="214" text-anchor="middle" font-size="11.5" fill="#475569">例：PX4 / FAST-LIO2</text>
+
+  <!-- Card 4: UKF -->
+  <rect x="539" y="44" width="161" height="192" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="619" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#7e22ce">无迹 UKF</text>
+  <line x1="553" y1="75" x2="685" y2="75" stroke="#e9d5ff" stroke-width="1"/>
+  <!-- Sigma points -->
+  <ellipse cx="619" cy="112" rx="34" ry="17" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="619" cy="112" r="3.5" fill="#7e22ce"/>
+  <circle cx="585" cy="112" r="3" fill="#a855f7"/>
+  <circle cx="653" cy="112" r="3" fill="#a855f7"/>
+  <circle cx="619" cy="95" r="3" fill="#a855f7"/>
+  <circle cx="619" cy="129" r="3" fill="#a855f7"/>
+  <text x="619" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#581c87">2n+1 Sigma 点统计</text>
+  <text x="619" y="170" text-anchor="middle" font-size="11.5" fill="#334155">免雅可比 / 二阶精准</text>
+  <text x="619" y="194" text-anchor="middle" font-size="11.5" fill="#475569">适用：强弯曲小维黑盒</text>
+  <text x="619" y="214" text-anchor="middle" font-size="11.5" fill="#475569">配 SR-UKF 防负定</text>
+</svg>

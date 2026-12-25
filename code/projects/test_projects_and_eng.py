@@ -1,0 +1,797 @@
+"""第八、九批工程实现与个人项目集合核心数值与机制验证测试。"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+from scipy.linalg import expm, qr, solve_continuous_are, solve_discrete_are
+
+
+# ---------------------------------------------------------------------------
+# 1. 电机摩擦前馈最小二乘辨识与混合命令二次限幅
+# ---------------------------------------------------------------------------
+def test_motor_feedforward_lsq_and_torque_clip() -> None:
+    rng = np.random.default_rng(seed=42)
+    ks_true, kv_true, ka_true = 0.35, 0.082, 0.015
+
+    vel = np.concatenate([np.linspace(-6.0, -0.5, 25), np.linspace(0.5, 6.0, 25)])
+    acc = rng.normal(loc=0.0, scale=8.0, size=vel.shape)
+    phi = np.column_stack([np.sign(vel), vel, acc])
+    u_meas = phi @ np.array([ks_true, kv_true, ka_true])
+
+    # QR 分解稳定求解最小二乘 Phi * theta = u_meas
+    q_mat, r_mat = qr(phi, mode="economic")
+    theta_hat = np.linalg.solve(r_mat, q_mat.T @ u_meas)
+    assert np.allclose(theta_hat, [ks_true, kv_true, ka_true], rtol=1e-12, atol=1e-12)
+
+    # 验证平滑库仑符号函数 tanh(v/eps) 在高速区趋近 sgn(v)，在零点严格连续为 0
+    assert np.isclose(np.tanh(0.0 / 0.05), 0.0, atol=1e-15)
+    assert np.isclose(np.tanh(5.0 / 0.05), 1.0, atol=1e-12)
+
+    # 验证 MPC WBC.md §9.9 混合力矩叠加与二次限幅算例
+    tau_wbc = 12.0
+    v_des, v_meas, kd = 1.0, 0.5, 3.0
+    tau_raw = tau_wbc + kd * (v_des - v_meas)
+    assert np.isclose(tau_raw, 13.5, atol=1e-12)
+    tau_cmd = float(np.clip(tau_raw, -13.0, 13.0))
+    assert np.isclose(tau_cmd, 13.0, atol=1e-12)
+
+
+# ---------------------------------------------------------------------------
+# 2. 多频率 MRT 策略插值与差速底盘运动学前馈映射
+# ---------------------------------------------------------------------------
+def test_multirate_mrt_interpolation_and_diff_drive() -> None:
+    # NMPC 离散节点间隔 15 ms，WBC 在 t = 8 ms 查询（alpha = 8 / 15）
+    dt_node, t_query = 0.015, 0.008
+    alpha = t_query / dt_node
+    x0 = np.array([0.0, 0.0, 0.40, 0.20, 0.0, 0.0])
+    x1 = np.array([0.015, 0.0, 0.40, 0.20, 0.0, -0.30])
+    xd = (1.0 - alpha) * x0 + alpha * x1
+    expected = x0 + (8.0 / 15.0) * (x1 - x0)
+    assert np.allclose(xd, expected, atol=1e-12)
+
+    # 差速底盘正逆运动学互逆校验
+    r_wheel, track_width = 0.08, 0.46
+    v_d, omega_d = 1.25, -0.80
+    omega_r = (v_d + 0.5 * track_width * omega_d) / r_wheel
+    omega_l = (v_d - 0.5 * track_width * omega_d) / r_wheel
+    v_rec = 0.5 * r_wheel * (omega_r + omega_l)
+    omega_rec = r_wheel * (omega_r - omega_l) / track_width
+    assert np.isclose(v_rec, v_d, atol=1e-12)
+    assert np.isclose(omega_rec, omega_d, atol=1e-12)
+
+
+# ---------------------------------------------------------------------------
+# 3. 自平衡单车稳态转弯半径、低通角度环与 Stanley yaw_ref 改造接口
+# ---------------------------------------------------------------------------
+def test_bicycle_steady_turn_radius_and_stanley_yaw_interface() -> None:
+    g = 9.81
+    speeds = [1.0, 1.2, 1.5, 2.0]
+    thetas_deg = [10.0, 15.0, 20.0, 25.0]
+    expected_table = {
+        10.0: [0.58, 0.83, 1.30, 2.31],
+        15.0: [0.38, 0.55, 0.86, 1.52],
+        20.0: [0.28, 0.40, 0.63, 1.12],
+        25.0: [0.22, 0.31, 0.49, 0.87],
+    }
+    for th in thetas_deg:
+        row = [(v**2) / (g * np.tan(np.deg2rad(th))) for v in speeds]
+        assert np.allclose(row, expected_table[th], atol=0.01)
+
+    # 验证 R = 1.0 m、v = 1.2 m/s 所需稳态侧倾约 8.4 deg（大于 ±6 deg 限幅）
+    lean_1m_deg = np.rad2deg(np.arctan((1.2**2) / (g * 1.0)))
+    assert np.isclose(lean_1m_deg, 8.35, atol=0.1)
+    assert lean_1m_deg > 6.0
+
+    # Angle_Loop_Control 一阶低通 + 机械零点校正 + 目标倾角取反
+    roll_f = 0.0
+    mech_zero = 1.2
+    roll_meas = 3.2
+    steer_lean = 2.0
+    roll_f = 0.85 * roll_meas + 0.15 * roll_f
+    corrected = roll_f - mech_zero
+    target = -steer_lean
+    assert np.isclose(roll_f, 2.72, atol=1e-12)
+    assert np.isclose(corrected, 1.52, atol=1e-12)
+    assert np.isclose(target, -2.0, atol=1e-12)
+
+    # 改造版 Stanley：输出目标航向参考 yaw_ref 且具备 V_FLOOR 与 ±35° 限幅
+    def stanley_yaw_ref(path_heading: float, cte: float, v: float, k_gain: float = 1.0, ct_sign: float = -1.0) -> float:
+        v_eff = max(v, 0.5)  # V_FLOOR = 0.5 m/s
+        corr_lim = np.deg2rad(35.0)
+        corr = np.clip(np.arctan2(ct_sign * k_gain * cte, v_eff), -corr_lim, corr_lim)
+        return float(path_heading + corr)
+
+    # 静止与大横偏时仍不除零且饱和在 ±35°
+    y_sat = stanley_yaw_ref(0.0, cte=-5.0, v=0.0, k_gain=1.0, ct_sign=-1.0)
+    assert np.isclose(np.rad2deg(y_sat), 35.0, atol=1e-9)
+
+
+# ---------------------------------------------------------------------------
+# 4. 十二自由度并联腿 26->18 闭链投影、18-DoF 约化动力学、18 维 KF 与 SRBD-MPC / WeightedWbc ADMM
+# ---------------------------------------------------------------------------
+def _leg_closed_chain_ref(
+    th3: float,
+    th1: float,
+    th2: float,
+    w3: float,
+    w1: float,
+    w2: float,
+    signs: tuple[float, float, float] = (1.0, -1.0, -1.0),
+    hip_xy: tuple[float, float] = (0.201, 0.102),
+) -> dict[str, np.ndarray]:
+    l1, l2, l3, branch = 0.130, 0.160, 0.055, -1.0
+    k_ext = (l2 + l3) / l2
+    gamma = np.deg2rad(60.0)
+    kx, kz = float(np.sin(gamma)), float(np.cos(gamma))
+
+    r_OA = np.array([l1 * np.cos(th1), l1 * np.sin(th1)])
+    r_OC = np.array([l1 * np.cos(th2), l1 * np.sin(th2)])
+    d = float(np.clip(np.hypot(r_OA[0] - r_OC[0], r_OA[1] - r_OC[1]), 1e-4, 2.0 * l2 - 1e-4))
+    h = float(np.sqrt(max(0.0, l2 * l2 - 0.25 * d * d)))
+    m = 0.5 * (r_OA + r_OC)
+    phi = float(np.arctan2(r_OC[1] - r_OA[1], r_OC[0] - r_OA[0]))
+    r_OB = m + branch * h * np.array([-np.sin(phi), np.cos(phi)])
+    r_AB = r_OB - r_OA
+    r_CB = r_OB - r_OC
+    r_OA_p = np.array([-r_OA[1], r_OA[0]])
+    r_OC_p = np.array([-r_OC[1], r_OC[0]])
+    r_AB_p = np.array([-r_AB[1], r_AB[0]])
+
+    alpha1 = float(np.arctan2(r_AB[1], r_AB[0]))
+    alpha2 = float(np.arctan2(r_CB[1], r_CB[0]))
+    wrap = lambda x: float(np.arctan2(np.sin(x), np.cos(x)))
+    q_p = np.array([wrap(alpha1 - th1), wrap(alpha2 - th2)])
+
+    det_M = float(r_AB[0] * r_CB[1] - r_AB[1] * r_CB[0])
+    inv_det = 1.0 / det_M
+    J_alpha = np.array(
+        [
+            [-r_CB @ r_OA_p * inv_det, r_CB @ r_OC_p * inv_det],
+            [-r_AB @ r_OA_p * inv_det, r_AB @ r_OC_p * inv_det],
+        ]
+    )
+    J_pa = J_alpha - np.eye(2)
+    w12 = np.array([w1, w2])
+    dalpha = J_alpha @ w12
+    dq_p = J_pa @ w12
+    c_loop = (
+        r_OA * (w1 * w1)
+        + r_AB * (dalpha[0] ** 2)
+        - r_OC * (w2 * w2)
+        - r_CB * (dalpha[1] ** 2)
+    )
+    b_p = np.array([r_CB @ c_loop * inv_det, r_AB @ c_loop * inv_det])
+
+    c, s = np.cos(th3), np.sin(th3)
+    v = 1.0 - c
+    R_th3 = np.array(
+        [
+            [c + kx * kx * v, -kz * s, kx * kz * v],
+            [kz * s, c, -kx * s],
+            [kx * kz * v, kx * s, c + kz * kz * v],
+        ]
+    )
+    L_2d = r_OA + k_ext * r_AB
+    p_loc = R_th3 @ np.array([L_2d[0], 0.0, L_2d[1]])
+    v_L_2d = w1 * r_OA_p + k_ext * dalpha[0] * r_AB_p
+    a_L_2d = -(w1 * w1) * r_OA + k_ext * (b_p[0] * r_AB_p - (dalpha[0] ** 2) * r_AB)
+    u3 = np.array([kx, 0.0, kz])
+    omega3 = w3 * u3
+    rot_v = R_th3 @ np.array([v_L_2d[0], 0.0, v_L_2d[1]])
+    rot_a = R_th3 @ np.array([a_L_2d[0], 0.0, a_L_2d[1]])
+    v_loc = np.cross(omega3, p_loc) + rot_v
+    a_drift_loc = np.cross(omega3, np.cross(omega3, p_loc)) + 2.0 * np.cross(omega3, rot_v) + rot_a
+
+    J_a_11 = np.array([-l1 * np.sin(th1), l1 * np.cos(th1)])
+    J_c_12 = np.array([-l1 * np.sin(th2), l1 * np.cos(th2)])
+    N11 = float(r_AB @ J_a_11)
+    N22 = float(r_CB @ J_c_12)
+    Jk11 = np.array([r_CB[1] * inv_det * N11, -r_CB[0] * inv_det * N11])
+    Jk12 = np.array([-r_AB[1] * inv_det * N22, r_AB[0] * inv_det * N22])
+    dL1 = (1.0 - k_ext) * J_a_11 + k_ext * Jk11
+    dL2 = k_ext * Jk12
+    J_loc = np.column_stack(
+        [
+            np.cross(u3, p_loc),
+            R_th3 @ np.array([dL1[0], 0.0, dL1[1]]),
+            R_th3 @ np.array([dL2[0], 0.0, dL2[1]]),
+        ]
+    )
+
+    s_vec = np.array(signs, dtype=float)
+    p_body = s_vec * p_loc + np.array([hip_xy[0], hip_xy[1], 0.0])
+    v_body = s_vec * v_loc
+    a_drift_body = s_vec * a_drift_loc
+    J_body = s_vec[:, None] * J_loc
+    return {
+        "r_OA": r_OA,
+        "r_OC": r_OC,
+        "alpha": np.array([alpha1, alpha2]),
+        "dalpha": dalpha,
+        "q_p": q_p,
+        "dq_p": dq_p,
+        "J_alpha": J_alpha,
+        "J_pa": J_pa,
+        "b_p": b_p,
+        "R_th3": R_th3,
+        "p_body": p_body,
+        "v_body": v_body,
+        "a_drift_body": a_drift_body,
+        "J_body": J_body,
+    }
+
+
+def _skew3(v: np.ndarray) -> np.ndarray:
+    return np.array([[0.0, -v[2], v[1]], [v[2], 0.0, -v[0]], [-v[1], v[0], 0.0]], dtype=float)
+
+
+def _rot_y(ang: float) -> np.ndarray:
+    c, s = np.cos(ang), np.sin(ang)
+    return np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]], dtype=float)
+
+
+def _compute_18dof_reduced_dynamics(
+    q_math: list[tuple[float, float, float]],
+    dq_math: list[tuple[float, float, float]],
+    p_b_w: np.ndarray = np.array([0.0, 0.0, 0.23]),
+) -> tuple[np.ndarray, np.ndarray, list[np.ndarray], list[np.ndarray], float]:
+    l1, l2, l3 = 0.130, 0.160, 0.055
+    gamma = np.deg2rad(60.0)
+    u3_loc = np.array([np.sin(gamma), 0.0, np.cos(gamma)])
+    g_w = np.array([0.0, 0.0, -9.81])
+    base_mass = 9.60
+    base_I = np.diag([0.085, 0.266, 0.338])
+    m_oa, m_abl, m_oc, m_cb = 0.095, 0.175, 0.095, 0.115
+    I_oa = np.array([1.0e-5, 2.09e-4, 2.18e-4])
+    I_abl = np.array([2.0e-5, 6.80e-4, 6.95e-4])
+    I_oc = np.array([1.0e-5, 2.09e-4, 2.18e-4])
+    I_cb = np.array([1.3e-5, 3.94e-4, 4.06e-4])
+    rotor_I = 0.0060
+    cals = [
+        ((+1.0, -1.0, -1.0), (+0.201, +0.102)),
+        ((+1.0, +1.0, -1.0), (+0.201, -0.102)),
+        ((-1.0, -1.0, -1.0), (-0.201, +0.102)),
+        ((-1.0, +1.0, -1.0), (-0.201, -0.102)),
+    ]
+
+    M_bar = np.zeros((18, 18), dtype=float)
+    h_bar = np.zeros(18, dtype=float)
+    M_bar[:3, :3] += base_mass * np.eye(3)
+    M_bar[3:6, 3:6] += base_I
+    h_bar[:3] += base_mass * (-g_w)
+
+    p_feet_w: list[np.ndarray] = []
+    J_feet_w: list[np.ndarray] = []
+
+    def add_link(
+        mass: float,
+        I_diag: np.ndarray,
+        com_dist: float,
+        p0: np.ndarray,
+        Jp0: np.ndarray,
+        vp0: np.ndarray,
+        ap0: np.ndarray,
+        phi: float,
+        dphi: float,
+        j_phi: np.ndarray,
+        b_phi: float,
+        R_th3: np.ndarray,
+        s_vec: np.ndarray,
+        hip_b: np.ndarray,
+        w3: float,
+        leg_col: int,
+    ) -> None:
+        cp, sp = np.cos(phi), np.sin(phi)
+        d2 = np.array([cp, sp])
+        dp2 = np.array([-sp, cp])
+        rc2 = p0 + com_dist * d2
+        vc2 = vp0 + (com_dist * dphi) * dp2
+        Jc2 = Jp0 + np.outer(com_dist * dp2, j_phi)
+        ac2 = ap0 + com_dist * (b_phi * dp2 - (dphi * dphi) * d2)
+        rc_loc = R_th3 @ np.array([rc2[0], 0.0, rc2[1]])
+        omega3 = w3 * u3_loc
+        rot_v = R_th3 @ np.array([vc2[0], 0.0, vc2[1]])
+        rot_a = R_th3 @ np.array([ac2[0], 0.0, ac2[1]])
+        Jv_loc = np.column_stack(
+            [
+                np.cross(u3_loc, rc_loc),
+                R_th3 @ np.array([Jc2[0, 0], 0.0, Jc2[1, 0]]),
+                R_th3 @ np.array([Jc2[0, 1], 0.0, Jc2[1, 1]]),
+            ]
+        )
+        ad_loc = np.cross(omega3, np.cross(omega3, rc_loc)) + 2.0 * np.cross(omega3, rot_v) + rot_a
+        e_pl = R_th3 @ np.array([0.0, -1.0, 0.0])
+        Jw_loc = np.column_stack([u3_loc, j_phi[0] * e_pl, j_phi[1] * e_pl])
+        alpd_loc = b_phi * e_pl + np.cross(omega3, dphi * e_pl)
+        om_loc = omega3 + dphi * e_pl
+
+        det_S = float(s_vec[0] * s_vec[1] * s_vec[2])
+        s_ps = det_S * s_vec
+        p_cb = hip_b + s_vec * rc_loc
+        S_diag = np.diag(s_vec)
+        R_link = S_diag @ (R_th3 @ _rot_y(-phi)) @ S_diag
+        I_w = R_link @ np.diag(I_diag) @ R_link.T
+
+        Jv_w = np.zeros((3, 18))
+        Jv_w[:, :3] = np.eye(3)
+        Jv_w[:, 3:6] = -_skew3(p_cb)
+        Jv_w[:, leg_col : leg_col + 3] = s_vec[:, None] * Jv_loc
+
+        Jw_w = np.zeros((3, 18))
+        Jw_w[:, 3:6] = np.eye(3)
+        Jw_w[:, leg_col : leg_col + 3] = s_ps[:, None] * Jw_loc
+
+        nonlocal M_bar, h_bar
+        M_bar += mass * (Jv_w.T @ Jv_w) + Jw_w.T @ I_w @ Jw_w
+        h_bar += Jv_w.T @ (mass * (s_vec * ad_loc - g_w))
+        om_w = s_ps * om_loc
+        h_bar += Jw_w.T @ (I_w @ (s_ps * alpd_loc) + np.cross(om_w, I_w @ om_w))
+
+    for i, (signs, hip_xy) in enumerate(cals):
+        th3, th1, th2 = q_math[i]
+        w3, w1, w2 = dq_math[i]
+        cc = _leg_closed_chain_ref(th3, th1, th2, w3, w1, w2, signs, hip_xy)
+        s_vec = np.array(signs, dtype=float)
+        hip_b = np.array([hip_xy[0], hip_xy[1], 0.0])
+        leg_col = 6 + 3 * i
+        z2 = np.zeros(2)
+        zm2 = np.zeros((2, 2))
+        e1 = np.array([1.0, 0.0])
+        e2 = np.array([0.0, 1.0])
+
+        r_OA = cc["r_OA"]
+        r_OA_p = np.array([-r_OA[1], r_OA[0]])
+        J_A = np.column_stack([r_OA_p, z2])
+        r_OC = cc["r_OC"]
+        r_OC_p = np.array([-r_OC[1], r_OC[0]])
+        J_C = np.column_stack([z2, r_OC_p])
+
+        add_link(m_oa, I_oa, 0.5 * l1, z2, zm2, z2, z2, th1, w1, e1, 0.0, cc["R_th3"], s_vec, hip_b, w3, leg_col)
+        add_link(m_abl, I_abl, 0.5 * (l2 + l3), r_OA, J_A, w1 * r_OA_p, -(w1 * w1) * r_OA, cc["alpha"][0], cc["dalpha"][0], cc["J_alpha"][0], cc["b_p"][0], cc["R_th3"], s_vec, hip_b, w3, leg_col)
+        add_link(m_oc, I_oc, 0.5 * l1, z2, zm2, z2, z2, th2, w2, e2, 0.0, cc["R_th3"], s_vec, hip_b, w3, leg_col)
+        add_link(m_cb, I_cb, 0.5 * l2, r_OC, J_C, w2 * r_OC_p, -(w2 * w2) * r_OC, cc["alpha"][1], cc["dalpha"][1], cc["J_alpha"][1], cc["b_p"][1], cc["R_th3"], s_vec, hip_b, w3, leg_col)
+
+        Jf = np.zeros((3, 18))
+        Jf[:, :3] = np.eye(3)
+        Jf[:, 3:6] = -_skew3(cc["p_body"])
+        Jf[:, leg_col : leg_col + 3] = cc["J_body"]
+        p_feet_w.append(p_b_w + cc["p_body"])
+        J_feet_w.append(Jf)
+
+    for k in range(6, 18):
+        M_bar[k, k] += rotor_I
+    M_bar = 0.5 * (M_bar + M_bar.T)
+    total_mass = base_mass + 4.0 * (m_oa + m_abl + m_oc + m_cb)
+    return M_bar, h_bar, p_feet_w, J_feet_w, total_mass
+
+
+def _admm_qp_solve(
+    P: np.ndarray,
+    q: np.ndarray,
+    A: np.ndarray,
+    l: np.ndarray,
+    u: np.ndarray,
+    *,
+    max_iter: int = 300,
+    sigma: float = 1e-5,
+    rho_ineq: float = 10.0,
+    rho_eq: float = 200.0,
+    alpha: float = 1.6,
+    eps_abs: float = 1e-3,
+    eps_rel: float = 1e-3,
+) -> tuple[np.ndarray, bool]:
+    n, m = P.shape[0], A.shape[0]
+    rho = np.where(np.abs(u - l) < 1e-9, rho_eq, rho_ineq)
+    H = 0.5 * (P + P.T) + sigma * np.eye(n) + A.T @ (rho[:, None] * A)
+    H = 0.5 * (H + H.T)
+    x = np.zeros(n)
+    z = np.zeros(m)
+    y = np.zeros(m)
+    solved = False
+    for it in range(1, max_iter + 1):
+        rhs = sigma * x - q + A.T @ (rho * z - y)
+        x_tilde = np.linalg.solve(H, rhs)
+        Ax = A @ x_tilde
+        z_tilde = alpha * Ax + (1.0 - alpha) * z
+        z = np.clip(z_tilde + y / rho, l, u)
+        y = y + rho * (z_tilde - z)
+        x = x_tilde
+        if it == 1 or it % 10 == 0 or it == max_iter:
+            rp = float(np.max(np.abs(Ax - z)))
+            rd = float(np.max(np.abs(P @ x + q + A.T @ y)))
+            ps = max(float(np.max(np.abs(Ax))), float(np.max(np.abs(z))), 1.0)
+            ds = max(float(np.max(np.abs(P @ x))), float(np.max(np.abs(q))), float(np.max(np.abs(A.T @ y))), 1.0)
+            if rp <= eps_abs + eps_rel * ps and rd <= eps_abs + eps_rel * ds:
+                solved = True
+                break
+    return x, solved
+
+
+def test_quadruped_closed_chain_projection_and_reduced_dynamics() -> None:
+    eps = 1e-6
+    th3, th1, th2 = 0.12, 0.65, 2.15
+    w3, w1, w2 = 0.7, -1.2, 1.5
+    cc = _leg_closed_chain_ref(th3, th1, th2, w3, w1, w2)
+
+    p1p = _leg_closed_chain_ref(th3, th1 + eps, th2, 0.0, 0.0, 0.0)
+    p1m = _leg_closed_chain_ref(th3, th1 - eps, th2, 0.0, 0.0, 0.0)
+    p2p = _leg_closed_chain_ref(th3, th1, th2 + eps, 0.0, 0.0, 0.0)
+    p2m = _leg_closed_chain_ref(th3, th1, th2 - eps, 0.0, 0.0, 0.0)
+    J_pa_fd = np.column_stack([(p1p["q_p"] - p1m["q_p"]) / (2.0 * eps), (p2p["q_p"] - p2m["q_p"]) / (2.0 * eps)])
+    assert np.allclose(cc["J_pa"], J_pa_fd, atol=1e-7)
+
+    tp = _leg_closed_chain_ref(th3 + w3 * eps, th1 + w1 * eps, th2 + w2 * eps, w3, w1, w2)
+    tm = _leg_closed_chain_ref(th3 - w3 * eps, th1 - w1 * eps, th2 - w2 * eps, w3, w1, w2)
+    assert np.allclose(cc["b_p"], (tp["dq_p"] - tm["dq_p"]) / (2.0 * eps), atol=1e-6)
+    assert np.allclose(cc["a_drift_body"], (tp["v_body"] - tm["v_body"]) / (2.0 * eps), atol=1e-6)
+
+    q_stand = [(0.0, 0.65, 2.15)] * 4
+    dq_zero = [(0.0, 0.0, 0.0)] * 4
+    M_bar, h_bar, _, _, total_mass = _compute_18dof_reduced_dynamics(q_stand, dq_zero)
+    assert np.isclose(total_mass, 11.52, atol=1e-12)
+    assert np.allclose(M_bar, M_bar.T, atol=1e-12)
+    assert float(np.min(np.linalg.eigvalsh(M_bar))) > 0.0
+    assert np.all(np.isfinite(h_bar))
+
+
+def test_quadruped_18dof_kf_and_admm_mpc_wbc() -> None:
+    # 1. 18-DoF 逐腿 7x7 Joseph KF 收敛核验 (对应 wbc_verify [1/9])
+    dt = 0.002
+    hi = 100.0
+    q_p, q_v, q_f = (0.02**2) * dt, (0.02**2) * dt, (0.002**2) * dt
+    r_p, r_v, r_z = 0.005**2, 0.08**2, 0.005**2
+    hip_xy = [(0.201, 0.102), (0.201, -0.102), (-0.201, 0.102), (-0.201, -0.102)]
+    feet_b = [np.array([hx, hy, -0.23]) for hx, hy in hip_xy]
+    vfeet_b = [np.array([-0.35, 0.0, 0.0])] * 4
+    prob = [1.0, 0.0, 0.0, 1.0]
+
+    x = np.zeros(18)
+    x[:3] = [0.0, 0.0, 0.23]
+    for i in range(4):
+        x[6 + 3 * i : 9 + 3 * i] = x[:3] + feet_b[i]
+    P = 0.01 * np.eye(18)
+    A_kf = np.eye(18)
+    A_kf[:3, 3:6] = dt * np.eye(3)
+
+    for _ in range(250):
+        x[:3] += x[3:6] * dt
+        P = A_kf @ P @ A_kf.T
+        for k in range(3):
+            P[k, k] += q_p
+            P[3 + k, 3 + k] += q_v
+        for i in range(4):
+            q_fi = q_f * (1.0 + (1.0 - prob[i]) * hi)
+            idx = 6 + 3 * i
+            for k in range(3):
+                P[idx + k, idx + k] += q_fi
+        for i in range(4):
+            fidx = 6 + 3 * i
+            C = np.zeros((7, 18))
+            C[:3, :3] = -np.eye(3)
+            C[:3, fidx : fidx + 3] = np.eye(3)
+            C[3:6, 3:6] = np.eye(3)
+            C[6, fidx + 2] = 1.0
+            z = np.concatenate([feet_b[i], -vfeet_b[i], [0.0]])
+            inflate = 1.0 + (1.0 - prob[i]) * (hi**2)
+            R_m = np.diag([r_p, r_p, r_p, r_v * inflate, r_v * inflate, r_v * inflate, r_z * inflate])
+            S = 0.5 * (C @ P @ C.T + R_m + (C @ P @ C.T + R_m).T)
+            K = np.linalg.solve(S, (P @ C.T).T).T
+            x += K @ (z - C @ x)
+            IKC = np.eye(18) - K @ C
+            P = IKC @ P @ IKC.T + K @ R_m @ K.T
+            P = 0.5 * (P + P.T)
+
+    assert abs(float(x[3]) - 0.35) < 0.02
+    assert abs(float(x[2]) - 0.23) < 0.01
+
+    # 2. 13 态 SRBD-MPC (H=8, 96x160) 与 30x38 WeightedWbc ADMM 校验
+    q_stand = [(0.0, 0.65, 2.15)] * 4
+    dq_zero = [(0.0, 0.0, 0.0)] * 4
+    p_b = np.array([0.0, 0.0, 0.23])
+    M_bar, h_bar, p_feet_w, J_feet_w, m = _compute_18dof_reduced_dynamics(q_stand, dq_zero, p_b)
+
+    dt_m, H, nx, nu, nc = 0.03, 8, 13, 96, 160
+    I_w_inv = np.diag(1.0 / np.array([0.145, 0.373, 0.450]))
+    Ad = np.eye(nx)
+    Ad[:3, 6:9] = dt_m * np.eye(3)
+    Ad[3:6, 9:12] = dt_m * np.eye(3)
+    Ad[11, 12] = dt_m
+    Bd = np.zeros((nx, 12))
+    for i in range(4):
+        Bd[6:9, 3 * i : 3 * i + 3] = dt_m * I_w_inv @ _skew3(p_feet_w[i] - p_b)
+        Bd[9:12, 3 * i : 3 * i + 3] = (dt_m / m) * np.eye(3)
+    A_qp = np.zeros((nx * H, nx))
+    B_qp = np.zeros((nx * H, nu))
+    Ap = np.eye(nx)
+    for k in range(H):
+        Ap = Ad @ Ap
+        A_qp[k * nx : (k + 1) * nx, :] = Ap
+        for j in range(k + 1):
+            B_qp[k * nx : (k + 1) * nx, j * 12 : (j + 1) * 12] = (
+                Bd if j == k else Ad @ B_qp[(k - 1) * nx : k * nx, j * 12 : (j + 1) * 12]
+            )
+    q_diag = np.tile(np.array([65, 65, 25, 0, 0, 500, 3, 3, 3, 20, 20, 20, 0], dtype=float), H)
+    r_diag = np.tile(np.array([1e-5, 1e-5, 2e-6], dtype=float), 4 * H)
+    P_m = B_qp.T @ (q_diag[:, None] * B_qp) + np.diag(r_diag)
+    x0 = np.array([0, 0, 0, 0, 0, 0.23, 0, 0, 0, 0, 0, 0, -9.81], dtype=float)
+    X_ref = np.tile(x0, H)
+    q_m = (q_diag[:, None] * B_qp).T @ (A_qp @ x0 - X_ref)
+    A_m = np.zeros((nc, nu))
+    l_m = np.zeros(nc)
+    u_m = np.zeros(nc)
+    mu = 0.70
+    for k in range(H):
+        for i in range(4):
+            r0, c0 = (k * 4 + i) * 5, (k * 4 + i) * 3
+            A_m[r0, c0 + 2] = 1.0
+            l_m[r0], u_m[r0] = 0.0, 200.0
+            for idx, (sgn, axis) in enumerate([(1.0, 0), (-1.0, 0), (1.0, 1), (-1.0, 1)], start=1):
+                A_m[r0 + idx, c0 + axis] = sgn
+                A_m[r0 + idx, c0 + 2] = -mu
+                l_m[r0 + idx], u_m[r0 + idx] = -1e5, 0.0
+    U_sol, mpc_ok = _admm_qp_solve(P_m, q_m, A_m, l_m, u_m, max_iter=300, sigma=1e-6, rho_ineq=1e-2, rho_eq=0.5, eps_abs=1e-2, eps_rel=1e-2)
+    assert mpc_ok
+    f_ref = U_sol[:12]
+    # 前向欧拉 1 拍位置滞后 (pz[1] 不含 u[0]) 使 8 步有限时域首步合力略高于 mg (~120.1 N vs 113.0 N)
+    assert np.allclose(f_ref[2::3], f_ref[2], atol=0.1)
+    assert m * 9.81 <= float(np.sum(f_ref[2::3])) <= m * 9.81 + 10.0
+    for i in range(4):
+        fx, fy, fz = f_ref[3 * i : 3 * i + 3]
+        assert 0.0 <= fz <= 200.0 and abs(fx) <= mu * fz + 1e-2 and abs(fy) <= mu * fz + 1e-2
+
+    # 30x38 WeightedWbc 站立求解
+    NX, NC = 30, 38
+    J_c = np.vstack(J_feet_w)
+    P_w = np.zeros((NX, NX))
+    q_w = np.zeros(NX)
+    for rows, w_vec in [((0, 3), np.array([560.0, 560.0, 800.0])), ((3, 6), np.full(3, 2000.0))]:
+        J_t = np.zeros((3, NX))
+        J_t[:, rows[0] : rows[1]] = np.eye(3)
+        P_w += J_t.T @ (w_vec[:, None] * J_t)
+    for i in range(4):
+        J_t = np.zeros((3, NX))
+        J_t[:, :18] = J_feet_w[i]
+        P_w += 1.0e4 * (J_t.T @ J_t)
+        fc = 18 + 3 * i
+        for k, wf in enumerate((4.0, 4.0, 1.0)):
+            P_w[fc + k, fc + k] += wf
+            q_w[fc + k] -= wf * f_ref[3 * i + k]
+    for k in range(18):
+        P_w[k, k] += 1e-2
+
+    A_w = np.zeros((NC, NX))
+    l_w = np.zeros(NC)
+    u_w = np.zeros(NC)
+    A_w[:6, :18] = M_bar[:6, :]
+    A_w[:6, 18:] = -J_c[:, :6].T
+    l_w[:6] = u_w[:6] = -h_bar[:6]
+    for i in range(4):
+        r0, fc = 6 + 5 * i, 18 + 3 * i
+        A_w[r0, fc + 2] = 1.0
+        l_w[r0], u_w[r0] = 0.0, 300.0
+        for idx, (sgn, axis) in enumerate([(1.0, 0), (-1.0, 0), (1.0, 1), (-1.0, 1)], start=1):
+            A_w[r0 + idx, fc + axis] = sgn
+            A_w[r0 + idx, fc + 2] = -mu
+            l_w[r0 + idx], u_w[r0 + idx] = -1e6, 0.0
+    M_a = M_bar[6:, :]
+    neg_Jca_t = -J_c[:, 6:].T
+    h_a = h_bar[6:]
+    A_w[26:, :18] = M_a
+    A_w[26:, 18:] = neg_Jca_t
+    l_w[26:] = -17.0 - h_a
+    u_w[26:] = 17.0 - h_a
+
+    xw, wbc_ok = _admm_qp_solve(P_w, q_w, A_w, l_w, u_w, max_iter=300, sigma=1e-5, rho_ineq=10.0, rho_eq=200.0, eps_abs=1e-3, eps_rel=1e-3)
+    assert wbc_ok
+    f_w = xw[18:]
+    tau_a = M_a @ xw[:18] + h_a + neg_Jca_t @ f_w
+    assert np.isclose(float(np.sum(f_w[2::3])), m * 9.81, atol=0.5)
+    assert float(np.max(np.abs(tau_a))) <= 17.0 + 1e-2
+    for i in range(4):
+        fx, fy, fz = f_w[3 * i : 3 * i + 3]
+        assert fz >= -1e-2 and abs(fx) <= mu * max(fz, 0.0) + 1e-2 and abs(fy) <= mu * max(fz, 0.0) + 1e-2
+
+
+# ---------------------------------------------------------------------------
+# 5. 六状态轮腿静态平衡兼容条件与最小二乘非零残差
+# ---------------------------------------------------------------------------
+def test_wheel_leg_equilibrium_compatibility_and_lsq_residual() -> None:
+    r = 1.0
+    k_grav = np.diag([0.0, 10.0, 20.0])
+    b_u = np.array([[1.0 / r, 0.0], [-1.0, 1.0], [0.0, -1.0]])
+    b_0 = np.array([0.0, -2.0, 1.0])
+
+    # LQR.md §7.4 A / B / C 三组兼容平衡解
+    cases = [
+        (np.array([0.0, 0.0, 0.05]), np.array([0.0, 2.0])),
+        (np.array([0.0, 0.10, 0.0]), np.array([0.0, 1.0])),
+        (np.array([0.0, 0.06, 0.02]), np.array([0.0, 1.4])),
+    ]
+    for q_d, u_d in cases:
+        r_eq = k_grav @ q_d + b_u @ u_d + b_0
+        assert np.allclose(r_eq, 0.0, atol=1e-12)
+
+    # LQR.md §8.4 q_d = 0 时加权最小二乘折中与非零平衡残差
+    q_d = np.zeros(3)
+    w_mat = np.diag([r, 1.0, 1.0])
+    b_tilde = w_mat @ b_u
+    y_tilde = w_mat @ (-k_grav @ q_d - b_0)
+    u_lsq, *_ = np.linalg.lstsq(b_tilde, y_tilde, rcond=None)
+    assert np.allclose(u_lsq, [-1.0 / 3.0, 4.0 / 3.0], atol=1e-12)
+    residual = b_tilde @ u_lsq - y_tilde
+    assert np.allclose(residual, [-1.0 / 3.0, -1.0 / 3.0, -1.0 / 3.0], atol=1e-12)
+
+
+# ---------------------------------------------------------------------------
+# 6. 六状态轮腿附录 A 完整建模、精确 ZOH、DARE 与闭环特征值检验
+# ---------------------------------------------------------------------------
+def test_wheel_leg_full_model_zoh_dare_and_eigenvalues() -> None:
+    mw, Iw, r = 0.6, 0.016, 0.06
+    ml, Il, a = 4.0, 0.06, 0.11
+    mb, Ib, L, b = 20.0, 0.5, 0.15, 0.05
+    g, Ts = 9.8, 0.001
+
+    me = mw + Iw / (r**2)
+    assert np.isclose(me, 5.044444444, atol=1e-6)
+
+    M0 = np.array(
+        [
+            [me + ml + mb, ml * a + mb * L, mb * b],
+            [ml * a + mb * L, Il + ml * a * a + mb * L * L, mb * L * b],
+            [mb * b, mb * L * b, Ib + mb * b * b],
+        ]
+    )
+    Kg = np.diag([0.0, g * (ml * a + mb * L), g * mb * b])
+    Bu = np.array([[1.0 / r, 0.0], [-1.0, 1.0], [0.0, -1.0]])
+
+    D = np.linalg.solve(M0, Kg)
+    E = np.linalg.solve(M0, Bu)
+
+    A = np.zeros((6, 6))
+    B = np.zeros((6, 2))
+    A[0, 1] = A[2, 3] = A[4, 5] = 1.0
+    A[1, 0], A[1, 4] = D[1, 1], D[1, 2]
+    A[3, 0], A[3, 4] = D[0, 1], D[0, 2]
+    A[5, 0], A[5, 4] = D[2, 1], D[2, 2]
+    B[1, :], B[3, :], B[5, :] = E[1, :], E[0, :], E[2, :]
+
+    assert np.allclose(D[:, 0], 0.0, atol=1e-12)
+    assert np.isclose(A[1, 0], 226.198509, atol=1e-5)
+    assert np.isclose(A[5, 4], 19.254495, atol=1e-5)
+    assert np.isclose(B[1, 0], -19.718957, atol=1e-5)
+
+    # 精确 ZOH 矩阵指数
+    aug = np.zeros((8, 8))
+    aug[:6, :6] = A
+    aug[:6, 6:] = B
+    exp_aug = expm(aug * Ts)
+    Ad, Bd = exp_aug[:6, :6], exp_aug[:6, 6:]
+
+    assert np.isclose(Ad[0, 0], 1.00011310, atol=1e-7)
+    assert np.isclose(Ad[1, 0], 0.22620705, atol=1e-7)
+    assert np.isclose(Bd[1, 0], -0.019719700, atol=1e-8)
+
+    # 连续与离散 LQR
+    Qc = np.diag([300.0, 20.0, 80.0, 10.0, 400.0, 20.0])
+    Rc = np.diag([0.5, 0.5])
+    Pc = solve_continuous_are(A, B, Qc, Rc)
+    Kc = np.linalg.solve(Rc, B.T @ Pc)
+    assert np.all(np.real(np.linalg.eigvals(A - B @ Kc)) < 0.0)
+
+    Qd, Rd = Qc * Ts, Rc * Ts
+    Pd = solve_discrete_are(Ad, Bd, Qd, Rd)
+    Kd = np.linalg.solve(Rd + Bd.T @ Pd @ Bd, Bd.T @ Pd @ Ad)
+
+    expected_Kd = np.array(
+        [
+            [-50.325723, -8.142296, -11.780815, -14.059375, -18.242661, -4.649377],
+            [13.813084, 1.906854, 1.073186, 0.741066, -35.942516, -8.089034],
+        ]
+    )
+    assert np.allclose(Kd, expected_Kd, atol=1e-5)
+
+    error = np.array([0.01, 0.10, 0.02, 0.03, -0.01, -0.04])
+    u_k = -Kd @ error
+    assert np.allclose(u_k, [1.606483, -1.055498], atol=1e-5)
+
+    eigs_cl = np.linalg.eigvals(Ad - Bd @ Kd)
+    assert np.all(np.abs(eigs_cl) < 1.0)
+    expected_eigs_sorted = np.sort(
+        np.abs(
+            [
+                0.873792,
+                0.985517,
+                0.998752 + 0.001049j,
+                0.998752 - 0.001049j,
+                0.995829,
+                0.995539,
+            ]
+        )
+    )
+    assert np.allclose(np.sort(np.abs(eigs_cl)), expected_eigs_sorted, atol=1e-5)
+
+
+# ---------------------------------------------------------------------------
+# 7. 统一 2R 基准与跨引擎一致性核验协议不变量
+# ---------------------------------------------------------------------------
+def _two_r_dynamics(q: np.ndarray, dq: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    l1, l2 = 0.5, 0.4
+    m1, m2 = 2.0, 1.0
+    lc1, lc2 = 0.25, 0.2
+    i1, i2 = 1.0 / 24.0, 1.0 / 75.0
+    g = 9.81
+
+    q1, q2 = float(q[0]), float(q[1])
+    dq1, dq2 = float(dq[0]), float(dq[1])
+    c2, s2 = np.cos(q2), np.sin(q2)
+
+    a = i1 + i2 + m1 * lc1**2 + m2 * (l1**2 + lc2**2)
+    b = m2 * l1 * lc2
+    d = i2 + m2 * lc2**2
+
+    M = np.array([[a + 2.0 * b * c2, d + b * c2], [d + b * c2, d]])
+    C = np.array([[-b * s2 * dq2, -b * s2 * (dq1 + dq2)], [b * s2 * dq1, 0.0]])
+    G = np.array([(m1 * lc1 + m2 * l1) * g * np.cos(q1) + m2 * g * lc2 * np.cos(q1 + q2), m2 * g * lc2 * np.cos(q1 + q2)])
+    J_p = np.array(
+        [
+            [-l1 * np.sin(q1) - l2 * np.sin(q1 + q2), -l2 * np.sin(q1 + q2)],
+            [l1 * np.cos(q1) + l2 * np.cos(q1 + q2), l2 * np.cos(q1 + q2)],
+        ]
+    )
+    return M, C, G, J_p
+
+
+def test_ur5e_2r_baseline_and_cross_engine_consistency_checks() -> None:
+    # 1. 机械臂.md §0.3 在 q = (0, pi/2), dq = 0 处的精确基线矩阵
+    q_ref = np.array([0.0, 0.5 * np.pi])
+    M, C, G, J_p = _two_r_dynamics(q_ref, np.zeros(2))
+    assert np.allclose(M, [[0.47, 0.0533333], [0.0533333, 0.0533333]], atol=1e-6)
+    assert np.allclose(G, [9.81, 0.0], atol=1e-6)
+    assert np.allclose(J_p, [[-0.4, -0.4], [0.5, 0.0]], atol=1e-12)
+
+    # 2. 五项跨引擎核验不变量
+    l1, l2, m1, m2, lc1, lc2, g = 0.5, 0.4, 2.0, 1.0, 0.25, 0.2, 9.81
+    fk = lambda qq: np.array([l1 * np.cos(qq[0]) + l2 * np.cos(qq[0] + qq[1]), l1 * np.sin(qq[0]) + l2 * np.sin(qq[0] + qq[1])])
+
+    q = np.array([0.6, -1.1])
+    dq = np.array([1.2, -0.7])
+    M, C, G, J_p = _two_r_dynamics(q, dq)
+
+    # (a) 有限差分 Jacobian 对齐
+    eps = 1e-6
+    j_fd = np.column_stack([(fk(q + np.array([eps, 0.0])) - fk(q - np.array([eps, 0.0]))) / (2.0 * eps), (fk(q + np.array([0.0, eps])) - fk(q - np.array([0.0, eps]))) / (2.0 * eps)])
+    assert np.allclose(J_p, j_fd, atol=1e-8)
+
+    # (b) M 对称正定 + 正逆动力学互逆 (ID vs FD)
+    assert np.allclose(M, M.T, atol=1e-12)
+    assert np.all(np.linalg.eigvalsh(M) > 0.0)
+    tau = np.array([3.5, -1.2])
+    ddq = np.linalg.solve(M, tau - C @ dq - G)
+    tau_rec = M @ ddq + C @ dq + G
+    assert np.allclose(tau_rec, tau, atol=1e-12)
+
+    # (c) 零外力矩自由摆动 RK4 能量守恒（验证动力学方程自洽）
+    def energy(qq: np.ndarray, dqq: np.ndarray) -> float:
+        MM, _, _, _ = _two_r_dynamics(qq, dqq)
+        kinetic = 0.5 * float(dqq @ MM @ dqq)
+        potential = m1 * g * lc1 * np.sin(qq[0]) + m2 * g * (l1 * np.sin(qq[0]) + lc2 * np.sin(qq[0] + qq[1]))
+        return kinetic + potential
+
+    def rhs(state: np.ndarray) -> np.ndarray:
+        qq, dqq = state[:2], state[2:]
+        MM, CC, GG, _ = _two_r_dynamics(qq, dqq)
+        ddqq = np.linalg.solve(MM, -(CC @ dqq + GG))
+        return np.concatenate([dqq, ddqq])
+
+    st = np.array([0.4, 0.5, 0.1, -0.2])
+    e0 = energy(st[:2], st[2:])
+    dt = 0.002
+    for _ in range(500):
+        k1 = rhs(st)
+        k2 = rhs(st + 0.5 * dt * k1)
+        k3 = rhs(st + 0.5 * dt * k2)
+        k4 = rhs(st + dt * k3)
+        st = st + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+    e1 = energy(st[:2], st[2:])
+    assert np.isclose(e1, e0, atol=1e-7)

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">3D 激光点云运动去畸变（Motion Deskew）：从快转重影到刚体还原</text>
+
+  <!-- Left: Distorted scan -->
+  <rect x="18" y="44" width="286" height="190" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="161" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">未去畸变：快转 1 rad/s 引发墙面重影</text>
+
+  <!-- True wall dashed -->
+  <line x1="60" y1="92" x2="270" y2="92" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="270" y="85" text-anchor="end" font-size="11.5" fill="#64748b">真实直墙 (d=10m)</text>
+
+  <!-- Distorted tilted/curved scan points -->
+  <path d="M 65 112 Q 165 100 265 92" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="72" cy="111" r="3.5" fill="#dc2626"/>
+  <circle cx="132" cy="104" r="3.5" fill="#dc2626"/>
+  <circle cx="198" cy="98" r="3.5" fill="#dc2626"/>
+  <circle cx="258" cy="92" r="3.5" fill="#dc2626"/>
+
+  <!-- Blur bracket -->
+  <line x1="65" y1="92" x2="65" y2="112" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="74" y="130" font-size="11.5" font-weight="700" fill="#b91c1c">Δt=20ms ⇒ Δθ=1.15° ⇒ 错位 0.20 m!</text>
+
+  <!-- Sensor rotating -->
+  <circle cx="161" cy="176" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="161" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">L</text>
+  <text x="161" y="206" text-anchor="middle" font-size="11.5" fill="#7f1d1d">跨 [t<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">, t</tspan><tspan dy="3" font-size="9">e</tspan><tspan dy="-3">] 100 ms 扫描窗直接拼叠</tspan></text>
+  <text x="161" y="224" text-anchor="middle" font-size="11.5" fill="#991b1b">墙面扭曲双影，点面配准残差暴涨</text>
+
+  <!-- Middle arrow -->
+  <line x1="312" y1="138" x2="392" y2="138" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-d)"/>
+  <text x="352" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">IMU 插值</text>
+  <text x="352" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">SE(3) 反投影</text>
+
+  <!-- Right: Deskewed scan -->
+  <rect x="400" y="44" width="302" height="190" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+  <text x="551" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">去畸变后：统一归并至帧末系 L(t<tspan dy="3" font-size="9">e</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- Crisp straight wall -->
+  <line x1="436" y1="96" x2="666" y2="96" stroke="#16a34a" stroke-width="3"/>
+  <circle cx="450" cy="96" r="3.5" fill="#15803d"/>
+  <circle cx="516" cy="96" r="3.5" fill="#15803d"/>
+  <circle cx="584" cy="96" r="3.5" fill="#15803d"/>
+  <circle cx="652" cy="96" r="3.5" fill="#15803d"/>
+  <text x="551" y="118" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">所有激光点严格落回同一笔直墙面</text>
+
+  <!-- Formula box -->
+  <rect x="424" y="136" width="254" height="36" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="551" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">p̃<tspan dy="3" font-size="9">Le</tspan><tspan dy="-3"> = T</tspan><tspan dy="-4" font-size="9">-1</tspan><tspan dy="7" font-size="9">WL</tspan><tspan dy="-3">(t</tspan><tspan dy="3" font-size="9">e</tspan><tspan dy="-3">) · T</tspan><tspan dy="3" font-size="9">WL</tspan><tspan dy="-3">(t</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3">) · p̃</tspan><tspan dy="3" font-size="9">Li</tspan></text>
+
+  <text x="551" y="196" text-anchor="middle" font-size="11.5" fill="#166534">先用采样瞬时位姿投到世界系 W</text>
+  <text x="551" y="216" text-anchor="middle" font-size="11.5" fill="#166534">再左乘帧末逆位姿拉回统一基准 L(t<tspan dy="3" font-size="9">e</tspan><tspan dy="-3">)</tspan></text>
+</svg>

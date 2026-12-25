@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="242" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Mahony 显式互补滤波闭环：叉乘误差、动态门限与 PI 零偏补偿</text>
+
+  <!-- Step 1: Acc + Gate -->
+  <rect x="20" y="54" width="144" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="92" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">1. 加计动态门限</text>
+  <text x="92" y="95" text-anchor="middle" font-size="11.5" fill="#7c2d12">|‖a<tspan dy="3" font-size="9">m</tspan><tspan dy="-3">‖ - g| &lt; 0.15 g</tspan></text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="164" y1="83" x2="196" y2="83" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arr-o)"/>
+
+  <!-- Step 2: Cross product -->
+  <rect x="200" y="54" width="146" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="273" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">2. SO(3) 叉乘误差</text>
+  <text x="273" y="95" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">e = â<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> × v̂</tspan><tspan dy="3" font-size="9">g</tspan></text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="346" y1="83" x2="378" y2="83" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-m)"/>
+
+  <!-- Step 3: PI compensation -->
+  <rect x="382" y="54" width="152" height="58" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="458" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">3. PI 零偏与纠偏</text>
+  <text x="458" y="95" text-anchor="middle" font-size="11.5" fill="#14532d">ω<tspan dy="3" font-size="9">corr</tspan><tspan dy="-3"> = ω</tspan><tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> - b̂</tspan><tspan dy="3" font-size="9">g</tspan><tspan dy="-3"> + K</tspan><tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> e</tspan></text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="534" y1="83" x2="564" y2="83" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-m)"/>
+
+  <!-- Step 4: Quaternion update -->
+  <rect x="568" y="54" width="132" height="58" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="634" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#7e22ce">4. 四元数更新</text>
+  <text x="634" y="95" text-anchor="middle" font-size="11.5" fill="#581c87">q̂ ← norm(q̂ ⊗ dq)</text>
+
+  <!-- Feedback loop from Step 4 back to Step 2 -->
+  <path d="M 634 112 L 634 152 L 273 152 L 273 116" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-m)"/>
+  <rect x="384" y="138" width="176" height="24" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="472" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">投影重力 v̂<tspan dy="3" font-size="9">g</tspan><tspan dy="-3"> = R(q̂)</tspan><tspan dy="-4" font-size="9">T</tspan><tspan dy="4"> e</tspan><tspan dy="3" font-size="9">z</tspan></text>
+
+  <!-- Bottom two insight bars -->
+  <rect x="20" y="178" width="332" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="186" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">频域互补本质：交叉截止频率 ω<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> = K</tspan><tspan dy="3" font-size="9">p</tspan></text>
+  <text x="186" y="218" text-anchor="middle" font-size="11.5" fill="#1e3a8a">低频靠加计锁重力消漂，高频靠陀螺保响应</text>
+
+  <rect x="368" y="178" width="332" height="52" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="534" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">6 轴物理边界：e<tspan dy="-4" font-size="9">T</tspan><tspan dy="4"> v̂</tspan><tspan dy="3" font-size="9">g</tspan><tspan dy="-3"> ≡ 0（Yaw 不可观）</tspan></text>
+  <text x="534" y="218" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Roll/Pitch 迅速收敛，绕重力轴航向无纠偏投影</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" style="font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="268" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">PPO 复合目标计算图与参数梯度归属（无梯度缓存 vs 可微重前向）</text>
+  <text x="360" y="45" text-anchor="middle" font-size="11.5" fill="#475569">L<tspan dy="3" font-size="9.5">RL</tspan><tspan dy="-3">&#8203;</tspan> = L<tspan dy="3" font-size="9.5">actor</tspan><tspan dy="-3">&#8203;</tspan> + c<tspan dy="3" font-size="9.5">V</tspan><tspan dy="-3">&#8203;</tspan> L<tspan dy="3" font-size="9.5">V</tspan><tspan dy="-3">&#8203;</tspan> − c<tspan dy="3" font-size="9.5">H</tspan><tspan dy="-3">&#8203;</tspan> H(π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>)；Critic 目标必须用原始未归一化优势 R_hat<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+
+  <rect x="20" y="62" width="166" height="168" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="103" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Rollout 缓存 (no_grad)</text>
+  <text x="32" y="108" font-size="11.5" fill="#475569">• 策略输入 u<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>、动作 a<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="32" y="130" font-size="11.5" fill="#475569">• 旧对数概率 log π<tspan dy="3" font-size="9.5">old</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="32" y="152" font-size="11.5" font-weight="700" fill="#1d4ed8">• 归一化优势 A_tilde<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="32" y="170" font-size="11.5" fill="#475569">  （仅送入 Actor 损失）</text>
+  <text x="32" y="194" font-size="11.5" font-weight="700" fill="#0f766e">• 原始回报 R_hat<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="32" y="212" font-size="11.5" fill="#475569">  （仅送入 Critic 损失）</text>
+
+  <rect x="224" y="62" width="188" height="74" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="318" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Actor π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>(·|u<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>) 重前向</text>
+  <text x="318" y="104" text-anchor="middle" font-size="11.5" fill="#1e3a8a">输出均值 μ<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> 与标准差 σ</text>
+  <text x="318" y="124" text-anchor="middle" font-size="11.5" fill="#2563eb">算新 log π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> 与熵 H(σ)</text>
+
+  <rect x="224" y="156" width="188" height="74" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="318" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Critic V<tspan dy="3" font-size="9.5">φ</tspan><tspan dy="-3">&#8203;</tspan>(x<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>) 重前向</text>
+  <text x="318" y="198" text-anchor="middle" font-size="11.5" fill="#134e4a">训练期可读取特权状态 x<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="318" y="218" text-anchor="middle" font-size="11.5" fill="#0f766e">真机部署时彻底剥离</text>
+
+  <line x1="186" y1="100" x2="220" y2="100" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <line x1="186" y1="192" x2="220" y2="192" stroke="#0d9488" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+
+  <rect x="454" y="62" width="246" height="48" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+  <text x="577" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">L<tspan dy="3" font-size="9.5">actor</tspan><tspan dy="-3">&#8203;</tspan>（PPO-Clip）</text>
+  <text x="577" y="101" text-anchor="middle" font-size="11.5" fill="#5b21b6">更新 Actor μ<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>, σ 及未截断编码器</text>
+
+  <rect x="454" y="122" width="246" height="48" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="577" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">−c<tspan dy="3" font-size="9.5">H</tspan><tspan dy="-3">&#8203;</tspan> H(π<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan>)（仅依赖 σ）</text>
+  <text x="577" y="161" text-anchor="middle" font-size="11.5" fill="#b45309">仅推高标准差 σ 维持探索，不偏均值</text>
+
+  <rect x="454" y="182" width="246" height="48" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="577" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">c<tspan dy="3" font-size="9.5">V</tspan><tspan dy="-3">&#8203;</tspan> L<tspan dy="3" font-size="9.5">V</tspan><tspan dy="-3">&#8203;</tspan> = MSE(V<tspan dy="3" font-size="9.5">φ</tspan><tspan dy="-3">&#8203;</tspan>, R_hat<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+  <text x="577" y="221" text-anchor="middle" font-size="11.5" fill="#134e4a">仅更新 Critic 参数 φ（可选 Value Clip）</text>
+
+  <line x1="412" y1="86" x2="450" y2="86" stroke="#6d28d9" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <line x1="412" y1="118" x2="450" y2="146" stroke="#d97706" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+  <line x1="412" y1="204" x2="450" y2="204" stroke="#0d9488" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+
+  <text x="360" y="255" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">每个 Mini-Batch 必须用最新 θ 重前向建图，经 backward()、clip_grad_norm_ 与 step() 更新后丢弃旧缓存</text>
+</svg>

@@ -1,0 +1,15 @@
+.venv/
+.node/
+site/
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+*.bag
+*.mp4
+*.mkv
+*.mov
+.agents/

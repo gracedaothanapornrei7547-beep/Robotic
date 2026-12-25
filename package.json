@@ -1,0 +1,18 @@
+{
+  "name": "robotics-motion-control-kb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "机器人运动控制研究知识库（VitePress）",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "^11.4.0",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="4" y="4" width="712" height="272" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="360" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">
+    单连杆重力项局部线性化与大摆幅失配 (G(q) = 10 cos q, 工作点 q<tspan dy="3" font-size="10">0</tspan><tspan dy="-3"> = π/6)</tspan>
+  </text>
+
+  <!-- Local validity band -->
+  <rect x="196" y="55" width="82" height="170" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="237" y="216" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="600">局部有效区</text>
+
+  <!-- Axes -->
+  <line x1="75" y1="225" x2="455" y2="225" stroke="#334155" stroke-width="1.5"/>
+  <line x1="75" y1="55" x2="75" y2="225" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Grid -->
+  <line x1="75" y1="77.2" x2="455" y2="77.2" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="75" y1="151.1" x2="455" y2="151.1" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="119.7" y1="55" x2="119.7" y2="225" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="231.5" y1="55" x2="231.5" y2="225" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="343.2" y1="55" x2="343.2" y2="225" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- Y ticks -->
+  <text x="67" y="229" text-anchor="end" font-size="11.5" fill="#475569">0</text>
+  <text x="67" y="155" text-anchor="end" font-size="11.5" fill="#475569">5</text>
+  <text x="67" y="81" text-anchor="end" font-size="11.5" fill="#475569">10</text>
+
+  <!-- X ticks -->
+  <text x="120" y="243" text-anchor="middle" font-size="11.5" fill="#475569">0.0</text>
+  <text x="232" y="243" text-anchor="middle" font-size="11.5" fill="#475569">0.5</text>
+  <text x="343" y="243" text-anchor="middle" font-size="11.5" fill="#475569">1.0</text>
+  <text x="455" y="243" text-anchor="middle" font-size="11.5" fill="#475569">1.5</text>
+
+  <!-- Axis titles -->
+  <text x="265" y="264" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">关节角 q (rad)</text>
+  <text x="22" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 22 140)">重力矩 G(q) (N·m)</text>
+
+  <!-- Curves -->
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="75.0,80.1 82.8,79.2 90.5,78.4 98.3,77.9 106.0,77.5 113.8,77.2 121.5,77.2 129.3,77.3 137.0,77.6 144.8,78.1 152.6,78.8 160.3,79.6 168.1,80.6 175.8,81.8 183.6,83.2 191.3,84.7 199.1,86.4 206.8,88.3 214.6,90.3 222.3,92.5 230.1,94.8 237.9,97.3 245.6,100.0 253.4,102.8 261.1,105.8 268.9,108.9 276.6,112.1 284.4,115.5 292.1,119.0 299.9,122.7 307.7,126.4 315.4,130.3 323.2,134.3 330.9,138.4 338.7,142.6 346.4,146.9 354.2,151.3 361.9,155.8 369.7,160.4 377.4,165.0 385.2,169.8 393.0,174.5 400.7,179.4 408.5,184.3 416.2,189.2 424.0,194.2 431.7,199.3 439.5,204.3 447.2,209.4 455.0,214.5"/>
+
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6,3" points="97.4,58.0 109.3,58.0 121.2,58.8 133.2,62.7 145.1,66.7 157.1,70.6 169.0,74.6 181.0,78.5 192.9,82.5 204.9,86.4 216.8,90.4 228.8,94.3 240.7,98.3 252.7,102.2 264.6,106.2 276.6,110.1 288.5,114.1 300.5,118.0 312.4,122.0 324.4,125.9 336.3,129.9 348.2,133.8 360.2,137.8 372.1,141.7 384.1,145.7 396.0,149.6 408.0,153.6 419.9,157.6 431.9,161.5 443.8,165.5"/>
+
+  <!-- Operating point -->
+  <circle cx="236.7" cy="97.0" r="4.5" fill="#0f172a"/>
+  <text x="247" y="88" font-size="11.5" font-weight="600" fill="#0f172a">工作点 (π/6, 8.66)</text>
+
+  <!-- Large-angle mismatch bracket at q = 1.2 -->
+  <line x1="387.9" y1="147.0" x2="387.9" y2="171.4" stroke="#dc2626" stroke-width="1.6"/>
+  <line x1="383" y1="147.0" x2="393" y2="147.0" stroke="#dc2626" stroke-width="1.6"/>
+  <line x1="383" y1="171.4" x2="393" y2="171.4" stroke="#dc2626" stroke-width="1.6"/>
+  <circle cx="387.9" cy="171.4" r="3.5" fill="#0f766e"/>
+  <circle cx="387.9" cy="147.0" r="3.5" fill="#dc2626"/>
+  <text x="379" y="192" text-anchor="end" font-size="11.5" font-weight="600" fill="#dc2626">q=1.2 时失配 1.65 N·m</text>
+
+  <!-- Right panel -->
+  <rect x="472" y="55" width="232" height="170" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <line x1="484" y1="76" x2="508" y2="76" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="514" y="80" font-size="11.5" font-weight="600" fill="#0f172a">真实重力矩 G(q)=10cos q</text>
+
+  <line x1="484" y1="102" x2="508" y2="102" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,2"/>
+  <text x="514" y="106" font-size="11.5" font-weight="600" fill="#dc2626">切线线性化 (k=-5 N·m/rad)</text>
+
+  <line x1="484" y1="122" x2="692" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+
+  <text x="484" y="143" font-size="11.5" font-weight="600" fill="#1e293b">工程边界结论:</text>
+  <text x="484" y="163" font-size="11.5" fill="#334155">1. 工作点附近可按线性 MSD 调参</text>
+  <text x="484" y="183" font-size="11.5" fill="#334155">2. 大摆幅时等效刚度随姿态漂移</text>
+  <text x="484" y="203" font-size="11.5" fill="#0f766e" font-weight="600">3. 大范围运动须切入重力/逆动力学前馈</text>
+</svg>

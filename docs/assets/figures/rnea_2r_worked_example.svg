@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="re-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="re-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="349" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">2R 直角构型 RNEA 数值算例（q = [0, pi/2]<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5">, dq = 0, ddq = [2, 0]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> rad/s</tspan><tspan dy="-5" font-size="10.3">2</tspan><tspan dy="5">）</tspan></text>
+  <line x1="442.5" y1="62.5" x2="442.5" y2="322.5" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="27.5" y="77.5" font-size="13.5" font-weight="700" fill="#4f46e5">第一遍：正向运动递推（加速度单位 m/s<tspan dy="-5" font-size="10.3">2</tspan><tspan dy="5">）</tspan></text>
+  <line x1="52.5" y1="272.5" x2="370" y2="272.5" stroke="#64748b" stroke-width="1.2" marker-end="url(#re-slate)" />
+  <line x1="87.5" y1="302.5" x2="87.5" y2="95" stroke="#64748b" stroke-width="1.2" marker-end="url(#re-slate)" />
+  <text x="377.5" y="277.5" font-size="12.4" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="72.5" y="105" font-size="12.4" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <line x1="87.5" y1="272.5" x2="262.5" y2="272.5" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+  <line x1="262.5" y1="272.5" x2="262.5" y2="117.5" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+  <line x1="175" y1="266.25" x2="175" y2="222.5" stroke="#4f46e5" stroke-width="2.1" marker-end="url(#re-indigo)" />
+  <text x="175" y="210" text-anchor="middle" font-size="12.4" font-weight="700" fill="#4f46e5">a<tspan dy="3.75" font-size="10.3">c1</tspan><tspan dy="-3.75">=[0, 0.5]</tspan></text>
+  <line x1="277.5" y1="270" x2="277.5" y2="212.5" stroke="#4f46e5" stroke-width="2.1" marker-end="url(#re-indigo)" />
+  <text x="287.5" y="242.5" font-size="12.4" font-weight="700" fill="#4f46e5">a<tspan dy="3.75" font-size="10.3">O2</tspan><tspan dy="-3.75">=[0, 1.0]</tspan></text>
+  <line x1="258.75" y1="191.25" x2="230" y2="135" stroke="#4f46e5" stroke-width="2.1" marker-end="url(#re-indigo)" />
+  <text x="222.5" y="130" text-anchor="end" font-size="12.4" font-weight="700" fill="#4f46e5">a<tspan dy="3.75" font-size="10.3">c2</tspan><tspan dy="-3.75">=[-0.4, 1.0]</tspan></text>
+  <circle cx="87.5" cy="272.5" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="262.5" cy="272.5" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <circle cx="262.5" cy="117.5" r="4.75" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+  <circle cx="175" cy="272.5" r="5.75" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+  <circle cx="262.5" cy="195" r="5.75" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+  <text x="67.5" y="292.5" font-size="12.4" font-weight="700" fill="#0f172a">O<tspan dy="3.75" font-size="10.3">1</tspan></text>
+  <text x="265" y="292.5" font-size="12.4" font-weight="700" fill="#0f172a">O<tspan dy="3.75" font-size="10.3">2</tspan></text>
+  <text x="27.5" y="320" font-size="12.4" fill="#475569">角加速度：alpha<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = alpha</tspan><tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = [0, 0, 2]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> rad/s</tspan><tspan dy="-5" font-size="10.3">2</tspan></text>
+  <text x="462.5" y="77.5" font-size="13.5" font-weight="700" fill="#0f766e">第二遍：反向力/力矩回传（末端 → 基座）</text>
+  <rect x="462.5" y="90" width="412.5" height="72.5" rx="7.5" fill="#fef3c7" />
+  <text x="480" y="116.25" font-size="12.4" font-weight="700" fill="#b45309">1. 连杆 2：F<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = [-0.4, 10.81]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> N,  N</tspan><tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = 0.02667 N·m</tspan></text>
+  <text x="480" y="145" font-size="12.4" fill="#78350f">tau<tspan dy="3.75" font-size="10.3">2</tspan><tspan dy="-3.75"> = 0.02667 + (-0.2) x (-0.4) = </tspan><tspan font-weight="700">0.10667 N·m</tspan></text>
+  <rect x="462.5" y="172.5" width="412.5" height="72.5" rx="7.5" fill="#ccfbf1" />
+  <text x="480" y="198.75" font-size="12.4" font-weight="700" fill="#0f766e">2. 连杆 1：F<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = [0, 20.62]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> N,  N</tspan><tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 0.08333 N·m</tspan></text>
+  <text x="480" y="227.5" font-size="12.4" fill="#115e59">tau<tspan dy="3.75" font-size="10.3">1</tspan><tspan dy="-3.75"> = 0.08333 + 5.155 + 0.10667 + 5.405 = </tspan><tspan font-weight="700">10.75 N·m</tspan></text>
+  <rect x="462.5" y="255" width="412.5" height="67.5" rx="7.5" fill="#eef2ff" />
+  <text x="480" y="281.25" font-size="12.4" font-weight="700" fill="#3730a3">3. 交叉核对（与拉格朗日法误差为 0）</text>
+  <text x="480" y="307.5" font-size="12.4" fill="#334155">偏置 h(dq=[1,2]<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5">) = [9.01, 0.10]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> N·m；逐列可还原 M(q)</tspan></text>
+</svg>

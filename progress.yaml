@@ -1,0 +1,467 @@
+"01_数学基础/1.线性代数与矩阵计算/分块矩阵伪逆与零空间投影.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"01_数学基础/2.微积分与矩阵求导/矩阵求导与泰勒展开.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"01_数学基础/4.微分方程与动态系统/状态空间与ZOH离散化.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"01_数学基础/5.概率统计与随机过程/最小二乘与估计同源性.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"01_数学基础/5.概率统计与随机过程/协方差传播与卡方分布.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/1.刚体与串联运动学/正运动学与DH参数.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/1.刚体与串联运动学/逆运动学与奇异性.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/2.微分运动学与静力学/雅可比矩阵Jacobian.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/4.刚体动力学与递归算法/拉格朗日动力学.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/4.刚体动力学与递归算法/CRBA与ABA正动力学.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/5.浮动基座与接触动力学/单刚体动力学SRBD.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/5.浮动基座与接触动力学/浮动基座全身动力学.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"02_运动学与动力学/5.浮动基座与接触动力学/质心动力学与CMM.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"03_数值优化与求解器/1.无约束优化与非线性最小二乘/高斯牛顿与LM方法.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"03_数值优化与求解器/2.凸优化与二次规划/标准QP与KKT条件.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"03_数值优化与求解器/3.非线性规划与轨迹优化/NLP与SQP序列二次规划.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"03_数值优化与求解器/4.数值求解器原理与选型/ADMM与OSQP原理.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"03_数值优化与求解器/4.数值求解器原理与选型/内点法IPM与主动集法对比.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/1.滤波式状态估计/经典卡尔曼滤波KF.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/1.滤波式状态估计/扩展卡尔曼滤波EKF.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/1.滤波式状态估计/误差状态卡尔曼滤波ESKF.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/1.滤波式状态估计/无迹卡尔曼滤波UKF.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/1.滤波式状态估计/滤波式状态估计算法对比与工程选型.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/3.优化式状态估计/IMU预积分与因子图联合优化.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/3.优化式状态估计/滑动窗口与边缘化Schur补.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/3.优化式状态估计/回环检测位姿图与滤波对照.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/4.传感器与LIO_VIO工程/传感器同步与点云去畸变.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/4.传感器与LIO_VIO工程/FAST_LIO2与LIO_SAM与VINS_Mono架构.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"04_感知与状态估计/4.传感器与LIO_VIO工程/Odometry_TF_高程图与排障.md":
+  type: eng
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"04_感知与状态估计/5.本体与足式状态估计/Mahony互补姿态融合.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/1.控制理论基础/一般非线性系统与误差动力学.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/1.控制理论基础/质量弹簧阻尼闭环与传递函数分析.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/2.经典控制与前馈/数字PID实现与抗积分饱和.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/2.经典控制与前馈/串级并联多变量解耦与控制谱系.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/3.机械臂模型控制/PD重力补偿与动力学前馈.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/3.机械臂模型控制/计算力矩控制CTC与反馈线性化.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/3.机械臂模型控制/操作空间控制OSC与动态一致零空间.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/4.交互与力控制/阻抗控制与导纳控制.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/4.交互与力控制/力控制与力位混合控制.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/6.最优控制理论/连续LQR与CARE.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/6.最优控制理论/离散LQR与DARE.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/7.模型预测控制/Convex_MPC.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/7.模型预测控制/NMPC与SQP.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/8.全身控制WBC/全身控制WBC与HQP.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"05_控制理论与算法/8.全身控制WBC/MPC与WBC耦合架构及OCS2.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"06_运动规划与轨迹生成/1.轨迹生成与时间参数化/路径与多项式轨迹规划.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"06_运动规划与轨迹生成/1.轨迹生成与时间参数化/梯形速度与S曲线时间参数化.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"06_运动规划与轨迹生成/1.轨迹生成与时间参数化/多轴同步与三维姿态插值.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"06_运动规划与轨迹生成/2.路径规划与避障/构型空间与RRT.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"06_运动规划与轨迹生成/4.移动平台路径跟踪/Stanley横向控制.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/1.强化学习基础/MDP与Bellman与GAE.md":
+  type: theory
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/2.核心强化学习算法/PPO算法原理与更新.md":
+  type: algo
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/3.足式RL系统与奖励工程/足式RL接口与Sim2Real.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/3.足式RL系统与奖励工程/五层奖励设计与Hacking防护.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/3.足式RL系统与奖励工程/课程学习与训练诊断.md":
+  type: eng
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/4.历史表征与特权学习/HiMLoco历史表征与原型学习.md":
+  type: paper
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/4.历史表征与特权学习/CTS并发师生强化学习.md":
+  type: paper
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/4.历史表征与特权学习/MoE_CTS多专家门控表征.md":
+  type: paper
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/5.隐式估计与多模态感知/DreamWaQ隐式估计与VAE表征.md":
+  type: paper
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/5.隐式估计与多模态感知/DreamWaQ_PP多模态感知与融合.md":
+  type: paper
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/6.模仿学习与运动先验/AMP对抗运动先验.md":
+  type: paper
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/7.训练机制对照与Sim2Real/损失梯度与停止梯度总览.md":
+  type: theory
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"07_机器人学习与强化学习/7.训练机制对照与Sim2Real/七大足式RL框架横评与纠错清单.md":
+  type: theory
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"08_机器人工程与系统实现/1.执行器与电机控制/电机建模与摩擦辨识.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"08_机器人工程与系统实现/2.嵌入式与实时系统/多频率控制环与异步实时架构.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"08_机器人工程与系统实现/3.机器人软件架构/ROS2与OCS2接口及工程排障规范.md":
+  type: eng
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"08_机器人工程与系统实现/4.仿真平台与跨引擎验证/Pinocchio与MuJoCo与IsaacLab跨引擎对齐.md":
+  type: eng
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"09_个人项目集合/1.自平衡单车/倒立摆机理与三环控制.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"09_个人项目集合/1.自平衡单车/实时任务调度与上车调参.md":
+  type: project
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-22
+
+"09_个人项目集合/1.自平衡单车/Stanley转向接口改造与科三抗扰.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"09_个人项目集合/2.十二自由度并联腿四足/整机架构与系统总览.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-25
+
+"09_个人项目集合/2.十二自由度并联腿四足/硬件驱动与实时感知规划.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-25
+
+"09_个人项目集合/2.十二自由度并联腿四足/闭链动力学与MPC_WBC核心算法.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-25
+
+"09_个人项目集合/3.六状态轮腿LQR/轮腿建模与离散LQR控制.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"09_个人项目集合/4.六轴机械臂UR5e/UR5e全链路控制与选型.md":
+  type: project
+  mastery: L4
+  verified: [derivation, python]
+  updated: 2026-12-22
+
+"09_个人项目集合/研究问题集.md":
+  type: project
+  mastery: L4
+  verified: [derivation]
+  updated: 2026-12-25

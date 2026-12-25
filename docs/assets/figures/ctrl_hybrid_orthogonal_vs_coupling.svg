@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="272" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">力位混合控制：几何正交投影（S<tspan dy="3" font-size="10">p</tspan><tspan dy="-3"> + S</tspan><tspan dy="3" font-size="10">f</tspan><tspan dy="-3"> = I）与非对角惯量耦合（Λ</tspan><tspan dy="3" font-size="10">zx</tspan><tspan dy="-3"> a</tspan><tspan dy="3" font-size="10">x</tspan><tspan dy="-3">*）</tspan></text>
+
+  <!-- Left panel: Geometric Orthogonal Projection -->
+  <rect x="18" y="44" width="332" height="218" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="184" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">左：斜面几何正交分解（n = [1, 1]ᵀ / √2）</text>
+
+  <!-- Inclined wall (slope -1: from (70, 120) to (220, 270) clipped inside panel) -->
+  <line x1="60" y1="115" x2="185" y2="240" stroke="#64748b" stroke-width="3"/>
+  <line x1="68" y1="123" x2="58" y2="133" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="88" y1="143" x2="78" y2="153" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="108" y1="163" x2="98" y2="173" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="128" y1="183" x2="118" y2="193" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="148" y1="203" x2="138" y2="213" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="168" y1="223" x2="158" y2="233" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Contact origin O = (122, 177), scale 20 px per unit -->
+  <circle cx="122" cy="177" r="4" fill="#0f172a"/>
+  <!-- v = [4, 2] -> (122+80, 177-40) = (202, 137) -->
+  <line x1="122" y1="177" x2="202" y2="137" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <text x="208" y="135" font-size="11.5" font-weight="700" fill="#334155">v = [4, 2]ᵀ</text>
+
+  <!-- v_n = [3, 3] -> (122+60, 177-60) = (182, 117) -->
+  <line x1="122" y1="177" x2="182" y2="117" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="184" y="108" font-size="11.5" font-weight="700" fill="#dc2626">v<tspan dy="3" font-size="9.5">n</tspan><tspan dy="-3"> = S</tspan><tspan dy="3" font-size="9.5">f</tspan><tspan dy="-3">v = [3, 3]ᵀ</tspan></text>
+
+  <!-- v_t = [1, -1] -> (122+20, 177+20) = (142, 197) -->
+  <line x1="122" y1="177" x2="148" y2="203" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <text x="155" y="210" font-size="11.5" font-weight="700" fill="#0d9488">v<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3"> = S</tspan><tspan dy="3" font-size="9.5">p</tspan><tspan dy="-3">v = [1, −1]ᵀ</tspan></text>
+
+  <!-- Dashed rectangle completion -->
+  <line x1="182" y1="117" x2="202" y2="137" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="142" y1="197" x2="202" y2="137" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Summary note inside left panel -->
+  <rect x="28" y="228" width="312" height="26" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="184" y="245" text-anchor="middle" font-size="11.5" fill="#334155">S<tspan dy="3" font-size="9.5">f</tspan><tspan dy="-3"> = n nᵀ（法向力控），S</tspan><tspan dy="3" font-size="9.5">p</tspan><tspan dy="-3"> = I − n nᵀ（切向位控）</tspan></text>
+
+  <!-- Right panel: Dynamic Coupling -->
+  <rect x="366" y="44" width="336" height="218" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="534" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">右：几何正交 ≠ 动力学解耦（Λ<tspan dy="3" font-size="9.5">zx</tspan><tspan dy="-3"> = 0.5, a</tspan><tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3">* = 2 m/s²）</tspan></text>
+
+  <!-- Bar comparison: Target 5N vs Without FF (4N) vs With FF (5N) -->
+  <!-- Reference line at 5N: baseline x=470, scale 32 px per N -> 5N = 160 px (x=630) -->
+  <line x1="478" y1="86" x2="478" y2="212" stroke="#334155" stroke-width="1.4"/>
+  <line x1="638" y1="86" x2="638" y2="212" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="638" y="81" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">期望 f<tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3"> = 5.0 N</tspan></text>
+
+  <!-- Row 1: Without cross-axis FF -->
+  <text x="470" y="114" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">忽略 Λ<tspan dy="3" font-size="9.5">zx</tspan><tspan dy="-3">a</tspan><tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3">*</tspan></text>
+  <text x="470" y="129" text-anchor="end" font-size="10.5" fill="#64748b">(F<tspan dy="2" font-size="9">z</tspan><tspan dy="-2"> = 5 N)</tspan></text>
+  <rect x="478" y="100" width="128" height="28" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="542" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">实测 f<tspan dy="3" font-size="9.5">m</tspan><tspan dy="-3"> = 4.0 N</tspan></text>
+  <text x="614" y="119" font-size="11.5" font-weight="700" fill="#dc2626">−1.0 N</text>
+
+  <!-- Row 2: With cross-axis FF -->
+  <text x="470" y="170" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">补齐 Λ<tspan dy="3" font-size="9.5">zx</tspan><tspan dy="-3">a</tspan><tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3">*</tspan></text>
+  <text x="470" y="185" text-anchor="end" font-size="10.5" fill="#64748b">(F<tspan dy="2" font-size="9">z</tspan><tspan dy="-2"> = 6 N)</tspan></text>
+  <rect x="478" y="156" width="160" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="558" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">实测 f<tspan dy="3" font-size="9.5">m</tspan><tspan dy="-3"> = 5.0 N</tspan></text>
+  <text x="646" y="175" font-size="11.5" font-weight="700" fill="#0d9488">精确</text>
+
+  <!-- Bottom formula box inside right panel -->
+  <rect x="376" y="218" width="316" height="36" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="534" y="233" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">F<tspan dy="3" font-size="9.5">z</tspan><tspan dy="-3"> = Λ</tspan><tspan dy="3" font-size="9.5">zx</tspan><tspan dy="-3"> a</tspan><tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3">* + η</tspan><tspan dy="3" font-size="9.5">z</tspan><tspan dy="-3"> + f</tspan><tspan dy="3" font-size="9.5">cmd</tspan></text>
+  <text x="534" y="249" text-anchor="middle" font-size="11" fill="#475569">需显式补偿跨轴惯性耦合，方可消除切向加速对法向压紧力的扰动</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" width="720" height="265" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arr-k1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="257" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="30" font-size="14" font-weight="700" fill="#0f172a">EKF 一阶泰勒线性化：均值走真实曲线 f(x)，误差走切线 F<tspan dy="3" font-size="10">k</tspan></text>
+
+  <!-- Coordinate axes -->
+  <line x1="68" y1="214" x2="412" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-k1)"/>
+  <line x1="68" y1="214" x2="68" y2="54" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-k1)"/>
+  <text x="418" y="218" font-size="12" font-weight="600" fill="#334155">x</text>
+  <text x="58" y="48" font-size="12" font-weight="600" fill="#334155">f(x)</text>
+
+  <!-- Input Gaussian bell along x-axis centered at x=213 -->
+  <path d="M 143 214 C 168 214, 187 180, 213 180 C 239 180, 258 214, 283 214" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="213" y1="214" x2="213" y2="152.5" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="213" y="234" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">工作点 x<tspan dy="3" font-size="9">k-1</tspan><tspan dy="-3"> (先验均值)</tspan></text>
+
+  <!-- Nonlinear curve y = f(x) curving upward; passes exactly through (213, 152.5) at t=0.5 -->
+  <path d="M 92 196 Q 210 178, 340 58" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <text x="330" y="52" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">真实非线性 f(x)</text>
+
+  <!-- Exact tangent line at working point (213, 152.5), slope = -0.5565 -->
+  <line x1="130" y1="198.7" x2="346" y2="78.5" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="350" y="96" font-size="11.5" font-weight="700" fill="#2563eb">一阶切线</text>
+  <text x="350" y="112" font-size="11.5" font-weight="600" fill="#2563eb">斜率 F<tspan dy="3" font-size="9">k</tspan><tspan dy="-3"> = df/dx</tspan></text>
+
+  <!-- Working point dot -->
+  <circle cx="213" cy="152.5" r="4.5" fill="#2563eb"/>
+  <line x1="68" y1="152.5" x2="213" y2="152.5" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="62" y="156" text-anchor="end" font-size="11.5" font-weight="600" fill="#1d4ed8">f(x<tspan dy="3" font-size="9">k-1</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- Exact second-order curvature gap highlight at x=340: curve=58, tangent=81.8 -->
+  <circle cx="340" cy="58" r="3" fill="#0f172a"/>
+  <circle cx="340" cy="81.8" r="3" fill="#2563eb"/>
+  <line x1="340" y1="81.8" x2="340" y2="62" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r1)"/>
+  <text x="334" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">二阶曲率截断误差</text>
+  <text x="334" y="160" text-anchor="middle" font-size="11.5" fill="#dc2626">O(||e||<tspan dy="-4" font-size="9">2</tspan><tspan dy="4">) (P 越大偏差越显著)</tspan></text>
+
+  <!-- Right summary card -->
+  <rect x="448" y="54" width="248" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="572" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">EKF 两项核心近似策略</text>
+
+  <rect x="464" y="92" width="216" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="476" y="110" font-size="11.5" font-weight="700" fill="#1e40af">1. 均值保留真实非线性</text>
+  <text x="476" y="127" font-size="11.5" fill="#1e3a8a">x<tspan dy="3" font-size="9">k</tspan><tspan dy="-7" font-size="9">-</tspan><tspan dy="4"> = f(x</tspan><tspan dy="3" font-size="9">k-1</tspan><tspan dy="-3">, u</tspan><tspan dy="3" font-size="9">k</tspan><tspan dy="-3">, 0)</tspan></text>
+
+  <rect x="464" y="146" width="216" height="44" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="476" y="164" font-size="11.5" font-weight="700" fill="#92400e">2. 协方差按切平面传播</text>
+  <text x="476" y="181" font-size="11.5" fill="#78350f">P<tspan dy="3" font-size="9">k</tspan><tspan dy="-7" font-size="9">-</tspan><tspan dy="4"> = F</tspan><tspan dy="3" font-size="9">k</tspan><tspan dy="-3">P</tspan><tspan dy="3" font-size="9">k-1</tspan><tspan dy="-3">F</tspan><tspan dy="3" font-size="9">k</tspan><tspan dy="-7" font-size="8.5">T</tspan><tspan dy="4"> + G</tspan><tspan dy="3" font-size="9">k</tspan><tspan dy="-3">N</tspan><tspan dy="3" font-size="9">k</tspan><tspan dy="-3">G</tspan><tspan dy="3" font-size="9">k</tspan><tspan dy="-7" font-size="8.5">T</tspan></text>
+
+  <text x="572" y="214" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dc2626">每拍必须按最新工作点重算 F<tspan dy="3" font-size="9">k</tspan><tspan dy="-3">, G</tspan><tspan dy="3" font-size="9">k</tspan></text>
+  <text x="572" y="230" text-anchor="middle" font-size="11.5" fill="#475569">强非线性大误差时须改用 UKF</text>
+</svg>

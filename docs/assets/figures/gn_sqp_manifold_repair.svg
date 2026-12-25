@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 348" width="920" height="348" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">两轮 GN-SQP 在弯曲约束流形 x<tspan dy="3.4" font-size="10.9">1</tspan><tspan dy="-3.4"> = u</tspan><tspan dy="-4.6" font-size="10.9">2</tspan><tspan dy="4.6"> 上的切线跨步与缺陷修复</tspan></text>
+  <line x1="83.1" y1="282.9" x2="555.8" y2="282.9" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)" />
+  <line x1="95.8" y1="290.6" x2="95.8" y2="60.6" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)" />
+  <text x="563.5" y="288" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">u</text>
+  <text x="74.1" y="69.5" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">x<tspan dy="3.4" font-size="10.3">1</tspan></text>
+  <line x1="211.5" y1="282.9" x2="211.5" y2="289.3" stroke="#64748b" stroke-width="1" />
+  <text x="199.3" y="308.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.0</text>
+  <line x1="442.6" y1="282.9" x2="442.6" y2="289.3" stroke="#64748b" stroke-width="1" />
+  <text x="429.3" y="308.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.2</text>
+  <line x1="89.4" y1="251.3" x2="95.8" y2="251.3" stroke="#64748b" stroke-width="1" />
+  <text x="54.9" y="256.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.0</text>
+  <line x1="89.4" y1="135.6" x2="95.8" y2="135.6" stroke="#64748b" stroke-width="1" />
+  <text x="54.9" y="141.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.4</text>
+  <line x1="89.4" y1="106.6" x2="95.8" y2="106.6" stroke="#64748b" stroke-width="1" />
+  <text x="54.9" y="111.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.5</text>
+  <polyline fill="none" stroke="#0f172a" stroke-width="2.2" points="153.6,279.6 176.7,268.4 199.8,257.1 211.5,251.3 234.6,239.7 257.7,227.7 280.9,215.6 304.0,203.2 327.1,190.5 350.1,177.7 373.2,164.6 396.4,151.3 419.5,137.7 442.6,123.9 465.7,109.9 488.9,95.7 512.0,81.1 535.1,66.4" />
+  <text x="255.6" y="188.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">真实流形 x<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> = u</tspan><tspan dy="-4.6" font-size="10.3">2</tspan></text>
+  <line x1="153.6" y1="280.3" x2="512" y2="100.8" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" />
+  <text x="351.4" y="206.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb">第 1 轮切线: Δx<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> = 2Δu</tspan></text>
+  <line x1="211.5" y1="251.3" x2="434.4" y2="139.8" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+  <line x1="442.6" y1="135.6" x2="442.6" y2="123.9" stroke="#e11d48" stroke-width="3.0" />
+  <text x="453.6" y="150" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">缺陷 c = 0.04</text>
+  <circle cx="211.5" cy="251.3" r="5.8" fill="#0f172a" />
+  <text x="222.3" y="262.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">P<tspan dy="3.4" font-size="10.3">0</tspan><tspan dy="-3.4"> (1.0, 1.0)</tspan></text>
+  <circle cx="442.6" cy="135.6" r="5.5" fill="#e11d48" />
+  <text x="373.1" y="124.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">P<tspan dy="3.4" font-size="10.3">1</tspan></text>
+  <circle cx="467.3" cy="109.1" r="4.8" fill="#2563eb" />
+  <text x="476" y="121" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#2563eb">P<tspan dy="3.4" font-size="9.5">2</tspan></text>
+  <circle cx="471.2" cy="106.6" r="5.8" fill="#0d9488" />
+  <text x="456" y="84" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488" text-anchor="end">P* (u=1.225, x<tspan dy="3.4" font-size="9.8">1</tspan><tspan dy="-3.4">=1.500)</tspan></text>
+  <rect x="590.3" y="73.3" width="299" height="224.9" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="610.8" y="104" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">多轮重线性化缺陷收敛</text>
+  <text x="610.8" y="139.8" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">轮 0: (x<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4">, u) = (1.000, 1.000)</tspan></text>
+  <text x="610.8" y="162.8" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">初值在流形上，λ = 0</text>
+  <text x="610.8" y="196" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48" font-weight="600">轮 1: (1.400, 1.200)</text>
+  <text x="610.8" y="219" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">缺陷 u<tspan dy="-4.6" font-size="10.3">2</tspan><tspan dy="4.6">-x</tspan><tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> = 0.040000</tspan></text>
+  <text x="610.8" y="252.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0d9488" font-weight="600">轮 2: (1.491, 1.221)</text>
+  <text x="610.8" y="275.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0d9488">缺陷骤降至 0.000454 (约百倍)</text>
+</svg>

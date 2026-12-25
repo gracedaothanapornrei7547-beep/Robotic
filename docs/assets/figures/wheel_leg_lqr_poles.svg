@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 339" width="920" height="339" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="wp-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" /></marker>
+  </defs>
+  <rect x="2.56" y="2.56" width="915" height="334" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="30.67" y="35.78" font-size="17" font-weight="700" fill="#0f172a">1 ms 离散 LQR 闭环极点分布（局部放大 Re ∈ [0.85, 1.02]）</text>
+  <path d="M 92 81.78 L 443.39 81.78 Q 448.5 184 443.39 286.22 L 92 286.22 Z" fill="#ecfdf5" opacity="0.6" />
+  <path d="M 443.39 81.78 Q 448.76 184 443.39 286.22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+  <text x="454.89" y="97.11" font-size="14.5" font-weight="700" fill="#dc2626">|z|=1</text>
+  <line x1="92" y1="184" x2="506" y2="184" stroke="#475569" stroke-width="1.5" marker-end="url(#wp-axis)" />
+  <line x1="92" y1="288.78" x2="92" y2="69" stroke="#475569" stroke-width="1.5" marker-end="url(#wp-axis)" />
+  <text x="92" y="309.22" text-anchor="middle" font-size="14.5" fill="#475569">0.85</text>
+  <text x="209.56" y="309.22" text-anchor="middle" font-size="14.5" fill="#475569">0.90</text>
+  <text x="328.39" y="309.22" text-anchor="middle" font-size="14.5" fill="#475569">0.95</text>
+  <text x="445.94" y="309.22" text-anchor="middle" font-size="14.5" font-weight="700" fill="#dc2626">1.00</text>
+  <text x="503.44" y="204.44" text-anchor="end" font-size="14.5" font-weight="700" fill="#334155">Re(z)</text>
+  <text x="102.22" y="76.67" font-size="14.5" font-weight="700" fill="#334155">Im(z)</text>
+  <circle cx="148.22" cy="184" r="6.39" fill="#2563eb" stroke="#ffffff" stroke-width="1.4" />
+  <text x="148.22" y="163.56" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e40af">0.8738</text>
+  <text x="148.22" y="212.11" text-anchor="middle" font-size="14.5" fill="#475569">快衰减模态</text>
+  <circle cx="411.44" cy="184" r="6.39" fill="#0d9488" stroke="#ffffff" stroke-width="1.4" />
+  <text x="382" y="172" text-anchor="end" font-size="14.5" font-weight="700" fill="#0f766e">0.9855</text>
+  <circle cx="431.89" cy="184" r="5.75" fill="#6d28d9" stroke="#ffffff" stroke-width="1.2" />
+  <text x="421.67" y="224.89" text-anchor="end" font-size="14.5" fill="#5b21b6">0.9955 / 0.9958</text>
+  <circle cx="442.11" cy="173.78" r="5.75" fill="#d97706" stroke="#ffffff" stroke-width="1.2" />
+  <circle cx="442.11" cy="194.22" r="5.75" fill="#d97706" stroke="#ffffff" stroke-width="1.2" />
+  <text x="429.33" y="124" text-anchor="end" font-size="14.5" font-weight="700" fill="#b45309">0.9988 ± 0.00105i</text>
+  <text x="429.33" y="142" text-anchor="end" font-size="14.5" fill="#92400e">主导慢模态（|λ|&lt;1）</text>
+  <line x1="534.11" y1="61.33" x2="534.11" y2="311.78" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="559.67" y="86.89" font-size="16.5" font-weight="700" fill="#0f172a">理想模型 1 ms DARE 验算结果</text>
+  <text x="559.67" y="122.67" font-size="15.5" fill="#334155">T<tspan dy="3.83" font-size="11.5">s</tspan><tspan dy="-3.83"> = 0.001 s, Q</tspan><tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83">=T</tspan><tspan dy="3.83" font-size="11.5">s</tspan><tspan dy="-3.83">Q</tspan><tspan dy="3.83" font-size="11.5">c</tspan><tspan dy="-3.83">, R</tspan><tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83">=T</tspan><tspan dy="3.83" font-size="11.5">s</tspan><tspan dy="-3.83">R</tspan><tspan dy="3.83" font-size="11.5">c</tspan></text>
+  <text x="559.67" y="158.44" font-size="15.5" font-weight="700" fill="#0f766e">最大极点模：|λ|<tspan dy="3.83" font-size="11.5">max</tspan><tspan dy="-3.83"> = 0.998752 &lt; 1</tspan></text>
+  <text x="559.67" y="189.11" font-size="14.5" fill="#475569">全部 6 极点严格位于单位圆内（渐近稳定）</text>
+  <text x="559.67" y="230" font-size="15.5" font-weight="700" fill="#1e40af">单拍力矩校验（u<tspan dy="3.83" font-size="11.5">k</tspan><tspan dy="-3.83"> = -K</tspan><tspan dy="3.83" font-size="11.5">d</tspan><tspan dy="-3.83">·e</tspan><tspan dy="3.83" font-size="11.5">k</tspan><tspan dy="-3.83">）：</tspan></text>
+  <text x="559.67" y="258.11" font-size="14.5" fill="#334155">T<tspan dy="3.83" font-size="11.5">w</tspan><tspan dy="-3.83"> = +1.606483 N·m（轮驱）</tspan></text>
+  <text x="559.67" y="283.67" font-size="14.5" fill="#334155">T<tspan dy="3.83" font-size="11.5">p</tspan><tspan dy="-3.83"> = -1.055498 N·m（髋驱）</tspan></text>
+</svg>

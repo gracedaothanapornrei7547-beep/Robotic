@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 313" width="920" height="313">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="305" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="332.22" y="30.67" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">阻尼伪逆（DLS）主任务泄露增益曲线（γ = 0.2）</text>
+
+    
+    <line x1="97.11" y1="63.89" x2="569.89" y2="63.89" stroke="#f1f5f9" stroke-width="1.14" />
+    <line x1="97.11" y1="153.33" x2="569.89" y2="153.33" stroke="#e2e8f0" stroke-width="1.14" stroke-dasharray="3.83,3.83" />
+    <line x1="97.11" y1="242.78" x2="569.89" y2="242.78" stroke="#64748b" stroke-width="1.48" marker-end="url(#arr-slate)" />
+    <line x1="97.11" y1="250.44" x2="97.11" y2="48.56" stroke="#64748b" stroke-width="1.48" marker-end="url(#arr-slate)" />
+
+    
+    <text x="580.11" y="247.89" font-size="14.5" font-weight="600" fill="#475569">σᵢ</text>
+    <text x="48.56" y="53.67" font-size="14" font-weight="600" fill="#475569">泄露比</text>
+
+    
+    <text x="86.89" y="69" text-anchor="end" font-size="13.5" fill="#64748b">1.0</text>
+    <text x="86.89" y="158.44" text-anchor="end" font-size="13.5" fill="#64748b">0.5</text>
+    <text x="86.89" y="247.89" text-anchor="end" font-size="13.5" fill="#64748b">0.0</text>
+
+    
+    <line x1="181.44" y1="242.78" x2="181.44" y2="249.17" stroke="#64748b" stroke-width="1.14" />
+    <text x="181.44" y="265.78" text-anchor="middle" font-size="13.5" fill="#64748b">√γ≈0.45</text>
+
+    <line x1="286.22" y1="242.78" x2="286.22" y2="249.17" stroke="#64748b" stroke-width="1.14" />
+    <text x="286.22" y="265.78" text-anchor="middle" font-size="13.5" fill="#64748b">1.0</text>
+
+    <line x1="364.17" y1="242.78" x2="364.17" y2="249.17" stroke="#64748b" stroke-width="1.14" />
+    <text x="364.17" y="265.78" text-anchor="middle" font-size="13.5" font-weight="600" fill="#2563eb">√2≈1.41</text>
+
+    <line x1="475.33" y1="242.78" x2="475.33" y2="249.17" stroke="#64748b" stroke-width="1.14" />
+    <text x="475.33" y="265.78" text-anchor="middle" font-size="13.5" fill="#64748b">2.0</text>
+
+    
+    <rect x="97.11" y="63.89" width="84.33" height="178.89" fill="#fef2f2" opacity="0.55" />
+    <text x="139.28" y="224.89" text-anchor="middle" font-size="13" fill="#b91c1c">近奇异区</text>
+
+    
+    <line x1="97.11" y1="241.5" x2="564.78" y2="241.5" stroke="#0d9488" stroke-width="2.73" />
+
+    
+    <polyline points="97.11,63.89 125.22,81.78 153.33,118.83 181.44,153.33 210.83,178.89 247.89,200.61 286.22,213.39 364.17,226.17 437,232.56 513.67,235.11 564.78,237.67" fill="none" stroke="#d97706" stroke-width="2.96" stroke-linejoin="round" />
+
+    
+    <circle cx="97.11" cy="63.89" r="5.11" fill="#dc2626" />
+    <text x="109.89" y="60.06" font-size="13.5" font-weight="700" fill="#dc2626">奇异点 σ→0：泄露趋近 100%</text>
+
+    
+    <line x1="181.44" y1="153.33" x2="181.44" y2="242.78" stroke="#d97706" stroke-width="1.14" stroke-dasharray="3.83,3.83" />
+    <circle cx="181.44" cy="153.33" r="5.11" fill="#d97706" />
+    <text x="194.22" y="145.67" font-size="13.5" font-weight="700" fill="#b45309">σ = √γ 时泄露达 50%</text>
+
+    
+    <line x1="364.17" y1="226.17" x2="364.17" y2="242.78" stroke="#2563eb" stroke-width="1.14" stroke-dasharray="3.83,3.83" />
+    <circle cx="364.17" cy="226.17" r="5.11" fill="#2563eb" />
+    <text x="373.11" y="204.44" font-size="13.5" font-weight="700" fill="#2563eb">算例 B（σ₁=√2）：泄露 9.1%</text>
+
+    
+    <line x1="112.44" y1="290.06" x2="143.11" y2="290.06" stroke="#d97706" stroke-width="2.96" />
+    <text x="150.78" y="295.17" font-size="14" fill="#334155">DLS 泄露比 γ / (σᵢ² + γ)</text>
+    <line x1="355.22" y1="290.06" x2="385.89" y2="290.06" stroke="#0d9488" stroke-width="2.73" />
+    <text x="393.56" y="295.17" font-size="14" fill="#334155">精确 SVD 伪逆（严格为 0）</text>
+
+    
+    <rect x="610.78" y="43.44" width="283.67" height="242.78" rx="7.67" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.14" />
+    <text x="752.61" y="71.56" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">泄露公式与工程权衡</text>
+
+    <text x="628.67" y="102.22" font-size="14" font-weight="700" fill="#b45309">J₁ N_DLS = γ(J₁J₁ᵀ + γI)⁻¹ J₁</text>
+    <line x1="628.67" y1="115" x2="876.56" y2="115" stroke="#e2e8f0" stroke-width="1.14" />
+
+    <text x="628.67" y="140.56" font-size="14" font-weight="700" fill="#0f172a">1. 远离奇异（σᵢ ≫ √γ）</text>
+    <text x="628.67" y="161" font-size="13.5" fill="#475569">泄露按 γ / σᵢ² 衰减，但恒不为零</text>
+
+    <text x="628.67" y="194.22" font-size="14" font-weight="700" fill="#dc2626">2. 逼近奇异（σᵢ → 0）</text>
+    <text x="628.67" y="214.67" font-size="13.5" fill="#475569">泄露比趋近 1，次级指令几乎</text>
+    <text x="628.67" y="233.83" font-size="13.5" fill="#475569">原样穿透进主任务</text>
+
+    <text x="628.67" y="268.33" font-size="13.5" font-weight="600" fill="#0f766e">结论：γ &gt; 0 时不可宣称零干扰</text>
+  </g>
+</svg>

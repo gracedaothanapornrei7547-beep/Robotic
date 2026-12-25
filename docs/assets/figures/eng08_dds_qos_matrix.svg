@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 405" width="920" height="405" style="font-family: 'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="916" height="401" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="34" font-size="16" font-weight="700" fill="#0f172a">ROS 2 DDS QoS (RxO) 匹配矩阵与零拷贝进程内通信机制</text>
+  <text x="26" y="54" font-size="12" fill="#64748b">左：Publisher/Subscriber 可靠性策略兼容性（右侧红色单元格会导致静默断流）；右：进程内零拷贝消除序列化抖动</text>
+  <rect x="24" y="70" width="426" height="275" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="40" y="94" font-size="13.5" font-weight="700" fill="#0f172a">(a) DDS Reliability RxO 匹配规则</text>
+  <text x="240" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Sub: BestEffort</text>
+  <text x="370" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Sub: Reliable</text>
+  <text x="42" y="178" font-size="12" font-weight="700" fill="#334155">Pub: Reliable</text>
+  <rect x="178" y="140" width="124" height="68" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="240" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">匹配成功</text>
+  <text x="240" y="190" text-anchor="middle" font-size="12" fill="#334155">提供 ≥ 需求</text>
+  <rect x="310" y="140" width="124" height="68" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="372" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">匹配成功</text>
+  <text x="372" y="190" text-anchor="middle" font-size="12" fill="#334155">全可靠重传</text>
+  <text x="42" y="258" font-size="12" font-weight="700" fill="#334155">Pub: BestEffort</text>
+  <rect x="178" y="220" width="124" height="68" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="240" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">匹配成功</text>
+  <text x="240" y="270" text-anchor="middle" font-size="12" fill="#334155">高频传感推荐</text>
+  <rect x="310" y="220" width="124" height="68" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="372" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">静默断流!</text>
+  <text x="372" y="270" text-anchor="middle" font-size="12" fill="#991b1b">QoS 不兼容</text>
+  <text x="42" y="322" font-size="12" fill="#64748b">排查命令：ros2 topic info &lt;topic&gt; -v 核对两端 QoS</text>
+  <rect x="470" y="70" width="426" height="275" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="486" y="94" font-size="13.5" font-weight="700" fill="#0f172a">(b) 跨进程序列化 vs 进程内零拷贝通信</text>
+  <text x="488" y="124" font-size="12" font-weight="700" fill="#991b1b">默认跨进程通信 (多一次序列化 + 内核 Socket 拷贝)</text>
+  <rect x="488" y="136" width="94" height="44" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="535.0" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="#991b1b">Node A</text>
+  <rect x="604" y="136" width="154" height="44" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="681.0" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="#991b1b">CDR 序列化/UDP</text>
+  <rect x="780" y="136" width="96" height="44" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="828.0" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="#991b1b">Node B</text>
+  <line x1="582" y1="158" x2="600" y2="158" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="758" y1="158" x2="776" y2="158" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="488" y="218" font-size="12" font-weight="700" fill="#0f766e">Intra-Process Zero-Copy (use_intra_process_comms)</text>
+  <rect x="488" y="230" width="106" height="48" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="541" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Node A (Pub)</text>
+  <rect x="620" y="230" width="124" height="48" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="682" y="251" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">unique_ptr 移交</text>
+  <text x="682" y="269" text-anchor="middle" font-size="12" fill="#334155">共享堆地址 (0 拷贝)</text>
+  <rect x="770" y="230" width="106" height="48" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="823" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Node B (Sub)</text>
+  <line x1="594" y1="254" x2="616" y2="254" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="744" y1="254" x2="766" y2="254" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="488" y="294" width="388" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="682" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">高频 IMU/图像/点云务必启用进程内零拷贝 + BestEffort</text>
+  <rect x="24" y="359" width="872" height="34" rx="7" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="38" y="380" font-size="12" font-weight="700" fill="#4c1d95">ROS 2 实机规范：</text>
+  <text x="148" y="380" font-size="12" fill="#334155">高频传感用 BestEffort + KeepLast(1)，控制指令/关键状态用 Reliable；收不到数据时首选 topic info -v 查 QoS。</text>
+</svg>

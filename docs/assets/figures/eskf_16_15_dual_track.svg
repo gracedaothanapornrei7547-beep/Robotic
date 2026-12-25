@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 255" width="720" height="255" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arr-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-o1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="247" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="30" font-size="14" font-weight="700" fill="#0f172a">ESKF 16/15 维双轨解耦：大角度非线性积分走名义轨，协方差与更新走误差切空间</text>
+
+  <!-- Track 1: Nominal State (16-dim) -->
+  <rect x="24" y="50" width="430" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="40" y="72" font-size="12.5" font-weight="700" fill="#1e40af">上轨：16 分量名义状态 x_bar = [p, v, q, b_a, b_g]</text>
+  <text x="40" y="92" font-size="11.5" fill="#1e3a8a">负责高频 IMU 非线性积分与精确 SO(3) 四元数乘法 (||q|| = 1)</text>
+  <text x="40" y="110" font-size="11.5" font-weight="600" fill="#2563eb">不维护协方差矩阵，彻底避开四元数过参数冗余</text>
+
+  <!-- Track 2: Error State (15-dim) -->
+  <rect x="24" y="154" width="430" height="78" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+  <text x="40" y="176" font-size="12.5" font-weight="700" fill="#065f46">下轨：15 维最小切空间误差 dx = [dp, dv, d_theta, db_a, db_g]</text>
+  <text x="40" y="196" font-size="11.5" fill="#047857">3 维局部旋转微扰 d_theta 替代 4 分量四元数差值 (永远在 0 附近)</text>
+  <text x="40" y="216" font-size="11.5" font-weight="600" fill="#059669">承载 15x15 满秩协方差 P、误差动力学 F, Q_d 与量测更新 K</text>
+
+  <!-- Right side: Injection & Reset coupling box -->
+  <rect x="488" y="50" width="208" height="182" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="592" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">观测到达时的双轨耦合</text>
+
+  <rect x="504" y="88" width="176" height="40" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="592" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">1. 切空间估误差</text>
+  <text x="592" y="121" text-anchor="middle" font-size="11.5" fill="#78350f">dx_hat = K * (z - h(x_bar))</text>
+
+  <rect x="504" y="136" width="176" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="592" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">2. 流形注入名义轨</text>
+  <text x="592" y="169" text-anchor="middle" font-size="11.5" fill="#1e3a8a">q+ = q- * Exp_q(d_theta)</text>
+
+  <rect x="504" y="184" width="176" height="36" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+  <text x="592" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">3. 归零 dx_hat，P 用 Gamma 转</text>
+
+  <!-- Connecting arrows between tracks and right coupling box -->
+  <line x1="454" y1="86" x2="484" y2="86" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b1)"/>
+  <line x1="454" y1="194" x2="484" y2="194" stroke="#059669" stroke-width="2" marker-end="url(#arr-g1)"/>
+  <line x1="238" y1="154" x2="238" y2="126" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-o1)"/>
+  <text x="248" y="144" font-size="11.5" font-weight="700" fill="#b45309">注入修正 (真值 = 名义 (+) 误差)</text>
+</svg>

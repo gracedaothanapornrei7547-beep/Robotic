@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 367" width="920" height="367" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="wl-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="wl-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+    </marker>
+    <marker id="wl-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="wl-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  
+  <rect x="7.46" y="7.46" width="905" height="352" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="29.84" y="38.54" font-size="17.5" font-weight="700" fill="#0f172a">六状态轮腿建模与 1 ms 离散 LQR 四层次因果主线</text>
+  <text x="887.68" y="38.54" text-anchor="end" font-size="14.5" fill="#64748b">离线建模求解 + 在线 1 kHz 前馈反馈执行</text>
+
+  
+  <rect x="24.86" y="54.7" width="870.27" height="129.3" rx="12.43" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <rect x="37.3" y="64.65" width="271.03" height="24.86" rx="4.97" fill="#dbeafe" />
+  <text x="47.24" y="82.05" font-size="14.5" font-weight="700" fill="#1e40af">第一阶段：物理建模与误差线性化</text>
+
+  
+  <rect x="37.3" y="101.95" width="141.73" height="64.65" rx="8.7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3" />
+  <text x="108.16" y="126.81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">1. 机械参数</text>
+  <text x="108.16" y="150.43" text-anchor="middle" font-size="13.5" fill="#475569">L, a, b, r, 惯量</text>
+
+  <line x1="179.03" y1="134.27" x2="203.89" y2="134.27" stroke="#2563eb" stroke-width="1.8" marker-end="url(#wl-arr-blue)" />
+
+  <rect x="206.38" y="101.95" width="141.73" height="64.65" rx="8.7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3" />
+  <text x="277.24" y="126.81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">2. 能量建模</text>
+  <text x="277.24" y="150.43" text-anchor="middle" font-size="13.5" fill="#475569">质心速度 → T, V</text>
+
+  <line x1="348.11" y1="134.27" x2="372.97" y2="134.27" stroke="#2563eb" stroke-width="1.8" marker-end="url(#wl-arr-blue)" />
+
+  <rect x="375.46" y="101.95" width="154.16" height="64.65" rx="8.7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3" />
+  <text x="452.54" y="126.81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">3. 二阶动力学</text>
+  <text x="452.54" y="150.43" text-anchor="middle" font-size="13.5" fill="#475569">M<tspan dy="2.49" font-size="11">0</tspan><tspan dy="-2.49">, K</tspan><tspan dy="2.49" font-size="11">grav</tspan><tspan dy="-2.49">, B</tspan><tspan dy="2.49" font-size="11">u</tspan></text>
+
+  <line x1="529.62" y1="134.27" x2="554.49" y2="134.27" stroke="#2563eb" stroke-width="1.8" marker-end="url(#wl-arr-blue)" />
+
+  <rect x="556.97" y="101.95" width="149.19" height="64.65" rx="8.7" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" />
+  <text x="631.57" y="126.81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b45309">4. 兼容平衡点</text>
+  <text x="631.57" y="150.43" text-anchor="middle" font-size="13.5" fill="#92400e">(x<tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">, u</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">), r</tspan><tspan dy="2.49" font-size="11">eq</tspan><tspan dy="-2.49"> = 0</tspan></text>
+
+  <line x1="706.16" y1="134.27" x2="731.03" y2="134.27" stroke="#2563eb" stroke-width="1.8" marker-end="url(#wl-arr-blue)" />
+
+  <rect x="733.51" y="101.95" width="146.7" height="64.65" rx="8.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="806.86" y="126.81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e40af">5. 误差状态阵</text>
+  <text x="806.86" y="150.43" text-anchor="middle" font-size="13.5" fill="#334155">de/dt = Ae + Bdu</text>
+
+  
+  <path d="M 806.86 166.59 L 806.86 196.43 L 119.35 196.43 L 119.35 243.68" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#wl-arr-slate)" />
+  <rect x="363.03" y="185.24" width="193.95" height="22.38" rx="4.97" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="460" y="201.41" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">相减消偏 b<tspan dy="2.49" font-size="10.5">0</tspan><tspan dy="-2.49"> 后进入离散设计</tspan></text>
+
+  
+  <path d="M 631.57 166.59 L 631.57 212.59 L 790.7 212.59 L 790.7 243.68" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#wl-arr-amber)" />
+  <text x="711.14" y="207.62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">静态前馈 u<tspan dy="2.49" font-size="10.5">d</tspan><tspan dy="-2.49"> 注入</tspan></text>
+
+  
+  <rect x="24.86" y="218.81" width="870.27" height="125.57" rx="12.43" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2" />
+  <rect x="37.3" y="226.27" width="290.92" height="24.86" rx="4.97" fill="#ccfbf1" />
+  <text x="47.24" y="243.68" font-size="14.5" font-weight="700" fill="#0f766e">第二阶段：1 ms 离散数字控制落地</text>
+
+  
+  <rect x="37.3" y="261.08" width="164.11" height="67.14" rx="8.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.3" />
+  <text x="119.35" y="287.19" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">6. 1 ms 精确 ZOH</text>
+  <text x="119.35" y="310.81" text-anchor="middle" font-size="13.5" fill="#475569">8×8 矩阵指数 → A<tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">, B</tspan><tspan dy="2.49" font-size="11">d</tspan></text>
+
+  <line x1="201.41" y1="294.65" x2="233.73" y2="294.65" stroke="#0d9488" stroke-width="1.8" marker-end="url(#wl-arr-teal)" />
+
+  <rect x="236.22" y="261.08" width="174.05" height="67.14" rx="8.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.3" />
+  <text x="323.24" y="287.19" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">7. 设计 Q<tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">, R</tspan><tspan dy="2.49" font-size="11">d</tspan></text>
+  <text x="323.24" y="310.81" text-anchor="middle" font-size="13.5" fill="#475569">求解离散 DARE 方程</text>
+
+  <line x1="410.27" y1="294.65" x2="442.59" y2="294.65" stroke="#0d9488" stroke-width="1.8" marker-end="url(#wl-arr-teal)" />
+
+  <rect x="445.08" y="261.08" width="176.54" height="67.14" rx="8.7" fill="#ffffff" stroke="#0d9488" stroke-width="1.3" />
+  <text x="533.35" y="287.19" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">8. 离线最优增益 K<tspan dy="2.49" font-size="11">d</tspan></text>
+  <text x="533.35" y="310.81" text-anchor="middle" font-size="13.5" fill="#475569">校验 |λ<tspan dy="2.49" font-size="11">i</tspan><tspan dy="-2.49">(A</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">-B</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">K</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">)| &lt; 1</tspan></text>
+
+  <line x1="621.62" y1="294.65" x2="653.95" y2="294.65" stroke="#0d9488" stroke-width="1.8" marker-end="url(#wl-arr-teal)" />
+
+  <rect x="656.43" y="261.08" width="223.78" height="67.14" rx="8.7" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+  <text x="768.32" y="287.19" text-anchor="middle" font-size="14.5" font-weight="700" fill="#065f46">9. 在线 1 kHz 力矩输出</text>
+  <text x="768.32" y="310.81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#047857">u<tspan dy="2.49" font-size="11">k</tspan><tspan dy="-2.49"> = u</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49"> - K</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">(x</tspan><tspan dy="2.49" font-size="11">k</tspan><tspan dy="-2.49"> - x</tspan><tspan dy="2.49" font-size="11">d</tspan><tspan dy="-2.49">)</tspan></text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">MMSE 最优增益极值机理与 Joseph 正定性数值护栏</text>
+  <line x1="490" y1="54" x2="490" y2="348" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,5"/>
+
+  <!-- Left panel -->
+  <rect x="20" y="54" width="454" height="294" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <text x="247" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">(a) 一维后验方差曲线 P(K) = (1-K)<tspan dy="-4" font-size="10">2</tspan><tspan dy="4">P</tspan><tspan dy="-4" font-size="10">-</tspan><tspan dy="4"> + K</tspan><tspan dy="-4" font-size="10">2</tspan><tspan dy="4">R</tspan></text>
+
+  <line x1="86" y1="296" x2="448" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <line x1="86" y1="296" x2="86" y2="96" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <text x="456" y="300" font-size="13" font-weight="600" fill="#334155">K</text>
+  <text x="58" y="102" font-size="13" font-weight="600" fill="#334155">P(K)</text>
+
+  <!-- Ticks -->
+  <text x="78" y="128.6" text-anchor="end" font-size="12.5" fill="#475569">0.040</text>
+  <text x="78" y="257.9" text-anchor="end" font-size="12.5" fill="#475569">0.010</text>
+  <text x="86" y="316" text-anchor="middle" font-size="12.5" fill="#475569">0.0</text>
+  <text x="256" y="316" text-anchor="middle" font-size="12.5" fill="#475569">0.5</text>
+  <text x="358" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">0.8 (K*)</text>
+  <text x="426" y="316" text-anchor="middle" font-size="12.5" fill="#475569">1.0</text>
+
+  <line x1="358.0" y1="261.5" x2="358.0" y2="296.0" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polyline points="86.0,123.6 88.9,126.4 91.7,129.3 94.6,132.1 97.4,134.9 100.3,137.7 103.1,140.4 106.0,143.1 108.9,145.8 111.7,148.4 114.6,151.0 117.4,153.6 120.3,156.1 123.1,158.7 126.0,161.1 128.9,163.6 131.7,166.0 134.6,168.4 137.4,170.8 140.3,173.1 143.1,175.4 146.0,177.7 148.9,179.9 151.7,182.2 154.6,184.3 157.4,186.5 160.3,188.6 163.1,190.7 166.0,192.8 168.9,194.8 171.7,196.8 174.6,198.8 177.4,200.7 180.3,202.6 183.1,204.5 186.0,206.3 188.9,208.2 191.7,210.0 194.6,211.7 197.4,213.4 200.3,215.1 203.1,216.8 206.0,218.4 208.9,220.0 211.7,221.6 214.6,223.2 217.4,224.7 220.3,226.1 223.1,227.6 226.0,229.0 228.9,230.4 231.7,231.8 234.6,233.1 237.4,234.4 240.3,235.7 243.1,236.9 246.0,238.1 248.9,239.3 251.7,240.4 254.6,241.6 257.4,242.7 260.3,243.7 263.1,244.7 266.0,245.7 268.9,246.7 271.7,247.6 274.6,248.5 277.4,249.4 280.3,250.2 283.1,251.1 286.0,251.8 288.9,252.6 291.7,253.3 294.6,254.0 297.4,254.7 300.3,255.3 303.1,255.9 306.0,256.5 308.9,257.0 311.7,257.5 314.6,258.0 317.4,258.4 320.3,258.9 323.1,259.2 326.0,259.6 328.9,259.9 331.7,260.2 334.6,260.5 337.4,260.7 340.3,260.9 343.1,261.1 346.0,261.2 348.9,261.4 351.7,261.4 354.6,261.5 357.4,261.5 360.3,261.5 363.1,261.5 366.0,261.4 368.9,261.3 371.7,261.2 374.6,261.0 377.4,260.8 380.3,260.6 383.1,260.3 386.0,260.0 388.9,259.7 391.7,259.4 394.6,259.0 397.4,258.6 400.3,258.2 403.1,257.7 406.0,257.2 408.9,256.7 411.7,256.1 414.6,255.5 417.4,254.9 420.3,254.3 423.1,253.6 426.0,252.9" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+
+  <circle cx="86.0" cy="123.6" r="4.5" fill="#6d28d9"/>
+  <text x="102" y="119.6" font-size="12.5" font-weight="600" fill="#4c1d95">K=0：仅信预测 (0.040)</text>
+
+  <circle cx="426.0" cy="252.9" r="4.5" fill="#d97706"/>
+  <text x="458" y="232" text-anchor="end" font-size="12" font-weight="600" fill="#92400e">K=1：仅信测量 (0.010)</text>
+
+  <circle cx="358.0" cy="261.5" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="258" y1="196" x2="349.0" y2="255.0" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text x="242" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">dP/dK = 0 唯一极小点</text>
+  <text x="242" y="187" text-anchor="middle" font-size="12.5" fill="#0f766e">P<tspan dy="3" font-size="9.5">min</tspan><tspan dy="-3"> = 0.008 &lt; min(P</tspan><tspan dy="-4" font-size="9.5">-</tspan><tspan dy="4">, R)</tspan></text>
+
+  <!-- Right panel -->
+  <rect x="506" y="54" width="394" height="294" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <text x="703" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">(b) 多维迹极小化与 Joseph 正定护栏</text>
+
+  <rect x="524" y="100" width="358" height="68" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="540" y="124" font-size="13" font-weight="700" fill="#1e40af">1. 一维闭式算例（P<tspan dy="-4" font-size="9.5">-</tspan><tspan dy="4"> = 0.04, R = 0.01）</tspan></text>
+  <text x="540" y="148" font-size="12.5" fill="#1e3a8a">K* = P<tspan dy="-4" font-size="9.5">-</tspan><tspan dy="4"> / (P</tspan><tspan dy="-4" font-size="9.5">-</tspan><tspan dy="4"> + R) = 0.80，融合方差严格更小</tspan></text>
+
+  <rect x="524" y="182" width="358" height="68" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.3"/>
+  <text x="540" y="206" font-size="13" font-weight="700" fill="#4c1d95">2. 多维推广：min tr(P<tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3">) 矩阵迹求导</tspan></text>
+  <text x="540" y="230" font-size="12.5" fill="#4c1d95">K<tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3"> = P</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-7" font-size="9.5">-</tspan><tspan dy="4">H</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-7" font-size="9.5">T</tspan><tspan dy="4">S</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-7" font-size="9.5">-1</tspan><tspan dy="4">，S</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3"> = H</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3">P</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-7" font-size="9.5">-</tspan><tspan dy="4">H</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-7" font-size="9.5">T</tspan><tspan dy="4"> + R</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3"> ≻ 0</tspan></text>
+
+  <rect x="524" y="264" width="358" height="68" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="540" y="288" font-size="13" font-weight="700" fill="#0f766e">3. Joseph 形式保证对称半正定</text>
+  <text x="540" y="312" font-size="12.5" fill="#0f766e">两正定二次型之和，浮点舍入或限幅下永不失正定</text>
+
+  <text x="460" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">总结：最优增益在先验与观测之间取得唯一最小均方误差；工程代码一律优先采用 Joseph 更新</text>
+</svg>

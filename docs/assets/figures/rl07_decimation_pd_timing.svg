@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 332" width="920" height="332" style="font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'Segoe UI', sans-serif;" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" /></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488" /></marker>
+  </defs>
+  <rect x="1.28" y="1.28" width="917.44" height="329.67" rx="10.22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="460" y="31.94" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">双频解耦时序：50 Hz 策略推理 vs 200 Hz 底层 PD 控制环（decimation = 4）</text>
+  <text x="460" y="54.94" text-anchor="middle" font-size="13.5" fill="#475569">20 ms 窗口内目标角 q<tspan dy="3" font-size="11.2">des</tspan><tspan dy="-3">​</tspan> 锁存不变，但 q、dq 与力矩 τ 每 5 ms 动态刷新并限幅</text>
+
+  
+  <line x1="153.33" y1="268.33" x2="871.44" y2="268.33" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)" />
+  <text x="178.89" y="291.33" text-anchor="middle" font-size="13.5" fill="#475569">0 ms</text>
+  <text x="332.22" y="291.33" text-anchor="middle" font-size="13.5" fill="#475569">5 ms</text>
+  <text x="485.56" y="291.33" text-anchor="middle" font-size="13.5" fill="#475569">10 ms</text>
+  <text x="638.89" y="291.33" text-anchor="middle" font-size="13.5" fill="#475569">15 ms</text>
+  <text x="792.22" y="291.33" text-anchor="middle" font-size="13.5" fill="#475569">20 ms</text>
+
+  
+  <line x1="178.89" y1="79.22" x2="178.89" y2="268.33" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="332.22" y1="148.22" x2="332.22" y2="268.33" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="485.56" y1="148.22" x2="485.56" y2="268.33" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="638.89" y1="148.22" x2="638.89" y2="268.33" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="792.22" y1="79.22" x2="792.22" y2="268.33" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4" />
+
+  
+  <text x="140.56" y="112.44" text-anchor="end" font-size="14.1" font-weight="700" fill="#1d4ed8">策略环 50 Hz</text>
+  <text x="140.56" y="132.89" text-anchor="end" font-size="13.5" fill="#64748b">Δt = 20 ms</text>
+  <rect x="178.89" y="84.33" width="613.33" height="51.11" rx="7.67" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="485.56" y="107.33" text-anchor="middle" font-size="14.1" font-weight="700" fill="#1d4ed8">推理一次得 a<tspan dy="3" font-size="11.2">t</tspan><tspan dy="-3">​</tspan> → 锁存 q<tspan dy="3" font-size="11.2">des</tspan><tspan dy="-3">​</tspan> = q<tspan dy="3" font-size="11.2">default</tspan><tspan dy="-3">​</tspan> + α·a<tspan dy="3" font-size="11.2">t</tspan><tspan dy="-3">​</tspan></text>
+  <text x="485.56" y="127.78" text-anchor="middle" font-size="13.5" fill="#1e3a8a">例：a = 0.4, α = 0.25 ⇒ 偏置 Δq = +0.10 rad（整个 20 ms 内恒定）</text>
+  <rect x="797.33" y="84.33" width="66.44" height="51.11" rx="7.67" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+  <text x="830.56" y="116.28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">a<tspan dy="3" font-size="11.2">t+1</tspan><tspan dy="-3">​</tspan></text>
+
+  
+  <text x="140.56" y="199.33" text-anchor="end" font-size="14.1" font-weight="700" fill="#0f766e">底层 PD 200 Hz</text>
+  <text x="140.56" y="219.78" text-anchor="end" font-size="13.5" fill="#64748b">dt = 5 ms</text>
+  <rect x="181.44" y="168.67" width="148.22" height="63.89" rx="6.39" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+  <text x="255.56" y="194.22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">子步 1（更新 τ<tspan dy="3" font-size="11.2">1</tspan><tspan dy="-3">​</tspan>）</text>
+  <text x="255.56" y="217.22" text-anchor="middle" font-size="13.5" fill="#134e4a">重读 q, dq</text>
+
+  <rect x="334.78" y="168.67" width="148.22" height="63.89" rx="6.39" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+  <text x="408.89" y="194.22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">子步 2（更新 τ<tspan dy="3" font-size="11.2">2</tspan><tspan dy="-3">​</tspan>）</text>
+  <text x="408.89" y="217.22" text-anchor="middle" font-size="13.5" fill="#134e4a">重读 q, dq</text>
+
+  <rect x="488.11" y="168.67" width="148.22" height="63.89" rx="6.39" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+  <text x="562.22" y="194.22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">子步 3（更新 τ<tspan dy="3" font-size="11.2">3</tspan><tspan dy="-3">​</tspan>）</text>
+  <text x="562.22" y="217.22" text-anchor="middle" font-size="13.5" fill="#134e4a">重读 q, dq</text>
+
+  <rect x="641.44" y="168.67" width="148.22" height="63.89" rx="6.39" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+  <text x="715.56" y="194.22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">子步 4（更新 τ<tspan dy="3" font-size="11.2">4</tspan><tspan dy="-3">​</tspan>）</text>
+  <text x="715.56" y="217.22" text-anchor="middle" font-size="13.5" fill="#134e4a">重读 q, dq</text>
+
+  <line x1="255.56" y1="135.44" x2="255.56" y2="163.56" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr-blue)" />
+  <line x1="408.89" y1="135.44" x2="408.89" y2="163.56" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr-blue)" />
+  <line x1="562.22" y1="135.44" x2="562.22" y2="163.56" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr-blue)" />
+  <line x1="715.56" y1="135.44" x2="715.56" y2="163.56" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr-blue)" />
+
+  <text x="460" y="315.61" text-anchor="middle" font-size="13.5" fill="#334155">算例：K<tspan dy="3" font-size="11.2">p</tspan><tspan dy="-3">​</tspan>=20, K<tspan dy="3" font-size="11.2">d</tspan><tspan dy="-3">​</tspan>=0.5, q<tspan dy="3" font-size="11.2">des</tspan><tspan dy="-3">​</tspan>−q=0.10 rad, dq=2.0 rad/s ⇒ τ = 20×0.10 − 0.5×2.0 = 1.0 N·m</text>
+</svg>

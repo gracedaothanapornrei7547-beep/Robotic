@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 313" width="920" height="313">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#64748b" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="305" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  
+  <line x1="325.83" y1="28.11" x2="325.83" y2="287.5" stroke="#e2e8f0" stroke-width="1.14" stroke-dasharray="5.11,5.11" />
+  <line x1="623.56" y1="28.11" x2="623.56" y2="287.5" stroke="#e2e8f0" stroke-width="1.14" stroke-dasharray="5.11,5.11" />
+
+  
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="163.56" y="30.67" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">弦在曲线上方：凸性判据</text>
+
+    
+    <line x1="35.78" y1="237.67" x2="296.44" y2="237.67" stroke="#64748b" stroke-width="1.37" marker-end="url(#arr-slate)" />
+    <line x1="53.67" y1="250.44" x2="53.67" y2="56.22" stroke="#64748b" stroke-width="1.37" marker-end="url(#arr-slate)" />
+    <text x="299" y="242.78" font-size="14" fill="#64748b">x</text>
+    <text x="43.44" y="53.67" font-size="14" fill="#64748b">f(x)</text>
+
+    
+    
+    
+    
+    
+    
+    
+    <path d="M 71.56,94.56 Q 172.5,334.78 273.44,63.89" fill="none" stroke="#2563eb" stroke-width="2.51" />
+
+    
+    
+    
+    
+    
+    
+    
+    
+    <line x1="102.22" y1="154.61" x2="242.78" y2="134.17" stroke="#0d9488" stroke-width="2.05" stroke-dasharray="6.39,3.83" />
+
+    
+    <circle cx="102.22" cy="154.61" r="4.47" fill="#0d9488" />
+    <circle cx="242.78" cy="134.17" r="4.47" fill="#0d9488" />
+
+    
+    <line x1="102.22" y1="159.72" x2="102.22" y2="237.67" stroke="#cbd5e1" stroke-width="1.14" stroke-dasharray="2.56,2.56" />
+    <line x1="172.5" y1="212.11" x2="172.5" y2="237.67" stroke="#cbd5e1" stroke-width="1.14" stroke-dasharray="2.56,2.56" />
+    <line x1="242.78" y1="139.28" x2="242.78" y2="237.67" stroke="#cbd5e1" stroke-width="1.14" stroke-dasharray="2.56,2.56" />
+    <text x="102.22" y="254.28" text-anchor="middle" font-size="14" fill="#334155">x</text>
+    <text x="172.5" y="254.28" text-anchor="middle" font-size="14" font-weight="600" fill="#2563eb">xₜ</text>
+    <text x="242.78" y="254.28" text-anchor="middle" font-size="14" fill="#334155">y</text>
+
+    
+    <circle cx="172.5" cy="144.39" r="3.83" fill="#0d9488" />
+    <circle cx="172.5" cy="207" r="3.83" fill="#2563eb" />
+    <line x1="172.5" y1="150.78" x2="172.5" y2="200.61" stroke="#d97706" stroke-width="2.28" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+
+    
+    <text x="181.44" y="180.17" font-size="14" font-weight="700" fill="#d97706">Δ &gt; 0</text>
+    <text x="163.56" y="283.67" text-anchor="middle" font-size="14" fill="#334155">Δ = ½t(1−t)(y−x)ᵀH(y−x)</text>
+  </g>
+
+  
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="475.33" y="30.67" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">正定 H ≻ 0：唯一全局极小</text>
+
+    
+    <line x1="365.44" y1="161" x2="585.22" y2="161" stroke="#94a3b8" stroke-width="1.14" marker-end="url(#arr-slate)" />
+    <line x1="475.33" y1="250.44" x2="475.33" y2="66.44" stroke="#94a3b8" stroke-width="1.14" marker-end="url(#arr-slate)" />
+    <text x="590.33" y="166.11" font-size="14" fill="#64748b">x₁</text>
+    <text x="483" y="69" font-size="14" fill="#64748b">x₂</text>
+
+    
+    <ellipse cx="475.33" cy="161" rx="86.89" ry="56.22" transform="rotate(-18 475.33 161)" fill="none" stroke="#93c5fd" stroke-width="1.48" />
+    <ellipse cx="475.33" cy="161" rx="58.78" ry="38.33" transform="rotate(-18 475.33 161)" fill="none" stroke="#60a5fa" stroke-width="1.71" />
+    <ellipse cx="475.33" cy="161" rx="30.67" ry="20.44" transform="rotate(-18 475.33 161)" fill="#eff6ff" stroke="#2563eb" stroke-width="2.05" />
+
+    
+    <circle cx="475.33" cy="161" r="5.11" fill="#2563eb" />
+    <text x="488.11" y="150.78" font-size="14" font-weight="700" fill="#2563eb">唯一解 x*</text>
+
+    
+    <text x="475.33" y="268.33" text-anchor="middle" font-size="14" fill="#334155">任意非零方向 dᵀHd &gt; 0</text>
+    <text x="475.33" y="288.78" text-anchor="middle" font-size="14" fill="#64748b">等高线闭合为椭圆</text>
+  </g>
+
+  
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="771.78" y="30.67" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">半正定退化：零曲率平谷</text>
+
+    
+    <line x1="661.89" y1="161" x2="879.11" y2="161" stroke="#94a3b8" stroke-width="1.14" marker-end="url(#arr-slate)" />
+    <line x1="771.78" y1="250.44" x2="771.78" y2="66.44" stroke="#94a3b8" stroke-width="1.14" marker-end="url(#arr-slate)" />
+    <text x="884.22" y="166.11" font-size="14" fill="#64748b">x₁</text>
+    <text x="779.44" y="69" font-size="14" fill="#64748b">x₂</text>
+
+    
+    <line x1="695.11" y1="86.89" x2="695.11" y2="235.11" stroke="#93c5fd" stroke-width="1.48" />
+    <line x1="733.44" y1="86.89" x2="733.44" y2="235.11" stroke="#60a5fa" stroke-width="1.71" />
+    <line x1="810.11" y1="86.89" x2="810.11" y2="235.11" stroke="#60a5fa" stroke-width="1.71" />
+    <line x1="848.44" y1="86.89" x2="848.44" y2="235.11" stroke="#93c5fd" stroke-width="1.48" />
+
+    
+    <line x1="771.78" y1="86.89" x2="771.78" y2="235.11" stroke="#d97706" stroke-width="3.64" />
+    <line x1="794.78" y1="196.78" x2="794.78" y2="122.67" stroke="#d97706" stroke-width="1.82" marker-end="url(#arr-amber)" />
+    <text x="805" y="127.78" font-size="13.5" font-weight="700" fill="#d97706">d=[0,1]ᵀ</text>
+    <text x="805" y="145.67" font-size="13.5" fill="#d97706">曲率 = 0</text>
+
+    
+    <text x="771.78" y="268.33" text-anchor="middle" font-size="14" fill="#334155">如 H = diag(2, 0)，整条谷底等值</text>
+    <text x="771.78" y="288.78" text-anchor="middle" font-size="14" fill="#64748b">需约束或正则项锁定唯一解</text>
+  </g>
+</svg>

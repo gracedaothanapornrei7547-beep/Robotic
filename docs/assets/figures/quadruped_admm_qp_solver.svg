@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5" />
+
+  <!-- LEFT: ADMM SINGLE-LDLT LOOP -->
+  <text x="232" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">1. AdmmQpSolver&lt;N,M&gt; 单次 LDLT 循环</text>
+
+  <rect x="28" y="54" width="404" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2" />
+  <text x="230" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">① 仅分解一次 (O(N³)): |u_i−l_i|&lt;10⁻⁹ → ρ_eq</text>
+  <text x="230" y="99" text-anchor="middle" font-size="12" fill="#0f172a">H = P + σI + Aᵀ diag(ρ) A ≻ 0 (LDLT)</text>
+
+  <line x1="230" y1="112" x2="230" y2="128" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-purple)" />
+
+  <rect x="28" y="132" width="404" height="52" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="230" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">② x-子问题回代 (O(N²))</text>
+  <text x="230" y="174" text-anchor="middle" font-size="12" fill="#334155">H x̃ = σx − q + Aᵀ(ρ⊙z − y)</text>
+
+  <line x1="230" y1="184" x2="230" y2="200" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)" />
+
+  <rect x="28" y="204" width="404" height="52" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="230" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">③ 过松弛 (α=1.6) 与盒式闭式投影</text>
+  <text x="230" y="246" text-anchor="middle" font-size="12" fill="#334155">z̃ = αAx̃ + (1−α)z · z ← clip(z̃+y⊘ρ, l, u)</text>
+
+  <line x1="230" y1="256" x2="230" y2="272" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)" />
+
+  <rect x="28" y="276" width="404" height="52" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" />
+  <text x="230" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">④ 对偶上升与每 10 步 ℓ∞ 判据</text>
+  <text x="230" y="318" text-anchor="middle" font-size="12" fill="#334155">y ← y + ρ⊙(z̃ − z) · 检验 r_p, r_d</text>
+
+  <rect x="28" y="342" width="404" height="50" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" />
+  <text x="230" y="364" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">跨帧热启动：缓存 (x, z, y) 供下一拍复用</text>
+  <text x="230" y="383" text-anchor="middle" font-size="12" fill="#78350f">模式切换/复位调用 reset() 清空历史态</text>
+
+  <!-- RIGHT: REAL NUMPY RESIDUAL CONVERGENCE -->
+  <text x="690" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">2. 实算原始残差 ‖Ax−z‖∞ 收敛曲线</text>
+
+  <rect x="484" y="54" width="406" height="268" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="687" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">log₁₀(r_p) vs 迭代步 (站立态真实 QP)</text>
+
+  <!-- Axes & tol lines -->
+  <line x1="528.0" y1="292.0" x2="872.0" y2="292.0" stroke="#475569" stroke-width="1.4" />
+  <line x1="528.0" y1="292.0" x2="528.0" y2="92.0" stroke="#475569" stroke-width="1.4" />
+  <line x1="528.0" y1="230.5" x2="872.0" y2="230.5" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3" />
+  <line x1="528.0" y1="261.2" x2="872.0" y2="261.2" stroke="#6d28d9" stroke-width="1" stroke-dasharray="4,3" />
+
+  <text x="520" y="100.0" text-anchor="end" font-size="12" fill="#475569">10²</text>
+  <text x="520" y="234.5" text-anchor="end" font-size="12" fill="#92400e">10⁻²</text>
+  <text x="520" y="265.2" text-anchor="end" font-size="12" fill="#4c1d95">10⁻³</text>
+  <text x="520" y="294.0" text-anchor="end" font-size="12" fill="#475569">10⁻⁴</text>
+
+  <text x="528.0" y="311" text-anchor="middle" font-size="12" fill="#475569">0</text>
+  <text x="700.0" y="311" text-anchor="middle" font-size="12" fill="#475569">15</text>
+  <text x="872.0" y="311" text-anchor="middle" font-size="12" fill="#475569">30 步</text>
+
+  <!-- Real curves -->
+  <polyline points="539.5,105.8 550.9,106.3 562.4,114.4 573.9,122.7 585.3,130.9 596.8,139.1 608.3,147.3 619.7,155.5 631.2,163.8 642.7,172.0 654.1,180.2 665.6,188.4 677.1,196.6 688.5,204.9 700.0,213.1 711.5,221.3 722.9,229.5 734.4,237.8 745.9,246.0 757.3,254.2 768.8,262.5 780.3,270.7 791.7,278.9 803.2,287.2 814.7,292.0 826.1,292.0 837.6,292.0 849.1,292.0 860.5,292.0 872.0,292.0" fill="none" stroke="#6d28d9" stroke-width="2.2" />
+  <polyline points="539.5,201.1 550.9,215.6 562.4,226.7 573.9,233.9 585.3,242.4 596.8,250.5 608.3,258.8 619.7,267.0 631.2,275.2 642.7,283.4 654.1,291.7 665.6,292.0 677.1,292.0 688.5,292.0 700.0,292.0 711.5,292.0 722.9,292.0 734.4,292.0 745.9,292.0 757.3,292.0" fill="none" stroke="#0d9488" stroke-width="2.3" />
+  <polyline points="539.5,140.3 550.9,155.0 562.4,168.8 573.9,175.8 585.3,179.6 596.8,181.8 608.3,183.5 619.7,184.9 631.2,186.3 642.7,187.6" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" />
+
+  <!-- Stats summary card -->
+  <rect x="484" y="332" width="406" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="498" y="355" font-size="12" font-weight="700" fill="#4c1d95">━ WBC 冷 (30步)</text>
+  <text x="632" y="355" font-size="12" font-weight="700" fill="#0f766e">━ WBC 热 (20步)</text>
+  <text x="762" y="355" font-size="12" font-weight="700" fill="#b45309">┄ MPC (10步)</text>
+  <text x="687" y="379" text-anchor="middle" font-size="12" fill="#475569">门限: MPC ε=10⁻² ｜ WBC ε=10⁻³ (纯 Eigen 零堆)</text>
+
+  <text x="460" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">右图曲线由 Python 复现 AdmmQpSolver 实算得到；仅一次 LDLT 分解保障毫秒级确定耗时</text>
+</svg>

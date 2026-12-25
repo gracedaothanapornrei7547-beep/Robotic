@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" width="900" height="336" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ze-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="330" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">12 kg 四足（dt = 0.025 s，10 步）：ZOH 精确离散化 vs 一阶前向欧拉俯仰角</text>
+  <line x1="90" y1="80" x2="590" y2="80" stroke="#64748b" stroke-width="1.4" />
+  <line x1="90" y1="142.5" x2="590" y2="142.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3" />
+  <line x1="90" y1="205" x2="590" y2="205" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3" />
+  <line x1="90" y1="267.5" x2="590" y2="267.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3" />
+  <line x1="90" y1="80" x2="90" y2="275" stroke="#64748b" stroke-width="1.4" />
+  <text x="80" y="85" text-anchor="end" font-size="12.4" fill="#475569">0°</text>
+  <text x="80" y="147.5" text-anchor="end" font-size="12.4" fill="#475569">-10°</text>
+  <text x="80" y="210" text-anchor="end" font-size="12.4" fill="#475569">-20°</text>
+  <text x="80" y="272.5" text-anchor="end" font-size="12.4" fill="#475569">-30°</text>
+  <text x="90" y="292.5" text-anchor="middle" font-size="12.4" fill="#475569">0</text>
+  <text x="190" y="292.5" text-anchor="middle" font-size="12.4" fill="#475569">2</text>
+  <text x="290" y="292.5" text-anchor="middle" font-size="12.4" fill="#475569">4</text>
+  <text x="390" y="292.5" text-anchor="middle" font-size="12.4" fill="#475569">6</text>
+  <text x="490" y="292.5" text-anchor="middle" font-size="12.4" fill="#475569">8</text>
+  <text x="590" y="292.5" text-anchor="middle" font-size="12.4" fill="#475569">10</text>
+  <text x="340" y="312.5" text-anchor="middle" font-size="12.4" font-weight="600" fill="#334155">预测步数 k（t = 0.025 k s）</text>
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="90.00,80.00 140.00,81.62 190.00,86.56 240.00,94.75 290.00,106.19 340.00,120.88 390.00,138.88 440.00,160.12 490.00,184.69 540.00,212.50 590.00,243.56" />
+  <circle cx="590" cy="243.56" r="5.62" fill="#0f766e" />
+  <polyline fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="6 4" points="90.00,80.00 140.00,80.00 190.00,83.25 240.00,89.81 290.00,99.62 340.00,112.69 390.00,129.06 440.00,148.69 490.00,171.56 540.00,197.75 590.00,227.19" />
+  <circle cx="590" cy="227.19" r="5.62" fill="#e11d48" />
+  <line x1="602.5" y1="227.19" x2="602.5" y2="243.56" stroke="#d97706" stroke-width="2" />
+  <text x="612.5" y="240" font-size="12.4" font-weight="700" fill="#b45309">滞后 2.62°</text>
+  <rect x="622.5" y="75" width="252.5" height="142.5" rx="7.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="640" y1="102.5" x2="675" y2="102.5" stroke="#0f766e" stroke-width="2.5" />
+  <text x="685" y="107.5" font-size="12.4" font-weight="700" fill="#0f766e">Van Loan ZOH</text>
+  <text x="640" y="130" font-size="12.4" fill="#115e59">k=10: -26.17° (含 1/2 dt<tspan dy="-5" font-size="9.7">2</tspan><tspan dy="5">)</tspan></text>
+  <line x1="640" y1="162.5" x2="675" y2="162.5" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="5 3" />
+  <text x="685" y="167.5" font-size="12.4" font-weight="700" fill="#be123c">一阶前向欧拉</text>
+  <text x="640" y="190" font-size="12.4" fill="#881337">k=10: -23.55° (偏低 10%)</text>
+  <text x="627.5" y="272.5" font-size="12.4" fill="#475569">两者角速度均为 -3.6538 rad/s</text>
+  <text x="627.5" y="295" font-size="12.4" fill="#475569">误差源自欧拉漏掉二阶积分项</text>
+</svg>

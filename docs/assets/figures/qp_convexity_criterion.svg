@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 335" width="920" height="335" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="327" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">凸优化的工程价值：H ≽ 0 保证任意局部极小即全局最优，非凸则依赖初值猜测</text>
+  <text x="240.2" y="79.7" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">1. 凸函数 (∇<tspan dy="-4.6" font-size="9.8">2</tspan><tspan dy="4.6">f ≽ 0 / H ≽ 0)</tspan></text>
+  <line x1="58.8" y1="270.1" x2="431.9" y2="270.1" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <line x1="71.6" y1="277.8" x2="71.6" y2="93.8" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <path d="M 97.1 111.7 Q 242.8 328.9 396.1 111.7" fill="none" stroke="#0d9488" stroke-width="2.5" />
+  <line x1="135.4" y1="161.5" x2="355.2" y2="161.5" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" />
+  <text x="245.3" y="150" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb">割线恒在曲线上方</text>
+  <line x1="112.4" y1="188.3" x2="296.4" y2="262.4" stroke="#d97706" stroke-width="1.6" />
+  <circle cx="173.8" cy="212.6" r="4.6" fill="#d97706" />
+  <text x="102.2" y="244.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#b45309">切线恒在下方</text>
+  <circle cx="246.6" cy="220.3" r="5.8" fill="#0d9488" />
+  <text x="259.4" y="225.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">唯一全局最优</text>
+  <text x="240.2" y="298.2" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">解不依赖初值，满足 KKT 即全局最优</text>
+  <line x1="465.1" y1="73.3" x2="465.1" y2="303.3" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4" />
+  <text x="692.6" y="79.7" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#e11d48">2. 非凸函数（存在局部极小与鞍点）</text>
+  <line x1="500.9" y1="270.1" x2="874" y2="270.1" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <line x1="513.7" y1="277.8" x2="513.7" y2="93.8" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)" />
+  <path d="M 531.6 124.4 C 569.9 226.7 613.3 226.7 646.6 167.9 C 674.7 119.3 713.0 147.4 748.8 231.8 C 779.4 270.1 825.4 247.1 858.7 121.9" fill="none" stroke="#e11d48" stroke-width="2.5" />
+  <circle cx="592.9" cy="201.1" r="5.5" fill="#d97706" />
+  <text x="541.8" y="236.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#b45309">局部极小 (∇f=0)</text>
+  <circle cx="673.4" cy="143.6" r="4.6" fill="#64748b" />
+  <text x="661.9" y="129.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">极值势垒</text>
+  <circle cx="774.3" cy="249.7" r="5.8" fill="#0d9488" />
+  <text x="785.8" y="257.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">全局最优</text>
+  <text x="692.6" y="298.2" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">初值落错山谷即被困于次优解</text>
+</svg>

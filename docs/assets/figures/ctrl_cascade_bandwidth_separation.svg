@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 285" width="720" height="285" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="4" y="4" width="712" height="277" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="360" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">
+    串级位置-速度双环带宽分离对阶跃响应的影响 (内环 ω<tspan dy="3" font-size="10">v</tspan><tspan dy="-3"> = 50 rad/s)</tspan>
+  </text>
+
+  <!-- Axes -->
+  <line x1="70" y1="230" x2="505" y2="230" stroke="#334155" stroke-width="1.5"/>
+  <line x1="70" y1="55" x2="70" y2="230" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Grid & reference -->
+  <line x1="70" y1="100.4" x2="505" y2="100.4" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="70" y1="165.2" x2="505" y2="165.2" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="157" y1="55" x2="157" y2="230" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="244" y1="55" x2="244" y2="230" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="331" y1="55" x2="331" y2="230" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="418" y1="55" x2="418" y2="230" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- Y ticks -->
+  <text x="62" y="234" text-anchor="end" font-size="11.5" fill="#475569">0.0</text>
+  <text x="62" y="169" text-anchor="end" font-size="11.5" fill="#475569">0.5</text>
+  <text x="62" y="104" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f766e">1.0</text>
+  <text x="62" y="64" text-anchor="end" font-size="11.5" fill="#dc2626">1.3</text>
+
+  <!-- X ticks -->
+  <text x="70" y="248" text-anchor="middle" font-size="11.5" fill="#475569">0.0</text>
+  <text x="157" y="248" text-anchor="middle" font-size="11.5" fill="#475569">0.2</text>
+  <text x="244" y="248" text-anchor="middle" font-size="11.5" fill="#475569">0.4</text>
+  <text x="331" y="248" text-anchor="middle" font-size="11.5" fill="#475569">0.6</text>
+  <text x="418" y="248" text-anchor="middle" font-size="11.5" fill="#475569">0.8</text>
+  <text x="505" y="248" text-anchor="middle" font-size="11.5" fill="#475569">1.0</text>
+
+  <!-- Axis titles -->
+  <text x="287" y="269" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">时间 t (s)</text>
+  <text x="22" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 22 142)">外环位置响应 q(t)</text>
+
+  <!-- Curves -->
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="70.0,230.0 78.7,225.3 87.4,215.7 96.1,204.9 104.8,194.4 113.5,184.7 122.2,175.8 130.9,167.8 139.6,160.6 148.3,154.2 157.0,148.5 165.7,143.4 174.4,138.8 183.1,134.7 191.8,131.0 200.5,127.8 209.2,124.8 217.9,122.2 226.6,119.9 235.3,117.8 244.0,116.0 252.7,114.3 261.4,112.8 270.1,111.5 278.8,110.3 287.5,109.2 296.2,108.3 304.9,107.5 313.6,106.7 322.3,106.0 331.0,105.4 339.7,104.9 348.4,104.4 357.1,104.0 365.8,103.6 374.5,103.2 383.2,102.9 391.9,102.7 400.6,102.4 409.3,102.2 418.0,102.0 426.7,101.8 435.4,101.7 444.1,101.5 452.8,101.4 461.5,101.3 470.2,101.2 478.9,101.1 487.6,101.0 496.3,101.0 505.0,100.9"/>
+
+  <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="70.0,230.0 78.7,199.8 87.4,149.1 96.1,111.0 104.8,92.8 113.5,89.1 122.2,92.2 130.9,96.6 139.6,99.7 148.3,101.1 157.0,101.3 165.7,101.0 174.4,100.7 183.1,100.4 191.8,100.3 200.5,100.3 209.2,100.3 217.9,100.3 226.6,100.4 235.3,100.4 244.0,100.4 252.7,100.4 261.4,100.4 270.1,100.4 278.8,100.4 287.5,100.4 296.2,100.4 304.9,100.4 313.6,100.4 322.3,100.4 331.0,100.4 339.7,100.4 348.4,100.4 357.1,100.4 365.8,100.4 374.5,100.4 383.2,100.4 391.9,100.4 400.6,100.4 409.3,100.4 418.0,100.4 426.7,100.4 435.4,100.4 444.1,100.4 452.8,100.4 461.5,100.4 470.2,100.4 478.9,100.4 487.6,100.4 496.3,100.4 505.0,100.4"/>
+
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6,3" points="70.0,230.0 78.7,185.9 87.4,119.9 96.1,84.3 104.8,80.5 113.5,90.7 122.2,100.1 130.9,103.7 139.6,103.1 148.3,101.3 157.0,100.1 165.7,99.8 174.4,100.0 183.1,100.3 191.8,100.4 200.5,100.5 209.2,100.4 217.9,100.4 226.6,100.4 235.3,100.4 244.0,100.4 252.7,100.4 261.4,100.4 270.1,100.4 278.8,100.4 287.5,100.4 296.2,100.4 304.9,100.4 313.6,100.4 322.3,100.4 331.0,100.4 339.7,100.4 348.4,100.4 357.1,100.4 365.8,100.4 374.5,100.4 383.2,100.4 391.9,100.4 400.6,100.4 409.3,100.4 418.0,100.4 426.7,100.4 435.4,100.4 444.1,100.4 452.8,100.4 461.5,100.4 470.2,100.4 478.9,100.4 487.6,100.4 496.3,100.4 505.0,100.4"/>
+
+  <!-- Peak callout -->
+  <circle cx="104.8" cy="80.5" r="3.8" fill="#dc2626"/>
+  <text x="118" y="75" font-size="11.5" font-weight="600" fill="#dc2626">1:1 带宽重叠: +16.2% 超调</text>
+
+  <!-- Right legend panel -->
+  <rect x="520" y="55" width="184" height="175" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <line x1="530" y1="77" x2="552" y2="77" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="558" y="81" font-size="11.5" font-weight="600" fill="#0f766e">10:1 (ω<tspan dy="3" font-size="9.5">p</tspan><tspan dy="-3">=5 rad/s)</tspan></text>
+  <text x="558" y="97" font-size="11.5" fill="#475569">Δφ=-5.7°, 0% 超调</text>
+
+  <line x1="530" y1="121" x2="552" y2="121" stroke="#d97706" stroke-width="2.2"/>
+  <text x="558" y="125" font-size="11.5" font-weight="600" fill="#b45309">1.5:1 (ω<tspan dy="3" font-size="9.5">p</tspan><tspan dy="-3">=33.3)</tspan></text>
+  <text x="558" y="141" font-size="11.5" fill="#475569">Δφ=-33.7°, 8.7% 超调</text>
+
+  <line x1="530" y1="165" x2="552" y2="165" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,2"/>
+  <text x="558" y="169" font-size="11.5" font-weight="600" fill="#dc2626">1:1 (ω<tspan dy="3" font-size="9.5">p</tspan><tspan dy="-3">=50 rad/s)</tspan></text>
+  <text x="558" y="185" font-size="11.5" fill="#475569">Δφ=-45.0°, 16.2% 超调</text>
+
+  <line x1="530" y1="199" x2="694" y2="199" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="612" y="218" text-anchor="middle" font-size="11.5" fill="#334155">Δφ = -arctan(ω<tspan dy="3" font-size="9.5">p</tspan><tspan dy="-3">/ω</tspan><tspan dy="3" font-size="9.5">v</tspan><tspan dy="-3">)</tspan></text>
+</svg>

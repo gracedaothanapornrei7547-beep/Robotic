@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 245" width="720" height="245" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-tf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="237" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">map 与 odom 双坐标系隔离：吸收回环瞬跳，保住控制环平滑连续</text>
+
+  <!-- Top TF chain -->
+  <rect x="44" y="56" width="128" height="46" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="108" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">map</text>
+  <text x="108" y="93" text-anchor="middle" font-size="11.5" fill="#9a3412">全局无漂移系</text>
+
+  <line x1="172" y1="79" x2="292" y2="79" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-tf)"/>
+  <text x="232" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">低频跳变吸收</text>
+  <text x="232" y="96" text-anchor="middle" font-size="11.5" fill="#9a3412">回环对齐 (+0.5 m)</text>
+
+  <rect x="296" y="56" width="128" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="360" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">odom</text>
+  <text x="360" y="93" text-anchor="middle" font-size="11.5" fill="#1e40af">局部连续平滑系</text>
+
+  <line x1="424" y1="79" x2="544" y2="79" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-g)"/>
+  <text x="484" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">高频严禁跳变</text>
+  <text x="484" y="96" text-anchor="middle" font-size="11.5" fill="#166534">100~500 Hz 连续</text>
+
+  <rect x="548" y="56" width="128" height="46" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="612" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">base_link</text>
+  <text x="612" y="93" text-anchor="middle" font-size="11.5" fill="#166534">机器人本体坐标</text>
+
+  <!-- Consumer cards below -->
+  <rect x="44" y="132" width="296" height="90" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3"/>
+  <text x="192" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">订阅 map → base_link：高层导航规划</text>
+  <text x="192" y="176" text-anchor="middle" font-size="11.5" fill="#7c2d12">用途：全局路径规划（A* / Nav2）、目标点对齐</text>
+  <text x="192" y="196" text-anchor="middle" font-size="11.5" fill="#9a3412">允许回环瞬时阶跃修正，保证长期无累计漂移</text>
+  <text x="192" y="214" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b91c1c">严禁直接喂给底层关节力矩控制环!</text>
+
+  <rect x="380" y="132" width="296" height="90" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+  <text x="528" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">订阅 odom → base_link：底层运动控制</text>
+  <text x="528" y="176" text-anchor="middle" font-size="11.5" fill="#14532d">用途：WBC / MPC / VMC / RL 速度与平衡反馈</text>
+  <text x="528" y="196" text-anchor="middle" font-size="11.5" fill="#166534">允许缓慢漂移，但绝对禁止出现位置瞬移阶跃</text>
+  <text x="528" y="214" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">确保执行器力矩平滑、整机不失稳</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="349" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">算例 B：UR5e 名义标准 DH 零位逐级平移与旋转累积路径（q = 0）</text>
+  <rect x="32.5" y="77.5" width="135" height="77.5" rx="8.75" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+  <text x="100" y="103.75" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">基座 {0}</text>
+  <text x="100" y="128.75" text-anchor="middle" font-size="12.4" fill="#475569">[0, 0, 0]</text>
+  <text x="100" y="147.5" text-anchor="middle" font-size="12" fill="#64748b">R = I<tspan dy="2.5" font-size="9.2">3</tspan></text>
+  <line x1="167.5" y1="116.25" x2="230" y2="116.25" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arr-b)" />
+  <text x="198.75" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">+d<tspan dy="2.5" font-size="9.2">1</tspan><tspan dy="-2.5"> 沿 +Z</tspan></text>
+  <rect x="235" y="77.5" width="170" height="77.5" rx="8.75" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3" />
+  <text x="320" y="103.75" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">T<tspan dy="2.5" font-size="9.2">01</tspan><tspan dy="-2.5">（α</tspan><tspan dy="2.5" font-size="9.2">1</tspan><tspan dy="-2.5"> = 90°）</tspan></text>
+  <text x="320" y="128.75" text-anchor="middle" font-size="12.4" fill="#1e3a8a">[0, 0, 0.1625]</text>
+  <text x="320" y="147.5" text-anchor="middle" font-size="12" fill="#2563eb">R<tspan dy="2.5" font-size="9.2">01</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="9.2">x</tspan><tspan dy="-2.5">(90°)</tspan></text>
+  <line x1="405" y1="116.25" x2="467.5" y2="116.25" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-s)" />
+  <text x="436.25" y="105" text-anchor="middle" font-size="12" fill="#475569">+a<tspan dy="2.5" font-size="9.2">2</tspan><tspan dy="-2.5"> 沿 -X</tspan></text>
+  <rect x="472.5" y="77.5" width="180" height="77.5" rx="8.75" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="562.5" y="103.75" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">T<tspan dy="2.5" font-size="9.2">02</tspan><tspan dy="-2.5">（a</tspan><tspan dy="2.5" font-size="9.2">2</tspan><tspan dy="-2.5"> = -0.425）</tspan></text>
+  <text x="562.5" y="128.75" text-anchor="middle" font-size="12.4" fill="#334155">[-0.425, 0, 0.1625]</text>
+  <text x="562.5" y="147.5" text-anchor="middle" font-size="12" fill="#64748b">R<tspan dy="2.5" font-size="9.2">02</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="9.2">x</tspan><tspan dy="-2.5">(90°)</tspan></text>
+  <line x1="652.5" y1="116.25" x2="692.5" y2="116.25" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-s)" />
+  <text x="672.5" y="105" text-anchor="middle" font-size="12" fill="#475569">a<tspan dy="2.5" font-size="8.6">3</tspan></text>
+  <rect x="697.5" y="77.5" width="170" height="77.5" rx="8.75" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="782.5" y="103.75" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">T<tspan dy="2.5" font-size="9.2">03</tspan><tspan dy="-2.5">（a</tspan><tspan dy="2.5" font-size="9.2">3</tspan><tspan dy="-2.5"> = -0.3922）</tspan></text>
+  <text x="782.5" y="128.75" text-anchor="middle" font-size="12.4" fill="#334155">[-0.8172, 0, 0.1625]</text>
+  <text x="782.5" y="147.5" text-anchor="middle" font-size="12" fill="#64748b">R<tspan dy="2.5" font-size="9.2">03</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="9.2">x</tspan><tspan dy="-2.5">(90°)</tspan></text>
+  <path d="M 782.50 155.00 L 782.50 178.75 L 145.00 178.75 L 145.00 197.50" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-t)" />
+  <rect x="325" y="165" width="280" height="27.5" rx="13.75" fill="#f0fdfa" stroke="#5eead4" stroke-width="1" />
+  <text x="465" y="183.75" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f766e">R<tspan dy="2.5" font-size="9.2">03</tspan><tspan dy="-2.5"> 将局部 +z</tspan><tspan dy="2.5" font-size="9.2">3</tspan><tspan dy="-2.5"> 转向基座 -Y（故 d</tspan><tspan dy="2.5" font-size="9.2">4</tspan><tspan dy="-2.5"> 减 Y）</tspan></text>
+  <rect x="32.5" y="202.5" width="235" height="85" rx="8.75" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4" />
+  <text x="150" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">T<tspan dy="2.5" font-size="9.2">04</tspan><tspan dy="-2.5">（d</tspan><tspan dy="2.5" font-size="9.2">4</tspan><tspan dy="-2.5"> = 0.1333, α</tspan><tspan dy="2.5" font-size="9.2">4</tspan><tspan dy="-2.5"> = 90°）</tspan></text>
+  <text x="150" y="255" text-anchor="middle" font-size="12.4" font-weight="700" fill="#115e59">[-0.8172, -0.1333, 0.1625]</text>
+  <text x="150" y="276.25" text-anchor="middle" font-size="12" fill="#0d9488">R<tspan dy="2.5" font-size="9.2">04</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="9.2">x</tspan><tspan dy="-2.5">(180°) ⇒ +z</tspan><tspan dy="2.5" font-size="9.2">4</tspan><tspan dy="-2.5"> = -Z</tspan></text>
+  <line x1="267.5" y1="245" x2="327.5" y2="245" stroke="#d97706" stroke-width="2" marker-end="url(#arr-a)" />
+  <text x="297.5" y="232.5" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">d<tspan dy="2.5" font-size="9.2">5</tspan><tspan dy="-2.5"> 减 Z</tspan></text>
+  <rect x="332.5" y="202.5" width="235" height="85" rx="8.75" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="450" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">T<tspan dy="2.5" font-size="9.2">05</tspan><tspan dy="-2.5">（d</tspan><tspan dy="2.5" font-size="9.2">5</tspan><tspan dy="-2.5"> = 0.0997, α</tspan><tspan dy="2.5" font-size="9.2">5</tspan><tspan dy="-2.5"> = -90°）</tspan></text>
+  <text x="450" y="255" text-anchor="middle" font-size="12.4" font-weight="700" fill="#92400e">[-0.8172, -0.1333, 0.0628]</text>
+  <text x="450" y="276.25" text-anchor="middle" font-size="12" fill="#b45309">R<tspan dy="2.5" font-size="9.2">05</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="9.2">x</tspan><tspan dy="-2.5">(90°) ⇒ +z</tspan><tspan dy="2.5" font-size="9.2">5</tspan><tspan dy="-2.5"> = -Y</tspan></text>
+  <line x1="567.5" y1="245" x2="625" y2="245" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b)" />
+  <text x="596.25" y="232.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">d<tspan dy="2.5" font-size="9.2">6</tspan><tspan dy="-2.5"> 减 Y</tspan></text>
+  <rect x="630" y="202.5" width="237.5" height="85" rx="8.75" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="748.75" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">T<tspan dy="2.5" font-size="9.2">06</tspan><tspan dy="-2.5"> 法兰末端（d</tspan><tspan dy="2.5" font-size="9.2">6</tspan><tspan dy="-2.5"> = 0.0996）</tspan></text>
+  <text x="748.75" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">[-0.8172, -0.2329, 0.0628]</text>
+  <text x="748.75" y="276.25" text-anchor="middle" font-size="12" fill="#2563eb">R<tspan dy="2.5" font-size="9.2">06</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" font-size="9.2">x</tspan><tspan dy="-2.5">(90°)</tspan></text>
+  <text x="450" y="317.5" text-anchor="middle" font-size="12.4" fill="#64748b">单位：m；每一级平移 [a<tspan dy="2.5" font-size="9.7">i</tspan><tspan dy="-2.5">, 0, d</tspan><tspan dy="2.5" font-size="9.7">i</tspan><tspan dy="-2.5">]</tspan><tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5"> 必须先乘前一级累积姿态 R</tspan><tspan dy="2.5" font-size="9.7">0,i-1</tspan><tspan dy="-2.5">，再累加到父系原点 p</tspan><tspan dy="2.5" font-size="9.7">i-1</tspan></text>
+</svg>

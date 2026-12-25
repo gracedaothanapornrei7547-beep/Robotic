@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 348" width="920" height="348" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="5" y="5" width="910" height="44" rx="11" fill="#f1f5f9" stroke="none" />
+  <line x1="5" y1="49" x2="915" y2="49" stroke="#e2e8f0" stroke-width="1.2" />
+  <rect x="20" y="16" width="4.5" height="22" rx="2.2" fill="#6d28d9" />
+  <text x="34" y="34" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">一维代价 J(z) = 0.5(z<tspan dy="-4.6" font-size="11.5">2</tspan><tspan dy="4.6"> - 2)</tspan><tspan dy="-4.6" font-size="11.5">2</tspan><tspan dy="4.6">：从 z</tspan><tspan dy="3.4" font-size="10.9">0</tspan><tspan dy="-3.4"> = 1.0 出发的三种单步比较</tspan></text>
+  <line x1="71.6" y1="280.3" x2="543.1" y2="280.3" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)" />
+  <line x1="76.7" y1="290.6" x2="76.7" y2="65.7" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)" />
+  <text x="549.4" y="285.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">z</text>
+  <text x="58.8" y="73.3" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#334155">J(z)</text>
+  <line x1="146" y1="280.3" x2="146" y2="286.7" stroke="#64748b" stroke-width="1" />
+  <text x="132.9" y="305.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.0</text>
+  <line x1="289.7" y1="280.3" x2="289.7" y2="286.7" stroke="#0d9488" stroke-width="1.2" />
+  <text x="265.8" y="305.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">1.414</text>
+  <line x1="319.4" y1="280.3" x2="319.4" y2="286.7" stroke="#64748b" stroke-width="1" />
+  <text x="311.8" y="305.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">1.5</text>
+  <line x1="492.8" y1="280.3" x2="492.8" y2="286.7" stroke="#64748b" stroke-width="1" />
+  <text x="480.4" y="305.9" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">2.0</text>
+  <polyline fill="none" stroke="#334155" stroke-width="2.2" points="76.7,191.7 94.0,202.1 111.3,212.5 128.7,222.6 146.0,232.4 163.4,241.7 180.7,250.4 198.1,258.4 215.4,265.3 232.7,271.1 250.1,275.7 267.4,278.8 284.8,280.2 293.4,280.3 302.1,279.8 319.4,277.4 336.8,272.5 354.1,265.3 371.4,255.3 388.8,242.4 406.2,226.3 423.5,206.6 440.8,183.3 458.2,156.1 475.5,124.7 492.8,88.7 501.5,68.9" />
+  <line x1="146" y1="232.4" x2="146" y2="280.3" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1" />
+  <line x1="492.8" y1="88.7" x2="492.8" y2="280.3" stroke="#fda4af" stroke-dasharray="3,3" stroke-width="1" />
+  <path d="M 146.0 232.4 Q 215.4 198.6 284.8 272.7" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-dasharray="4,3" />
+  <path d="M 146.0 232.4 Q 232.7 162.8 319.4 270.1" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 146.0 232.4 Q 313.1 111.7 485.6 92.5" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-red)" />
+  <circle cx="146" cy="232.4" r="5.8" fill="#0f172a" />
+  <text x="102.2" y="187.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">z<tspan dy="3.4" font-size="10.3">0</tspan><tspan dy="-3.4"> = 1.0</tspan></text>
+  <line x1="127.8" y1="193.4" x2="141.8" y2="224.1" stroke="#64748b" stroke-width="0.9" />
+  <circle cx="284.8" cy="280.2" r="5.8" fill="#0d9488" />
+  <text x="212.1" y="256.1" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">LM: 1.4</text>
+  <circle cx="289.7" cy="280.3" r="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" />
+  <circle cx="319.4" cy="277.4" r="5.8" fill="#2563eb" />
+  <text x="332.2" y="262.4" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">GN: 1.5</text>
+  <circle cx="492.8" cy="88.7" r="5.8" fill="#e11d48" />
+  <text x="401.2" y="93.8" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#e11d48">Newton: 2.0</text>
+  <text x="401.2" y="114.2" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48">(过冲至 J=2.0)</text>
+  <rect x="590.3" y="73.3" width="299" height="224.9" rx="7.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="610.8" y="102.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">z<tspan dy="3.4" font-size="10.3">0</tspan><tspan dy="-3.4"> = 1.0 单步对比 (g = -2)</tspan></text>
+  <text x="610.8" y="134.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#e11d48" font-weight="600">精确 Newton: H<tspan dy="3.4" font-size="10.3">ex</tspan><tspan dy="-3.4"> = 4 - 2 = 2</tspan></text>
+  <text x="610.8" y="157.7" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">dz = +1.0, z<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> = 2.0 (代价反升)</tspan></text>
+  <text x="610.8" y="189.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#2563eb" font-weight="600">Gauss-Newton: H<tspan dy="3.4" font-size="10.3">GN</tspan><tspan dy="-3.4"> = 4</tspan></text>
+  <text x="610.8" y="212.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">dz = +0.5, z<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> = 1.5, J = 0.031</tspan></text>
+  <text x="610.8" y="244.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0d9488" font-weight="600">LM (lambda = 1): H<tspan dy="3.4" font-size="10.3">GN</tspan><tspan dy="-3.4"> + 1 = 5</tspan></text>
+  <text x="610.8" y="267.6" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">dz = +0.4, z<tspan dy="3.4" font-size="10.3">1</tspan><tspan dy="-3.4"> = 1.4, rho = 1.04</tspan></text>
+</svg>

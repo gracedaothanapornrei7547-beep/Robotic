@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="432" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="460" y1="20" x2="460" y2="404" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,5" />
+
+  <!-- LEFT: 13-STATE CONDENSING + EXACT t=0 CONTACT TABLE -->
+  <text x="232" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">1. 13 态凝聚模型与 t=0 接触表</text>
+
+  <rect x="28" y="54" width="404" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <text x="230" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">x = [φ, θ, ψ, p₃, ω₃, v₃, −g] ∈ R¹³</text>
+  <text x="230" y="99" text-anchor="middle" font-size="12" fill="#334155">增广 −g 消仿射偏置 · I_w = R_z I_b R_zᵀ</text>
+
+  <line x1="230" y1="112" x2="230" y2="128" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-amber)" />
+
+  <rect x="28" y="132" width="404" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="230" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">前向欧拉凝聚 (Δt=0.03 s, H=8, 0.24 s)</text>
+  <text x="230" y="181" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">X = A_qp·x₀ + B_qp·U  (U ∈ R⁹⁶)</text>
+  <text x="230" y="206" text-anchor="middle" font-size="12" fill="#475569">B_qp 下三角 (104×96) · px/py 权重置 0</text>
+
+  <!-- Exact contact table -->
+  <rect x="28" y="236" width="404" height="156" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="46" y="259" font-size="12" font-weight="700" fill="#0f172a">t=0 精确接触表 (k·0.03/0.40+offset mod 1 &lt; 0.6)</text>
+  <rect x="46.0" y="276" width="39.0" height="22" rx="3" fill="#2563eb" />
+  <rect x="46.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="65.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">k=0</text>
+  <rect x="91.0" y="276" width="39.0" height="22" rx="3" fill="#2563eb" />
+  <rect x="91.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="110.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">k=1</text>
+  <rect x="136.0" y="276" width="39.0" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="136.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="155.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">k=2</text>
+  <rect x="181.0" y="276" width="39.0" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="181.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="200.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">k=3</text>
+  <rect x="226.0" y="276" width="39.0" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="226.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="245.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">k=4</text>
+  <rect x="271.0" y="276" width="39.0" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="271.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="290.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">k=5</text>
+  <rect x="316.0" y="276" width="39.0" height="22" rx="3" fill="#e2e8f0" />
+  <rect x="316.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="335.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">k=6</text>
+  <rect x="361.0" y="276" width="39.0" height="22" rx="3" fill="#2563eb" />
+  <rect x="361.0" y="304" width="39.0" height="22" rx="3" fill="#0d9488" />
+  <text x="380.5" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">k=7</text>
+  <text x="46" y="366" font-size="12" font-weight="700" fill="#1e40af">■ FL/BR (+0.5)</text>
+  <text x="174" y="366" font-size="12" font-weight="700" fill="#0f766e">■ FR/BL (0.0)</text>
+  <text x="304" y="366" font-size="12" fill="#64748b">□ 摆动锁 0</text>
+  <text x="46" y="384" font-size="12" fill="#b45309">k=0, 1, 7 为四腿重叠支撑；k=2..6 为双腿支撑</text>
+
+  <!-- RIGHT: FRICTION CONE & FORWARD-EULER LAG -->
+  <text x="690" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">2. 四棱摩擦锥与一步滞后特性</text>
+
+  <rect x="484" y="54" width="406" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="626" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">支撑锥 (μ=0.70, fz∈[0, 200] N)</text>
+  <polygon points="626.0,238.0 539.2,102.0 712.8,102.0" fill="#dbeafe" fill-opacity="0.72" stroke="#2563eb" stroke-width="1.8" />
+  <line x1="518" y1="238.0" x2="736" y2="238.0" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-dark)" />
+  <line x1="626.0" y1="238.0" x2="626.0" y2="88" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-dark)" />
+  <line x1="539.2" y1="102.0" x2="712.8" y2="102.0" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3" />
+  <circle cx="626.0" cy="217.6" r="4.8" fill="#dc2626" />
+  <text x="742" y="242.0" font-size="12" fill="#334155">fx</text>
+  <text x="634.0" y="94" font-size="12" fill="#334155">fz</text>
+  <text x="752" y="132" font-size="12" font-weight="600" fill="#92400e">fz=200 N</text>
+  <text x="752" y="152" font-size="12" fill="#92400e">fx=±140 N</text>
+  <text x="752" y="206" font-size="12" font-weight="700" fill="#991b1b">● 单腿解</text>
+  <text x="752" y="226" font-size="12" font-weight="700" fill="#991b1b">30.02 N</text>
+  <text x="626" y="258" text-anchor="middle" font-size="12" fill="#1e40af">|fx|, |fy| ≤ 0.70·fz</text>
+
+  <rect x="484" y="286" width="406" height="106" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2" />
+  <text x="498" y="309" font-size="12" font-weight="700" fill="#4c1d95">QP 规模与前向欧拉 1 拍滞后</text>
+  <text x="498" y="332" font-size="12" fill="#334155">• 96 变量 × 160 约束 (每步每腿 5 行)</text>
+  <text x="498" y="355" font-size="12" fill="#991b1b">• 静站 Σfz* = 120.09 N (vs mg = 113.01 N)</text>
+  <text x="498" y="378" font-size="12" fill="#0f766e">• 截首步 u₀* 供 12 拍 WBC 复用</text>
+
+  <text x="460" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">pz,1 不含 u₀ 产生 1 拍滞后使首步略高于 mg，由下层 500 Hz WBC 精确消化</text>
+</svg>

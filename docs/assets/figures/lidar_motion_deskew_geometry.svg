@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="382" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">3D 激光雷达运动畸变与 IMU 插值刚体去畸变（Motion Deskew）</text>
+  <line x1="448" y1="54" x2="448" y2="338" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,5"/>
+
+  <!-- Left panel: Wall ghosting & deskew -->
+  <rect x="20" y="54" width="412" height="284" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.4"/>
+  <text x="226" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">(a) 扫描期旋转导致的平墙弯曲重影</text>
+
+  <!-- Robot body rotating -->
+  <circle cx="116" cy="202" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="116" y="207" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">LiDAR</text>
+  <path d="M 96 168 Q 116 152 138 166" fill="none" stroke="#6d28d9" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <text x="116" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">ω 旋转扫描</text>
+  <text x="116" y="246" text-anchor="middle" font-size="12.5" fill="#475569">单帧耗时 100 ms</text>
+  <text x="116" y="264" text-anchor="middle" font-size="12.5" fill="#475569">各点采集时刻 tᵢ 不同</text>
+
+  <!-- True wall -->
+  <line x1="340" y1="108" x2="340" y2="288" stroke="#0d9488" stroke-width="2.6"/>
+  <circle cx="340.0" cy="118.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="138.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="158.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="178.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="198.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="218.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="238.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="258.0" r="4.0" fill="#0d9488"/>
+  <circle cx="340.0" cy="278.0" r="4.0" fill="#0d9488"/>
+  <text x="378" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">真实平墙</text>
+  <text x="378" y="146" text-anchor="middle" font-size="12.5" fill="#0f766e">去畸变后</text>
+
+  <!-- Distorted curve -->
+  <polyline points="282.0,118.0 291.2,138.0 300.1,158.0 308.5,178.0 316.4,198.0 323.8,218.0 330.4,238.0 336.1,258.0 340.0,278.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <circle cx="282.0" cy="118.0" r="4.2" fill="#dc2626"/>
+  <circle cx="291.2" cy="138.0" r="4.2" fill="#dc2626"/>
+  <circle cx="300.1" cy="158.0" r="4.2" fill="#dc2626"/>
+  <circle cx="308.5" cy="178.0" r="4.2" fill="#dc2626"/>
+  <circle cx="316.4" cy="198.0" r="4.2" fill="#dc2626"/>
+  <circle cx="323.8" cy="218.0" r="4.2" fill="#dc2626"/>
+  <circle cx="330.4" cy="238.0" r="4.2" fill="#dc2626"/>
+  <circle cx="336.1" cy="258.0" r="4.2" fill="#dc2626"/>
+  <circle cx="340.0" cy="278.0" r="4.2" fill="#dc2626"/>
+  <text x="234" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">未去畸变点云</text>
+  <text x="234" y="140" text-anchor="middle" font-size="12.5" fill="#dc2626">弯曲重影</text>
+
+  <!-- Correction arrow at top point -->
+  <line x1="286" y1="118" x2="332" y2="118" stroke="#0d9488" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+
+  <text x="226" y="320" text-anchor="middle" font-size="12.5" fill="#475569">若直接把整帧当同一瞬间，平直墙面会被拉弯成弧面</text>
+
+  <!-- Right panel: Rigid back-projection formula -->
+  <rect x="464" y="54" width="436" height="284" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+  <text x="682" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">(b) 逐点反投影至帧末参考系 L(tₑ)</text>
+
+  <rect x="486" y="100" width="392" height="58" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="682" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">第 1 步：高频 IMU 积分插值逐点位姿</text>
+  <text x="682" y="146" text-anchor="middle" font-size="12.5" fill="#4c1d95">对每个点时刻 tᵢ = t_start + offset_time，查表 T_WI(tᵢ)</text>
+
+  <rect x="486" y="172" width="392" height="62" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="682" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">第 2 步：统一反投影到帧末时刻 tₑ</text>
+  <text x="682" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">pᵢ^(Lₑ) = T_IL⁻¹ · T_WI(tₑ)⁻¹ · T_WI(tᵢ) · T_IL · pᵢ^(Lᵢ)</text>
+
+  <rect x="486" y="248" width="392" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="682" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">工程红线：先对齐时钟，再去畸变</text>
+  <text x="682" y="298" text-anchor="middle" font-size="12.5" fill="#78350f">20 ms 时间错位在 2 rad/s 旋转下即产生 2.3° 伪倾角，</text>
+  <text x="682" y="314" text-anchor="middle" font-size="12.5" fill="#78350f">必须先过硬件 PTP/时间戳校验再启用去畸变</text>
+
+  <text x="460" y="366" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">总结：去畸变将 100 ms 连续扫描拉回同一刚体瞬间 L(tₑ)，是后端 Scan-to-Map 精准配准的前提</text>
+</svg>

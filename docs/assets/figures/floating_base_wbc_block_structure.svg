@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" width="900" height="336" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="fb-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="fb-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+  <rect x="3" y="3" width="894" height="330" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
+  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
+  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">浮动基座全身动力学分块（12-DoF 四足：6 维欠驱动基座 + 12 维驱动关节）</text>
+  <rect x="27.5" y="70" width="517.5" height="90" rx="7.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="45" y="98.75" font-size="13" font-weight="700" fill="#b45309">上 6 行（欠驱动基座块 b，无电机直驱力矩）</text>
+  <text x="45" y="130" font-size="13.5" font-weight="700" fill="#0f172a">M<tspan dy="3.75" font-size="10.3">b</tspan><tspan dy="-3.75">(q) ddq + h</tspan><tspan dy="3.75" font-size="10.3">b</tspan><tspan dy="-3.75">(q, dq)  =  0  +  (J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">)</tspan><tspan dy="3.75" font-size="10.3">b</tspan><tspan dy="-3.75"> F</tspan><tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <line x1="545" y1="115" x2="585" y2="115" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb-indigo)" />
+  <rect x="590" y="70" width="282.5" height="90" rx="7.5" fill="#eef2ff" />
+  <text x="607.5" y="98.75" font-size="13" font-weight="700" fill="#3730a3">WBC-QP 硬等式约束（6 行）</text>
+  <text x="607.5" y="127.5" font-size="12.4" fill="#1e293b">M<tspan dy="3.75" font-size="10.3">b</tspan><tspan dy="-3.75"> ddq - (J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">)</tspan><tspan dy="3.75" font-size="10.3">b</tspan><tspan dy="-3.75"> F</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> = -h</tspan><tspan dy="3.75" font-size="10.3">b</tspan></text>
+  <text x="607.5" y="148.75" font-size="12.4" fill="#475569">仅靠足地反力 F<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75"> 驱动机身</tspan></text>
+  <rect x="27.5" y="175" width="517.5" height="90" rx="7.5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" />
+  <text x="45" y="203.75" font-size="13" font-weight="700" fill="#0f766e">下 12 行（全驱动关节块 j，S<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5"> 系数为单位阵 I</tspan><tspan dy="3.75" font-size="10.3">12</tspan><tspan dy="-3.75">）</tspan></text>
+  <text x="45" y="235" font-size="13.5" font-weight="700" fill="#0f172a">M<tspan dy="3.75" font-size="10.3">j</tspan><tspan dy="-3.75">(q) ddq + h</tspan><tspan dy="3.75" font-size="10.3">j</tspan><tspan dy="-3.75">(q, dq)  =  tau  +  (J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">)</tspan><tspan dy="3.75" font-size="10.3">j</tspan><tspan dy="-3.75"> F</tspan><tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <line x1="545" y1="220" x2="585" y2="220" stroke="#0f766e" stroke-width="2" marker-end="url(#fb-teal)" />
+  <rect x="590" y="175" width="282.5" height="90" rx="7.5" fill="#f0fdfa" />
+  <text x="607.5" y="203.75" font-size="13" font-weight="700" fill="#0f766e">消去 tau，决策变量减 12 维</text>
+  <text x="607.5" y="232.5" font-size="12.4" fill="#115e59">tau = M<tspan dy="3.75" font-size="10.3">j</tspan><tspan dy="-3.75"> ddq + h</tspan><tspan dy="3.75" font-size="10.3">j</tspan><tspan dy="-3.75"> - (J</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">)</tspan><tspan dy="3.75" font-size="10.3">j</tspan><tspan dy="-3.75"> F</tspan><tspan dy="3.75" font-size="10.3">c</tspan></text>
+  <text x="607.5" y="253.75" font-size="12.4" fill="#475569">直接代入力矩上下限不等式</text>
+  <text x="30" y="297.5" font-size="12.4" fill="#334155">QP 优化变量仅需 x = [ddq<tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5">, F</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-7.5" font-size="10.3">T</tspan><tspan dy="3.75">]</tspan><tspan dy="-5" font-size="10.3">T</tspan><tspan dy="5">；求得最优解后再按解析式无损还原电机力矩 tau。</tspan></text>
+</svg>

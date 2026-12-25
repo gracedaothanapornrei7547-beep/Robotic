@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 309" width="920" height="309">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#64748b" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="301" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="256.29" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">过定满列秩（m &gt; n）：列空间正交投影</text>
+
+    
+    <polygon points="44.69,247.09 141.94,173.49 454.74,173.49 357.49,247.09" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.74" />
+    <text x="365.37" y="231.31" font-size="15" font-weight="700" fill="#0d9488">列空间 R(J)</text>
+
+    
+    <circle cx="144.57" cy="223.43" r="3.94" fill="#334155" />
+    <text x="123.54" y="236.57" font-size="14.5" fill="#64748b">O</text>
+
+    
+    <line x1="144.57" y1="223.43" x2="276" y2="86.74" stroke="#334155" stroke-width="2.31" marker-end="url(#arr-slate)" />
+    <circle cx="281.26" cy="81.49" r="4.6" fill="#334155" />
+    <text x="294.4" y="85.43" font-size="16" font-weight="700" fill="#0f172a">b（平面外目标）</text>
+
+    
+    <line x1="144.57" y1="223.43" x2="273.37" y2="210.29" stroke="#2563eb" stroke-width="3.24" marker-end="url(#arr-blue)" />
+    <circle cx="281.26" cy="208.97" r="5.26" fill="#2563eb" />
+    <text x="197.14" y="202.4" font-size="15" font-weight="700" fill="#2563eb">Jx*</text>
+
+    
+    <line x1="281.26" y1="208.97" x2="281.26" y2="89.37" stroke="#dc2626" stroke-width="2.31" stroke-dasharray="5.26,3.94" marker-end="url(#arr-red)" />
+    <text x="294.4" y="139.31" font-size="14.5" font-weight="700" fill="#dc2626">残差 r = b − Jx*</text>
+    <text x="294.4" y="159.03" font-size="14" fill="#dc2626">Jᵀr = 0（严格垂直）</text>
+
+    
+    <polyline points="268.11,210.29 268.11,197.14 281.26,195.83" fill="none" stroke="#334155" stroke-width="1.39" />
+
+    
+    <rect x="507.31" y="42.06" width="375.89" height="228.69" rx="7.89" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="695.26" y="70.97" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">推导几何含义（与式 3.2 情况二对应）</text>
+    <line x1="528.34" y1="84.11" x2="862.17" y2="84.11" stroke="#e2e8f0" stroke-width="1.16" />
+
+    <text x="528.34" y="113.03" font-size="14.5" font-weight="700" fill="#0d9488">1. 无精确解，找最近可达点</text>
+    <text x="528.34" y="134.06" font-size="14" fill="#475569">目标 b 落在列空间 R(J) 之外，无法精确满足</text>
+
+    <text x="528.34" y="165.6" font-size="14.5" font-weight="700" fill="#dc2626">2. 正规方程 Jᵀ(Jx* − b) = 0</text>
+    <text x="528.34" y="186.63" font-size="14" fill="#475569">残差向量 r 必须与 J 的全部列向量正交</text>
+
+    <text x="528.34" y="218.17" font-size="14.5" font-weight="700" fill="#0f172a">3. 机器人物理含义</text>
+    <text x="528.34" y="239.2" font-size="14" fill="#475569">动力学惯性参数最小二乘辨识与多传感器融合</text>
+  </g>
+</svg>

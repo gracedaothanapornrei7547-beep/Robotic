@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="752" height="692" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Panel 1: SDH vs MDH -->
+  <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. 标准 DH（SDH）与改进 DH（MDH）建系位置与连乘对比（§3.3）</text>
+
+  <!-- SDH card -->
+  <rect x="28" y="50" width="704" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="74" font-size="14" font-weight="700" fill="#1d4ed8">SDH：坐标系 {i} 固连于第 i 连杆远端（关节 i+1），Aᵢ = Rz(θᵢ)Tz(dᵢ)Tx(aᵢ)Rx(αᵢ)</text>
+  <line x1="128" y1="138" x2="128" y2="88" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <line x1="468" y1="138" x2="468" y2="88" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <rect x="118" y="126" width="20" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <rect x="458" y="126" width="20" height="22" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="138" y="131" width="320" height="12" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="128" y1="138" x2="178" y2="138" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="468" y1="138" x2="536" y2="138" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="468" y1="138" x2="468" y2="94" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="128" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">关节 i（{i-1}）</text>
+  <text x="468" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">关节 i+1（{i}）</text>
+  <text x="298" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">连杆 i（aᵢ, αᵢ）</text>
+  <text x="484" y="102" font-size="14" font-weight="700" fill="#1d4ed8">zᵢ</text>
+  <text x="546" y="143" font-size="14" font-weight="700" fill="#b45309">xᵢ</text>
+
+  <!-- MDH card -->
+  <rect x="28" y="188" width="704" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="212" font-size="14" font-weight="700" fill="#0f766e">MDH：坐标系 {i} 固连于第 i 关节近端轴线，Aᵢ = Rx(αᵢ₋₁)Tx(aᵢ₋₁)Rz(θᵢ)Tz(dᵢ)</text>
+  <line x1="128" y1="276" x2="128" y2="226" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <line x1="468" y1="276" x2="468" y2="226" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <rect x="118" y="264" width="20" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="458" y="264" width="20" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <rect x="138" y="269" width="320" height="12" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="128" y1="276" x2="196" y2="276" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="128" y1="276" x2="128" y2="232" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="128" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">关节 i（{i}）</text>
+  <text x="468" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">关节 i+1（{i+1}）</text>
+  <text x="298" y="258" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">连杆 i（aᵢ₋₁, αᵢ₋₁）</text>
+  <text x="144" y="240" font-size="14" font-weight="700" fill="#0f766e">zᵢ</text>
+  <text x="206" y="281" font-size="14" font-weight="700" fill="#b45309">xᵢ</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="334" x2="732" y2="334" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6,5"/>
+
+  <!-- Panel 2: 2R Dual Branches & DLS Spectrum -->
+  <text x="380" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2. 平面 2R 双解构型（§5.1）与 DLS 奇异谱有界增益（§3.3）</text>
+
+  <!-- Left subcard: 2R -->
+  <rect x="28" y="382" width="332" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="194" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2R 双支路：p_d = [0.4, 0.5]ᵀ m</text>
+  <!-- Axes -->
+  <line x1="92" y1="608" x2="310" y2="608" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="92" y1="608" x2="92" y2="432" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <text x="320" y="613" font-size="14" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="104" y="440" font-size="14" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <!-- Branch B (elbow up, purple) -->
+  <line x1="92.0" y1="608.0" x2="92.0" y2="473.0" stroke="#6d28d9" stroke-width="4.0" stroke-linecap="round"/>
+  <line x1="92.0" y1="473.0" x2="200.0" y2="473.0" stroke="#6d28d9" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Branch A (elbow down, teal dashed) -->
+  <line x1="92.0" y1="608.0" x2="223.7" y2="578.4" stroke="#0d9488" stroke-width="3.4" stroke-dasharray="6,4" stroke-linecap="round"/>
+  <line x1="223.7" y1="578.4" x2="200.0" y2="473.0" stroke="#0d9488" stroke-width="3.2" stroke-dasharray="6,4" stroke-linecap="round"/>
+  <!-- Joints -->
+  <circle cx="92.0" cy="608.0" r="5.5" fill="#1e293b"/>
+  <circle cx="92.0" cy="473.0" r="5.0" fill="#6d28d9" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="223.7" cy="578.4" r="5.0" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="200.0" cy="473.0" r="6.0" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="166" y="458" font-size="14" font-weight="700" fill="#5b21b6">肘上 q₂ = -90°</text>
+  <text x="234" y="592" font-size="14" font-weight="700" fill="#0f766e">肘下 q₂ = +90°</text>
+  <text x="214" y="484" font-size="14" font-weight="700" fill="#b45309">目标末端</text>
+  <text x="194" y="638" text-anchor="middle" font-size="14" fill="#475569">L₁ = 0.5 m, L₂ = 0.4 m</text>
+
+  <!-- Right subcard: DLS curve -->
+  <rect x="374" y="382" width="358" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="553" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">奇异谱增益对比（λ = 0.08）</text>
+  <!-- Grid -->
+  <line x1="497.0" y1="444" x2="497.0" y2="620" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="566.0" y1="444" x2="566.0" y2="620" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="635.0" y1="444" x2="635.0" y2="620" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="704.0" y1="444" x2="704.0" y2="620" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="428" y1="561.3" x2="704" y2="561.3" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="428" y1="502.7" x2="704" y2="502.7" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="428" y1="444.0" x2="704" y2="444.0" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Axes -->
+  <line x1="428" y1="620" x2="704" y2="620" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <line x1="428" y1="620" x2="428" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text x="710" y="625" font-size="14" font-style="italic" font-weight="600" fill="#334155">σ</text>
+  <text x="428" y="642" text-anchor="middle" font-size="14" fill="#64748b">0</text>
+  <text x="566.0" y="642" text-anchor="middle" font-size="14" fill="#64748b">0.2</text>
+  <text x="704.0" y="642" text-anchor="middle" font-size="14" fill="#64748b">0.4</text>
+  <text x="418" y="566.3" text-anchor="end" font-size="14" fill="#64748b">4</text>
+  <text x="418" y="507.7" text-anchor="end" font-size="14" fill="#64748b">8</text>
+  <text x="418" y="449.0" text-anchor="end" font-size="14" fill="#64748b">12</text>
+  <!-- Curves -->
+  <polyline points="485.5,444.0 488.3,452.1 491.0,459.4 493.8,466.2 496.6,472.4 499.3,478.1 502.1,483.4 504.9,488.3 507.6,492.9 510.4,497.2 513.2,501.2 515.9,504.9 518.7,508.4 521.5,511.7 524.2,514.8 527.0,517.8 529.8,520.5 532.5,523.2 535.3,525.7 538.1,528.0 540.8,530.3 543.6,532.4 546.3,534.5 549.1,536.4 551.9,538.3 554.6,540.1 557.4,541.8 560.2,543.4 562.9,545.0 565.7,546.5 568.5,548.0 571.2,549.3 574.0,550.7 576.8,552.0 579.5,553.2 582.3,554.4 585.1,555.6 587.8,556.7 590.6,557.8 593.4,558.8 596.1,559.8 598.9,560.8 601.7,561.7 604.4,562.6 607.2,563.5 610.0,564.4 612.7,565.2 615.5,566.0 618.3,566.8 621.0,567.6 623.8,568.3 626.6,569.0 629.3,569.7 632.1,570.4 634.9,571.1 637.6,571.7 640.4,572.4 643.2,573.0 645.9,573.6 648.7,574.1 651.4,574.7 654.2,575.3 657.0,575.8 659.7,576.3 662.5,576.8 665.3,577.3 668.0,577.8 670.8,578.3 673.6,578.8 676.3,579.2 679.1,579.7 681.9,580.1 684.6,580.6 687.4,581.0 690.2,581.4 692.9,581.8 695.7,582.2 698.5,582.6 701.2,583.0 704.0,583.3" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <polyline points="428.0,620.0 430.8,610.8 433.6,601.7 436.4,592.8 439.2,584.4 441.9,576.5 444.7,569.1 447.5,562.4 450.3,556.3 453.1,550.9 455.9,546.2 458.7,542.2 461.5,538.7 464.2,535.9 467.0,533.6 469.8,531.8 472.6,530.4 475.4,529.4 478.2,528.7 481.0,528.4 483.8,528.3 486.5,528.5 489.3,528.8 492.1,529.4 494.9,530.0 497.7,530.8 500.5,531.6 503.3,532.6 506.1,533.6 508.8,534.6 511.6,535.7 514.4,536.8 517.2,538.0 520.0,539.1 522.8,540.3 525.6,541.4 528.4,542.6 531.2,543.7 533.9,544.9 536.7,546.0 539.5,547.1 542.3,548.2 545.1,549.3 547.9,550.3 550.7,551.4 553.5,552.4 556.2,553.4 559.0,554.4 561.8,555.4 564.6,556.3 567.4,557.2 570.2,558.1 573.0,559.0 575.8,559.9 578.5,560.7 581.3,561.6 584.1,562.4 586.9,563.2 589.7,563.9 592.5,564.7 595.3,565.4 598.1,566.2 600.8,566.9 603.6,567.6 606.4,568.2 609.2,568.9 612.0,569.5 614.8,570.2 617.6,570.8 620.4,571.4 623.2,572.0 625.9,572.6 628.7,573.1 631.5,573.7 634.3,574.2 637.1,574.8 639.9,575.3 642.7,575.8 645.5,576.3 648.2,576.8 651.0,577.2 653.8,577.7 656.6,578.2 659.4,578.6 662.2,579.1 665.0,579.5 667.8,579.9 670.5,580.3 673.3,580.7 676.1,581.1 678.9,581.5 681.7,581.9 684.5,582.3 687.3,582.7 690.1,583.0 692.8,583.4 695.6,583.7 698.4,584.1 701.2,584.4 704.0,584.7" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <!-- Peak marker at sigma=0.08, gain=6.25 -->
+  <circle cx="483.2" cy="528.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="536" y="458" font-size="14" font-weight="700" fill="#b45309">伪逆 1/σ → ∞</text>
+  <text x="536" y="514" font-size="14" font-weight="700" fill="#1d4ed8">DLS σ/(σ²+λ²)</text>
+  <text x="536" y="540" font-size="14" fill="#1d4ed8">峰值 1/(2λ) = 6.25</text>
+
+  <!-- Footer -->
+  <text x="380" y="678" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">串联 DH 建系决定 FK 坐标递推；IK 借助解析分支与 DLS 有界奇异谱保证收敛</text>
+</svg>

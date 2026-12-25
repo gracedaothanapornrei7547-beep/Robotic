@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296" width="920" height="296">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="288" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    <text x="460" y="32.86" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">泊松运动学：世界系左乘与机体系右乘的等价互换</text>
+
+    
+    <rect x="262.86" y="55.2" width="394.29" height="44.69" rx="7.89" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="460" y="84.11" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">正交约束求导：R Rᵀ = I  ⇒  (dR/dt) Rᵀ 反对称</text>
+
+    
+    <line x1="335.14" y1="99.89" x2="236.57" y2="136.69" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-blue)" />
+    <line x1="584.86" y1="99.89" x2="683.43" y2="136.69" stroke="#0d9488" stroke-width="2.08" marker-end="url(#arr-teal)" />
+
+    
+    <rect x="34.17" y="141.94" width="354.86" height="81.49" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.74" />
+    <text x="211.6" y="170.86" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d4ed8">世界系角速度（左乘）</text>
+    <text x="211.6" y="199.77" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">dR/dt = [ω<tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94"> R</tspan></text>
+
+    
+    <rect x="530.97" y="141.94" width="354.86" height="81.49" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.74" />
+    <text x="708.4" y="170.86" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f766e">机体系角速度（右乘，IMU 陀螺仪）</text>
+    <text x="708.4" y="199.77" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">dR/dt = R [ω<tspan dy="-5.26" font-size="12.5">B</tspan><tspan dy="5.26">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan></text>
+
+    
+    <line x1="394.29" y1="182.69" x2="525.71" y2="182.69" stroke="#d97706" stroke-width="2.31" marker-start="url(#arr-blue)" marker-end="url(#arr-teal)" />
+    <text x="460" y="169.54" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">ω<tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26"> = R ω</tspan><tspan dy="-5.26" font-size="12.5">B</tspan></text>
+    <text x="460" y="205.03" text-anchor="middle" font-size="14" fill="#64748b">搬移律互换</text>
+
+    
+    <rect x="34.17" y="239.2" width="851.66" height="36.8" rx="6.57" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.16" />
+    <text x="460" y="262.86" text-anchor="middle" font-size="15" font-weight="600" fill="#92400e">推论：d(Rᵀ)/dt = −Rᵀ [ω<tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">  →  世界系惯量导数 dI</tspan><tspan dy="3.94" font-size="12.5">W</tspan><tspan dy="-3.94">/dt = [ω</tspan><tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94">I</tspan><tspan dy="3.94" font-size="12.5">W</tspan><tspan dy="-3.94"> − I</tspan><tspan dy="3.94" font-size="12.5">W</tspan><tspan dy="-3.94">[ω</tspan><tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26">]</tspan><tspan dy="3.94" font-size="12.5">×</tspan></text>
+  </g>
+</svg>

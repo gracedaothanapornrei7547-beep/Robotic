@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 302" width="920" height="302">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="294" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="460" y1="26.29" x2="460" y2="276" stroke="#e2e8f0" stroke-width="1.16" stroke-dasharray="5.26,5.26" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="231.31" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">理论推导：两步导出逆矩阵微分</text>
+
+    <rect x="49.94" y="55.2" width="362.74" height="44.69" rx="6.57" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.39" />
+    <text x="231.31" y="84.11" text-anchor="middle" font-size="16.5" font-weight="600" fill="#0f172a">恒等式：A · A⁻¹ = I</text>
+
+    <line x1="231.31" y1="99.89" x2="231.31" y2="128.8" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-blue)" />
+    <text x="310.17" y="119.6" font-size="14.5" fill="#2563eb">乘积求导</text>
+
+    <rect x="49.94" y="134.06" width="362.74" height="44.69" rx="6.57" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+    <text x="231.31" y="162.97" text-anchor="middle" font-size="16" font-weight="600" fill="#1d4ed8">(dA) A⁻¹ + A · d(A⁻¹) = 0</text>
+
+    <line x1="231.31" y1="178.74" x2="231.31" y2="207.66" stroke="#2563eb" stroke-width="2.08" marker-end="url(#arr-blue)" />
+    <text x="320.69" y="198.46" font-size="14.5" fill="#2563eb">移项并左乘 A⁻¹</text>
+
+    <rect x="49.94" y="212.91" width="362.74" height="52.57" rx="6.57" fill="#fffbeb" stroke="#d97706" stroke-width="1.74" />
+    <text x="231.31" y="245.77" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309">d(A⁻¹) = −A⁻¹ (dA) A⁻¹</text>
+
+    
+    <text x="688.69" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">工程实现：求 x = A⁻¹b 的时间导数</text>
+
+    <rect x="496.8" y="55.2" width="383.77" height="60.46" rx="6.57" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.39" stroke-dasharray="5.26,3.94" />
+    <text x="688.69" y="80.17" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">不推荐：显式求逆再连乘</text>
+    <text x="688.69" y="103.83" text-anchor="middle" font-size="14.5" fill="#991b1b">dx/dt = −A⁻¹(dA/dt)A⁻¹b + A⁻¹(db/dt)</text>
+
+    <line x1="688.69" y1="115.66" x2="688.69" y2="144.57" stroke="#0d9488" stroke-width="2.08" marker-end="url(#arr-teal)" />
+    <text x="706" y="135.37" font-size="14.5" font-weight="600" fill="#0f766e">直接对 Ax = b 求导</text>
+
+    <rect x="496.8" y="149.83" width="383.77" height="115.66" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.74" />
+    <text x="688.69" y="178.74" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">推荐：复用 A 的 LU / Cholesky 分解</text>
+    <text x="688.69" y="208.97" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">A (dx/dt) = (db/dt) − (dA/dt) x</text>
+    <text x="688.69" y="235.26" text-anchor="middle" font-size="14.5" fill="#334155">只需一次前代回代即可解出时间导数，</text>
+    <text x="688.69" y="254.97" text-anchor="middle" font-size="14.5" fill="#334155">全程无需显式构造逆矩阵 A⁻¹</text>
+  </g>
+</svg>

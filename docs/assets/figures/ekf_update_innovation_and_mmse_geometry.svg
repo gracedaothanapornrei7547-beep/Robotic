@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/></marker>
+  </defs>
+  <rect x="4" y="4" width="752" height="692" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <rect x="20" y="16" width="720" height="314" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="380" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. 观测空间创新 yₖ 与马氏距离一致性门控（NIS）</text>
+
+  <line x1="70" y1="278" x2="394" y2="278" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="70" y1="278" x2="70" y2="72" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="388" y="298" text-anchor="end" font-size="14" fill="#334155">观测分量 z₁</text>
+  <text x="80" y="82" font-size="14" fill="#334155">观测分量 z₂</text>
+  <polygon points="330.4,144.8 331.7,150.0 332.1,155.5 331.7,161.2 330.4,167.1 328.4,173.0 325.5,179.0 321.8,185.0 317.4,190.9 312.2,196.8 306.4,202.5 299.9,208.1 292.8,213.5 285.2,218.6 277.1,223.4 268.6,227.8 259.7,232.0 250.5,235.7 241.2,239.0 231.6,241.8 222.0,244.2 212.4,246.1 202.9,247.5 193.5,248.3 184.4,248.7 175.5,248.5 167.0,247.8 158.9,246.6 151.3,244.9 144.2,242.7 137.7,240.0 131.8,236.8 126.7,233.3 122.2,229.3 118.6,224.9 115.7,220.2 113.6,215.2 112.3,210.0 111.9,204.5 112.3,198.8 113.6,192.9 115.6,187.0 118.5,181.0 122.2,175.0 126.6,169.1 131.8,163.2 137.6,157.5 144.1,151.9 151.2,146.5 158.8,141.4 166.9,136.6 175.4,132.2 184.3,128.0 193.5,124.3 202.8,121.0 212.4,118.2 222.0,115.8 231.6,113.9 241.1,112.5 250.5,111.7 259.6,111.3 268.5,111.5 277.0,112.2 285.1,113.4 292.7,115.1 299.8,117.3 306.3,120.0 312.2,123.2 317.3,126.7 321.8,130.7 325.4,135.1 328.3,139.8" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <polygon points="281.0,160.8 281.7,163.7 281.9,166.7 281.7,169.9 281.0,173.1 279.9,176.3 278.3,179.6 276.3,182.9 273.9,186.1 271.1,189.3 268.0,192.5 264.4,195.5 260.6,198.4 256.4,201.2 252.0,203.8 247.4,206.3 242.6,208.5 237.6,210.5 232.5,212.3 227.3,213.9 222.1,215.2 216.9,216.2 211.7,216.9 206.6,217.4 201.6,217.6 196.8,217.5 192.1,217.1 187.7,216.4 183.6,215.5 179.7,214.2 176.2,212.8 173.0,211.0 170.2,209.1 167.8,206.9 165.8,204.5 164.2,201.9 163.0,199.2 162.3,196.3 162.1,193.3 162.3,190.1 163.0,186.9 164.1,183.7 165.7,180.4 167.7,177.1 170.1,173.9 172.9,170.7 176.0,167.5 179.6,164.5 183.4,161.6 187.6,158.8 192.0,156.2 196.6,153.7 201.4,151.5 206.4,149.5 211.5,147.7 216.7,146.1 221.9,144.8 227.1,143.8 232.3,143.1 237.4,142.6 242.4,142.4 247.2,142.5 251.9,142.9 256.3,143.6 260.4,144.5 264.3,145.8 267.8,147.2 271.0,149.0 273.8,150.9 276.2,153.1 278.2,155.5 279.8,158.1" fill="#0d9488" fill-opacity="0.16" stroke="#0d9488" stroke-width="2.0"/>
+  <circle cx="222" cy="180" r="5" fill="#1e293b"/>
+  <circle cx="272" cy="160" r="5" fill="#0d9488"/>
+  <circle cx="352" cy="112" r="5.5" fill="#dc2626"/>
+  <line x1="227" y1="178" x2="266" y2="162" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <line x1="227" y1="177" x2="346" y2="115" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="206" y="204" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">h(x̂ₖ⁻)</text>
+  <text x="284" y="176" font-size="14" font-weight="700" fill="#0f766e">正常观测 z</text>
+  <text x="352" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">野值（拒收）</text>
+  <text x="150" y="122" font-size="14" font-weight="600" fill="#2563eb">95% χ² 门限</text>
+  <rect x="424" y="68" width="298" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="440" y="96" font-size="15" font-weight="700" fill="#0f172a">观测创新与 NIS 检验</text>
+  <text x="440" y="128" font-size="14" fill="#1e293b">创新：yₖ = zₖ − h(x̂ₖ⁻)</text>
+  <text x="440" y="156" font-size="14" fill="#1e293b">协方差：Sₖ = Hₖ Pₖ⁻ Hₖᵀ + Rₖ</text>
+  <text x="440" y="186" font-size="14" font-weight="700" fill="#2563eb">马氏距离平方（NIS）</text>
+  <text x="440" y="212" font-size="14" fill="#1e293b">d² = yₖᵀ Sₖ⁻¹ yₖ ~ χ²(m)</text>
+  <text x="440" y="246" font-size="14" fill="#475569">• m=2 时 95% 门限 = 5.99</text>
+  <text x="440" y="274" font-size="14" font-weight="600" fill="#dc2626">• 超限触发异常门控或重标定</text>
+  <rect x="20" y="344" width="720" height="314" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+  <text x="380" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">2. 最小均方误差增益 Kₖ 的正交投影几何与权重平衡</text>
+
+  <line x1="72" y1="598" x2="378" y2="598" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="72" y1="598" x2="294" y2="438" stroke="#475569" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+  <line x1="294" y1="438" x2="294" y2="598" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <polyline points="278,598 278,582 294,582" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="168" y="502" text-anchor="end" font-size="14" font-weight="700" fill="#1e293b">真实误差 eₖ⁻</text>
+  <text x="200" y="622" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">最优修正 Kₖ yₖ ∈ span(yₖ)</text>
+  <text x="310" y="520" font-size="14" font-weight="700" fill="#0f766e">后验误差 eₖ</text>
+  <text x="310" y="544" font-size="14" fill="#0f766e">E[eₖ yₖᵀ] = 0</text>
+  <rect x="424" y="396" width="298" height="240" rx="8" fill="#f8fafc" stroke="#99f6e4" stroke-width="1.3"/>
+  <text x="440" y="424" font-size="15" font-weight="700" fill="#0f766e">最优增益与极限权衡</text>
+  <text x="440" y="456" font-size="14" font-weight="700" fill="#1e293b">Kₖ = Pₖ⁻ Hₖᵀ Sₖ⁻¹</text>
+  <text x="440" y="490" font-size="14" fill="#334155">• 由 ∂tr(Pₖ)/∂Kₖ = 0 严格导出</text>
+  <text x="440" y="518" font-size="14" fill="#334155">• 等价于后验误差与创新正交</text>
+  <text x="440" y="554" font-size="14" font-weight="600" fill="#b45309">Rₖ → 0：信任观测（K → H⁺）</text>
+  <text x="440" y="582" font-size="14" font-weight="600" fill="#2563eb">Pₖ⁻ → 0：信任预测（K → 0）</text>
+  <text x="440" y="612" font-size="14" fill="#475569">Q/R 相对比值决定滤波带宽</text>
+  <text x="380" y="684" text-anchor="middle" font-size="14" fill="#334155">总结：创新 Sₖ 决定统计一致性门限，MMSE 最优增益 Kₖ 是状态误差在观测创新空间上的正交投影</text>
+</svg>

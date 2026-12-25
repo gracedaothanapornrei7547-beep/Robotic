@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="4" y="4" width="912" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Mahony 显式互补滤波：频域高低通互补机理与 SO(3) 重力叉乘纠偏</text>
+  <line x1="468" y1="54" x2="468" y2="348" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,5"/>
+
+  <!-- Left panel: Bode magnitude plot -->
+  <rect x="20" y="54" width="434" height="294" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <text x="237" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">(a) 频域互补幅频特性（交叉频率 ω_c = Kₚ = 3 rad/s）</text>
+
+  <line x1="76" y1="294" x2="438" y2="294" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <line x1="76" y1="294" x2="76" y2="100" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <text x="444" y="298" font-size="12.5" font-weight="600" fill="#334155">ω</text>
+  <text x="86" y="106" font-size="12.5" font-weight="600" fill="#334155">|H(jω)|</text>
+
+  <!-- Ticks -->
+  <text x="68" y="119" text-anchor="end" font-size="12.5" fill="#475569">1.0</text>
+  <text x="68" y="298" text-anchor="end" font-size="12.5" fill="#475569">0.0</text>
+  <text x="76" y="314" text-anchor="middle" font-size="12.5" fill="#475569">0.1</text>
+  <text x="192" y="314" text-anchor="middle" font-size="12.5" fill="#475569">1</text>
+  <text x="308" y="314" text-anchor="middle" font-size="12.5" fill="#475569">10</text>
+  <text x="424" y="314" text-anchor="middle" font-size="12.5" fill="#475569">100</text>
+
+  <line x1="247.3" y1="166.7" x2="247.3" y2="294" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <polyline points="76.0,114.1 78.9,114.1 81.8,114.1 84.8,114.1 87.7,114.2 90.6,114.2 93.5,114.2 96.5,114.2 99.4,114.3 102.3,114.3 105.2,114.3 108.2,114.4 111.1,114.4 114.0,114.5 116.9,114.5 119.9,114.6 122.8,114.6 125.7,114.7 128.6,114.8 131.6,114.9 134.5,115.0 137.4,115.1 140.3,115.3 143.3,115.4 146.2,115.6 149.1,115.8 152.0,116.0 155.0,116.3 157.9,116.5 160.8,116.8 163.7,117.2 166.7,117.5 169.6,118.0 172.5,118.4 175.4,119.0 178.4,119.5 181.3,120.2 184.2,120.9 187.1,121.7 190.1,122.6 193.0,123.6 195.9,124.6 198.8,125.8 201.7,127.1 204.7,128.6 207.6,130.1 210.5,131.8 213.4,133.7 216.4,135.7 219.3,137.8 222.2,140.1 225.1,142.6 228.1,145.3 231.0,148.1 233.9,151.1 236.8,154.2 239.8,157.5 242.7,161.0 245.6,164.6 248.5,168.2 251.5,172.0 254.4,175.9 257.3,179.8 260.2,183.8 263.2,187.8 266.1,191.8 269.0,195.8 271.9,199.8 274.9,203.8 277.8,207.7 280.7,211.5 283.6,215.2 286.6,218.9 289.5,222.4 292.4,225.9 295.3,229.2 298.3,232.4 301.2,235.5 304.1,238.5 307.0,241.4 309.9,244.1 312.9,246.7 315.8,249.2 318.7,251.6 321.6,253.9 324.6,256.0 327.5,258.1 330.4,260.0 333.3,261.9 336.3,263.6 339.2,265.3 342.1,266.9 345.0,268.4 348.0,269.8 350.9,271.1 353.8,272.4 356.7,273.6 359.7,274.7 362.6,275.8 365.5,276.8 368.4,277.8 371.4,278.7 374.3,279.6 377.2,280.4 380.1,281.1 383.1,281.9 386.0,282.5 388.9,283.2 391.8,283.8 394.8,284.4 397.7,284.9 400.6,285.4 403.5,285.9 406.5,286.4 409.4,286.8 412.3,287.2 415.2,287.6 418.2,287.9 421.1,288.3 424.0,288.6" fill="none" stroke="#d97706" stroke-width="2.6"/>
+  <polyline points="76.0,288.0 78.9,287.6 81.8,287.3 84.8,286.9 87.7,286.4 90.6,286.0 93.5,285.5 96.5,285.0 99.4,284.5 102.3,283.9 105.2,283.3 108.2,282.7 111.1,282.0 114.0,281.3 116.9,280.5 119.9,279.7 122.8,278.9 125.7,278.0 128.6,277.0 131.6,276.0 134.5,274.9 137.4,273.8 140.3,272.6 143.3,271.4 146.2,270.0 149.1,268.6 152.0,267.2 155.0,265.6 157.9,263.9 160.8,262.2 163.7,260.4 166.7,258.4 169.6,256.4 172.5,254.3 175.4,252.0 178.4,249.6 181.3,247.2 184.2,244.6 187.1,241.9 190.1,239.0 193.0,236.1 195.9,233.0 198.8,229.8 201.7,226.5 204.7,223.1 207.6,219.6 210.5,215.9 213.4,212.2 216.4,208.4 219.3,204.5 222.2,200.6 225.1,196.6 228.1,192.6 231.0,188.6 233.9,184.5 236.8,180.6 239.8,176.6 242.7,172.7 245.6,168.9 248.5,165.2 251.5,161.6 254.4,158.2 257.3,154.8 260.2,151.7 263.2,148.7 266.1,145.8 269.0,143.1 271.9,140.6 274.9,138.2 277.8,136.1 280.7,134.0 283.6,132.1 286.6,130.4 289.5,128.8 292.4,127.4 295.3,126.1 298.3,124.9 301.2,123.8 304.1,122.8 307.0,121.9 309.9,121.1 312.9,120.3 315.8,119.7 318.7,119.1 321.6,118.5 324.6,118.1 327.5,117.6 330.4,117.2 333.3,116.9 336.3,116.6 339.2,116.3 342.1,116.1 345.0,115.8 348.0,115.6 350.9,115.5 353.8,115.3 356.7,115.2 359.7,115.0 362.6,114.9 365.5,114.8 368.4,114.7 371.4,114.7 374.3,114.6 377.2,114.5 380.1,114.5 383.1,114.4 386.0,114.4 388.9,114.3 391.8,114.3 394.8,114.3 397.7,114.2 400.6,114.2 403.5,114.2 406.5,114.2 409.4,114.1 412.3,114.1 415.2,114.1 418.2,114.1 421.1,114.1 424.0,114.1" fill="none" stroke="#0d9488" stroke-width="2.6"/>
+  <circle cx="247.3" cy="166.7" r="5.0" fill="#6d28d9" stroke="#ffffff" stroke-width="1.5"/>
+
+  <text x="148" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">低通：信加计重力</text>
+  <text x="348" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">高通：信陀螺积分</text>
+  <text x="259.3" y="188.7" font-size="12.5" font-weight="700" fill="#4c1d95">ω_c = Kₚ</text>
+  <text x="237" y="336" text-anchor="middle" font-size="12.5" fill="#475569">传递函数和 s/(s+Kₚ) + Kₚ/(s+Kₚ) ≡ 1，真倾角无畸变</text>
+
+  <!-- Right panel: 3D Cross Product & PI loop -->
+  <rect x="484" y="54" width="416" height="294" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+  <text x="692" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">(b) 三维叉乘姿态误差与 PI 零偏收敛</text>
+
+  <!-- Vector diagram -->
+  <circle cx="628" cy="212" r="4.5" fill="#334155"/>
+  <line x1="628" y1="212" x2="628" y2="112" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="640" y="118" font-size="13" font-weight="700" fill="#1e40af">预测重力 v̂_g</text>
+
+  <line x1="628" y1="212" x2="554" y2="132" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <text x="536" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">实测比力 â_m</text>
+
+  <!-- Angle arc -->
+  <path d="M 594 176 Q 610 162 628 164" fill="none" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="602" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">θ</text>
+
+  <!-- Cross product e box -->
+  <rect x="720" y="122" width="164" height="84" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="802" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">e = â_m × v̂_g</text>
+  <text x="802" y="172" text-anchor="middle" font-size="12.5" fill="#0f766e">垂直于重力轴</text>
+  <text x="802" y="192" text-anchor="middle" font-size="12.5" fill="#0f766e">eᵀ v̂_g ≡ 0</text>
+
+  <rect x="504" y="228" width="376" height="48" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="692" y="257" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">PI 反馈：ω_corr = ω_m − b̂_g + Kₚ·e（b̂_g 消除静差）</text>
+
+  <rect x="504" y="286" width="376" height="48" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="692" y="315" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">6 轴极限：重力轴投影恒零 → 航向 Yaw 零偏不可观</text>
+
+  <text x="460" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">总结：Mahony 以数十次浮点乘加实现 1 kHz 级倾角收敛；剧烈加减速时须加模长门限保护</text>
+</svg>

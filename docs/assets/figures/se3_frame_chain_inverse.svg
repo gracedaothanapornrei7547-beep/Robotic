@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 302" width="920" height="302">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#0d9488" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  
+  <rect x="4" y="4" width="912" height="294" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <line x1="478.4" y1="26.29" x2="478.4" y2="276" stroke="#e2e8f0" stroke-width="1.16" stroke-dasharray="5.26,5.26" />
+
+  <g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+    
+    <text x="241.83" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">多坐标系复合：相邻下标消去律</text>
+
+    
+    <rect x="28.91" y="84.11" width="110.4" height="65.71" rx="7.89" fill="#fffbeb" stroke="#d97706" stroke-width="1.62" />
+    <text x="84.11" y="113.03" text-anchor="middle" font-size="16.5" font-weight="700" fill="#b45309">雷达系 L</text>
+    <text x="84.11" y="136.69" text-anchor="middle" font-size="15" fill="#92400e">p<tspan dy="-5.26" font-size="12.5">L</tspan><tspan dy="5.26" /></text>
+
+    <line x1="139.31" y1="116.97" x2="191.89" y2="116.97" stroke="#0d9488" stroke-width="2.31" marker-end="url(#arr-teal)" />
+    <text x="165.6" y="103.83" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">T<tspan dy="3.94" font-size="12.5">BL</tspan><tspan dy="-3.94" /></text>
+
+    <rect x="197.14" y="84.11" width="110.4" height="65.71" rx="7.89" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.62" />
+    <text x="252.34" y="113.03" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f766e">机身系 B</text>
+    <text x="252.34" y="136.69" text-anchor="middle" font-size="15" fill="#334155">p<tspan dy="-5.26" font-size="12.5">B</tspan><tspan dy="5.26" /></text>
+
+    <line x1="307.54" y1="116.97" x2="360.11" y2="116.97" stroke="#2563eb" stroke-width="2.31" marker-end="url(#arr-blue)" />
+    <text x="333.83" y="103.83" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">T<tspan dy="3.94" font-size="12.5">WB</tspan><tspan dy="-3.94" /></text>
+
+    <rect x="365.37" y="84.11" width="94.63" height="65.71" rx="7.89" fill="#eff6ff" stroke="#2563eb" stroke-width="1.74" />
+    <text x="412.69" y="113.03" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d4ed8">世界 W</text>
+    <text x="412.69" y="136.69" text-anchor="middle" font-size="15" fill="#1e40af">p<tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26" /></text>
+
+    
+    <path d="M 84.11,157.71 Q 248.4,207.66 407.43,157.71" fill="none" stroke="#2563eb" stroke-width="2.08" stroke-dasharray="6.57,3.94" marker-end="url(#arr-blue)" />
+    <text x="247.09" y="205.03" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">T<tspan dy="3.94" font-size="12.5">WL</tspan><tspan dy="-3.94"> = T</tspan><tspan dy="3.94" font-size="12.5">WB</tspan><tspan dy="-3.94"> · T</tspan><tspan dy="3.94" font-size="12.5">BL</tspan><tspan dy="-3.94">（相邻 B 消去）</tspan></text>
+
+    <rect x="28.91" y="226.06" width="428.46" height="49.94" rx="6.57" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.16" />
+    <text x="243.14" y="257.6" text-anchor="middle" font-size="15" fill="#334155">旋转直接连乘 R<tspan dy="3.94" font-size="12.5">WB</tspan><tspan dy="-3.94">R</tspan><tspan dy="3.94" font-size="12.5">BL</tspan><tspan dy="-3.94">；平移先旋转再叠加 R</tspan><tspan dy="3.94" font-size="12.5">WB</tspan><tspan dy="-3.94">t</tspan><tspan dy="3.94" font-size="12.5">BL</tspan><tspan dy="-3.94"> + t</tspan><tspan dy="3.94" font-size="12.5">WB</tspan></text>
+
+    
+    <text x="699.2" y="34.17" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f172a">逆变换：为何平移是 −Rᵀt 而非 −t</text>
+
+    <rect x="504.69" y="63.09" width="389.03" height="57.83" rx="6.57" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+    <text x="699.2" y="89.37" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">正变换：p<tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26"> = R p</tspan><tspan dy="-5.26" font-size="12.5">B</tspan><tspan dy="5.26"> + t</tspan></text>
+    <text x="699.2" y="110.4" text-anchor="middle" font-size="14.5" fill="#475569">t 表示在世界系 W 下度量的机身原点偏移</text>
+
+    <line x1="699.2" y1="120.91" x2="699.2" y2="149.83" stroke="#d97706" stroke-width="2.08" marker-end="url(#arr-amber)" />
+    <text x="716" y="140.63" font-size="14.5" font-weight="600" fill="#b45309">先减 t 再左乘 Rᵀ</text>
+
+    <rect x="504.69" y="155.09" width="389.03" height="63.09" rx="6.57" fill="#fffbeb" stroke="#d97706" stroke-width="1.74" />
+    <text x="699.2" y="182.69" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">逆变换：p<tspan dy="-5.26" font-size="12.5">B</tspan><tspan dy="5.26"> = Rᵀ(p</tspan><tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26"> − t) = Rᵀp</tspan><tspan dy="-5.26" font-size="12.5">W</tspan><tspan dy="5.26"> − Rᵀt</tspan></text>
+    <text x="699.2" y="206.34" text-anchor="middle" font-size="14.5" fill="#92400e">必须用 Rᵀ 将偏移向量 −t 投影回机身系 B</text>
+
+    <rect x="504.69" y="231.31" width="389.03" height="44.69" rx="6.57" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.39" />
+    <text x="699.2" y="260.23" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">叉乘搬移律：Q [a]<tspan dy="3.94" font-size="12.5">×</tspan><tspan dy="-3.94"> Qᵀ = [Q a]</tspan><tspan dy="3.94" font-size="12.5">×</tspan></text>
+  </g>
+</svg>
