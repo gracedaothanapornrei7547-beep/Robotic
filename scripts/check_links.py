@@ -19,7 +19,7 @@ VALID_MASTERY = {"L0", "L1", "L2", "L3", "L4", "L5"}
 VALID_VERIFIED = {"derivation", "python", "sim", "real"}
 
 FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
-LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+LINK_RE = re.compile(r"!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(([^)]+)\)")
 ANCHOR_RE = re.compile(r'<a\s+id=["\'][^"\']+["\']', re.IGNORECASE)
 SIDE_BY_SIDE_MAT_RE = re.compile(
     r"\\end\{[bpv]matrix\}.*?(?:,|\\quad|\\qquad).*?\\begin\{[bpv]matrix\}"

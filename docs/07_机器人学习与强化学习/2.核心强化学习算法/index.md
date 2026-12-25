@@ -10,4 +10,4 @@
 
 ## 阅读建议
 
-配合 `rl_gae_and_ppo_clip.svg` 与 `code/rl/test_rl_algorithms.py` 对照核验正负优势裁剪边界，随后衔接[3. 足式 RL 系统与奖励工程](../3.足式RL系统与奖励工程/index.md)。
+配合 `ppo_clip_surrogate_pos_neg.svg` 与 `code/rl/test_rl_algorithms.py` 对照核验正负优势裁剪边界，随后衔接[3. 足式 RL 系统与奖励工程](../3.足式RL系统与奖励工程/index.md)。

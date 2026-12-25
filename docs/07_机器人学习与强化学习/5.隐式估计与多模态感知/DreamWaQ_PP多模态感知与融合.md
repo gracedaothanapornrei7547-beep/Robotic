@@ -66,7 +66,7 @@ $$
 \begin{aligned}
 \sigma_{\min} &\le g_\sigma(x) \le \sigma_{\max}, \\
 z &= g_\mu(x) + g_\sigma(x) \odot \varepsilon, \\
-& \varepsilon \sim \mathcal{N}(0, I)
+\varepsilon &\sim \mathcal{N}(0, I)
 \end{aligned}
 $$
 

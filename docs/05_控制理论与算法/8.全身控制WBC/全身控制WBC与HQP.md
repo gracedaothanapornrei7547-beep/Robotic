@@ -17,8 +17,8 @@
 
 $$
 \begin{aligned}
-& \min_{\dot q}\; \frac{1}{2}(\dot q_1 - 0.2)^2, \\
-\text{s.t. } \dot q_1 + \dot q_2 &= -1,\;\; |\dot q_1| \le 1,\;\; |\dot q_2| \le 1
+\min_{\dot q} \;\; & \frac{1}{2}(\dot q_1 - 0.2)^2 \\
+\text{s.t.} \;\; & \dot q_1 + \dot q_2 = -1,\;\; |\dot q_1| \le 1,\;\; |\dot q_2| \le 1
 \end{aligned}
 $$
 
@@ -193,8 +193,8 @@ $$
 
 $$
 \begin{aligned}
-& \min_v\; \big\|L_2 N_1 v - (b_2 - L_2 \xi^{(1)})\big\|^2, \\
-\text{s.t. } l - A_s \xi^{(1)} &\le A_s N_1 v \le r - A_s \xi^{(1)}
+\min_v \;\; & \big\|L_2 N_1 v - (b_2 - L_2 \xi^{(1)})\big\|^2 \\
+\text{s.t.} \;\; & l - A_s \xi^{(1)} \le A_s N_1 v \le r - A_s \xi^{(1)}
 \end{aligned}
 $$
 

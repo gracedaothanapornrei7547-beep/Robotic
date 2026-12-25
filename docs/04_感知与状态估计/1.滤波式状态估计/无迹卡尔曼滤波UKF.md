@@ -37,10 +37,10 @@ $$
 \begin{aligned}
 \mathcal{X}_0 &= \hat x, \\
 \mathcal{X}_i &= \hat x + \sqrt{n+\lambda}\,L_{:,i}, \\
-\mathcal{X}_{i+n} = \hat x - \sqrt{n+\lambda}\,L_{:,i} && \text{（}i = 1,\dots,n\text{）} \\
+\mathcal{X}_{i+n} &= \hat x - \sqrt{n+\lambda}\,L_{:,i} && \text{（}i = 1,\dots,n\text{）} \\
 W_0^{(m)} &= \frac{\lambda}{n+\lambda}, \\
 W_0^{(c)} &= \frac{\lambda}{n+\lambda} + (1 - \alpha^2 + \beta), \\
-W_i^{(m)} = W_i^{(c)} = \frac{1}{2(n+\lambda)} && \text{（}i = 1,\dots,2n\text{）}
+W_i^{(m)} &= W_i^{(c)} = \frac{1}{2(n+\lambda)} && \text{（}i = 1,\dots,2n\text{）}
 \end{aligned}
 $$
 

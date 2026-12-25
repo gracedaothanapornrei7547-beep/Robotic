@@ -50,9 +50,8 @@ ADMM 进一步将 ALM 与“变量分裂 + 高斯–赛德尔（Gauss-Seidel）�
 
 $$
 \begin{aligned}
-& \min_{U,\, z_a}\; \frac{1}{2}U^T H U + g^T U + \mathbb{I}_{\mathcal{C}}(z_a) \\
-&\quad \text{s.t.} \\
-A_s U - z_a &= 0
+\min_{U,\, z_a} \;\; & \frac{1}{2}U^T H U + g^T U + \mathbb{I}_{\mathcal{C}}(z_a) \\
+\text{s.t.} \;\; & A_s U - z_a = 0
 \end{aligned}
 $$
 

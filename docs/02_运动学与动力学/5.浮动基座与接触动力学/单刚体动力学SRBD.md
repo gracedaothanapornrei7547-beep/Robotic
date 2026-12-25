@@ -210,13 +210,10 @@ $$
 
 $$
 \begin{aligned}
-& \min_{U} \\
-& \frac{1}{2}(X - X_{\mathrm{ref}})^T L (X - X_{\mathrm{ref}}) + \frac{1}{2} U^T K U \\
-&\quad \text{s.t.} \\
-& |F_{i,x}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)}, \\
-|F_{i,y}^{(k)}| &\le \mu_{\mathrm{in}} F_{i,z}^{(k)} \\
+\min_{U} \;\; & \frac{1}{2}(X - X_{\mathrm{ref}})^T L (X - X_{\mathrm{ref}}) + \frac{1}{2} U^T K U \\
+\text{s.t.} \;\; & |F_{i,x}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)},\;\; |F_{i,y}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)} \\
 & F_{\min} \le F_{i,z}^{(k)} \le F_{\max} \\
-& F_i^{(k)} = 0 \quad (\text{若足 } i \text{ 在第 } k \text{ 步处于摆动相})
+& F_i^{(k)} = 0 \;\; (\text{若足 } i \text{ 在第 } k \text{ 步处于摆动相})
 \end{aligned}
 $$
 

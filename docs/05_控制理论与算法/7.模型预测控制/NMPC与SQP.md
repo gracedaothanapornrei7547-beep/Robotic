@@ -185,8 +185,8 @@ $$
 
 $$
 \begin{aligned}
-& \min_{x_1, u} \; \frac{1}{2}(x_1 - 2)^2 + \frac{1}{2} u^2, \\
-\text{s.t. } u^2 - x_1 &= 0,\;\; 0 \le u \le 1.3
+\min_{x_1, u} \;\; & \frac{1}{2}(x_1 - 2)^2 + \frac{1}{2} u^2 \\
+\text{s.t.} \;\; & u^2 - x_1 = 0,\;\; 0 \le u \le 1.3
 \end{aligned}
 $$
 

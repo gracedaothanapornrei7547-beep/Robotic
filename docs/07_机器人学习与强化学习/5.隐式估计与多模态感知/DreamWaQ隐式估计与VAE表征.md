@@ -116,15 +116,15 @@ $$
 
 **为何必须防范后验坍缩（Posterior Collapse）？** 当 $\beta$ 过大或 Decoder 容量过强时，优化器可以直接把 $q_\psi(z \mid H)$ 压向 $\mathcal{N}(0, I)$（即 $\mu \to 0,\; \sigma \to 1$），使 $L_{\mathrm{KL}}$ 瞬间归零，但潜变量携带了**零区分信息**。工程上常用三项防护与监控手段：
 
-**步骤 1（KL 退火（Warm-up Annealing））**：前若干轮将 $\beta$ 从 $0$ 线性升至目标值（常见量级 `1e-3` 至 `1e-2`），先让编码器把动力学信息写入潜空间，再施加平滑约束。
+**策略 1｜KL 退火（Warm-up Annealing）**：前若干轮将 $\beta$ 从 $0$ 线性升至目标值（常见量级 `1e-3` 至 `1e-2`），先让编码器把动力学信息写入潜空间，再施加平滑约束。
 
-**步骤 2（自由比特下限（Free Bits））**：为每个潜维度设置最小信息配额 $\lambda_{\mathrm{fb}}$，防止单维信息被彻底压零：
+**策略 2｜自由比特下限（Free Bits）**：为每个潜维度设置最小信息配额 $\lambda_{\mathrm{fb}}$，防止单维信息被彻底压零：
 
 $$
 L_{\mathrm{KL}}^{\mathrm{fb}} = \sum_{j=1}^{d_z} \max\!\Big(\lambda_{\mathrm{fb}},\; D_{\mathrm{KL}}\big(q(z_j \mid H)\,\|\,\mathcal{N}(0, 1)\big)\Big)
 $$
 
-**步骤 3（活跃维度监控（Active Units）与求值口径核对）**：定期统计各维均值的跨样本方差 $\operatorname{Var}_H(\mu_j)$，若绝大多数维度方差低于 $10^{-3}$ 说明已坍缩；同时务必核对源码对 KL 维度采用 `sum` 还是 `mean`——在 $d_z = 16$ 时二者相差 16 倍，直接决定 $\beta$ 的有效尺度。
+**策略 3｜活跃维度监控（Active Units）与求值口径核对**：定期统计各维均值的跨样本方差 $\operatorname{Var}_H(\mu_j)$，若绝大多数维度方差低于 $10^{-3}$ 说明已坍缩；同时务必核对源码对 KL 维度采用 `sum` 还是 `mean`——在 $d_z = 16$ 时二者相差 16 倍，直接决定 $\beta$ 的有效尺度。
 
 **CENet 典型网络维度与三项辅助损失对照（教学与社区量级参考）**：
 
@@ -215,7 +215,7 @@ flowchart TD
 $$
 \begin{aligned}
 p_{\mathrm{boot}} &= 1 - \tanh\!\Big(\operatorname{CV}(\mathbf{R})\Big), \\
-& b \sim \operatorname{Bernoulli}(p_{\mathrm{boot}}), \\
+b &\sim \operatorname{Bernoulli}(p_{\mathrm{boot}}), \\
 \tilde v_t &= b\,\hat v_t + (1 - b)\,v_t
 \end{aligned}
 $$

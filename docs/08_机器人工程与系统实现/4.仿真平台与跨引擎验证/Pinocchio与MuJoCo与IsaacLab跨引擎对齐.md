@@ -126,17 +126,17 @@ $$
 
 五项不变量断言全部通过后，最后一道上机前闸门是 **500 Hz 物理步进 / 50 Hz 策略推理（`decimation = 10`，$\Delta t = 0.002\ \mathrm{s}$）的 Sim-to-Sim 体检闭环**。完整执行流程分为四步：
 
-**步骤 1（四元数转机身重力投影）**：读取 MuJoCo `data.qpos[3:7]` 的 `[w, x, y, z]` 四元数，按解析式映射为机身系单位重力向量 $g_b = R(q)^T [0, 0, -1]^T$：
+**步骤 1｜四元数转机身重力投影**：读取 MuJoCo `data.qpos[3:7]` 的 `[w, x, y, z]` 四元数，按解析式映射为机身系单位重力向量 $g_b = R(q)^T [0, 0, -1]^T$：
 
 $$
 g_b = \begin{bmatrix} -2(xz - wy) \\ -2(yz + wx) \\ -(1 - 2(x^2 + y^2)) \end{bmatrix}
 $$
 
-**步骤 2（按关节名重排观测（每 10 步 / 50 Hz 触发））**：通过 `isaac_to_mj_idx` 将 MuJoCo 关节位置与速度重排至 Isaac Lab 顺序并扣除标称站姿 `default_q`，与角速度 `data.qvel[3:6]`、$g_b$、期望指令及上一帧动作拼接为观测向量，送入策略推理并对输出限幅（如 $\pm 10.0$）；
+**步骤 2｜按关节名重排观测（每 10 步 / 50 Hz 触发）**：通过 `isaac_to_mj_idx` 将 MuJoCo 关节位置与速度重排至 Isaac Lab 顺序并扣除标称站姿 `default_q`，与角速度 `data.qvel[3:6]`、$g_b$、期望指令及上一帧动作拼接为观测向量，送入策略推理并对输出限幅（如 $\pm 10.0$）；
 
-**步骤 3（逆映射回 MuJoCo 顺序计算显式 PD（每步 / 500 Hz 执行））**：通过逆索引 `mj_to_isaac` 将动作还原至 MuJoCo 关节顺序，计算期望角 $q^d = q_{\mathrm{default}} + \alpha \cdot a$ 与显式力矩 $\tau = K_p(q^d - q) - K_d\dot q$；
+**步骤 3｜逆映射回 MuJoCo 顺序计算显式 PD（每步 / 500 Hz 执行）**：通过逆索引 `mj_to_isaac` 将动作还原至 MuJoCo 关节顺序，计算期望角 $q^d = q_{\mathrm{default}} + \alpha \cdot a$ 与显式力矩 $\tau = K_p(q^d - q) - K_d\dot q$；
 
-**步骤 4（力矩包络钳位与物理步进）**：将 $\tau$ 限幅在 $\pm\tau_{\mathrm{limit}}$ 内写入 `data.ctrl`，调用 `mj_step` 连续运行 `5000` 步（`10 s` 体检剧本），核查站立稳态、指令跟踪与力矩饱和率（完整验证用例见仓库 `code/projects/test_projects_and_eng.py`）。
+**步骤 4｜力矩包络钳位与物理步进**：将 $\tau$ 限幅在 $\pm\tau_{\mathrm{limit}}$ 内写入 `data.ctrl`，调用 `mj_step` 连续运行 `5000` 步（`10 s` 体检剧本），核查站立稳态、指令跟踪与力矩饱和率（完整验证用例见仓库 `code/projects/test_projects_and_eng.py`）。
 
 以下第 4 节给出上述四元数分量序与 2R 五项不变量的具体数值算例，供跨引擎对账时直接核验。
 

@@ -30,10 +30,9 @@
 
 $$
 \begin{aligned}
-& \min_{U \in \mathbb{R}^n} \; \frac{1}{2} U^T H U + g^T U \\
-&\quad \text{s.t.} \\
-A_e U &= b, \\
-A_i U &\le d
+\min_{U \in \mathbb{R}^n} \;\; & \frac{1}{2} U^T H U + g^T U \\
+\text{s.t.} \;\; & A_e U = b, \\
+& A_i U \le d
 \end{aligned}
 $$
 
