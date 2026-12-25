@@ -81,7 +81,10 @@ $$
 **1. 运动变换 $X$ 与 $SE(3)$ 伴随矩阵 $\operatorname{Ad}_T$ 的对偶**。由刚体两点速度关系，父系中 $O_c$ 点速度为 $v_{O_p} + \omega_p \times p = v_{O_p} - [p]_\times\omega_p$，再左乘 $R^T$ 投影到子系得 $v_{O_c} = R^T(v_{O_p} - [p]_\times\omega_p)$；与 $\omega_c = R^T\omega_p$ 合并成 $6\times 6$ 矩阵，再由虚功功率不变性 $f_p^T v_p = f_c^T X v_p$ 严格推出力变换为 $X^T$：
 
 $$
-X = \begin{bmatrix} R^T & 0 \\ -R^T[p]_\times & R^T \end{bmatrix} = \operatorname{Ad}_{T_{cp}}, \qquad f_p = X^T f_c
+\begin{aligned}
+X &= \begin{bmatrix} R^T & 0 \\ -R^T[p]_\times & R^T \end{bmatrix} = \operatorname{Ad}_{T_{cp}}, \\
+f_p &= X^T f_c
+\end{aligned}
 $$
 
 对照模块 01 第 3 章定义的 $SE(3)$ 伴随矩阵 $\operatorname{Ad}_{T_{pc}}$（调整为角速度在前顺序），可见 Featherstone 的运动变换矩阵 $X = {}^c X_p$ **正是逆位姿 $T_{cp} = T_{pc}^{-1}$ 的伴随矩阵 $\operatorname{Ad}_{T_{cp}}$**；力变换 $X^T$ 则对应余伴随变换（coadjoint）。
@@ -89,8 +92,10 @@ $$
 **2. 空间叉乘算子 $\operatorname{crm}$ 与 $\operatorname{crf}$**。纯刚体坐标系运动不对外做功，故 $\frac{d}{dt}(f^T v) = 0$，证明<span class="ekf-key">力叉乘算子是运动叉乘算子的负转置</span>：
 
 $$
-\operatorname{crm}(v) = \begin{bmatrix} [\omega]_\times & 0 \\ [v_O]_\times & [\omega]_\times \end{bmatrix}, \qquad
-\operatorname{crf}(v) = -\operatorname{crm}(v)^T = \begin{bmatrix} [\omega]_\times & [v_O]_\times \\ 0 & [\omega]_\times \end{bmatrix}
+\begin{aligned}
+\operatorname{crm}(v) &= \begin{bmatrix} [\omega]_\times & 0 \\ [v_O]_\times & [\omega]_\times \end{bmatrix}, \\
+\operatorname{crf}(v) &= -\operatorname{crm}(v)^T = \begin{bmatrix} [\omega]_\times & [v_O]_\times \\ 0 & [\omega]_\times \end{bmatrix}
+\end{aligned}
 $$
 
 对照模块 01 第 3 章的 $\mathfrak{se}(3)$ 李括号 $\operatorname{ad}_v$，空间运动叉乘 $\operatorname{crm}(v)w$ 恰好就是旋量李代数上的伴随算子 $\operatorname{ad}_v(w)$。在质心与原点重合处验证，$\operatorname{crf}(v)(\mathcal{I}v) = [\omega\times(I_c\omega);\; m(\omega\times v_O)]$ 精确还原欧拉陀螺力矩与科氏惯性力。
@@ -110,7 +115,8 @@ $$
 v_i &= X_i v_{p(i)} + S_i \dot q_i \\
 a_i &= X_i a_{p(i)} + S_i \ddot q_i + \operatorname{crm}(v_i)(S_i \dot q_i) \\
 f_i &= \mathcal{I}_i a_i + \operatorname{crf}(v_i)(\mathcal{I}_i v_i) - f_{\mathrm{ext},i} \\
-\tau_i &= S_i^T f_i + I_{a,i}\ddot q_i + b_i\dot q_i, \qquad f_{p(i)} \mathrel{+}= X_i^T f_i
+\tau_i &= S_i^T f_i + I_{a,i}\ddot q_i + b_i\dot q_i \\
+f_{p(i)} &\mathrel{+}= X_i^T f_i
 \end{aligned}
 $$
 
@@ -128,8 +134,10 @@ $$
 <span class="ekf-key">经典加速度与空间加速度精确相差一个速度交叉项 $a_{\mathrm{cl},i} = a_{\mathrm{sp},i} + \omega_i \times v_{O_i}$</span>：
 
 $$
-a_{\mathrm{cl},i} = a_{\mathrm{sp},i} + \omega_i \times v_{O_i}, \qquad
-\dot J_i \dot q = \bigl[\alpha_i;\; a_{\mathrm{cl},i}\bigr]_{\ddot q = 0,\; g_0 = 0}
+\begin{aligned}
+a_{\mathrm{cl},i} &= a_{\mathrm{sp},i} + \omega_i \times v_{O_i}, \\
+\dot J_i \dot q &= \bigl[\alpha_i;\; a_{\mathrm{cl},i}\bigr]_{\ddot q = 0,\; g_0 = 0}
+\end{aligned}
 $$
 
 这正是 [雅可比矩阵 Jacobian](../2.微分运动学与静力学/雅可比矩阵Jacobian.md) 中提到的 Pinocchio 经典偏置加速度 `pin.getFrameClassicalAcceleration(model, data, id)` 底层公式。

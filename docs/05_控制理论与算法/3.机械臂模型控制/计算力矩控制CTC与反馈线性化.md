@@ -157,8 +157,10 @@ $$
 沿用上一章同一平面 2R 机械臂（均质细杆，$L_1=0.5\ \mathrm{m},\; L_2=0.4\ \mathrm{m},\; m_1=2\ \mathrm{kg},\; m_2=1\ \mathrm{kg}$，质心位于杆中点 $l_{ci}=L_i/2$，转动惯量 $I_i=\frac{1}{12}m_i L_i^2$）。在直角静止构型 $q = [0, \pi/2]^T$ 下，质量矩阵与逆矩阵为：
 
 $$
-M(q) = \begin{bmatrix} 0.47 & 0.0533333 \\ 0.0533333 & 0.0533333 \end{bmatrix}, \qquad
-M^{-1}(q) = \begin{bmatrix} 2.4 & -2.4 \\ -2.4 & 21.15 \end{bmatrix}
+\begin{aligned}
+M(q) &= \begin{bmatrix} 0.47 & 0.0533333 \\ 0.0533333 & 0.0533333 \end{bmatrix}, \\
+M^{-1}(q) &= \begin{bmatrix} 2.4 & -2.4 \\ -2.4 & 21.15 \end{bmatrix}
+\end{aligned}
 $$
 
 设定单轴误差 $e = [0.1, 0]^T\ \mathrm{rad}$、$\dot e = 0$、$\ddot q_d = 0$，且已完成 $h(q,\dot q)$ 精确补偿：

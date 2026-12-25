@@ -8,7 +8,7 @@ export default defineConfig({
     title: '机器人运动控制研究知识库',
     description: '融合理论推导、工程实现与论文研究的个人运动控制知识库',
     cleanUrls: true,
-    ignoreDeadLinks: true,
+    ignoreDeadLinks: false,
 
     markdown: {
       math: true,

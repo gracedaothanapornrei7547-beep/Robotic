@@ -24,8 +24,10 @@ flowchart TD
 为了使未来 $N$ 步优化在车载处理器上以 $50\text{–}100\ \mathrm{Hz}$ 稳定求解并保证全局唯一解，首要任务是把非线性单刚体动力学（SRBD）整理为**纯齐次线性状态方程** $\dot x = A_c x + B_c u$。从 [单刚体动力学 SRBD](../../02_运动学与动力学/5.浮动基座与接触动力学/单刚体动力学SRBD.md) 出发，若直接保留常值重力 $g_z = -9.81\ \mathrm{m/s^2}$，动力学方程会带有常数偏置项（仿射形式）。为此，我们将 $g_z$ 作为第 13 个常值增广状态（$\dot g_z = 0$）收入状态向量，定义 13 维状态与 12 维足力输入：
 
 $$
-x = \begin{bmatrix} \Theta_3 \\ p_3 \\ \omega_3 \\ v_3 \\ g_z \end{bmatrix} \in \mathbb{R}^{13}, \qquad
-u = \begin{bmatrix} F_{\mathrm{FL}} \\ F_{\mathrm{FR}} \\ F_{\mathrm{RL}} \\ F_{\mathrm{RR}} \end{bmatrix} \in \mathbb{R}^{12}
+\begin{aligned}
+x &= \begin{bmatrix} \Theta_3 \\ p_3 \\ \omega_3 \\ v_3 \\ g_z \end{bmatrix} \in \mathbb{R}^{13}, \\
+u &= \begin{bmatrix} F_{\mathrm{FL}} \\ F_{\mathrm{FR}} \\ F_{\mathrm{RL}} \\ F_{\mathrm{RR}} \end{bmatrix} \in \mathbb{R}^{12}
+\end{aligned}
 $$
 
 原始非线性 SRBD 的五组微分方程为（$e_z = [0, 0, 1]^T$，足端相对质心力臂 $r_i = p_{f_i} - p_{\mathrm{com}}$）：
@@ -46,20 +48,22 @@ $$
 定义角加速度力臂映射块 $K_i = I_W^{-1}[r_i]_\times$ 与平动质量倒数块 $D = I_3 / m$，即可装配出纯齐次连续状态方程 $\dot x = A_c x + B_c u$：
 
 $$
-A_c = \begin{bmatrix}
+\begin{aligned}
+A_c &= \begin{bmatrix}
 0 & 0 & R_z^T & 0 & 0 \\
 0 & 0 & 0 & I_3 & 0 \\
 0 & 0 & 0 & 0 & 0 \\
 0 & 0 & 0 & 0 & e_z \\
 0 & 0 & 0 & 0 & 0
-\end{bmatrix} \in \mathbb{R}^{13\times 13}, \qquad
-B_c = \begin{bmatrix}
+\end{bmatrix} \in \mathbb{R}^{13\times 13}, \\
+B_c &= \begin{bmatrix}
 0 & 0 & 0 & 0 \\
 0 & 0 & 0 & 0 \\
 K_1 & K_2 & K_3 & K_4 \\
 D & D & D & D \\
 0 & 0 & 0 & 0
 \end{bmatrix} \in \mathbb{R}^{13\times 12}
+\end{aligned}
 $$
 
 将重力折叠进 $A_c$ 第 10–12 行第 13 列（$e_z$）之后，连续动力学中不再残留独立的常值偏移向量，为下一节直接做齐次多步凝聚铺平了道路。
@@ -99,13 +103,15 @@ $$
 以 $N = 3$ 为例，分块矩阵显式展开为：
 
 $$
-M_p = \begin{bmatrix} I \\ A \\ A^2 \\ A^3 \end{bmatrix}, \qquad
-C_p = \begin{bmatrix}
+\begin{aligned}
+M_p &= \begin{bmatrix} I \\ A \\ A^2 \\ A^3 \end{bmatrix}, \\
+C_p &= \begin{bmatrix}
 0 & 0 & 0 \\
 B & 0 & 0 \\
 AB & B & 0 \\
 A^2 B & AB & B
 \end{bmatrix}
+\end{aligned}
 $$
 
 其中 $M_p x_0$ 代表“未来不施加任何外力时的自由演化轨迹”，$C_p U$ 代表“未来各步足端力叠加产生的强迫响应”。**$C_p$ 呈现严格的块下三角结构**，这直接体现了物理因果律：第 $i$ 步的控制输入 $u_i$ 只能影响后续状态 $x_{i+1}, x_{i+2}, \dots$，绝不可能逆向改变过去状态。若预测窗口内沿参考轨迹预先线性化得到时变矩阵序列 $\{A_k, B_k\}$（LTV-MPC），只需将 $A^k$ 替换为连乘积 $A_{k-1}\cdots A_0$、将 $C_p$ 第 $(k, i)$ 块替换为 $A_{k-1}\cdots A_{i+1} B_i$ 即可。
@@ -141,8 +147,10 @@ $$
 在实际四足步态中，仅惩罚输入幅值 $U^T \bar R U$ 仍可能允许相邻控制拍的足端力剧烈跳变，引发减速器齿轮冲击。为此，利用上一拍已实际执行的足力 $u_{-1}$ 构造一阶时间差分向量 $\Delta U = D_\Delta U - d$（$N = 3$ 示意）：
 
 $$
-D_\Delta = \begin{bmatrix} I & 0 & 0 \\ -I & I & 0 \\ 0 & -I & I \end{bmatrix}, \qquad
-d = \begin{bmatrix} u_{-1} \\ 0 \\ 0 \end{bmatrix}
+\begin{aligned}
+D_\Delta &= \begin{bmatrix} I & 0 & 0 \\ -I & I & 0 \\ 0 & -I & I \end{bmatrix}, \\
+d &= \begin{bmatrix} u_{-1} \\ 0 \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 在代价中叠加平滑惩罚 $(D_\Delta U - d)^T \bar S (D_\Delta U - d)$，展开后对 $(H, g)$ 做如下更新：
@@ -158,21 +166,27 @@ $$
 设步态调度器给定第 $i$ 条腿在第 $k$ 步的接触标志 $c_{i,k} \in \{0, 1\}$（支撑为 $1$，摆动为 $0$）。真实平地库仑静摩擦圆锥为二阶锥约束 $\sqrt{F_x^2 + F_y^2} \le \mu_f F_z,\; F_z \ge 0$。为保持线性不等式结构以适配高速 QP 求解器，通常将其近似为四面金字塔棱锥：
 
 $$
-0 \le F_{i,z} \le c_{i,k} F_{\max}, \qquad |F_{i,x}| \le \mu_f F_{i,z}, \qquad |F_{i,y}| \le \mu_f F_{i,z}
+\begin{aligned}
+0 &\le F_{i,z} \le c_{i,k} F_{\max}, \\
+|F_{i,x}| &\le \mu_f F_{i,z}, \\
+|F_{i,y}| &\le \mu_f F_{i,z}
+\end{aligned}
 $$
 
 写成单足单步标准矩阵形式 $l_i^{\mathrm{fr}} \le A_i^{\mathrm{fr}} F_i \le r_i^{\mathrm{fr}}$：
 
 $$
-A_i^{\mathrm{fr}} = \begin{bmatrix}
+\begin{aligned}
+A_i^{\mathrm{fr}} &= \begin{bmatrix}
 1 & 0 & -\mu_f \\
 -1 & 0 & -\mu_f \\
 0 & 1 & -\mu_f \\
 0 & -1 & -\mu_f \\
 0 & 0 & 1
-\end{bmatrix}, \qquad
-l_i^{\mathrm{fr}} = \begin{bmatrix} -\infty \\ -\infty \\ -\infty \\ -\infty \\ 0 \end{bmatrix}, \qquad
-r_i^{\mathrm{fr}} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ c_{i,k} F_{\max} \end{bmatrix}
+\end{bmatrix}, \\
+l_i^{\mathrm{fr}} &= \begin{bmatrix} -\infty \\ -\infty \\ -\infty \\ -\infty \\ 0 \end{bmatrix}, \\
+r_i^{\mathrm{fr}} &= \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ c_{i,k} F_{\max} \end{bmatrix}
+\end{aligned}
 $$
 
 当腿部处于摆动相（$c_{i,k} = 0$）时，第 5 行强制 $F_{i,z} = 0$，配合前 4 行摩擦约束即可自动将三维接触力 $(F_x, F_y, F_z)$ 严格约束为零。
@@ -200,9 +214,11 @@ $$
 考虑一维离散系统 $x_{k+1} = x_k + u_k$，初态 $x_0 = 0$，时域 $N = 3$，参考 $X_{\mathrm{ref}} = [0, 1, 2, 3]^T$，权阵 $\bar Q = I_4,\; \bar R = I_3$。由第 2、3 节公式直接算出凝聚阵与 QP 矩阵：
 
 $$
-C_p = \begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{bmatrix}, \qquad
-H = C_p^T C_p + I_3 = \begin{bmatrix} 4 & 2 & 1 \\ 2 & 3 & 1 \\ 1 & 1 & 2 \end{bmatrix}, \qquad
-g = C_p^T (M_p x_0 - X_{\mathrm{ref}}) = \begin{bmatrix} -6 \\ -5 \\ -3 \end{bmatrix}
+\begin{aligned}
+C_p &= \begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{bmatrix}, \\
+H &= C_p^T C_p + I_3 = \begin{bmatrix} 4 & 2 & 1 \\ 2 & 3 & 1 \\ 1 & 1 & 2 \end{bmatrix}, \\
+g &= C_p^T (M_p x_0 - X_{\mathrm{ref}}) = \begin{bmatrix} -6 \\ -5 \\ -3 \end{bmatrix}
+\end{aligned}
 $$
 
 1. **无约束最优解**：直接解 $H U = -g$ 得 $U_{\mathrm{unc}}^* = \frac{1}{13}[12, 11, 8]^T \approx [0.9231,\; 0.8462,\; 0.6154]^T$，对应状态 $X^* = \frac{1}{13}[0, 12, 23, 31]^T$（未完全贴合参考是因为 $\bar R$ 同时惩罚控制能量）。
@@ -237,8 +253,10 @@ $$
 若去掉所有不等式约束，对零参考线性模型 $(A, B)$ 与相同有限时域代价 $J$，在 [离散 LQR 与 DARE](../6.最优控制理论/离散LQR与DARE.md) 中已用 Bellman 最优性原理证明：从终端 $P_N = Q_f$ 逆序递推
 
 $$
-K_k = (R + B^T P_{k+1} B)^{-1} B^T P_{k+1} A, \qquad
-P_k = Q + A^T P_{k+1} A - A^T P_{k+1} B K_k
+\begin{aligned}
+K_k &= (R + B^T P_{k+1} B)^{-1} B^T P_{k+1} A, \\
+P_k &= Q + A^T P_{k+1} A - A^T P_{k+1} B K_k
+\end{aligned}
 $$
 
 所得首步控制 $u_0^* = -K_0 x_0$ 与本节凝聚 QP 无约束解 $U^* = -H^{-1} g$ 的首分量**严格相等**；进一步当 $Q_f$ 取稳态 DARE 解 $P_d$ 时，无约束滚动 MPC 严格复现无限时域离散 LQR。这一等价关系从理论上封口了第 6 节与第 7 节的衔接：**LQR 是无约束二次最优控制的解析闭式解，Convex MPC 是它在硬约束可行域上的在线滚动推广**。

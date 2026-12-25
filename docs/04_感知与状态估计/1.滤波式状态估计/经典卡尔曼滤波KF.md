@@ -26,7 +26,10 @@
 要让计算机同时理解“物理运动规律”和“传感器读数”，必须先把物理场景写成标准的矩阵方程。以一维直线行驶的智能车为例，即使我们最终最关心位置 $p$，也必须把速度 $v$ 一起放进待估计的**状态向量**中——因为下一刻位置走到哪，直接取决于当前速度：
 
 $$
-x_k = \begin{bmatrix} p_k \\ v_k \end{bmatrix}, \qquad \hat x_k = \begin{bmatrix} \hat p_k \\ \hat v_k \end{bmatrix}
+\begin{aligned}
+x_k &= \begin{bmatrix} p_k \\ v_k \end{bmatrix}, \\
+\hat x_k &= \begin{bmatrix} \hat p_k \\ \hat v_k \end{bmatrix}
+\end{aligned}
 $$
 
 其中 $\hat{\cdot}$ 表示估计值，下标 $k$ 为当前离散时刻，上标 $-$ 表示**当前测量更新之前的先验预测**（不是负号）。真实世界里，车辆演化总会受到路面打滑、IMU 噪声等未建模扰动，外部传感器读数也必然混入随机误差。因此，一般离散线性随机系统由**运动方程（描述状态随时间怎么动）**与**观测方程（描述传感器怎么看到状态）**共同刻画：
@@ -111,7 +114,10 @@ $$
 把这两条标量方程写成矩阵形式，就得到了状态预测方程 $\hat x_k^- = F_k \hat x_{k-1} + B_k u_k$，其中：
 
 $$
-F_k = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \qquad B_k = \begin{bmatrix} \tfrac{1}{2}\Delta t^2 \\ \Delta t \end{bmatrix}
+\begin{aligned}
+F_k &= \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \\
+B_k &= \begin{bmatrix} \tfrac{1}{2}\Delta t^2 \\ \Delta t \end{bmatrix}
+\end{aligned}
 $$
 
 $F_k$ 描述状态自身的自然惯性演化（旧速度乘以 $\Delta t$ 积分进新位置），$B_k$ 描述加速度输入对位置与速度的共同驱动。**工程注意**：$u_k$ 必须先扣除重力与零偏并转换至世界系，不可直接代入原始三轴 IMU 比力。
@@ -172,7 +178,11 @@ $$
 最后再往前推一步：这里能轻松手算出解析积分，是因为一维运动学满足 $A_c^2 = 0$。**一旦日后遇到高维耦合系统（如带阻尼弹簧、惯导误差状态或零偏衰减模型，$A_c^2 \ne 0$），手算积分几乎不可行。** 工程上为此准备了通用工具——**Van Loan 分块矩阵指数法**，它的作用是把任意维度的连续积分转化成一次 $2n \times 2n$ 分块矩阵指数运算，算完直接按块读出 $F_d$ 与 $Q_d$：
 
 $$
-\mathcal{M} = \begin{bmatrix} -A_c & G_c Q_c G_c^T \\ 0 & A_c^T \end{bmatrix}\Delta t, \qquad e^{\mathcal{M}} = \begin{bmatrix} \mathcal{E}_{11} & \mathcal{E}_{12} \\ 0 & \mathcal{E}_{22} \end{bmatrix} \implies F_d = \mathcal{E}_{22}^T,\quad Q_d = F_d \mathcal{E}_{12}
+\begin{aligned}
+\mathcal{M} &= \begin{bmatrix} -A_c & G_c Q_c G_c^T \\ 0 & A_c^T \end{bmatrix}\Delta t, \\
+e^{\mathcal{M}} &= \begin{bmatrix} \mathcal{E}_{11} & \mathcal{E}_{12} \\ 0 & \mathcal{E}_{22} \end{bmatrix} \implies F_d = \mathcal{E}_{22}^T, \\
+Q_d &= F_d \mathcal{E}_{12}
+\end{aligned}
 $$
 
 ![分段常值秩 1 噪声与连续白噪声积分满秩 Qd 及 Van Loan 离散化](../../assets/figures/kf_process_noise_qd.svg)
@@ -296,47 +306,71 @@ $$
 设状态 $x = [p,\; v]^T$，上一时刻后验估计、步长、加速度与当前 GPS 观测为：
 
 $$
-\hat x_{k-1} = \begin{bmatrix} 10.0 \\ 2.0 \end{bmatrix}, \qquad P_{k-1} = \begin{bmatrix} 0.04 & 0 \\ 0 & 0.09 \end{bmatrix}, \qquad \Delta t = 0.1\,\mathrm s,\quad u_k = 1.0\,\mathrm{m/s^2},\quad z_k = 10.35\,\mathrm m
+\begin{aligned}
+\hat x_{k-1} &= \begin{bmatrix} 10.0 \\ 2.0 \end{bmatrix}, \\
+P_{k-1} &= \begin{bmatrix} 0.04 & 0 \\ 0 & 0.09 \end{bmatrix}, \\
+\Delta t &= 0.1\,\mathrm s, \\
+u_k &= 1.0\,\mathrm{m/s^2}, \\
+z_k &= 10.35\,\mathrm m
+\end{aligned}
 $$
 
 系统矩阵与噪声协方差为：
 
 $$
-F = \begin{bmatrix} 1 & 0.1 \\ 0 & 1 \end{bmatrix}, \quad B = \begin{bmatrix} 0.005 \\ 0.1 \end{bmatrix}, \quad H = \begin{bmatrix} 1 & 0 \end{bmatrix}, \quad Q = \begin{bmatrix} 0.0004 & 0 \\ 0 & 0.01 \end{bmatrix}, \quad R = 0.09
+\begin{aligned}
+F &= \begin{bmatrix} 1 & 0.1 \\ 0 & 1 \end{bmatrix}, \\
+B &= \begin{bmatrix} 0.005 \\ 0.1 \end{bmatrix}, \\
+H &= \begin{bmatrix} 1 & 0 \end{bmatrix}, \\
+Q &= \begin{bmatrix} 0.0004 & 0 \\ 0 & 0.01 \end{bmatrix}, \\
+R &= 0.09
+\end{aligned}
 $$
 
 ### 4.2 五步逐行手算与信息滤波交叉核验
 
-1. **状态预测**：
+**步骤 1（状态预测）**：
 
 $$
 \hat x_k^- = F \hat x_{k-1} + B u_k = \begin{bmatrix} 1 & 0.1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 10.0 \\ 2.0 \end{bmatrix} + \begin{bmatrix} 0.005 \\ 0.1 \end{bmatrix}\times 1.0 = \begin{bmatrix} 10.205 \\ 2.100 \end{bmatrix}
 $$
 
-2. **协方差预测**：
+**步骤 2（协方差预测）**：
 
 $$
-F P_{k-1} F^T = \begin{bmatrix} 0.0409 & 0.009 \\ 0.009 & 0.090 \end{bmatrix}, \qquad P_k^- = F P_{k-1} F^T + Q = \begin{bmatrix} 0.0413 & 0.009 \\ 0.009 & 0.1000 \end{bmatrix}
+\begin{aligned}
+F P_{k-1} F^T &= \begin{bmatrix} 0.0409 & 0.009 \\ 0.009 & 0.090 \end{bmatrix}, \\
+P_k^- &= F P_{k-1} F^T + Q = \begin{bmatrix} 0.0413 & 0.009 \\ 0.009 & 0.1000 \end{bmatrix}
+\end{aligned}
 $$
 
 注意原本为零的位置—速度交叉协方差变为 **$P_{12}^- = 0.009$**，先验位置标准差 $\sigma_p^- = \sqrt{0.0413} \approx 0.2032\,\mathrm m$。
 
-3. **创新协方差与最优增益**：
+**步骤 3（创新协方差与最优增益）**：
 
 $$
-S_k = H P_k^- H^T + R = 0.0413 + 0.09 = 0.1313, \qquad K_k = P_k^- H^T S_k^{-1} = \frac{1}{0.1313}\begin{bmatrix} 0.0413 \\ 0.009 \end{bmatrix} \approx \begin{bmatrix} 0.31455 \\ 0.06855 \end{bmatrix}
+\begin{aligned}
+S_k &= H P_k^- H^T + R = 0.0413 + 0.09 = 0.1313, \\
+K_k &= P_k^- H^T S_k^{-1} = \frac{1}{0.1313}\begin{bmatrix} 0.0413 \\ 0.009 \end{bmatrix} \approx \begin{bmatrix} 0.31455 \\ 0.06855 \end{bmatrix}
+\end{aligned}
 $$
 
-4. **观测创新与状态更新**：
+**步骤 4（观测创新与状态更新）**：
 
 $$
-y_k = z_k - H \hat x_k^- = 10.35 - 10.205 = 0.145\,\mathrm m, \qquad \hat x_k = \hat x_k^- + K_k y_k \approx \begin{bmatrix} 10.205 \\ 2.100 \end{bmatrix} + \begin{bmatrix} 0.04561 \\ 0.00994 \end{bmatrix} = \begin{bmatrix} 10.25061 \\ 2.10994 \end{bmatrix}
+\begin{aligned}
+y_k &= z_k - H \hat x_k^- = 10.35 - 10.205 = 0.145\,\mathrm m, \\
+\hat x_k &= \hat x_k^- + K_k y_k \approx \begin{bmatrix} 10.205 \\ 2.100 \end{bmatrix} + \begin{bmatrix} 0.04561 \\ 0.00994 \end{bmatrix} = \begin{bmatrix} 10.25061 \\ 2.10994 \end{bmatrix}
+\end{aligned}
 $$
 
-5. **Joseph 协方差更新**（本例理论最优增益下与简化式 $(I - K_k H)P_k^-$ 双精度一致至 $10^{-12}$）：
+**步骤 5（Joseph 协方差更新）**（本例理论最优增益下与简化式 $(I - K_k H)P_k^-$ 双精度一致至 $10^{-12}$）：
 
 $$
-I - K_k H \approx \begin{bmatrix} 0.68545 & 0 \\ -0.06855 & 1 \end{bmatrix}, \qquad P_k = (I - K_k H) P_k^- (I - K_k H)^T + K_k R K_k^T \approx \begin{bmatrix} 0.02831 & 0.00617 \\ 0.00617 & 0.09938 \end{bmatrix}
+\begin{aligned}
+I - K_k H &\approx \begin{bmatrix} 0.68545 & 0 \\ -0.06855 & 1 \end{bmatrix}, \\
+P_k &= (I - K_k H) P_k^- (I - K_k H)^T + K_k R K_k^T \approx \begin{bmatrix} 0.02831 & 0.00617 \\ 0.00617 & 0.09938 \end{bmatrix}
+\end{aligned}
 $$
 
 | 递推中间量 | 数值结果 | 关键观察点 |
@@ -386,32 +420,40 @@ $$
 2. **单片机能不能省算力——稳态 DARE 离线算死常增益**：当系统参数 $(F, H, Q, R)$ 不随时间变化且满足可观测与可稳定条件时，协方差 $P_k^-$ 迭代几十步后会收敛到唯一正定不动点 $P_\infty^-$，增益也收敛为常矩阵 $K_\infty$。在算力吃紧的 MCU 上每毫秒反复算矩阵乘和求逆是巨大浪费——**离散时间代数 Riccati 方程（DARE）的作用，就是离线一步解出稳态 $P_\infty^-$ 与稳态常增益 $K_\infty$**，线上直接用常矩阵跑滤波：
 
 $$
-P_\infty^- = F\big(P_\infty^- - P_\infty^- H^T (H P_\infty^- H^T + R)^{-1} H P_\infty^-\big) F^T + Q, \qquad K_\infty = P_\infty^- H^T (H P_\infty^- H^T + R)^{-1}
+\begin{aligned}
+P_\infty^- &= F\big(P_\infty^- - P_\infty^- H^T (H P_\infty^- H^T + R)^{-1} H P_\infty^-\big) F^T + Q, \\
+K_\infty &= P_\infty^- H^T (H P_\infty^- H^T + R)^{-1}
+\end{aligned}
 $$
 
 ### 5.3 第三关（调参与嵌入式落地）：Q/R 带宽整定与标量顺序更新
 
 确认系统能长期收敛后，第三关直接进入实机调参与嵌入式数值落地：
 
-1. **调参法则——为什么只看 $Q/R$ 比值（缩放不变性与带宽权衡）**：实机调参时常见一个困惑：把 $Q$ 和 $R$ 同时放大 10 倍，输出曲线却纹丝不动。这是因为将 $(P_0, Q, R)$ 同时乘以任意正标量 $\alpha > 0$ 时，增益 $K_k$ 中的 $\alpha$ 分子分母严格约掉，状态轨迹 $\hat x_k$ 完全不变。**真正控制滤波响应快慢的是比值 $Q/R$**：**增大 $Q/R$** 更信传感器，响应敏捷但毛刺变大；**减小 $Q/R$** 更信模型，曲线平滑但机动滞后加剧。
+**步骤 1（调参法则——为什么只看 $Q/R$ 比值（缩放不变性与带宽权衡））**：实机调参时常见一个困惑：把 $Q$ 和 $R$ 同时放大 10 倍，输出曲线却纹丝不动。这是因为将 $(P_0, Q, R)$ 同时乘以任意正标量 $\alpha > 0$ 时，增益 $K_k$ 中的 $\alpha$ 分子分母严格约掉，状态轨迹 $\hat x_k$ 完全不变。**真正控制滤波响应快慢的是比值 $Q/R$**：**增大 $Q/R$** 更信传感器，响应敏捷但毛刺变大；**减小 $Q/R$** 更信模型，曲线平滑但机动滞后加剧。
 
 ![Q/R 比值带宽权衡与同比例缩放不变性示意图](../../assets/figures/kf_qr_ratio_bandwidth.svg)
 
-2. **嵌入式免求逆技巧——对角 $R$ 下的标量顺序更新**：当单次观测包含 $m$ 个独立通道（$R_k = \operatorname{diag}(r_1, \dots, r_m)$）时，在 MCU 上直接对 $m \times m$ 的 $S_k$ 求逆既慢又脆弱，而且某 1 个通道突发野值可能连累整包观测被弃用。**标量顺序更新把一次 $m$ 维矩阵更新等价拆成 $m$ 次连续一维标量递推**（记 $h_i$ 为 $H_k$ 第 $i$ 行）：
+**步骤 2（嵌入式免求逆技巧——对角 $R$ 下的标量顺序更新）**：当单次观测包含 $m$ 个独立通道（$R_k = \operatorname{diag}(r_1, \dots, r_m)$）时，在 MCU 上直接对 $m \times m$ 的 $S_k$ 求逆既慢又脆弱，而且某 1 个通道突发野值可能连累整包观测被弃用。**标量顺序更新把一次 $m$ 维矩阵更新等价拆成 $m$ 次连续一维标量递推**（记 $h_i$ 为 $H_k$ 第 $i$ 行）：
 
 $$
-s_i = h_i P^{(i-1)} h_i^T + r_i, \quad k_i = \frac{P^{(i-1)} h_i^T}{s_i}, \quad \hat x^{(i)} = \hat x^{(i-1)} + k_i (z_i - h_i \hat x^{(i-1)}), \quad P^{(i)} = (I - k_i h_i)P^{(i-1)}(I - k_i h_i)^T + k_i r_i k_i^T
+\begin{aligned}
+s_i &= h_i P^{(i-1)} h_i^T + r_i, \\
+k_i &= \frac{P^{(i-1)} h_i^T}{s_i}, \\
+\hat x^{(i)} &= \hat x^{(i-1)} + k_i (z_i - h_i \hat x^{(i-1)}), \\
+P^{(i)} &= (I - k_i h_i)P^{(i-1)}(I - k_i h_i)^T + k_i r_i k_i^T
+\end{aligned}
 $$
 
 它**彻底把矩阵求逆降成标量除法**，还能对每个通道单独做卡方野值门控，是飞控与导航栈的常用工程技巧。
 
-3. **嵌入式数值实现要点**：求解增益 $K_k$ 时应通过 Cholesky 分解解线性方程组 $S_k K_k^T = H_k P_k^-$ 而非显式求逆 $S_k^{-1}$；协方差更新采用 Joseph 形式后显式补做对称化 $P_k \leftarrow \tfrac{1}{2}(P_k + P_k^T)$，以消除浮点舍入导致的不对称漂移。
+**步骤 3（嵌入式数值实现要点）**：求解增益 $K_k$ 时应通过 Cholesky 分解解线性方程组 $S_k K_k^T = H_k P_k^-$ 而非显式求逆 $S_k^{-1}$；协方差更新采用 Joseph 形式后显式补做对称化 $P_k \leftarrow \tfrac{1}{2}(P_k + P_k^T)$，以消除浮点舍入导致的不对称漂移。
 
 ### 5.4 第四关（系统集成与边界）：对接 LQR 控制闭环、视觉跟踪迁移与非线性局限
 
 估计器跑通并输出干净的 $\hat x_k$ 之后，最后一关要回答三个全局问题：**算出来的状态交给谁用？这套代码还能搬去干什么？它的能力天花板在哪？**
 
-1. **接入控制闭环——与 LQR 的转置对偶及 LQG 警示**：状态估计本身不是终点，它的下游正是第 5 大章的 [离散 LQR 与 DARE](../../05_控制理论与算法/6.最优控制理论/离散LQR与DARE.md) 控制器。把两者并排对照会发现，它们的 Riccati 方程在数学上互为精确转置对偶，而同名符号 $P, Q, R$ 物理含义截然不同（切忌混用）：
+**步骤 1（接入控制闭环——与 LQR 的转置对偶及 LQG 警示）**：状态估计本身不是终点，它的下游正是第 5 大章的 [离散 LQR 与 DARE](../../05_控制理论与算法/6.最优控制理论/离散LQR与DARE.md) 控制器。把两者并排对照会发现，它们的 Riccati 方程在数学上互为精确转置对偶，而同名符号 $P, Q, R$ 物理含义截然不同（切忌混用）：
 
 | 对偶要素 | 稳态卡尔曼滤波（KF，估计器） | 无限时域离散 LQR（控制器） |
 |---|---|---|
@@ -433,15 +475,18 @@ flowchart TD
 
 在线性高斯系统中，KF 与 LQR 串联构成 **LQG 控制器**。**分离原理（Separation Principle）**保证闭环极点等于观测器极点与调节器极点的并集，因此可以放心把估计与控制分开设计；但必须警惕 **Doyle 经典反例**：LQR 单独享有的 $60^\circ$ 相位裕度与 $(-6\,\mathrm{dB}, +\infty)$ 增益裕度**不会自动遗传给 LQG**，实机联调仍须检验闭环鲁棒性。
 
-2. **横向任务迁移——RM 视觉目标跟踪**：无需重写核心算法，只要更换状态向量与矩阵，同一套 `kf_step` 就能直接用于平面视觉目标跟踪（匀速模型 $x = [p_x, p_y, v_x, v_y]^T$，相机只测二维位置）：
+**步骤 2（横向任务迁移——RM 视觉目标跟踪）**：无需重写核心算法，只要更换状态向量与矩阵，同一套 `kf_step` 就能直接用于平面视觉目标跟踪（匀速模型 $x = [p_x, p_y, v_x, v_y]^T$，相机只测二维位置）：
 
 $$
-F = \begin{bmatrix} 1 & 0 & \Delta t & 0 \\ 0 & 1 & 0 & \Delta t \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad H = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{bmatrix}
+\begin{aligned}
+F &= \begin{bmatrix} 1 & 0 & \Delta t & 0 \\ 0 & 1 & 0 & \Delta t \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \\
+H &= \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{bmatrix}
+\end{aligned}
 $$
 
 工程上需先经相机标定与 PnP 把像素检测框换算至世界系，且遇到目标剧烈变向或遮挡时匀速模型会失配。
 
-3. **能力边界与向下一篇过渡**：本章所有最优性都建立在“运动与观测皆为线性函数”的前提上。一旦机器人从一维直线进入二维平面或三维空间，运动方程中会出现 $\cos\psi, \sin\psi$ 或三维旋转四元数耦合，观测方程也会出现极坐标距离与方位角，不再满足常系数线性形式 $x_k = F_k x_{k-1} + B_k u_k$；此时必须在当前估计工作点做局部一阶泰勒线性化，由此自然进入下一篇 [扩展卡尔曼滤波（EKF）](扩展卡尔曼滤波EKF.md)。
+**步骤 3（能力边界与向下一篇过渡）**：本章所有最优性都建立在“运动与观测皆为线性函数”的前提上。一旦机器人从一维直线进入二维平面或三维空间，运动方程中会出现 $\cos\psi, \sin\psi$ 或三维旋转四元数耦合，观测方程也会出现极坐标距离与方位角，不再满足常系数线性形式 $x_k = F_k x_{k-1} + B_k u_k$；此时必须在当前估计工作点做局部一阶泰勒线性化，由此自然进入下一篇 [扩展卡尔曼滤波（EKF）](扩展卡尔曼滤波EKF.md)。
 
 !!! tip "实机落地核心要点"
     - **时间与稳定性**：异频传感器走异步事件驱动，延迟观测靠环形缓存回滚重演，**严禁重复喂入过期 GPS**；上线前先用 $\operatorname{rank}(\mathcal{O})=n$ 验可观测性，LTI 场景可离线解 DARE 得常增益 $K_\infty$。

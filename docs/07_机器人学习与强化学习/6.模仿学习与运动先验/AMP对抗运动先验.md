@@ -56,7 +56,10 @@ $$
 记判别器对当前策略转移的打分为 $d_t = D_\psi\big(\Phi(s_t),\; \Phi(s_{t+1})\big)$。为了避免判别器输出无界负值破坏价值函数尺度，AMP 用截断二次凹函数把 $d_t$ 映射到非负区间 $[0, 1]$，再与任务奖励 $r_t^G$ 加权合成 PPO 总奖励：
 
 $$
-r_t^S = \max\!\left(0,\;\; 1 - \frac{1}{4}(d_t - 1)^2\right), \qquad r_t = w_G\,r_t^G + w_S\,r_t^S
+\begin{aligned}
+r_t^S &= \max\!\left(0,\;\; 1 - \frac{1}{4}(d_t - 1)^2\right), \\
+r_t &= w_G\,r_t^G + w_S\,r_t^S
+\end{aligned}
 $$
 
 | 判别器打分 $d_t$ | 风格奖励 $r_t^S$ | 对应物理含义与总奖励权衡算例（设 $w_G = w_S = 0.5$） |

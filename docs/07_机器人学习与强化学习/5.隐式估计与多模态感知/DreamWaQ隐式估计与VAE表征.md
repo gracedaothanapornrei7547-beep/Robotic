@@ -19,7 +19,10 @@
 考虑一个非常具体的物理工况：即便估计器极其精准地测出当前前向线速度为 $0.4\ \mathrm{m/s}$，机器人仍可能处于截然不同的动力学状态——一种是在高摩擦平地匀速小跑，另一种是前足顶到隐蔽台阶后正在高力矩蹬爬，第三种是在低摩擦湿滑地面边打滑边前移。仅靠一个三维线速度向量 $\hat v_t \in \mathbb{R}^3$，策略无法区分这些接触与地形阻尼差异，因而必须由隐式上下文潜变量 $z_t \in \mathbb{R}^{d_z}$ 补充编码本体历史 $H_t$ 中的动力学响应特征：
 
 $$
-H_t \longrightarrow (\hat v_t,\; z_t), \qquad a_t \sim \pi_\theta(\cdot \mid o_t,\; \tilde v_t,\; z_t)
+\begin{aligned}
+& H_t \longrightarrow (\hat v_t,\; z_t), \\
+& a_t \sim \pi_\theta(\cdot \mid o_t,\; \tilde v_t,\; z_t)
+\end{aligned}
 $$
 
 这里顺手厘清两个高频概念混淆：第一，此处的“Context”指的是**接触与地形动力学语境**，不是自然语言里的对话上下文，各维度也没有预设的人工语义标签；第二，**速度估计精度与速度指令跟踪精度是两回事**——若指令要求 $0.7\ \mathrm{m/s}$、机器人实测只跑出 $0.4\ \mathrm{m/s}$ 而估计器恰好报出 $0.4\ \mathrm{m/s}$，说明 CENet 估计完全准确，未跟上指令的问题应当回到奖励权重、摩擦系数或力矩限幅排查。
@@ -71,7 +74,10 @@ $$
 其中各项定义为：
 
 $$
-L_{\mathrm{est}} = \operatorname{MSE}(\hat v_t,\; v_t), \qquad L_{\mathrm{rec}} = \operatorname{MSE}(\hat o_{t+1},\; o_{t+1})
+\begin{aligned}
+L_{\mathrm{est}} &= \operatorname{MSE}(\hat v_t,\; v_t), \\
+L_{\mathrm{rec}} &= \operatorname{MSE}(\hat o_{t+1},\; o_{t+1})
+\end{aligned}
 $$
 
 $$
@@ -110,14 +116,15 @@ $$
 
 **为何必须防范后验坍缩（Posterior Collapse）？** 当 $\beta$ 过大或 Decoder 容量过强时，优化器可以直接把 $q_\psi(z \mid H)$ 压向 $\mathcal{N}(0, I)$（即 $\mu \to 0,\; \sigma \to 1$），使 $L_{\mathrm{KL}}$ 瞬间归零，但潜变量携带了**零区分信息**。工程上常用三项防护与监控手段：
 
-1. **KL 退火（Warm-up Annealing）**：前若干轮将 $\beta$ 从 $0$ 线性升至目标值（常见量级 `1e-3` 至 `1e-2`），先让编码器把动力学信息写入潜空间，再施加平滑约束。
-2. **自由比特下限（Free Bits）**：为每个潜维度设置最小信息配额 $\lambda_{\mathrm{fb}}$，防止单维信息被彻底压零：
+**步骤 1（KL 退火（Warm-up Annealing））**：前若干轮将 $\beta$ 从 $0$ 线性升至目标值（常见量级 `1e-3` 至 `1e-2`），先让编码器把动力学信息写入潜空间，再施加平滑约束。
+
+**步骤 2（自由比特下限（Free Bits））**：为每个潜维度设置最小信息配额 $\lambda_{\mathrm{fb}}$，防止单维信息被彻底压零：
 
 $$
 L_{\mathrm{KL}}^{\mathrm{fb}} = \sum_{j=1}^{d_z} \max\!\Big(\lambda_{\mathrm{fb}},\; D_{\mathrm{KL}}\big(q(z_j \mid H)\,\|\,\mathcal{N}(0, 1)\big)\Big)
 $$
 
-3. **活跃维度监控（Active Units）与求值口径核对**：定期统计各维均值的跨样本方差 $\operatorname{Var}_H(\mu_j)$，若绝大多数维度方差低于 $10^{-3}$ 说明已坍缩；同时务必核对源码对 KL 维度采用 `sum` 还是 `mean`——在 $d_z = 16$ 时二者相差 16 倍，直接决定 $\beta$ 的有效尺度。
+**步骤 3（活跃维度监控（Active Units）与求值口径核对）**：定期统计各维均值的跨样本方差 $\operatorname{Var}_H(\mu_j)$，若绝大多数维度方差低于 $10^{-3}$ 说明已坍缩；同时务必核对源码对 KL 维度采用 `sum` 还是 `mean`——在 $d_z = 16$ 时二者相差 16 倍，直接决定 $\beta$ 的有效尺度。
 
 **CENet 典型网络维度与三项辅助损失对照（教学与社区量级参考）**：
 
@@ -137,7 +144,11 @@ $$
 记下游重建损失传回潜变量样本的梯度为 $g_z = \frac{\partial L_{\mathrm{rec}}}{\partial z}$。**反向传播时必须沿用本次前向抽出的同一组常量噪声 $\varepsilon$**，此时噪声 $\varepsilon$ 仅作为固定缩放系数参与链式求导：
 
 $$
-\frac{\partial L_{\mathrm{rec}}}{\partial \mu} = g_z, \qquad \frac{\partial L_{\mathrm{rec}}}{\partial \sigma} = g_z \odot \varepsilon, \qquad \frac{\partial L_{\mathrm{rec}}}{\partial \ell} = \frac{1}{2}\, g_z \odot \sigma \odot \varepsilon
+\begin{aligned}
+\frac{\partial L_{\mathrm{rec}}}{\partial \mu} &= g_z, \\
+\frac{\partial L_{\mathrm{rec}}}{\partial \sigma} &= g_z \odot \varepsilon, \\
+\frac{\partial L_{\mathrm{rec}}}{\partial \ell} &= \frac{1}{2}\, g_z \odot \sigma \odot \varepsilon
+\end{aligned}
 $$
 
 由此可见，优化器学习的不是噪声 $\varepsilon$ 本身，而是**调整分布参数 $(\mu, \sigma)$ 的生成网络权重**。
@@ -202,7 +213,11 @@ flowchart TD
 注意概念区分：此处的 Bootstrapping 指**控制期按概率在估计输出 $\hat v_t$ 与仿真真值 $v_t$ 之间切换**，与第 1 节 TD 算法中用下一状态价值自举完全不是一回事。原论文基于并行多环境回合总奖励 $\mathbf{R}$ 的变异系数 $\operatorname{CV}(\mathbf{R}) = \sigma(\mathbf{R}) / \mu(\mathbf{R})$ 定义切换概率：
 
 $$
-p_{\mathrm{boot}} = 1 - \tanh\!\Big(\operatorname{CV}(\mathbf{R})\Big), \qquad b \sim \operatorname{Bernoulli}(p_{\mathrm{boot}}), \qquad \tilde v_t = b\,\hat v_t + (1 - b)\,v_t
+\begin{aligned}
+p_{\mathrm{boot}} &= 1 - \tanh\!\Big(\operatorname{CV}(\mathbf{R})\Big), \\
+& b \sim \operatorname{Bernoulli}(p_{\mathrm{boot}}), \\
+\tilde v_t &= b\,\hat v_t + (1 - b)\,v_t
+\end{aligned}
 $$
 
 ![DreamWaQ AdaBoot 自适应引导概率曲线与伯努利切换方向](../../assets/figures/rl07_dreamwaq_adaboot_curve.svg)

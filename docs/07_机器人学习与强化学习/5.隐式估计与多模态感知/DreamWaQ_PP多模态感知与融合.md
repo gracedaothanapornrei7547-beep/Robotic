@@ -39,7 +39,10 @@ $$
 其中每个齐次历史点 $\tilde p_{t-k} = [x, y, z, 1]^T$ 经由包含旋转矩阵 $R_{t \leftarrow t-k}$ 与平移向量 $t_{t \leftarrow t-k}$ 的完整刚体变换映射到当前帧：
 
 $$
-T_{t \leftarrow t-k} = \begin{bmatrix} R_{t \leftarrow t-k} & t_{t \leftarrow t-k} \\ 0_{1 \times 3} & 1 \end{bmatrix}, \qquad \tilde p_t^{(t-k)} = T_{t \leftarrow t-k}\,\tilde p_{t-k}
+\begin{aligned}
+T_{t \leftarrow t-k} &= \begin{bmatrix} R_{t \leftarrow t-k} & t_{t \leftarrow t-k} \\ 0_{1 \times 3} & 1 \end{bmatrix}, \\
+\tilde p_t^{(t-k)} &= T_{t \leftarrow t-k}\,\tilde p_{t-k}
+\end{aligned}
 $$
 
 - **必须用完整 $SE(3)$ 而非单纯平移**：上下楼梯、爬坡或急转弯时机身俯仰与偏航旋转极大，只做平面网格平移会引发严重的几何错位畸变。
@@ -60,7 +63,11 @@ $$
 论文式 (5) 对重参数化构造中的高斯标准差头施加上下界裁剪：
 
 $$
-\sigma_{\min} \le g_\sigma(x) \le \sigma_{\max}, \qquad z = g_\mu(x) + g_\sigma(x) \odot \varepsilon,\qquad \varepsilon \sim \mathcal{N}(0, I)
+\begin{aligned}
+\sigma_{\min} &\le g_\sigma(x) \le \sigma_{\max}, \\
+z &= g_\mu(x) + g_\sigma(x) \odot \varepsilon, \\
+& \varepsilon \sim \mathcal{N}(0, I)
+\end{aligned}
 $$
 
 这属于**参数范围约束**，与统计学中改变概率密度支集并重新归一化的**截断高斯分布（Truncated Gaussian）**完全不同：因为 $\varepsilon$ 的取值域仍是 $(-\infty, +\infty)$，潜变量 $z$ 依然保持完整高斯随机采样特性，并未退化为确定性编码器。
@@ -134,7 +141,7 @@ $$
 
 论文第 VI-E 节的外感知盲区与遮挡实验表明，当视觉失效时机器人能依靠本体历史在触碰台阶沿面后自适应迈步（伴随轻微接触增加）；但这证明的是**特定条件下的渐进降级容错**，绝不等于“相机彻底坏掉也和正常视觉完全等效”。要把多模态策略安全送上真机，必须在工程链路里加装四道硬防护：
 
-1. **时间戳超龄看门狗与置信衰减**：记最新有效点云时间戳为 $t_{\mathrm{pc}}$，当过期时长 $\Delta t_{\mathrm{stale}} = t - t_{\mathrm{pc}}$ 超过阈值（如 `250 ms`）时，按分段指数衰减压低点云权重直至归零，防止过期历史点云残留在脚底形成虚假障碍：
+**步骤 1（时间戳超龄看门狗与置信衰减）**：记最新有效点云时间戳为 $t_{\mathrm{pc}}$，当过期时长 $\Delta t_{\mathrm{stale}} = t - t_{\mathrm{pc}}$ 超过阈值（如 `250 ms`）时，按分段指数衰减压低点云权重直至归零，防止过期历史点云残留在脚底形成虚假障碍：
 
 $$
 w_{\mathrm{valid}}(\Delta t_{\mathrm{stale}}) = \begin{cases}
@@ -144,8 +151,9 @@ w_{\mathrm{valid}}(\Delta t_{\mathrm{stale}}) = \begin{cases}
 \end{cases}
 $$
 
-2. **强反光与全黑异常帧过滤**：深度相机面向强阳光、黑地毯或玻璃时易输出全 `0` 或大面积 `NaN/Inf`。送入 PointNet 前必须执行高度范围裁剪（如 $z \in [-1.0, 0.5]\ \mathrm{m}$）与有效点比例校验（低于 `20%` 拒收该帧，沿用上一有效 HEM 缓存）。
-3. **外参标定漂移在线告警**：对比支撑足端运动学高度与正下方点云拟合地面高度的滑动残差（超 `3–5 cm` 即告警）。对于相机支架松动引起的俯仰角误差 $\Delta\theta$，前方距离 $L$ 处的地面高程投影偏差近似满足：
+**步骤 2（强反光与全黑异常帧过滤）**：深度相机面向强阳光、黑地毯或玻璃时易输出全 `0` 或大面积 `NaN/Inf`。送入 PointNet 前必须执行高度范围裁剪（如 $z \in [-1.0, 0.5]\ \mathrm{m}$）与有效点比例校验（低于 `20%` 拒收该帧，沿用上一有效 HEM 缓存）。
+
+**步骤 3（外参标定漂移在线告警）**：对比支撑足端运动学高度与正下方点云拟合地面高度的滑动残差（超 `3–5 cm` 即告警）。对于相机支架松动引起的俯仰角误差 $\Delta\theta$，前方距离 $L$ 处的地面高程投影偏差近似满足：
 
 $$
 \Delta z_{\mathrm{ext}} \approx L\,\Delta\theta
@@ -153,7 +161,7 @@ $$
 
 例如前方 $L = 1.0\ \mathrm{m}$ 处若支架俯仰仅偏斜 $2^\circ \approx 0.035\ \mathrm{rad}$，平坦地面就会被误判成 `3.5 cm` 高的虚假台阶沿，直接触发误抬腿或绊脚。
 
-4. **双策略热切换安全回退**：若深度相机连续掉线超 `1.0 s`，上层状态机应平滑切回纯本体盲走策略或自动限速，绝不让多模态 Mixer 持续接收全零伪点云强行通过复杂地形。此外，训练期应向模拟点云注入测距高斯噪声（`1–3 cm`）、块状 Dropout、`±1°–2°` 外参俯仰扰动与 `1–3` 帧随机延迟，并分开统计“视野内前瞻高度误差”与“脚底盲区记忆误差”。
+**步骤 4（双策略热切换安全回退）**：若深度相机连续掉线超 `1.0 s`，上层状态机应平滑切回纯本体盲走策略或自动限速，绝不让多模态 Mixer 持续接收全零伪点云强行通过复杂地形。此外，训练期应向模拟点云注入测距高斯噪声（`1–3 cm`）、块状 Dropout、`±1°–2°` 外参俯仰扰动与 `1–3` 帧随机延迟，并分开统计“视野内前瞻高度误差”与“脚底盲区记忆误差”。
 
 **机载 50 Hz 策略节拍多模态推理预算（总预算 `< 20 ms`）**：
 

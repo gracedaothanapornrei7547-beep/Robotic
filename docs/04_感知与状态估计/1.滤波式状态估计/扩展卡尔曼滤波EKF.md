@@ -122,7 +122,10 @@ $$
 由于当前观测噪声 $\nu_k$ 与先验误差 $e_k^-$ 独立（$E[e_k^- \nu_k^T] = 0$），直接取二阶矩即得**创新协方差 $S_k$** 与**状态—创新互协方差 $P_{xy,k}$**（下文加性噪声记 $M_k=I_m$，非加性将 $R_k$ 换为 $M_k R_k M_k^T$）：
 
 $$
-S_k = E[y_k y_k^T] \approx H_k P_k^- H_k^T + R_k, \qquad P_{xy,k} = E[e_k^- y_k^T] \approx P_k^- H_k^T
+\begin{aligned}
+S_k &= E[y_k y_k^T] \approx H_k P_k^- H_k^T + R_k, \\
+P_{xy,k} &= E[e_k^- y_k^T] \approx P_k^- H_k^T
+\end{aligned}
 $$
 
 设定线性修正 $\hat x_k = \hat x_k^- + K_k y_k$，代入 $y_k \approx H_k e_k^- + \nu_k$ 得**对任意增益 $K_k$ 均成立的后验误差方程** $e_k \approx (I - K_k H_k) e_k^- - K_k \nu_k$。再次利用 $E[e_k^- \nu_k^T] = 0$ 求 $P_k = E[e_k e_k^T]$，无需任何增益最优性假设，便先推出 **Joseph 协方差更新形式**：
@@ -192,7 +195,10 @@ flowchart TD
 据此定义紧凑的**五维教学状态向量**（面向主要前向运动的非完整约束轮式车；全向麦轮侧移或剧烈三维运动须扩展模型）与**二维增量输入**：
 
 $$
-x = \begin{bmatrix} p_x & p_y & \psi & v & b_d \end{bmatrix}^T, \qquad u = \begin{bmatrix} \Delta v_{\mathrm{enc}} \\ \Delta\psi_{\mathrm{AHRS}} \end{bmatrix} = \begin{bmatrix} v_{\mathrm{enc},k} - v_{\mathrm{enc},k-1} \\ \operatorname{wrap}(\psi_{\mathrm{AHRS},k} - \psi_{\mathrm{AHRS},k-1}) \end{bmatrix}
+\begin{aligned}
+x &= \begin{bmatrix} p_x & p_y & \psi & v & b_d \end{bmatrix}^T, \\
+u &= \begin{bmatrix} \Delta v_{\mathrm{enc}} \\ \Delta\psi_{\mathrm{AHRS}} \end{bmatrix} = \begin{bmatrix} v_{\mathrm{enc},k} - v_{\mathrm{enc},k-1} \\ \operatorname{wrap}(\psi_{\mathrm{AHRS},k} - \psi_{\mathrm{AHRS},k-1}) \end{bmatrix}
+\end{aligned}
 $$
 
 | 状态分量 | 物理含义 | 单位 | 关键辨析 |
@@ -207,7 +213,11 @@ $$
 为什么不用最简单的欧拉前向法（全程按旧速度 $v$、旧航向 $\psi$ 走直线），而用**中点积分**？因为车辆在 $\Delta t$ 内同时加速和转弯，用区间中点速度 $\bar v$ 与中点航向 $\bar\psi$ 积分，能以极小的计算代价把一阶离散截断误差降到二阶。定义本步航向净增量与中点量：
 
 $$
-\delta = \Delta\psi_{\mathrm{AHRS}} - b_d \Delta t, \qquad \bar v = v + \frac{1}{2}\Delta v_{\mathrm{enc}}, \qquad \bar\psi = \psi + \frac{1}{2}\delta
+\begin{aligned}
+\delta &= \Delta\psi_{\mathrm{AHRS}} - b_d \Delta t, \\
+\bar v &= v + \frac{1}{2}\Delta v_{\mathrm{enc}}, \\
+\bar\psi &= \psi + \frac{1}{2}\delta
+\end{aligned}
 $$
 
 由此写出五维非线性状态转移函数 $x^+ = f(x, u)$：
@@ -232,20 +242,22 @@ $$
 $$
 
 $$
-F = \frac{\partial f}{\partial x} = \begin{bmatrix}
+\begin{aligned}
+F &= \frac{\partial f}{\partial x} = \begin{bmatrix}
 1 & 0 & -\bar v s\Delta t & c\Delta t & \tfrac{1}{2}\bar v s\Delta t^2 \\
 0 & 1 & \bar v c\Delta t & s\Delta t & -\tfrac{1}{2}\bar v c\Delta t^2 \\
 0 & 0 & 1 & 0 & -\Delta t \\
 0 & 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 0 & 1
-\end{bmatrix}, \qquad
-G = \frac{\partial f}{\partial u} = \begin{bmatrix}
+\end{bmatrix}, \\
+G &= \frac{\partial f}{\partial u} = \begin{bmatrix}
 \tfrac{1}{2} c\Delta t & -\tfrac{1}{2}\bar v s\Delta t \\
 \tfrac{1}{2} s\Delta t & \tfrac{1}{2}\bar v c\Delta t \\
 0 & 1 \\
 1 & 0 \\
 0 & 0
 \end{bmatrix}
+\end{aligned}
 $$
 
 **读矩阵的物理抓手**：$F$ 的第 3 列刻画航向误差如何旋转投影到 $(p_x, p_y)$，第 4 列是速度误差的投影，第 5 列是残余漂移率既直接偏转航向又二阶传入位置；$G$ 的两列则把编码器速度增量噪声和 AHRS 航向增量噪声精确映射进状态空间。
@@ -287,11 +299,13 @@ $$
 \begin{aligned}
 \hat x_{k-1} &= [1.0,\; 2.0,\; 0.10,\; 1.0,\; 0.01]^T, & u_k &= [0.20\,\mathrm{m/s},\; 0.030\,\mathrm{rad}]^T \\
 P_{k-1} &= \operatorname{diag}(0.04,\; 0.04,\; 0.01,\; 0.04,\; 0.0004), & N_k &= \operatorname{diag}(0.01,\; 0.0004) \\
-Q_{\mathrm{drift}} &= \operatorname{diag}(0,\; 0,\; 0,\; 0,\; 10^{-5}), & z_{p,k} &= [1.18,\; 2.06]^T,\quad R_p = \operatorname{diag}(0.09,\; 0.09)
+Q_{\mathrm{drift}} &= \operatorname{diag}(0,\; 0,\; 0,\; 0,\; 10^{-5}), \\
+z_{p,k} &= [1.18,\; 2.06]^T, \\
+R_p &= \operatorname{diag}(0.09,\; 0.09)
 \end{aligned}
 $$
 
-1. **中点状态预测与工作点雅可比 $F_k, G_k$**：算出 $\delta = 0.030 - 0.01\times 0.1 = 0.029\,\mathrm{rad}$，$\bar v = 1.10\,\mathrm{m/s}$，$\bar\psi = 0.1145\,\mathrm{rad}$（$s \approx 0.114250,\; c \approx 0.993452$），代入第 2.2 节公式得：
+**步骤 1（中点状态预测与工作点雅可比 $F_k, G_k$）**：算出 $\delta = 0.030 - 0.01\times 0.1 = 0.029\,\mathrm{rad}$，$\bar v = 1.10\,\mathrm{m/s}$，$\bar\psi = 0.1145\,\mathrm{rad}$（$s \approx 0.114250,\; c \approx 0.993452$），代入第 2.2 节公式得：
 
 $$
 \begin{aligned}
@@ -302,8 +316,8 @@ F_k &= \begin{bmatrix}
 0 & 0 & 1.000000 & 0 & -0.100000 \\
 0 & 0 & 0 & 1.000000 & 0 \\
 0 & 0 & 0 & 0 & 1.000000
-\end{bmatrix}, \qquad
-G_k = \begin{bmatrix}
+\end{bmatrix}, \\
+G_k &= \begin{bmatrix}
 0.049673 & -0.006284 \\
 0.005712 & 0.054640 \\
 0 & 1.000000 \\
@@ -313,7 +327,7 @@ G_k = \begin{bmatrix}
 \end{aligned}
 $$
 
-2. **噪声映射 $Q_k = G_k N_k G_k^T + Q_{\mathrm{drift}}$ 与先验协方差 $P_k^- = F_k P_{k-1} F_k^T + Q_k$**：
+**步骤 2（噪声映射 $Q_k = G_k N_k G_k^T + Q_{\mathrm{drift}}$ 与先验协方差 $P_k^- = F_k P_{k-1} F_k^T + Q_k$）**：
 
 $$
 P_k^- = \begin{bmatrix}
@@ -327,36 +341,43 @@ $$
 
 即便 $P_{k-1}$ 原本完全对角，一步预测后位置与速度、航向间已自发长出非零交叉协方差（**$P_{p_x,v}^- = 0.004471$**、**$P_{p_y,\psi}^- = 0.001115$**）。
 
-3. **观测创新 $y_k$ 与创新协方差 $S_k$**（用 $H_p$ 取出先验位置）：
+**步骤 3（观测创新 $y_k$ 与创新协方差 $S_k$）（用 $H_p$ 取出先验位置）**：
 
 $$
-y_k = z_{p,k} - H_p \hat x_k^- = \begin{bmatrix} 0.070720 \\ 0.047433 \end{bmatrix}, \qquad S_k = H_p P_k^- H_p^T + R_p = \begin{bmatrix} 0.130421 & 0.000034 \\ 0.000034 & 0.130126 \end{bmatrix}
+\begin{aligned}
+y_k &= z_{p,k} - H_p \hat x_k^- = \begin{bmatrix} 0.070720 \\ 0.047433 \end{bmatrix}, \\
+S_k &= H_p P_k^- H_p^T + R_p = \begin{bmatrix} 0.130421 & 0.000034 \\ 0.000034 & 0.130126 \end{bmatrix}
+\end{aligned}
 $$
 
-4. **卡尔曼增益 $K_k = P_k^- H_p^T S_k^{-1}$ 与后验状态 $\hat x_k = \hat x_k^- + K_k y_k$**：
+**步骤 4（卡尔曼增益 $K_k = P_k^- H_p^T S_k^{-1}$ 与后验状态 $\hat x_k = \hat x_k^- + K_k y_k$）**：
 
 $$
-K_k = \begin{bmatrix}
+\begin{aligned}
+K_k &= \begin{bmatrix}
 0.309927 & 0.000182 \\
 0.000182 & 0.308364 \\
 -0.000985 & \mathbf{0.008568} \\
 \mathbf{0.034277} & 0.003942 \\
 0.000002 & -0.000017
-\end{bmatrix}, \qquad
-\hat x_k = \begin{bmatrix} 1.131207 \\ 2.027207 \\ \mathbf{0.129337} \\ \mathbf{1.202611} \\ 0.009999 \end{bmatrix}
+\end{bmatrix}, \\
+\hat x_k &= \begin{bmatrix} 1.131207 \\ 2.027207 \\ \mathbf{0.129337} \\ \mathbf{1.202611} \\ 0.009999 \end{bmatrix}
+\end{aligned}
 $$
 
-5. **Joseph 后验协方差 $P_k$ 与单步卡方检验 $\mathrm{NIS}_k$**：
+**步骤 5（Joseph 后验协方差 $P_k$ 与单步卡方检验 $\mathrm{NIS}_k$）**：
 
 $$
-P_k = \begin{bmatrix}
+\begin{aligned}
+P_k &= \begin{bmatrix}
 \mathbf{0.027893} & 0.000016 & -0.000089 & 0.003085 & 0.000000 \\
 0.000016 & \mathbf{0.027753} & 0.000771 & 0.000355 & -0.000002 \\
 -0.000089 & 0.000771 & 0.010394 & 0 & -0.000040 \\
 0.003085 & 0.000355 & 0 & 0.049845 & 0 \\
 0.000000 & -0.000002 & -0.000040 & 0 & 0.000410
-\end{bmatrix}, \qquad
-\mathrm{NIS}_k = y_k^T S_k^{-1} y_k \approx \mathbf{0.0556} < 5.99\;(\chi^2_{0.95}(2))
+\end{bmatrix}, \\
+\mathrm{NIS}_k &= y_k^T S_k^{-1} y_k \approx \mathbf{0.0556} < 5.99\;(\chi^2_{0.95}(2))
+\end{aligned}
 $$
 
 ### 3.2 结果剖析：GNSS 仅测位置如何跨维修正航向与速度
@@ -380,13 +401,19 @@ $$
 对于线性化离散系统 $(F, H)$，将连续观测序列消去已知输入后堆叠成**可观测性矩阵**：
 
 $$
-\mathcal{O} = \begin{bmatrix} H \\ H F \\ H F^2 \\ \vdots \\ H F^{n-1} \end{bmatrix}, \qquad \text{满秩判据：}\operatorname{rank}(\mathcal{O}) = n
+\begin{aligned}
+\mathcal{O} &= \begin{bmatrix} H \\ H F \\ H F^2 \\ \vdots \\ H F^{n-1} \end{bmatrix}, \\
+\text{满秩判据：}\operatorname{rank}(\mathcal{O}) &= n
+\end{aligned}
 $$
 
 满秩意味着理论上可从一段观测序列唯一反推出全部 $n$ 个内部状态。下面用简化三状态 $x = [p_y,\; \psi,\; b_d]^T$（设车以已知前向速度 $v$ 沿 X 轴近似直行 $\psi \approx 0$，仅测横向位置 $H = [1,\; 0,\; 0]$）亲手算一遍：
 
 $$
-F = \begin{bmatrix} 1 & v\Delta t & 0 \\ 0 & 1 & -\Delta t \\ 0 & 0 & 1 \end{bmatrix} \implies \mathcal{O} = \begin{bmatrix} 1 & 0 & 0 \\ 1 & v\Delta t & 0 \\ 1 & 2v\Delta t & -v\Delta t^2 \end{bmatrix}, \qquad \det\mathcal{O} = -v^2 \Delta t^3
+\begin{aligned}
+F &= \begin{bmatrix} 1 & v\Delta t & 0 \\ 0 & 1 & -\Delta t \\ 0 & 0 & 1 \end{bmatrix} \implies \mathcal{O} = \begin{bmatrix} 1 & 0 & 0 \\ 1 & v\Delta t & 0 \\ 1 & 2v\Delta t & -v\Delta t^2 \end{bmatrix}, \\
+\det\mathcal{O} &= -v^2 \Delta t^3
+\end{aligned}
 $$
 
 这个行列式一句话讲透了所有车载定位的工程现象：
@@ -470,13 +497,13 @@ flowchart TD
 
 在二维和三维旋转里，欧氏向量加减会直接踩进两个几何陷阱：
 
-1. **航向角跨 $\pm 180^\circ$ 枝切点**：若预测航向 $+179^\circ$、观测 $-179^\circ$，直接相减得到 $-358^\circ$，滤波增益会瞬间把车头反向猛拉，而真实最短角差只有 $+2^\circ$。因此**所有角度差值、创新 $y_\psi$ 与状态更新必须做 $\operatorname{wrap}$ 包裹**：
+**步骤 1（航向角跨 $\pm 180^\circ$ 枝切点）**：若预测航向 $+179^\circ$、观测 $-179^\circ$，直接相减得到 $-358^\circ$，滤波增益会瞬间把车头反向猛拉，而真实最短角差只有 $+2^\circ$。因此**所有角度差值、创新 $y_\psi$ 与状态更新必须做 $\operatorname{wrap}$ 包裹**：
 
 $$
 y_\psi = \operatorname{atan2}(\sin\Delta\psi,\; \cos\Delta\psi) \in (-\pi,\; \pi]
 $$
 
-2. **单位四元数的 4 维 3 自由度约束**：三维姿态四元数满足 $\|q\| = 1$，4 个分量实际只有 3 个独立旋转自由度。若直接把 $q$ 当欧氏向量加减更新后再强行归一化 $q \leftarrow q/\|q\|$，不仅破坏单位球面几何，还会使 $4\times 4$ 协方差矩阵奇异或与归一化后的真实误差失配。
+**步骤 2（单位四元数的 4 维 3 自由度约束）**：三维姿态四元数满足 $\|q\| = 1$，4 个分量实际只有 3 个独立旋转自由度。若直接把 $q$ 当欧氏向量加减更新后再强行归一化 $q \leftarrow q/\|q\|$，不仅破坏单位球面几何，还会使 $4\times 4$ 协方差矩阵奇异或与归一化后的真实误差失配。
 
 ![航向角跨 +-180 度包裹最短弧与四元数流形约束示意图](../../assets/figures/ekf_angle_wrap_circle.svg)
 

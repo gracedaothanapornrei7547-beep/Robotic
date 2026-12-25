@@ -79,7 +79,10 @@ $$
 **滤波器参数数值算例**：设控制周期 $T_s = 1\ \mathrm{ms}$（$1\ \mathrm{kHz}$），微分低通截止频率取 $f_c = 20\ \mathrm{Hz}$，则时间常数与平滑因子为：
 
 $$
-\tau_f = \frac{1}{2\pi f_c} \approx 7.958\ \mathrm{ms}, \qquad \alpha = e^{-T_s / \tau_f} \approx 0.8819
+\begin{aligned}
+\tau_f &= \frac{1}{2\pi f_c} \approx 7.958\ \mathrm{ms}, \\
+\alpha &= e^{-T_s / \tau_f} \approx 0.8819
+\end{aligned}
 $$
 
 在 $10\ \mathrm{Hz}$ 工作频段处，该滤波器引入的附加相位滞后为 $-\arctan(10/20) \approx -26.57^\circ$。滤波越强曲线越光滑，但相位滞后也越深，会直接吞噬闭环阻尼裕度，因此工程上通常要求 $f_c$ 高于期望闭环带宽的 $3\sim 5$ 倍。
@@ -119,19 +122,26 @@ $$
 
 第 2 节分别解决了微分冲击与积分饱和两类失效；接下来需要将**显式 $T_s$ 位置式更新、一阶指数低通测量微分、总输入反计算抗饱和与积分状态限幅**组装为确定性的单拍执行流水线，确保控制器在每个固定控制周期 $T_s > 0$ 内以严格顺序更新（各通道 $u_{\mathrm{ff}}, P, I, D, u_{\mathrm{cmd}}$ 均须统一至同一物理量纲，内部状态直接存储已乘 $K_i$ 的积分输出项 $I_k$）：
 
-1. **计算跟踪误差与滤波测量速度**：
+**步骤 1（计算跟踪误差与滤波测量速度）**：
 
 $$
-e_k = r_k - y_k, \qquad \alpha = e^{-T_s / \tau_f}, \qquad \hat{\dot y}_k = \alpha \hat{\dot y}_{k-1} + (1 - \alpha)\dot y_k
+\begin{aligned}
+e_k &= r_k - y_k, \\
+\alpha &= e^{-T_s / \tau_f}, \\
+\hat{\dot y}_k &= \alpha \hat{\dot y}_{k-1} + (1 - \alpha)\dot y_k
+\end{aligned}
 $$
 
-2. **合成原始总输出并执行硬限幅**：
+**步骤 2（合成原始总输出并执行硬限幅）**：
 
 $$
-u_{\mathrm{raw}, k} = u_{\mathrm{ff}, k} + K_p e_k + I_{k-1} - K_d \hat{\dot y}_k, \qquad u_{\mathrm{cmd}, k} = \operatorname{clip}(u_{\mathrm{raw}, k},\; u_{\min},\; u_{\max})
+\begin{aligned}
+u_{\mathrm{raw}, k} &= u_{\mathrm{ff}, k} + K_p e_k + I_{k-1} - K_d \hat{\dot y}_k, \\
+u_{\mathrm{cmd}, k} &= \operatorname{clip}(u_{\mathrm{raw}, k},\; u_{\min},\; u_{\max})
+\end{aligned}
 $$
 
-3. **按总输入差值执行反计算抗饱和更新**（若下游存在电流环或速率限幅，应以真实可执行力矩 $u_{\mathrm{actual}, k}$ 替代 $u_{\mathrm{cmd}, k}$；当 $K_i = 0$ 时置 $I_k = 0$）：
+**步骤 3（按总输入差值执行反计算抗饱和更新）（若下游存在电流环或速率限幅，应以真实可执行力矩 $u_{\mathrm{actual}, k}$ 替代 $u_{\mathrm{cmd}, k}$；当 $K_i = 0$ 时置 $I_k = 0$）**：
 
 $$
 I_k = \operatorname{clip}\Big(I_{k-1} + T_s \big[K_i e_k + K_{\mathrm{aw}}(u_{\mathrm{cmd}, k} - u_{\mathrm{raw}, k})\big],\; I_{\min},\; I_{\max}\Big)

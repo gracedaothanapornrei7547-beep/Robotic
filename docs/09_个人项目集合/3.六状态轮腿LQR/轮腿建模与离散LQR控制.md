@@ -151,7 +151,10 @@ $$
 
 $$
 \boxed{
-\begin{bmatrix} Q_s \\ Q_\theta \\ Q_\phi \end{bmatrix} = \underbrace{\begin{bmatrix} 1/r & 0 \\ -1 & 1 \\ 0 & -1 \end{bmatrix}}_{B_u} \begin{bmatrix} T_w \\ T_p \end{bmatrix}, \qquad M_0\ddot q = K_{\mathrm{grav}}q + B_u u + b_0
+\begin{aligned}
+\begin{bmatrix} Q_s \\ Q_\theta \\ Q_\phi \end{bmatrix} &= \underbrace{\begin{bmatrix} 1/r & 0 \\ -1 & 1 \\ 0 & -1 \end{bmatrix}}_{B_u} \begin{bmatrix} T_w \\ T_p \end{bmatrix}, \\
+M_0\ddot q &= K_{\mathrm{grav}}q + B_u u + b_0
+\end{aligned}
 }
 $$
 
@@ -172,15 +175,16 @@ $$
 
 $$
 \boxed{
-A = \begin{bmatrix}
+\begin{aligned}
+A &= \begin{bmatrix}
 0 & 1 & 0 & 0 & 0 & 0 \\
 d_{22} & 0 & 0 & 0 & d_{23} & 0 \\
 0 & 0 & 0 & 1 & 0 & 0 \\
 d_{12} & 0 & 0 & 0 & d_{13} & 0 \\
 0 & 0 & 0 & 0 & 0 & 1 \\
 d_{32} & 0 & 0 & 0 & d_{33} & 0
-\end{bmatrix}, \qquad
-B = \begin{bmatrix}
+\end{bmatrix}, \\
+B &= \begin{bmatrix}
 0 & 0 \\
 e_{21} & e_{22} \\
 0 & 0 \\
@@ -188,6 +192,7 @@ e_{11} & e_{12} \\
 0 & 0 \\
 e_{31} & e_{32}
 \end{bmatrix}
+\end{aligned}
 }
 $$
 
@@ -283,8 +288,8 @@ $m_w = 0.6,\; I_w = 0.016,\; r = 0.06$ï¼›$m_l = 4.0,\; I_l = 0.06,\; a = 0.11$ï¼
 
 $$
 \begin{aligned}
-M_0 &\approx \begin{bmatrix} 29.044444 & 3.44 & 1.00 \\ 3.44 & 0.5584 & 0.15 \\ 1.00 & 0.15 & 0.55 \end{bmatrix}, &
-K_{\mathrm{grav}} &= \begin{bmatrix} 0 & 0 & 0 \\ 0 & 33.712 & 0 \\ 0 & 0 & 9.8 \end{bmatrix}, &
+M_0 &\approx \begin{bmatrix} 29.044444 & 3.44 & 1.00 \\ 3.44 & 0.5584 & 0.15 \\ 1.00 & 0.15 & 0.55 \end{bmatrix}, \\
+K_{\mathrm{grav}} &= \begin{bmatrix} 0 & 0 & 0 \\ 0 & 33.712 & 0 \\ 0 & 0 & 9.8 \end{bmatrix}, \\
 B_u &= \begin{bmatrix} 16.666667 & 0 \\ -1 & 1 \\ 0 & -1 \end{bmatrix}
 \end{aligned}
 $$

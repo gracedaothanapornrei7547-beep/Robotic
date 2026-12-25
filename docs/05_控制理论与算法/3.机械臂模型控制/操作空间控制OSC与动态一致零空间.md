@@ -183,9 +183,11 @@ $$
 当前构型下的雅可比、质量逆矩阵与广义重力为：
 
 $$
-J = \begin{bmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{bmatrix}, \quad
-M^{-1} = \begin{bmatrix} 2.4 & -2.4 \\ -2.4 & 21.15 \end{bmatrix}, \quad
-h = G = \begin{bmatrix} 9.81 \\ 0 \end{bmatrix}
+\begin{aligned}
+J &= \begin{bmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{bmatrix}, \\
+M^{-1} &= \begin{bmatrix} 2.4 & -2.4 \\ -2.4 & 21.15 \end{bmatrix}, \\
+h &= G = \begin{bmatrix} 9.81 \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 逐步计算 $J M^{-1}$、操作空间惯量 $\Lambda$ 与重力偏置力 $\eta$：
@@ -251,8 +253,10 @@ $$
 - **情形 A（误用运动学伪逆零空间 $N_k^T \tau_0$）**：由 $J_x^\dagger = [-1.25, -1.25]^T$ 算得欧氏零空间矩阵与投影力矩：
 
 $$
-N_k = \begin{bmatrix} 0.5 & -0.5 \\ -0.5 & 0.5 \end{bmatrix}, \qquad
-\tau_{\mathrm{null},k} = N_k^T \tau_0 = \begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix}
+\begin{aligned}
+N_k &= \begin{bmatrix} 0.5 & -0.5 \\ -0.5 & 0.5 \end{bmatrix}, \\
+\tau_{\mathrm{null},k} &= N_k^T \tau_0 = \begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix}
+\end{aligned}
 $$
 
 向主任务 X 轴产生的加速度泄漏为：
@@ -265,8 +269,10 @@ $$
 - **情形 B（动态一致零空间 $N_{\mathrm{dyn}}^T \tau_0$）**：由 $\Lambda_x = 1/3$ 得 $\bar J_x = M^{-1} J_x^T \Lambda_x = [0, -2.5]^T$，相应投影矩阵与力矩为：
 
 $$
-N_{\mathrm{dyn}} = I_2 - \bar J_x J_x = \begin{bmatrix} 1 & 0 \\ -1 & 0 \end{bmatrix}, \qquad
-N_{\mathrm{dyn}}^T \tau_0 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+\begin{aligned}
+N_{\mathrm{dyn}} &= I_2 - \bar J_x J_x = \begin{bmatrix} 1 & 0 \\ -1 & 0 \end{bmatrix}, \\
+N_{\mathrm{dyn}}^T \tau_0 &= \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 检验加速度泄漏：$J_x M^{-1} N_{\mathrm{dyn}}^T \tau_0 = [0, -7.5]\,[1, 0]^T = 0$，实现**严格零泄漏**。

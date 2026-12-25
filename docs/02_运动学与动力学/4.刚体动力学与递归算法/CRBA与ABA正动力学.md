@@ -28,14 +28,16 @@ RNEA、CRBA 与 ABA 的现代高效实现（如 Pinocchio、RBDL、MuJoCo）统�
 本章完全沿用 [牛顿欧拉与 RNEA](牛顿欧拉与RNEA.md) 第 2.3 节已推导的 Featherstone 6D 空间算子（**角量在前、线量在后**：$v = [\omega;\; v_O]$，$f = [n;\; F]$，功率 $P = f^T v$ 坐标无关）。为方便直接对照 CRBA/ABA 递推公式，下文浓缩四组高频算子，并与上一章统一采用 $R = {}^p R_c$（子系相对父系姿态）与 $p = {}^p p_{p\to c}$（原点偏移）：
 
 $$
-X_i = {}^i X_{p(i)} = \begin{bmatrix} R^T & 0 \\ -R^T[p]_\times & R^T \end{bmatrix}, \qquad
-X_i^T = {}^p X_i^* = \begin{bmatrix} R & [p]_\times R \\ 0 & R \end{bmatrix}
+\begin{aligned}
+X_i &= {}^i X_{p(i)} = \begin{bmatrix} R^T & 0 \\ -R^T[p]_\times & R^T \end{bmatrix}, \\
+X_i^T &= {}^p X_i^* = \begin{bmatrix} R & [p]_\times R \\ 0 & R \end{bmatrix}
+\end{aligned}
 $$
 
 $$
 \begin{aligned}
-\operatorname{crm}(v) &= \begin{bmatrix} [\omega]_\times & 0 \\ [v_O]_\times & [\omega]_\times \end{bmatrix}, \qquad
-\operatorname{crf}(v) = -\operatorname{crm}(v)^T \\[6pt]
+\operatorname{crm}(v) &= \begin{bmatrix} [\omega]_\times & 0 \\ [v_O]_\times & [\omega]_\times \end{bmatrix}, \\
+\operatorname{crf}(v) &= -\operatorname{crm}(v)^T \\[6pt]
 \mathcal{I}_i &= \begin{bmatrix} I_c + m[c]_\times[c]_\times^T & m[c]_\times \\ m[c]_\times^T & m I_3 \end{bmatrix}
 \end{aligned}
 $$
@@ -200,8 +202,8 @@ $$
 
 $$
 \begin{aligned}
-\mathcal{I}_1 &= \begin{bmatrix} 0.1666667 & 0 & 0.5 \\ 0 & 2 & 0 \\ 0.5 & 0 & 2 \end{bmatrix}, \qquad
-\mathcal{I}_2 = \begin{bmatrix} 0.0533333 & 0 & 0.2 \\ 0 & 1 & 0 \\ 0.2 & 0 & 1 \end{bmatrix} \\[6pt]
+\mathcal{I}_1 &= \begin{bmatrix} 0.1666667 & 0 & 0.5 \\ 0 & 2 & 0 \\ 0.5 & 0 & 2 \end{bmatrix}, \\
+\mathcal{I}_2 &= \begin{bmatrix} 0.0533333 & 0 & 0.2 \\ 0 & 1 & 0 \\ 0.2 & 0 & 1 \end{bmatrix} \\[6pt]
 X_2 &= \begin{bmatrix} 1 & 0 & 0 \\ 0.5 & 0 & 1 \\ 0 & -1 & 0 \end{bmatrix}
 \end{aligned}
 $$

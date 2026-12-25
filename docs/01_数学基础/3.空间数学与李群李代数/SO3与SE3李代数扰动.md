@@ -170,8 +170,10 @@ $$
 反向**对数映射 $\operatorname{Log}(R)^\vee$** 由矩阵迹 $\operatorname{tr}(R) = 1 + 2\cos\theta$ 与反对称差 $R - R^T = 2\sin\theta[\hat u]_\times$ 解出：
 
 $$
-\theta = \arccos\!\left(\frac{\operatorname{tr}(R) - 1}{2}\right), \qquad
-\operatorname{Log}(R)^\vee = \frac{\theta}{2\sin\theta}(R - R^T)^\vee
+\begin{aligned}
+\theta &= \arccos\!\left(\frac{\operatorname{tr}(R) - 1}{2}\right), \\
+\operatorname{Log}(R)^\vee &= \frac{\theta}{2\sin\theta}(R - R^T)^\vee
+\end{aligned}
 $$
 
 **为什么不能用一阶截断 $\tilde R = I_3 + [\delta\theta]_\times$ 直接更新姿态**：直接计算正交偏差：
@@ -272,8 +274,10 @@ $$
 对接 [浮动基座全身动力学](../../02_运动学与动力学/5.浮动基座与接触动力学/浮动基座全身动力学.md) 与 [ESKF](../../04_感知与状态估计/1.滤波式状态估计/误差状态卡尔曼滤波ESKF.md)：绕单位轴 $\hat u$ 旋转角 $\theta$ 的 Hamilton 单位四元数为 $q = [q_w, q_v^T]^T = [\cos(\theta/2),\; \hat u\sin(\theta/2)]^T$（$\|q\|_2 = 1$），乘法规则 $p \otimes q = [p_w q_w - p_v^T q_v,\; p_w q_v + q_w p_v + p_v \times q_v]^T$，对应旋转矩阵 $R(q) = I_3 + 2q_w[q_v]_\times + 2[q_v]_\times^2$。四元数运动学微分方程与右乘流形更新为：
 
 $$
-\dot q = \frac{1}{2} q \otimes \begin{bmatrix} 0 \\ \omega^B \end{bmatrix}, \qquad
-q^+ = q \otimes \begin{bmatrix} \cos(\|\delta\theta\|/2) \\ \dfrac{\delta\theta}{\|\delta\theta\|}\sin(\|\delta\theta\|/2) \end{bmatrix}
+\begin{aligned}
+\dot q &= \frac{1}{2} q \otimes \begin{bmatrix} 0 \\ \omega^B \end{bmatrix}, \\
+q^+ &= q \otimes \begin{bmatrix} \cos(\|\delta\theta\|/2) \\ \dfrac{\delta\theta}{\|\delta\theta\|}\sin(\|\delta\theta\|/2) \end{bmatrix}
+\end{aligned}
 $$
 
 四元数无万向节奇异且仅需 $4$ 个标量存储，是浮动基座状态与 IMU 积分的默认姿态参数化；但因满足 $\|q\|_2 = 1$ 约束，滤波协方差与优化步长仍须在 $3$ 维切空间 $\delta\theta \in \mathbb{R}^3$ 上定义。

@@ -147,9 +147,11 @@ $$
 取底层力控周期 $T_s = 0.001\ \mathrm{s}$，通过 $8 \times 8$ 增广矩阵指数求得精确 $(A_d, B_d)$，关键转移项与输入矩阵如下（1-based 索引）：
 
 $$
-A_d(1,1) \approx 1.00011310, \qquad
-A_d(1,2) \approx 0.001000038, \qquad
-A_d(2,1) \approx 0.22620705
+\begin{aligned}
+A_d(1,1) &\approx 1.00011310, \\
+A_d(1,2) &\approx 0.001000038, \\
+A_d(2,1) &\approx 0.22620705
+\end{aligned}
 $$
 
 $$

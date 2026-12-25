@@ -88,15 +88,17 @@ $$
 
 **快速探索随机树（RRT）**的目标只有一个：在未知高维空间里尽快把树从 $q_{\mathrm{start}}$ 长到 $q_{\mathrm{goal}}$。每一轮只做四件事：
 
-1. 随机撒一个样本 $q_{\mathrm{rand}}$（常以 $5\%\text{–}15\%$ 的概率直接取 $q_{\mathrm{goal}}$，称为目标偏置以牵引生长方向）；
-2. 在现有树中找离它最近的节点 $q_{\mathrm{near}}$；
-3. 沿方向 $d = q_{\mathrm{rand}} - q_{\mathrm{near}}$ 以步长上限 $\eta > 0$ 迈出一小步得到候选节点：
+**步骤 1**：随机撒一个样本 $q_{\mathrm{rand}}$（常以 $5\%\text{–}15\%$ 的概率直接取 $q_{\mathrm{goal}}$，称为目标偏置以牵引生长方向）；
+
+**步骤 2**：在现有树中找离它最近的节点 $q_{\mathrm{near}}$；
+
+**步骤 3**：沿方向 $d = q_{\mathrm{rand}} - q_{\mathrm{near}}$ 以步长上限 $\eta > 0$ 迈出一小步得到候选节点：
 
 $$
 \boxed{q_{\mathrm{new}} = q_{\mathrm{near}} + \min(\eta,\; \|d\|)\,\frac{d}{\|d\|}}
 $$
 
-4. 调用第 1 节的 `is_edge_free(q_near, q_new)`，通过全连杆边校验就挂入树中。由于空白越大的区域吸引随机点的概率越高（Voronoi 偏置），RRT 能迅速把触角伸向未探索的自由空间。
+**步骤 4**：调用第 1 节的 `is_edge_free(q_near, q_new)`，通过全连杆边校验就挂入树中。由于空白越大的区域吸引随机点的概率越高（Voronoi 偏置），RRT 能迅速把触角伸向未探索的自由空间。
 
 ```mermaid
 flowchart TD

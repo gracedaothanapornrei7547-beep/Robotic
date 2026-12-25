@@ -35,8 +35,12 @@ $2n+1$ 个 Sigma 点及其**均值权重 $W_i^{(m)}$**、**协方差权重 $W_i^
 
 $$
 \begin{aligned}
-\mathcal{X}_0 &= \hat x, \qquad \mathcal{X}_i = \hat x + \sqrt{n+\lambda}\,L_{:,i}, \qquad \mathcal{X}_{i+n} = \hat x - \sqrt{n+\lambda}\,L_{:,i} && \text{（}i = 1,\dots,n\text{）} \\
-W_0^{(m)} &= \frac{\lambda}{n+\lambda}, \qquad W_0^{(c)} = \frac{\lambda}{n+\lambda} + (1 - \alpha^2 + \beta), \qquad W_i^{(m)} = W_i^{(c)} = \frac{1}{2(n+\lambda)} && \text{（}i = 1,\dots,2n\text{）}
+\mathcal{X}_0 &= \hat x, \\
+\mathcal{X}_i &= \hat x + \sqrt{n+\lambda}\,L_{:,i}, \\
+\mathcal{X}_{i+n} = \hat x - \sqrt{n+\lambda}\,L_{:,i} && \text{（}i = 1,\dots,n\text{）} \\
+W_0^{(m)} &= \frac{\lambda}{n+\lambda}, \\
+W_0^{(c)} &= \frac{\lambda}{n+\lambda} + (1 - \alpha^2 + \beta), \\
+W_i^{(m)} = W_i^{(c)} = \frac{1}{2(n+\lambda)} && \text{（}i = 1,\dots,2n\text{）}
 \end{aligned}
 $$
 
@@ -84,13 +88,16 @@ flowchart TD
 
 ### 2.1 加性噪声下的完整五步递推
 
-1. **预测传播与先验统计重构**（对 $P_{k-1} = L L^T$ 生成 $\mathcal{X}_{k-1}$，令 $\mathcal{X}_{k|k-1}^{(i)} = f(\mathcal{X}_{k-1}^{(i)}, u_k)$）：
+**步骤 1（预测传播与先验统计重构）**（对 $P_{k-1} = L L^T$ 生成 $\mathcal{X}_{k-1}$，令 $\mathcal{X}_{k|k-1}^{(i)} = f(\mathcal{X}_{k-1}^{(i)}, u_k)$）：
 
 $$
-\hat x_k^- = \sum_{i=0}^{2n} W_i^{(m)} \mathcal{X}_{k|k-1}^{(i)}, \qquad P_k^- = \sum_{i=0}^{2n} W_i^{(c)} \big(\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-\big)\big(\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-\big)^T + Q_k
+\begin{aligned}
+\hat x_k^- &= \sum_{i=0}^{2n} W_i^{(m)} \mathcal{X}_{k|k-1}^{(i)}, \\
+P_k^- &= \sum_{i=0}^{2n} W_i^{(c)} \big(\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-\big)\big(\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-\big)^T + Q_k
+\end{aligned}
 $$
 
-2. **量测传播与交叉协方差重构**：加完 $Q_k$ 后通常对 $P_k^-$ 重新 Cholesky 分解生成 $\mathcal{X}_k^-$（以完整包络 $Q_k$ 注入的新散度），穿过观测模型 $\mathcal{Z}_k^{(i)} = h(\mathcal{X}_k^{-(i)})$：
+**步骤 2（量测传播与交叉协方差重构）**：加完 $Q_k$ 后通常对 $P_k^-$ 重新 Cholesky 分解生成 $\mathcal{X}_k^-$（以完整包络 $Q_k$ 注入的新散度），穿过观测模型 $\mathcal{Z}_k^{(i)} = h(\mathcal{X}_k^{-(i)})$：
 
 $$
 \begin{aligned}
@@ -100,10 +107,14 @@ P_{xz,k} &= \sum_{i=0}^{2n} W_i^{(c)} \big(\mathcal{X}_k^{-(i)} - \hat x_k^-\big
 \end{aligned}
 $$
 
-3. **联合高斯 Schur 补无雅可比更新**：将 $[x_k,\; z_k]^T$ 近似为均值为 $[\hat x_k^-,\; \hat z_k^-]^T$、协方差为 $\begin{bmatrix} P_k^- & P_{xz,k} \\ P_{xz,k}^T & S_k \end{bmatrix}$ 的联合高斯分布，由 Schur 补条件分布定理直接闭合：
+**步骤 3（联合高斯 Schur 补无雅可比更新）**：将 $[x_k,\; z_k]^T$ 近似为均值为 $[\hat x_k^-,\; \hat z_k^-]^T$、协方差为 $\begin{bmatrix} P_k^- & P_{xz,k} \\ P_{xz,k}^T & S_k \end{bmatrix}$ 的联合高斯分布，由 Schur 补条件分布定理直接闭合：
 
 $$
-K_k = P_{xz,k} S_k^{-1}, \qquad \hat x_k = \hat x_k^- + K_k (z_k - \hat z_k^-), \qquad P_k = P_k^- - K_k S_k K_k^T
+\begin{aligned}
+K_k &= P_{xz,k} S_k^{-1}, \\
+\hat x_k &= \hat x_k^- + K_k (z_k - \hat z_k^-), \\
+P_k &= P_k^- - K_k S_k K_k^T
+\end{aligned}
 $$
 
 ### 2.2 非加性噪声的状态增广法
@@ -121,10 +132,15 @@ $$
 **给定先验与雷达量测**（取 $\alpha = 0.5,\; \beta = 2.0,\; \kappa = 0 \Rightarrow \lambda = -1.5,\; \sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107$）：
 
 $$
-\hat x^- = \begin{bmatrix} 3.0 \\ 4.0 \end{bmatrix}, \quad P^- = \begin{bmatrix} 0.25 & 0 \\ 0 & 0.25 \end{bmatrix}, \quad R = \begin{bmatrix} 0.04 & 0 \\ 0 & 0.0001 \end{bmatrix}, \quad z = \begin{bmatrix} 5.20 \\ 0.90 \end{bmatrix}
+\begin{aligned}
+\hat x^- &= \begin{bmatrix} 3.0 \\ 4.0 \end{bmatrix}, \\
+P^- &= \begin{bmatrix} 0.25 & 0 \\ 0 & 0.25 \end{bmatrix}, \\
+R &= \begin{bmatrix} 0.04 & 0 \\ 0 & 0.0001 \end{bmatrix}, \\
+z &= \begin{bmatrix} 5.20 \\ 0.90 \end{bmatrix}
+\end{aligned}
 $$
 
-1. **生成 5 个 Sigma 点并穿过观测模型 $h$**（$L = \operatorname{diag}(0.5, 0.5)$，步长偏移 $0.353553$）：
+**步骤 1（生成 5 个 Sigma 点并穿过观测模型 $h$）**（$L = \operatorname{diag}(0.5, 0.5)$，步长偏移 $0.353553$）：
 
 | 序号 | 状态 Sigma 点 $\mathcal{X}_i = [p_x, p_y]^T$ | 观测传播点 $\mathcal{Z}_i = [r, \theta]^T$ | $W_i^{(m)}$ | $W_i^{(c)}$ |
 |---|---|---|---|---|
@@ -134,20 +150,26 @@ $$
 | $3$ | $[3.000000,\; 4.353553]^T$ | $[5.287100,\; 0.967429]^T$ | $1$ | $1$ |
 | $4$ | $[3.000000,\; 3.646447]^T$ | $[4.721925,\; 0.882355]^T$ | $1$ | $1$ |
 
-2. **预测观测均值与创新**：
+**步骤 2（预测观测均值与创新）**：
 
 $$
-\hat z^- = \sum_{i=0}^{4} W_i^{(m)} \mathcal{Z}_i \approx \begin{bmatrix} \mathbf{5.025041} \\ 0.927282 \end{bmatrix}, \qquad y = z - \hat z^- \approx \begin{bmatrix} 0.174959 \\ -0.027282 \end{bmatrix}
+\begin{aligned}
+\hat z^- &= \sum_{i=0}^{4} W_i^{(m)} \mathcal{Z}_i \approx \begin{bmatrix} \mathbf{5.025041} \\ 0.927282 \end{bmatrix}, \\
+y &= z - \hat z^- \approx \begin{bmatrix} 0.174959 \\ -0.027282 \end{bmatrix}
+\end{aligned}
 $$
 
 **亮点观察**：欧氏距离 $r = \sqrt{p_x^2 + p_y^2}$ 是严格凸函数，EKF 停在 $5.000\,\mathrm m$，而 UKF 自动捕获出 **$5.025\,\mathrm m > 5.000\,\mathrm m$** 的正向二阶曲率偏移。
 
-3. **统计 $S, P_{xz}$ 并完成更新**：
+**步骤 3（统计 $S, P_{xz}$ 并完成更新）**：
 
 $$
 \begin{aligned}
-S &\approx \begin{bmatrix} 0.290690 & 0.000078 \\ 0.000078 & 0.010151 \end{bmatrix}, & P_{xz} &\approx \begin{bmatrix} 0.149760 & -0.040029 \\ 0.199820 & 0.030078 \end{bmatrix} \\
-K &= P_{xz} S^{-1} \approx \begin{bmatrix} 0.516244 & -3.947283 \\ 0.686606 & 2.957771 \end{bmatrix}, & \hat x &\approx \begin{bmatrix} \mathbf{3.198011} \\ \mathbf{4.039435} \end{bmatrix}, \qquad P \approx \begin{bmatrix} \mathbf{0.014681} & 0.015571 \\ 0.015571 & \mathbf{0.023839} \end{bmatrix}
+S &\approx \begin{bmatrix} 0.290690 & 0.000078 \\ 0.000078 & 0.010151 \end{bmatrix}, \\
+P_{xz} &\approx \begin{bmatrix} 0.149760 & -0.040029 \\ 0.199820 & 0.030078 \end{bmatrix} \\
+K &= P_{xz} S^{-1} \approx \begin{bmatrix} 0.516244 & -3.947283 \\ 0.686606 & 2.957771 \end{bmatrix}, \\
+\hat x &\approx \begin{bmatrix} \mathbf{3.198011} \\ \mathbf{4.039435} \end{bmatrix}, \\
+P &\approx \begin{bmatrix} \mathbf{0.014681} & 0.015571 \\ 0.015571 & \mathbf{0.023839} \end{bmatrix}
 \end{aligned}
 $$
 

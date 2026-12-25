@@ -29,9 +29,12 @@
 通用 QP 求解器（OSQP、qpOASES、HPIPM）只接受统一的矩阵接口 $(H, g, A_e, b, A_i, d)$：
 
 $$
-\min_{U \in \mathbb{R}^n} \; \frac{1}{2} U^T H U + g^T U
-\quad \text{s.t.} \quad
-A_e U = b, \quad A_i U \le d
+\begin{aligned}
+& \min_{U \in \mathbb{R}^n} \; \frac{1}{2} U^T H U + g^T U \\
+&\quad \text{s.t.} \\
+A_e U &= b, \\
+A_i U &\le d
+\end{aligned}
 $$
 
 四足 Convex MPC 与 WBC 的跟踪代价通常写作加权最小二乘 $\|A_{\mathrm{task}} U - b_{\mathrm{task}}\|_W^2 + \|U\|_R^2$（权重阵 $W, R \succeq 0$）。为与标准 QP 的 $\frac{1}{2}$ 系数对齐，对目标整体乘以 $\frac{1}{2}$（不改变最优解位置）并按决策变量 $U$ 的阶次展开：
@@ -111,7 +114,10 @@ $$
 这表明在 $z^*$ 处，所有合法的可行切方向 $d$ 构成约束雅可比矩阵的零空间 $\ker(J_c(z^*))$。由于 $z^*$ 是局部极小点，沿任意可行切方向的一阶方向导数必须为零：
 
 $$
-\left.\frac{d}{dt} J(z(t))\right|_{t=0} = \nabla J(z^*)^T d = 0, \qquad \forall d \in \ker\!\left(J_c(z^*)\right)
+\begin{aligned}
+\left.\frac{d}{dt} J(z(t))\right|_{t=0} &= \nabla J(z^*)^T d = 0, \\
+\forall d &\in \ker\!\left(J_c(z^*)\right)
+\end{aligned}
 $$
 
 由线性代数基本子空间正交补定理 $(\ker J_c)^\perp = \mathcal{R}(J_c^T)$，与零空间中一切向量正交的梯度 $\nabla J(z^*)$ 必然落在行空间 $\mathcal{R}(J_c^T)$ 中，即存在乘子 $\lambda$ 使得：

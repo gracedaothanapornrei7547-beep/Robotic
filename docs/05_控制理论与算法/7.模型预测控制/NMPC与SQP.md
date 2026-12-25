@@ -32,8 +32,10 @@
 依据 [质心动力学与 CMM](../../02_运动学与动力学/5.浮动基座与接触动力学/质心动力学与CMM.md)，对典型 12 自由度四足机器人定义 24 维状态向量与 24 维输入向量：
 
 $$
-x = \begin{bmatrix} h_{\mathrm{com}, 6} \\ q_{b, 6} \\ q_{j, 12} \end{bmatrix} \in \mathbb{R}^{24}, \qquad
-u = \begin{bmatrix} F_{c, 12} \\ v_{j, 12} \end{bmatrix} \in \mathbb{R}^{24}
+\begin{aligned}
+x &= \begin{bmatrix} h_{\mathrm{com}, 6} \\ q_{b, 6} \\ q_{j, 12} \end{bmatrix} \in \mathbb{R}^{24}, \\
+u &= \begin{bmatrix} F_{c, 12} \\ v_{j, 12} \end{bmatrix} \in \mathbb{R}^{24}
+\end{aligned}
 $$
 
 此处必须严格区分 $h_{\mathrm{com}} = h_G / m$ 的物理量纲：前 3 维是整机质心平动速度，**后 3 维是整机绕总质心的角动量除以总质量 $m$，绝不能直接等同于机身瞬时角速度 $\omega_b$**。由动量定义 $m h_{\mathrm{com}} = A_b(q)\dot q_b + A_j(q) v_j$ 反解浮动基座速度 $\dot q_b = A_b(q)^{-1}(m h_{\mathrm{com}} - A_j(q) v_j)$，联立牛顿-欧拉动量变化率与关节运动学 $\dot q_j = v_j$，得到完整 24 维连续非线性动力学（$r_i^{\mathrm{foot}}(q) = p_{f_i}(q) - p_G(q)$ 为第 $i$ 只足端相对整机总质心的力臂）：
@@ -57,9 +59,11 @@ $$
 记单步非线性离散映射为 $x_{k+1} = F(x_k, u_k)$，沿当前候选轨迹 $(\bar x_k, \bar u_k)$ 一阶展开得局部敏感度 $A_k = \frac{\partial F}{\partial x}\big|_{\bar x_k, \bar u_k}$ 与 $B_k = \frac{\partial F}{\partial u}\big|_{\bar x_k, \bar u_k}$。在 OCS2 等实时足式框架中，为兼顾 $15\ \mathrm{ms}$ 步长下的二阶精度与低计算开销，广泛采用**二阶显式中点法（RK2）**：
 
 $$
-k_1 = f(x, u), \qquad
-x_m = x + \frac{\Delta t}{2} k_1, \qquad
-F(x, u) = x + \Delta t\, f(x_m, u)
+\begin{aligned}
+k_1 &= f(x, u), \\
+x_m &= x + \frac{\Delta t}{2} k_1, \\
+F(x, u) &= x + \Delta t\, f(x_m, u)
+\end{aligned}
 $$
 
 工程部署中有一条严苛红线：**使用 RK2 积分时，绝不可简化套用前向欧拉的一阶敏感度 $A_k = I + \Delta t f_x$**。必须对两级 RK2 算子严格应用链式求导，保留中点 $x_m$ 处的二阶嵌套偏导项：
@@ -170,15 +174,20 @@ $$
 假定竖直地面反力平衡重力（总动量守恒 $h \equiv 0$），初态静止 $s_0 = 0, z_0 = 0$，在单位步长 $\Delta t = 1\ \mathrm{s}$ 内给定恒定滑块推速 $\dot s \equiv u$，显式积分得：
 
 $$
-s_1 = u, \qquad
-\dot z_b(t) = -\frac{u^2 t}{4}, \qquad
-z_1 = -\int_0^1 \frac{u^2 t}{4}\,dt = -\frac{u^2}{8}
+\begin{aligned}
+s_1 &= u, \\
+\dot z_b(t) &= -\frac{u^2 t}{4}, \\
+z_1 &= -\int_0^1 \frac{u^2 t}{4}\,dt = -\frac{u^2}{8}
+\end{aligned}
 $$
 
 定义缩放状态 $x_1 = -8 z_1$，立即得到非线性转移缺陷约束 $c(x_1, u) = u^2 - x_1 = 0$。要求机身产生目标下移（$x_1 \approx 2$）同时抑制滑块速度并满足 $0 \le u \le 1.3$：
 
 $$
-\min_{x_1, u} \; \frac{1}{2}(x_1 - 2)^2 + \frac{1}{2} u^2, \qquad \text{s.t. } u^2 - x_1 = 0,\;\; 0 \le u \le 1.3
+\begin{aligned}
+& \min_{x_1, u} \; \frac{1}{2}(x_1 - 2)^2 + \frac{1}{2} u^2, \\
+\text{s.t. } u^2 - x_1 &= 0,\;\; 0 \le u \le 1.3
+\end{aligned}
 $$
 
 取初值 $[x_1^{(0)}, u^{(0)}, \lambda^{(0)}] = [1, 1, 0]$、$H_{\mathrm{GN}} = I_2$、缺陷雅可比 $J_c = [-1,\; 2u]$，逐轮求解局部 KKT 方程（两轮内不等式均未触界）：

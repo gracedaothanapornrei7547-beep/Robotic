@@ -77,7 +77,10 @@ $$
 直接对位置方程求偏导只适合 2R 这类低维平面机构；对于三维 6 轴/7 轴机械臂，旋转矩阵无法直接按标量求偏导且符号展开极其繁琐。沿用上一节“第 $i$ 列即单关节单位转速带来的末端速度”这一直觉，工程上直接用正运动学递推出的关节轴 $z_{i-1}$ 与原点 $p_{i-1}$ 按叉乘逐列组装**六维几何雅可比**，再经伴随变换与欧拉角雅可比打通不同参考系之间的换算。在三维空间中，末端线速度 $v \in \mathbb{R}^3$ 与角速度 $\omega \in \mathbb{R}^3$ 构成六维速度旋量：
 
 $$
-V = \begin{bmatrix} v \\ \omega \end{bmatrix} = \begin{bmatrix} J_v(q) \\ J_\omega(q) \end{bmatrix}\dot q = J(q)\dot q, \quad J(q) \in \mathbb{R}^{6\times n}
+\begin{aligned}
+V &= \begin{bmatrix} v \\ \omega \end{bmatrix} = \begin{bmatrix} J_v(q) \\ J_\omega(q) \end{bmatrix}\dot q = J(q)\dot q, \\
+J(q) &\in \mathbb{R}^{6\times n}
+\end{aligned}
 $$
 
 冻结其余所有关节，仅令第 $i$ 个转动关节旋转。设其在基座系下的单位旋转轴为 $z_{i-1}$，关节原点为 $p_{i-1}$，末端参考点为 $p_e$。由刚体定轴转动关系与线性叠加原理，<span class="ekf-key">几何 Jacobian 的转动关节第 $i$ 列</span>为：
@@ -95,8 +98,10 @@ $$
 **空间 Jacobian $J_s$ 与体 Jacobian $J_b$ 的伴随互换**：在旋量指数积（PoE）表述中，若把速度旋量分别表达在基座空间系 $\{s\}$ 与末端随体系 $\{b\}$ 下（顺序记为**线速度在前** $[v^T, \omega^T]^T$，与第一章 [SO(3)、SE(3) 与李代数局部扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md) 及 Pinocchio / WBC 一致），两者的 Jacobian 直接通过 $SE(3)$ 伴随矩阵 $\operatorname{Ad}_{T_{sb}}$ 互换：
 
 $$
-J_s(q) = \operatorname{Ad}_{T_{sb}(q)}\, J_b(q), \qquad
-\operatorname{Ad}_{T_{sb}} = \begin{bmatrix} R_{sb} & [p_{sb}]_\times R_{sb} \\ 0 & R_{sb} \end{bmatrix}
+\begin{aligned}
+J_s(q) &= \operatorname{Ad}_{T_{sb}(q)}\, J_b(q), \\
+\operatorname{Ad}_{T_{sb}} &= \begin{bmatrix} R_{sb} & [p_{sb}]_\times R_{sb} \\ 0 & R_{sb} \end{bmatrix}
+\end{aligned}
 $$
 
 注意：后续第 4 节（[牛顿欧拉与 RNEA](../4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 与 [CRBA 与 ABA 正动力学](../4.刚体动力学与递归算法/CRBA与ABA正动力学.md)）采用 Featherstone 经典的**角速度在前**排列 $v = [\omega^T, v_O^T]^T$，此时对应的 $6\times 6$ 运动变换矩阵非对角块位于左下角而非右上角；在跨章对照或写代码时务必先核对上下 3 维的排列顺序。

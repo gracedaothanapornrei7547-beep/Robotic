@@ -85,7 +85,9 @@ $$
 \boxed{
 \begin{aligned}
 v_p &= \sqrt{\frac{2 D a_m d_m}{a_m + d_m}} && \text{（非对称三角形实际峰值速度）} \\
-t_{\mathrm{acc}} &= \frac{v_p}{a_m}, \qquad t_{\mathrm{dec}} = \frac{v_p}{d_m}, \qquad T = t_{\mathrm{acc}} + t_{\mathrm{dec}} && \text{（加、减速分别按各自上限切分）}
+t_{\mathrm{acc}} &= \frac{v_p}{a_m}, \\
+t_{\mathrm{dec}} &= \frac{v_p}{d_m}, \\
+T = t_{\mathrm{acc}} + t_{\mathrm{dec}} && \text{（加、减速分别按各自上限切分）}
 \end{aligned}
 }
 $$
@@ -139,7 +141,7 @@ $$
 
 算清这 7 段的时长只需要两步：
 
-1. **定单侧加速段（$t_j, t_b, T_a$）**：第 1 段加速度爬到 $a_m$ 需要 $t_j = a_m / j_m$；第 1、3 两段斜坡合计贡献速度增量 $j_m t_j^2 = a_m^2 / j_m$。只要 $v_m \ge a_m^2 / j_m$，剩下的速度增量由第 2 段匀加速平台补齐：
+**步骤 1（定单侧加速段（$t_j, t_b, T_a$））**：第 1 段加速度爬到 $a_m$ 需要 $t_j = a_m / j_m$；第 1、3 两段斜坡合计贡献速度增量 $j_m t_j^2 = a_m^2 / j_m$。只要 $v_m \ge a_m^2 / j_m$，剩下的速度增量由第 2 段匀加速平台补齐：
 
 $$
 \boxed{
@@ -151,7 +153,7 @@ T_a &= 2 t_j + t_b = \frac{v_m}{a_m} + \frac{a_m}{j_m} && \text{（单侧加速�
 }
 $$
 
-2. **定匀速巡航段与总时长（$t_c, T$）**：利用 S 形速度曲线关于 $(T_a/2, v_m/2)$ 的中心对称性，加速与减速两翼扫过的总位移恰好等于 $v_m T_a$。只要 $D \ge v_m T_a$，就有非负匀速段：
+**步骤 2（定匀速巡航段与总时长（$t_c, T$））**：利用 S 形速度曲线关于 $(T_a/2, v_m/2)$ 的中心对称性，加速与减速两翼扫过的总位移恰好等于 $v_m T_a$。只要 $D \ge v_m T_a$，就有非负匀速段：
 
 $$
 \boxed{
@@ -171,7 +173,10 @@ $$
 为此，我们在规划前先算两道临界位移门槛：
 
 $$
-D_{\min, a_m} = \frac{2 a_m^3}{j_m^2}, \qquad D_{\min, v_m} = v_m\left(\frac{v_m}{a_m} + \frac{a_m}{j_m}\right)
+\begin{aligned}
+D_{\min, a_m} &= \frac{2 a_m^3}{j_m^2}, \\
+D_{\min, v_m} &= v_m\left(\frac{v_m}{a_m} + \frac{a_m}{j_m}\right)
+\end{aligned}
 $$
 
 两道门槛的物理来源非常直观：恰好摸到最大加速度 $a_m$ 而无匀加速平台时（$t_b = 0,\; t_j = a_m/j_m$），单侧加速段达峰速 $v_p = j_m t_j^2 = a_m^2/j_m$、耗时 $T_a = 2t_j$，对称加减速总位移恰好为 $2 j_m t_j^3 = 2 a_m^3/j_m^2$；恰好摸到最大速度 $v_m$ 而无匀速巡航段时（$t_c = 0$），总位移恰为 $v_m T_a = v_m(v_m/a_m + a_m/j_m)$（若低速限满足 $v_m < a_m^2/j_m$，加速度未满 $a_m$ 速度便已达 $v_m = j_m t_j^2$，此时摸到 $v_m$ 的临界位移变为 $2v_m\sqrt{v_m/j_m}$）。
@@ -190,13 +195,27 @@ $$
 - **分支 1（4 段极短行程：$D < D_{\min, a_m}$ 且 $D < 2v_m\sqrt{v_m/j_m}$）**：连最大加速度 $a_m$ 都摸不到，强制 $t_b = t_c = 0$，只剩 $\{+j_m, -j_m, -j_m, +j_m\}$ 四段。由 $v_p = j_m t_j^2,\; T_a = 2t_j,\; D = v_p T_a = 2j_m t_j^3$ 开立方立得：
 
 $$
-\boxed{t_j = \left(\frac{D}{2 j_m}\right)^{1/3}, \qquad t_b = 0, \qquad t_c = 0, \qquad T = 4 t_j}
+\boxed{
+\begin{aligned}
+t_j &= \left(\frac{D}{2 j_m}\right)^{1/3}, \\
+t_b &= 0, \\
+t_c &= 0, \\
+T &= 4 t_j
+\end{aligned}
+}
 $$
 
 - **分支 2（5 段低速限长行程：$v_m < \frac{a_m^2}{j_m}$ 且 $D \ge 2 v_m \sqrt{\frac{v_m}{j_m}}$）**：加速度还没爬满 $a_m$，速度就先顶到 $v_m$，故无匀加速平台（$t_b = 0$）但保留匀速段（$t_c \ge 0$）。由 $v_m = j_m t_j^2$ 解得：
 
 $$
-\boxed{t_j = \sqrt{\frac{v_m}{j_m}}, \qquad t_b = 0, \qquad t_c = \frac{D}{v_m} - 2 t_j, \qquad T = 4 t_j + t_c}
+\boxed{
+\begin{aligned}
+t_j &= \sqrt{\frac{v_m}{j_m}}, \\
+t_b &= 0, \\
+t_c &= \frac{D}{v_m} - 2 t_j, \\
+T &= 4 t_j + t_c
+\end{aligned}
+}
 $$
 
 - **分支 3（6 段中短行程：$v_m \ge \frac{a_m^2}{j_m}$ 且 $D_{\min, a_m} \le D < D_{\min, v_m}$）**：能拉满 $a_m$（$t_j = a_m/j_m,\; t_b \ge 0$），但速度没到 $v_m$ 就得减速（$t_c = 0$）。由总位移 $D = v_p T_a = a_m(t_j + t_b)(2t_j + t_b)$ 展开一元二次方程 $t_b^2 + 3t_j t_b + (2t_j^2 - D/a_m) = 0$，直接取非负实根（无需二分迭代）：
@@ -204,8 +223,11 @@ $$
 $$
 \boxed{
 \begin{aligned}
-t_j &= \frac{a_m}{j_m}, \qquad t_b = \frac{-3 t_j + \sqrt{t_j^2 + 4 D / a_m}}{2} \\
-t_c &= 0, \qquad v_p = a_m(t_j + t_b), \qquad T = 2(2 t_j + t_b)
+t_j &= \frac{a_m}{j_m}, \\
+t_b &= \frac{-3 t_j + \sqrt{t_j^2 + 4 D / a_m}}{2}, \\
+t_c &= 0, \\
+v_p &= a_m(t_j + t_b), \\
+T &= 2(2 t_j + t_b)
 \end{aligned}
 }
 $$

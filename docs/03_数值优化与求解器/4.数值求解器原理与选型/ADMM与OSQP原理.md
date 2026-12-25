@@ -49,9 +49,11 @@ ADMM 进一步将 ALM 与“变量分裂 + 高斯–赛德尔（Gauss-Seidel）�
 **变量分裂**的核心思想是将两项职责彻底分离：==$U$ 专责最小化光滑二次目标，$z_a$ 专责满足硬区间截断，两者通过一致性等式 $A_s U - z_a = 0$ 耦合==。具体做法是引入辅助副本 $z_a = A_s U$，并用**指示函数** $\mathbb{I}_{\mathcal{C}}(z_a)$（在 $\mathcal{C}=[l,r]$ 内取 $0$、外部取 $+\infty$）将硬不等式吸收进目标函数：
 
 $$
-\min_{U,\, z_a}\; \frac{1}{2}U^T H U + g^T U + \mathbb{I}_{\mathcal{C}}(z_a)
-\quad \text{s.t.} \quad
-A_s U - z_a = 0
+\begin{aligned}
+& \min_{U,\, z_a}\; \frac{1}{2}U^T H U + g^T U + \mathbb{I}_{\mathcal{C}}(z_a) \\
+&\quad \text{s.t.} \\
+A_s U - z_a &= 0
+\end{aligned}
 $$
 
 记一致性误差 $e = A_s U - z_a$。为将增广拉格朗日中的线性乘子项与二次罚项合并为便于求导的完全平方，引入**缩放对偶变量** $y = \lambda_a / \rho$ 进行配方整理：
@@ -197,9 +199,10 @@ ADMM 属于一阶分裂法，对条件数高度敏感：当决策变量或约束
 例如对条件数 $\kappa(H) = 10^6$ 的病态对角阵 $H = \operatorname{diag}(10^4,\; 10^{-2})$，仅执行 **1 轮** Ruiz 缩放：
 
 $$
-S = \operatorname{diag}\!\left(\frac{1}{\sqrt{10^4}},\; \frac{1}{\sqrt{10^{-2}}}\right) = \operatorname{diag}(0.01,\; 10),
-\qquad
-S H S = \operatorname{diag}(1,\; 1)
+\begin{aligned}
+S &= \operatorname{diag}\!\left(\frac{1}{\sqrt{10^4}},\; \frac{1}{\sqrt{10^{-2}}}\right) = \operatorname{diag}(0.01,\; 10), \\
+S H S &= \operatorname{diag}(1,\; 1)
+\end{aligned}
 $$
 
 ==仅 1 轮对称缩放即可将条件数从 $10^6$ 压低至 $1.00$==，大幅提升一阶迭代在缩放空间中的收敛速率。从下图可以直观看到，Ruiz 预处理把原本极度狭长的多量纲病态山谷重塑为各向同性的正圆等高线，让一阶迭代步步直指谷底：

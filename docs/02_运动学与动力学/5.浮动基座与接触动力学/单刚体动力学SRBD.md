@@ -117,9 +117,11 @@ $$
 第一行直接除以 $\cos\theta$、第二行直接读出 $\dot\theta$、第三行移项回代，得非万向节锁区域（$\cos\theta \neq 0$，即 $\theta \neq \pm 90^\circ$）的精确逆映射：
 
 $$
-\dot\phi = \frac{(R_z^T\omega^W)_x}{\cos\theta}, \qquad
-\dot\theta = (R_z^T\omega^W)_y, \qquad
-\dot\psi = (R_z^T\omega^W)_z + \sin\theta\,\dot\phi
+\begin{aligned}
+\dot\phi &= \frac{(R_z^T\omega^W)_x}{\cos\theta}, \\
+\dot\theta &= (R_z^T\omega^W)_y, \\
+\dot\psi &= (R_z^T\omega^W)_z + \sin\theta\,\dot\phi
+\end{aligned}
 $$
 
 当 $\theta = \pm 90^\circ$ 时，矩阵行列式 $\det(E_W) = \cos\theta = 0$，横滚轴与偏航轴重合发生万向节锁，此时须<span class="ekf-key">切换为四元数或 $SO(3)$ 李代数误差状态</span>（见 [浮动基座全身动力学](浮动基座全身动力学.md) 第 1.1 节）。
@@ -162,9 +164,10 @@ $$
 连续时间 13 维齐次状态方程 $\dot x = A_c x + B_c u$ 已经成型，但数字 MPC 只能在固定步长 $\Delta t$ 的离散采样点上优化足力序列 $[u_0, \dots, u_{N-1}]$。本节的任务是将连续模型无截断误差地离散化为 $x_{k+1} = A_d x_k + B_d u_k$，并沿预测时域展开为可直接送入 OSQP/qpOASES 的稠密凸 QP。衔接模块 01 第 4 章 [状态空间与 ZOH 离散化](../../01_数学基础/4.微分方程与动态系统/状态空间与ZOH离散化.md)，对增广矩阵做 Van Loan 矩阵指数运算即可同时得到零阶保持（ZOH）精确离散矩阵 $(A_d, B_d)$：
 
 $$
-\exp\!\left(\begin{bmatrix} A_c & B_c \\ 0 & 0 \end{bmatrix}\Delta t\right)
-= \begin{bmatrix} A_d & B_d \\ 0 & I_{12} \end{bmatrix}, \qquad
-x_{k+1} = A_{d,k} x_k + B_{d,k} u_k
+\begin{aligned}
+\exp\!\left(\begin{bmatrix} A_c & B_c \\ 0 & 0 \end{bmatrix}\Delta t\right) &= \begin{bmatrix} A_d & B_d \\ 0 & I_{12} \end{bmatrix}, \\
+x_{k+1} &= A_{d,k} x_k + B_{d,k} u_k
+\end{aligned}
 $$
 
 由于该 13 维双积分链矩阵满足<span class="ekf-key">三阶幂零性 $A_c^3 \equiv 0$</span>，Van Loan 泰勒级数在二次项后**精确终止，零截断误差**：
@@ -207,8 +210,11 @@ $$
 
 $$
 \begin{aligned}
-\min_{U} \quad & \frac{1}{2}(X - X_{\mathrm{ref}})^T L (X - X_{\mathrm{ref}}) + \frac{1}{2} U^T K U \\
-\text{s.t.} \quad & |F_{i,x}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)}, \quad |F_{i,y}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)} \\
+& \min_{U} \\
+& \frac{1}{2}(X - X_{\mathrm{ref}})^T L (X - X_{\mathrm{ref}}) + \frac{1}{2} U^T K U \\
+&\quad \text{s.t.} \\
+& |F_{i,x}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)}, \\
+|F_{i,y}^{(k)}| &\le \mu_{\mathrm{in}} F_{i,z}^{(k)} \\
 & F_{\min} \le F_{i,z}^{(k)} \le F_{\max} \\
 & F_i^{(k)} = 0 \quad (\text{若足 } i \text{ 在第 } k \text{ 步处于摆动相})
 \end{aligned}

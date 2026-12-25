@@ -74,8 +74,10 @@ $$
 
 $$
 \begin{aligned}
-S_s &= Z_s^T C \in \mathbb{R}^{B \times K}, \qquad S_n = Z_n^T C \in \mathbb{R}^{B \times K} \\
-P_{s,ik} &= \frac{\exp(S_{s,ik} / \tau_{\mathrm{temp}})}{\sum_{j=1}^K \exp(S_{s,ij} / \tau_{\mathrm{temp}})}, \qquad P_{n,ik} = \frac{\exp(S_{n,ik} / \tau_{\mathrm{temp}})}{\sum_{j=1}^K \exp(S_{n,ij} / \tau_{\mathrm{temp}})}
+S_s &= Z_s^T C \in \mathbb{R}^{B \times K}, \\
+S_n &= Z_n^T C \in \mathbb{R}^{B \times K}, \\
+P_{s,ik} &= \frac{\exp(S_{s,ik} / \tau_{\mathrm{temp}})}{\sum_{j=1}^K \exp(S_{s,ij} / \tau_{\mathrm{temp}})}, \\
+P_{n,ik} &= \frac{\exp(S_{n,ik} / \tau_{\mathrm{temp}})}{\sum_{j=1}^K \exp(S_{n,ij} / \tau_{\mathrm{temp}})}
 \end{aligned}
 $$
 

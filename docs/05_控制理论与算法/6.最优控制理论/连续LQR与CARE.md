@@ -176,10 +176,12 @@ $$
 以无阻尼牛顿质点双积分器（状态 $e = [e_1, e_2]^T = [p - p_d, \dot p - \dot p_d]^T$）为例，手解 CARE 揭示权重比 $q/r$ 对闭环极点与峰值控制力的定量影响：
 
 $$
-A = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \qquad
-B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \qquad
-Q_c = \begin{bmatrix} q & 0 \\ 0 & 0 \end{bmatrix}, \qquad
-R_c = r
+\begin{aligned}
+A &= \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \\
+B &= \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \\
+Q_c &= \begin{bmatrix} q & 0 \\ 0 & 0 \end{bmatrix}, \\
+R_c &= r
+\end{aligned}
 $$
 
 设对称正定解为：
@@ -191,16 +193,20 @@ $$
 代入 CARE $A^T P_c + P_c A - \frac{1}{r} P_c B B^T P_c + Q_c = 0$ 并展开矩阵乘法：
 
 $$
-A^T P_c + P_c A = \begin{bmatrix} 0 & p_{11} \\ p_{11} & 2 p_{12} \end{bmatrix}, \qquad
-\frac{1}{r} P_c B B^T P_c = \frac{1}{r}\begin{bmatrix} p_{12}^2 & p_{12} p_{22} \\ p_{12} p_{22} & p_{22}^2 \end{bmatrix}
+\begin{aligned}
+A^T P_c + P_c A &= \begin{bmatrix} 0 & p_{11} \\ p_{11} & 2 p_{12} \end{bmatrix}, \\
+\frac{1}{r} P_c B B^T P_c &= \frac{1}{r}\begin{bmatrix} p_{12}^2 & p_{12} p_{22} \\ p_{12} p_{22} & p_{22}^2 \end{bmatrix}
+\end{aligned}
 $$
 
 逐元素相等得到三个代数方程：
 
 $$
--\frac{p_{12}^2}{r} + q = 0, \qquad
-p_{11} - \frac{p_{12} p_{22}}{r} = 0, \qquad
-2 p_{12} - \frac{p_{22}^2}{r} = 0
+\begin{aligned}
+-\frac{p_{12}^2}{r} + q &= 0, \\
+p_{11} - \frac{p_{12} p_{22}}{r} &= 0, \\
+2 p_{12} - \frac{p_{22}^2}{r} &= 0
+\end{aligned}
 $$
 
 由 $P_c \succ 0$ 选取唯一正分支：先由第一式得 $p_{12} = \sqrt{q r}$，再由第三式得 $p_{22} = \sqrt{2 r p_{12}} = \sqrt{2}(q r^3)^{1/4}$，从而求得最优反馈增益 $K_c = \frac{1}{r} B^T P_c = [p_{12}/r,\; p_{22}/r]$：
@@ -232,8 +238,10 @@ $$
 标准 LQR 属于纯比例-微分型状态反馈，面对未建模常值外力扰动（如机身重心偏置或持续坡度阻力）会产生稳态静差。若需在保持 LQR 自动配比的同时消除稳态静差，可引入输出误差积分状态 $\dot z = C_y e$，构成**线性二次积分控制器（LQI）**增广状态 $\tilde e = [e^T, z^T]^T$ 与增广系统：
 
 $$
-\tilde A = \begin{bmatrix} A & 0 \\ C_y & 0 \end{bmatrix}, \qquad
-\tilde B = \begin{bmatrix} B \\ 0 \end{bmatrix}
+\begin{aligned}
+\tilde A &= \begin{bmatrix} A & 0 \\ C_y & 0 \end{bmatrix}, \\
+\tilde B &= \begin{bmatrix} B \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 对 $(\tilde A, \tilde B)$ 求解 CARE 即可同时获得状态反馈增益 $K_e$ 与积分增益 $K_i$，输出 $u = u_d - K_e e - K_i z$。实际部署时同样须配合 [数字 PID 实现与抗积分饱和](../2.经典控制与前馈/数字PID实现与抗积分饱和.md) 中的抗饱和机制，防止执行器限幅期间积分状态 $z$ 失控增长。

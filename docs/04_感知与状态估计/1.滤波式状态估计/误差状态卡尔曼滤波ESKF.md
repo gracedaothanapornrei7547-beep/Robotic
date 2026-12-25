@@ -71,8 +71,9 @@ $$
 
 逐一推导五个 3 维子块的连续时间导数（舍去二阶微小误差乘积）：
 
-1. **位置误差导数**：直接求导作差得 $\dot{\delta p} = v_{\mathrm{true}} - \bar v = \delta v$。
-2. **速度误差导数**：将 $R_{\mathrm{true}} \approx R(\bar q)(I + [\delta\theta]_\times)$ 代入真实加速度方程，利用叉乘反对称恒等式 $[\delta\theta]_\times \hat a = -[\hat a]_\times \delta\theta$：
+**步骤 1（位置误差导数）**：直接求导作差得 $\dot{\delta p} = v_{\mathrm{true}} - \bar v = \delta v$。
+
+**步骤 2（速度误差导数）**：将 $R_{\mathrm{true}} \approx R(\bar q)(I + [\delta\theta]_\times)$ 代入真实加速度方程，利用叉乘反对称恒等式 $[\delta\theta]_\times \hat a = -[\hat a]_\times \delta\theta$：
 
 $$
 \begin{aligned}
@@ -88,7 +89,7 @@ $$
 \dot{\delta v} = -R(\bar q)[\hat a]_\times\delta\theta - R(\bar q)\delta b_a - R(\bar q)n_a
 $$
 
-3. **姿态误差导数**：对 $R_{\mathrm{true}} = R(\bar q)(I + [\delta\theta]_\times)$ 两端求导，联立 $\dot R_{\mathrm{true}} = R_{\mathrm{true}}[\omega_m - b_{g,\mathrm{true}} - n_\omega]_\times$ 与 $\dot R(\bar q) = R(\bar q)[\hat\omega]_\times$，左侧同乘 $R(\bar q)^T$ 并舍去二阶项：
+**步骤 3（姿态误差导数）**：对 $R_{\mathrm{true}} = R(\bar q)(I + [\delta\theta]_\times)$ 两端求导，联立 $\dot R_{\mathrm{true}} = R_{\mathrm{true}}[\omega_m - b_{g,\mathrm{true}} - n_\omega]_\times$ 与 $\dot R(\bar q) = R(\bar q)[\hat\omega]_\times$，左侧同乘 $R(\bar q)^T$ 并舍去二阶项：
 
 $$
 \begin{aligned}
@@ -97,33 +98,39 @@ $$
 \end{aligned}
 $$
 
-4. **零偏误差导数**：由维纳随机游走模型直接得 $\dot{\delta b_a} = n_{b_a}$、$\dot{\delta b_g} = n_{b_g}$。
+**步骤 4（零偏误差导数）**：由维纳随机游走模型直接得 $\dot{\delta b_a} = n_{b_a}$、$\dot{\delta b_g} = n_{b_g}$。
 
 ### 2.2 分块误差矩阵与二阶离散化
 
 将上述五块导数拼装成连续线性误差系统 $\dot{\delta x} = A\delta x + L w$（噪声向量 $w = [n_a,\; n_\omega,\; n_{b_a},\; n_{b_g}]^T \in \mathbb{R}^{12}$）：
 
 $$
-A = \begin{bmatrix}
+\begin{aligned}
+A &= \begin{bmatrix}
 0 & I & 0 & 0 & 0 \\
 0 & 0 & -R(\bar q)[\hat a]_\times & -R(\bar q) & 0 \\
 0 & 0 & -[\hat\omega]_\times & 0 & -I \\
 0 & 0 & 0 & 0 & 0 \\
 0 & 0 & 0 & 0 & 0
-\end{bmatrix}, \qquad
-L = \begin{bmatrix}
+\end{bmatrix}, \\
+L &= \begin{bmatrix}
 0 & 0 & 0 & 0 \\
 -R(\bar q) & 0 & 0 & 0 \\
 0 & -I & 0 & 0 \\
 0 & 0 & I & 0 \\
 0 & 0 & 0 & I
 \end{bmatrix}
+\end{aligned}
 $$
 
 在采样间隔 $\Delta t$ 内按矩阵指数展开至二阶（$N_c$ 为连续白噪声功率谱密度阵）：
 
 $$
-F = e^{A\Delta t} = I_{15} + A\Delta t + \frac{1}{2}A^2\Delta t^2 + \mathcal O(\Delta t^3), \qquad Q_d \approx L N_c L^T \Delta t, \qquad P^- = F P F^T + Q_d
+\begin{aligned}
+F &= e^{A\Delta t} = I_{15} + A\Delta t + \frac{1}{2}A^2\Delta t^2 + \mathcal O(\Delta t^3), \\
+Q_d &\approx L N_c L^T \Delta t, \\
+P^- &= F P F^T + Q_d
+\end{aligned}
 $$
 
 高频 IMU（如 $200\text{--}1000\,\mathrm{Hz}$）常用一阶截断 $F \approx I_{15} + A\Delta t$；低频预报或强机动区间保留二阶项 $\tfrac12 A^2\Delta t^2$ 可自动补上姿态误差向位置误差传递的 $\tfrac12(-R(\bar q)[\hat a]_\times)\Delta t^2$ 耦合项。
@@ -193,7 +200,10 @@ $$
 - **协方差 $P$ 严禁清零或回退 $P_0$**：原点平移不代表真实物理误差消失！必须先按 Joseph 形式完成量测更新 $P_{\mathrm{upd}} = (I - K H_\delta)P^-(I - K H_\delta)^T + K R K^T$，再把旧切空间下的协方差通过雅可比 $\Gamma$ 旋转投影到新切空间坐标基：
 
 $$
-P_{\mathrm{reset}} = \Gamma P_{\mathrm{upd}} \Gamma^T, \qquad \Gamma = \left.\frac{\partial \delta x_{\mathrm{new}}}{\partial \delta x_{\mathrm{old}}}\right|_{\delta x_{\mathrm{old}} = \widehat{\delta x}}
+\begin{aligned}
+P_{\mathrm{reset}} &= \Gamma P_{\mathrm{upd}} \Gamma^T, \\
+\Gamma &= \left.\frac{\partial \delta x_{\mathrm{new}}}{\partial \delta x_{\mathrm{old}}}\right|_{\delta x_{\mathrm{old}} = \widehat{\delta x}}
+\end{aligned}
 $$
 
 **显式推导姿态重置块 $\Gamma_\theta$**：欧氏分量（位置、速度、零偏）注入前后切空间未旋转，偏导恒为 $I_3$。对姿态块，联立 $R_{\mathrm{true}} = \bar R^- \operatorname{Exp}(\delta\theta_{\mathrm{old}}) = \bar R^+ \operatorname{Exp}(\delta\theta_{\mathrm{new}})$ 与 $\bar R^+ = \bar R^- \operatorname{Exp}(\widehat{\delta\theta})$，消去 $\bar R^-$ 后令 $\delta\theta_{\mathrm{old}} = \widehat{\delta\theta} + \epsilon$ 并代入 $SO(3)$ 右雅可比恒等式 $\operatorname{Exp}(\phi + \epsilon) \approx \operatorname{Exp}(\phi)\operatorname{Exp}(J_r(\phi)\epsilon)$：

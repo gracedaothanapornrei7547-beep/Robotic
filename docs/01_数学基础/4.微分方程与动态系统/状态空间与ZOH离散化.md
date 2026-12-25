@@ -108,9 +108,11 @@ $$
 
 $$
 \boxed{
-x_{k+1} = A_d x_k + B_d u_k, \qquad
-A_d = e^{A_c T_s}, \qquad
-B_d = \int_0^{T_s} e^{A_c s} B_c \, ds
+\begin{aligned}
+x_{k+1} &= A_d x_k + B_d u_k, \\
+A_d &= e^{A_c T_s}, \\
+B_d &= \int_0^{T_s} e^{A_c s} B_c \, ds
+\end{aligned}
 }
 $$
 
@@ -184,8 +186,10 @@ $$
 
 $$
 \begin{aligned}
-\text{连续渐近稳定} &\iff \forall Q \succ 0,\ \exists!\, P \succ 0:\quad A_c^T P + P A_c = -Q \\[6pt]
-\text{离散渐近稳定} &\iff \forall Q \succ 0,\ \exists!\, P \succ 0:\quad A_d^T P A_d - P = -Q
+\text{连续渐近稳定} &\iff \forall Q \succ 0,\ \exists!\, P \succ 0: \\
+&\quad A_c^T P + P A_c = -Q \\[6pt]
+\text{离散渐近稳定} &\iff \forall Q \succ 0,\ \exists!\, P \succ 0: \\
+&\quad A_d^T P A_d - P = -Q
 \end{aligned}
 $$
 
@@ -203,9 +207,11 @@ $$
 考虑一维质点平动双积分器，$x = [p, v]^T$，输入为加速度 $u$，仅观测位置 $y = p$：
 
 $$
-A_c = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \qquad
-B_c = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \qquad
-C = \begin{bmatrix} 1 & 0 \end{bmatrix}
+\begin{aligned}
+A_c &= \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \\
+B_c &= \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \\
+C &= \begin{bmatrix} 1 & 0 \end{bmatrix}
+\end{aligned}
 $$
 
 **步骤 1（能控能观体检）**：$\mathcal{C} = [B_c, A_c B_c] = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$（满秩 $2$，完全能控）；$\mathcal{O} = \begin{bmatrix} C \\ C A_c \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$（满秩 $2$，仅测位置即可推算速度，完全能观）。
@@ -213,8 +219,10 @@ $$
 **步骤 2（精确 ZOH 离散化）**：$A_c$ 奇异不可逆，但因 $A_c^2 = 0$（幂零），幂级数与积分精确截断为两项：
 
 $$
-A_d = I_2 + A_c T_s = \begin{bmatrix} 1 & T_s \\ 0 & 1 \end{bmatrix}, \qquad
-B_d = \int_0^{T_s} \begin{bmatrix} s \\ 1 \end{bmatrix} ds = \begin{bmatrix} \frac{1}{2} T_s^2 \\ T_s \end{bmatrix}
+\begin{aligned}
+A_d &= I_2 + A_c T_s = \begin{bmatrix} 1 & T_s \\ 0 & 1 \end{bmatrix}, \\
+B_d &= \int_0^{T_s} \begin{bmatrix} s \\ 1 \end{bmatrix} ds = \begin{bmatrix} \frac{1}{2} T_s^2 \\ T_s \end{bmatrix}
+\end{aligned}
 $$
 
 正好还原匀加速精确公式 $p_{k+1} = p_k + v_k T_s + \frac{1}{2}u_k T_s^2$ 与 $v_{k+1} = v_k + u_k T_s$。

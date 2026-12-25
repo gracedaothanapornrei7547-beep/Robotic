@@ -263,9 +263,10 @@ $$
 验证脚本 `code/optimization/test_optimization_solvers.py` 求解二维耦合残差：
 
 $$
-r(x_1, x_2) = \begin{bmatrix} x_1^2 + x_2 - 2 \\ x_1 - x_2 \end{bmatrix},
-\qquad
-J_r(x) = \begin{bmatrix} 2x_1 & 1 \\ 1 & -1 \end{bmatrix}
+\begin{aligned}
+r(x_1, x_2) &= \begin{bmatrix} x_1^2 + x_2 - 2 \\ x_1 - x_2 \end{bmatrix}, \\
+J_r(x) &= \begin{bmatrix} 2x_1 & 1 \\ 1 & -1 \end{bmatrix}
+\end{aligned}
 $$
 
 从初始点 $x^{(0)} = [0.2, 1.5]^T$（初值残差范数 $\|r^{(0)}\|_2 \approx 1.379$）、初始阻尼 $\lambda_0 = 0.01$ 出发，前 5 轮完整迭代历程清晰呈现了==先拒步放大 $\lambda$ 稳定信赖域，再接步缩小 $\lambda$ 切回 GN 准二阶加速==的闭环动态：

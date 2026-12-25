@@ -143,9 +143,10 @@ $$
 面向一般非最小二乘目标时，利用相邻迭代步差 $s_k = z_{k+1} - z_k$ 与拉格朗日梯度差 $y_k = \nabla_z\mathcal{L}(z_{k+1},\lambda_{k+1}) - \nabla_z\mathcal{L}(z_k,\lambda_{k+1})$ 递推维护对称正定矩阵 $B_k$。在非凸约束导致标准曲率条件 $s_k^T y_k > 0$ 受损（$s_k^T y_k < 0.2\,s_k^T B_k s_k$）时，引入阻尼修正向量 $r_k = \theta_k y_k + (1-\theta_k)B_k s_k$：
 
 $$
-\theta_k = \frac{0.8\,s_k^T B_k s_k}{s_k^T B_k s_k - s_k^T y_k},
-\qquad
-B_{k+1} = B_k - \frac{B_k s_k s_k^T B_k}{s_k^T B_k s_k} + \frac{r_k r_k^T}{s_k^T r_k}
+\begin{aligned}
+\theta_k &= \frac{0.8\,s_k^T B_k s_k}{s_k^T B_k s_k - s_k^T y_k}, \\
+B_{k+1} &= B_k - \frac{B_k s_k s_k^T B_k}{s_k^T B_k s_k} + \frac{r_k r_k^T}{s_k^T r_k}
+\end{aligned}
 $$
 
 该修正==强制维持 $s_k^T r_k = 0.2\,s_k^T B_k s_k > 0$，确保更新后的海森近似 $B_{k+1}$ 始终严格正定==（$0.2$ 与 $0.8 = 1 - 0.2$ 为 Powell 经验阻尼系数；例如当 $s^T B s = 0.2,\; s^T y = -0.14$ 时，$\theta = 0.16 / 0.34 \approx 0.4706$，修正后 $s^T r = 0.04 > 0$）。

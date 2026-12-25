@@ -194,9 +194,11 @@ $$
 为彻底跳过 Phase-I 并将上一拍最优解平滑过渡至本拍，**qpOASES** 提出了**参数化有效集同伦法（Parametric Active Set / Homotopy）**：在已知上一拍最优解与工作集 $\mathcal{W}_0$ 的基础上，引入标量参数 $\tau \in [0, 1]$ 构造从旧问题连续变形至新问题的线性同伦路径：
 
 $$
-g(\tau) = g_0 + \tau(g_1 - g_0), \qquad
-b(\tau) = b_0 + \tau(b_1 - b_0), \qquad
-d(\tau) = d_0 + \tau(d_1 - d_0)
+\begin{aligned}
+g(\tau) &= g_0 + \tau(g_1 - g_0), \\
+b(\tau) &= b_0 + \tau(b_1 - b_0), \\
+d(\tau) &= d_0 + \tau(d_1 - d_0)
+\end{aligned}
 $$
 
 在工作集 $\mathcal{W}$ 保持不变的区间内，由等式 KKT 线性方程可知，最优解 $x^*(\tau)$ 与乘子 $\eta^*(\tau)$ 均是关于 $\tau$ 的**精确线性函数**。算法沿 $\tau: 0 \to 1$ 连续推进，解析算出下一条未激活约束被触碰或下一条激活乘子归零的精确临界点 $\tau_{\mathrm{crit}}$，在该点对工作集执行一次增删（配合低秩 Cholesky / TQ 矩阵更新）后继续向 $\tau = 1$ 滑动。==当相邻两拍接触状态不变（$\mathcal{W}_1 = \mathcal{W}_0$）时，$\tau$ 一步直达 $1$，0 次工作集切换即可输出机器精度解==。下图直观展示了最优解沿同伦参数 $\tau$ 分段线性推进、仅在临界折点处切换工作集的追踪路径：

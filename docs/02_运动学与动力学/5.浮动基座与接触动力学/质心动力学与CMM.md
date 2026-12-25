@@ -45,8 +45,10 @@ $$
 对整机全部连杆求和并提取 $\dot q$，得到 $6\times (6+n_j)$ **质心动量矩阵**：
 
 $$
-h_G = A_G(q)\dot q, \qquad
-A_G(q) = \sum_i \begin{bmatrix} m_i J_{v_i}(q) \\ I_i J_{\omega_i}(q) + m_i [r_i^{\mathrm{link}}]_\times J_{v_i}(q) \end{bmatrix}
+\begin{aligned}
+h_G &= A_G(q)\dot q, \\
+A_G(q) &= \sum_i \begin{bmatrix} m_i J_{v_i}(q) \\ I_i J_{\omega_i}(q) + m_i [r_i^{\mathrm{link}}]_\times J_{v_i}(q) \end{bmatrix}
+\end{aligned}
 $$
 
 若采用 [牛顿欧拉与 RNEA](../4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 第 2.3 节的 Featherstone 六维空间向量记号（将质心坐标系 $\{G\}$ 定义为原点在 $p_G$、姿态与世界系对齐的坐标系），每个连杆的空间动量为 $h_i = \mathcal{I}_i v_i = \mathcal{I}_i J_i(q)\dot q$。通过力变换矩阵 ${}^i X_G^T$ 把各连杆动量搬运至总质心 $\{G\}$ 后叠加，即得<span class="ekf-key">Orin–Goswami 空间聚合公式 $A_G(q) = \sum_i {}^i X_G^T \mathcal{I}_i J_i(q)$</span>：

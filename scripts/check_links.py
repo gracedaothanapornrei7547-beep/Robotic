@@ -124,12 +124,21 @@ def _split_visual_math_rows(block: str) -> list[str]:
 def check_wide_display_math(md: Path, clean_lines: list[tuple[int, str]]) -> list[str]:
     """检查 $$...$$ 块内是否存在横向并排多矩阵或超宽单行公式（易触发页面滚动条）。"""
     errors: list[str] = []
+    admon_start_re = re.compile(r"^(!{3}|\?{3}\+?)\s+[a-zA-Z0-9_-]+")
+    in_admonition = False
     in_math = False
     start_lineno = 0
     buf: list[str] = []
 
     for lineno, line in clean_lines:
-        if "$$" in line and line != "$$":
+        if not in_math:
+            if admon_start_re.match(line):
+                in_admonition = True
+            elif in_admonition and line.strip() != "" and not line.startswith("    "):
+                in_admonition = False
+
+        valid_delim = (line == "    $$") if in_admonition else (line == "$$")
+        if "$$" in line and not valid_delim:
             errors.append(
                 f"{md}:{lineno}: 块公式定界符 $$ 必须无缩进且独立成行（避免在列表中触发渲染异常）"
             )

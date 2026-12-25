@@ -16,8 +16,10 @@
 将其改写为在硬可行域内寻优的**约束二次规划（QP）**：
 
 $$
-\min_{\dot q}\; \frac{1}{2}(\dot q_1 - 0.2)^2, \qquad
-\text{s.t. } \dot q_1 + \dot q_2 = -1,\;\; |\dot q_1| \le 1,\;\; |\dot q_2| \le 1
+\begin{aligned}
+& \min_{\dot q}\; \frac{1}{2}(\dot q_1 - 0.2)^2, \\
+\text{s.t. } \dot q_1 + \dot q_2 &= -1,\;\; |\dot q_1| \le 1,\;\; |\dot q_2| \le 1
+\end{aligned}
 $$
 
 消去 $\dot q_2 = -1 - \dot q_1$ 后可行区间缩至 $-1 \le \dot q_1 \le 0$，唯一边界最优解为 $\dot q^* = [0,\; -1]^T$——它在严格守住主任务与速度硬边界的前提下，使次任务尽可能逼近目标。**这一思想正是 WBC 的核心：直接在物理硬约束构成的可行域内求全局最优，绝不是先求无约束解再做后置截断。**
@@ -59,8 +61,10 @@ $$
 硬不等式涵盖电机力矩界 $\tau_{\min} \le \tau \le \tau_{\max}$、单边压力 $\lambda_c \ge 0$（三维点接触叠加内切摩擦棱锥 $|f_{t1}| + |f_{t2}| \le \mu f_n$）以及常加速度假设下的一步速度与位置预测界（周期 $T_s$）：
 
 $$
-\frac{\dot q_{\min} - \dot q_k}{T_s} \le \ddot q_k \le \frac{\dot q_{\max} - \dot q_k}{T_s}, \qquad
-\frac{2(q_{\min} - q_k - \dot q_k T_s)}{T_s^2} \le \ddot q_k \le \frac{2(q_{\max} - q_k - \dot q_k T_s)}{T_s^2}
+\begin{aligned}
+\frac{\dot q_{\min} - \dot q_k}{T_s} &\le \ddot q_k \le \frac{\dot q_{\max} - \dot q_k}{T_s}, \\
+\frac{2(q_{\min} - q_k - \dot q_k T_s)}{T_s^2} &\le \ddot q_k \le \frac{2(q_{\max} - q_k - \dot q_k T_s)}{T_s^2}
+\end{aligned}
 $$
 
 在可行域内部，自由方向位置追踪（$S_p(J_v \ddot q + \dot J_v \dot q) \approx S_p a^*$）、法向压力追踪（$\lambda_c \approx f_{\mathrm{cmd}}$）、舒适姿态回归与力矩微正则 $\rho \|\tau\|^2$ 共同构成软任务目标 $(H, g)$。
@@ -80,10 +84,11 @@ $$
 
 $$
 \boxed{
-\begin{gathered}
-\ddot q^* = [0,\; -3.75]^T\ \mathrm{rad/s^2}, \qquad a_x^* = 1.5\ \mathrm{m/s^2} \\
-\tau^* = [12.11,\; -0.2000]^T\ \mathrm{N\cdot m}
-\end{gathered}
+\begin{aligned}
+\ddot q^* &= [0,\; -3.75]^T\ \mathrm{rad/s^2} \\
+a_x^* &= 1.5\ \mathrm{m/s^2} \\
+\tau^* &= [12.11,\; -0.2000]^T\ \mathrm{N\cdot m}
+\end{aligned}
 }
 $$
 
@@ -111,20 +116,27 @@ $$
 
 若将标量缩放因子 $w_i$ 直接乘在残差行上构成 $L = [w_b L_b; w_s L_s; w_f L_f]$，则标准 QP 二次项 $H = L^T L$ 中对应的等效平方权重为 $w_i^2$（必要时叠加微正则 $\rho \|\tau\|^2$ 保证正定）。与此同时，四类物理硬约束界定瞬时可行域 $\mathcal{C} = \{\xi \mid l \le A_s \xi \le r\}$：
 
-1. **18 行浮动基座全身动力学等式**（$S_a = [0_{12\times 6},\; I_{12}]$，前 6 行对应无直接驱动的浮动基座平衡）：
+**步骤 1（18 行浮动基座全身动力学等式）（$S_a = [0_{12\times 6},\; I_{12}]$，前 6 行对应无直接驱动的浮动基座平衡）**：
 $$
 \boxed{\big[M \quad -J_{\mathrm{contact}}^T \quad -S_a^T\big]\xi = -h}
 $$
-2. **支撑足无滑移零加速度与摆动足零接触力**：$[J_{\mathrm{st}},\; 0,\; 0]\xi = -\dot J_{\mathrm{st}}\dot q$，且 $F_{\mathrm{sw}} = 0$；
-3. **单边法向力、库仑摩擦棱锥与电机力矩界**：$F_{i,z} \ge 0,\; |F_{i,x}| \le \mu_f F_{i,z},\; |F_{i,y}| \le \mu_f F_{i,z},\; -\tau_{\max} \le \tau \le \tau_{\max}$；
-4. **一步关节速度/位置预测界**（按 2.1 节线性不等式形式可选加入）。
+**步骤 2（支撑足无滑移零加速度与摆动足零接触力）**：$[J_{\mathrm{st}},\; 0,\; 0]\xi = -\dot J_{\mathrm{st}}\dot q$，且 $F_{\mathrm{sw}} = 0$；
+
+**步骤 3（单边法向力、库仑摩擦棱锥与电机力矩界）**：$F_{i,z} \ge 0,\; |F_{i,x}| \le \mu_f F_{i,z},\; |F_{i,y}| \le \mu_f F_{i,z},\; -\tau_{\max} \le \tau \le \tau_{\max}$；
+
+**步骤 4（一步关节速度/位置预测界）**（按 2.1 节线性不等式形式可选加入）。
 
 ### 3.2 一维垂直四足算例：Weighted QP、受限 QP 与严格 HQP 对照
 
 为直观揭示“加权妥协”与“严格层级”的本质差异，考察一个可手工彻底消元的二自由度垂直伸缩腿四足模型：机身质量 $3\ \mathrm{kg}$、伸缩腿质量 $1\ \mathrm{kg}$，广义坐标 $q = [z, l]^T$，足端高度 $p_f = z - l$，$g = 10\ \mathrm{m/s^2}$，线推力 $t$。由拉格朗日动能 $T = \frac{1}{2}(4\dot z^2 - 2\dot z\dot l + \dot l^2)$ 与势能 $V = 40z - 10l$ 得：
 
 $$
-M = \begin{bmatrix} 4 & -1 \\ -1 & 1 \end{bmatrix}, \qquad h = \begin{bmatrix} 40 \\ -10 \end{bmatrix}, \qquad J = [1,\; -1], \qquad S = [0,\; 1]
+\begin{aligned}
+M &= \begin{bmatrix} 4 & -1 \\ -1 & 1 \end{bmatrix}, \\
+h &= \begin{bmatrix} 40 \\ -10 \end{bmatrix}, \\
+J &= [1,\; -1], \\
+S &= [0,\; 1]
+\end{aligned}
 $$
 
 支撑接地等式（$4a_z - a_l + 40 = F$，$-a_z + a_l - 10 = t - F$，$a_z - a_l = 0$）将 4 维变量 $\xi = [a_z, a_l, F, t]^T$ 精确降维为单自由度可行线：
@@ -180,8 +192,10 @@ $$
 将零空间递归与物理硬可行域 $\mathcal{C} = \{\xi \mid l \le A_s \xi \le r\}$ 结合，即得工业级 **HQP**。第 1 级在 $\mathcal{C}$ 内求解 $\xi^{(1)} = \arg\min_{\xi \in \mathcal{C}} \|L_1 \xi - b_1\|^2$；第 2 级**保护第 1 级已经取得的实际最优输出 $L_1 \xi^{(1)}$**（绝不强迫可能不可行的原始目标 $L_1 \xi = b_1$），并通过零空间参数化 $\xi = \xi^{(1)} + N_1 v$ 降维为关于 $v$ 的标准 QP：
 
 $$
-\min_v\; \big\|L_2 N_1 v - (b_2 - L_2 \xi^{(1)})\big\|^2, \qquad
-\text{s.t. } l - A_s \xi^{(1)} \le A_s N_1 v \le r - A_s \xi^{(1)}
+\begin{aligned}
+& \min_v\; \big\|L_2 N_1 v - (b_2 - L_2 \xi^{(1)})\big\|^2, \\
+\text{s.t. } l - A_s \xi^{(1)} &\le A_s N_1 v \le r - A_s \xi^{(1)}
+\end{aligned}
 $$
 
 如第 3.2 节图右半部分所示：高级任务 $x_1 + x_2 = 4$、低级任务 $x_2 = 3$、物理硬盒 $0 \le x_1, x_2 \le 2.5$。无界零空间解 $(1, 3)$ 越界；HQP 固定 $x_1 + x_2 = 4$ 将可行段压缩为 $1.5 \le x_2 \le 2.5$，最终求得唯一边界最优解 **$(1.5, 2.5)$**，严守高级任务不退化。

@@ -62,8 +62,10 @@ $$
 第一步，由动量定义 $m h_{\mathrm{com}}^d = A_b(q^d)\dot q_b^d + A_j(q^d) v_j^d$ 反解全身期望广义速度（$A_b \in \mathbb{R}^{6\times 6}$ 正定可逆）：
 
 $$
-\dot q_b^d = A_b(q^d)^{-1}\big(m h_{\mathrm{com}}^d - A_j(q^d) v_j^d\big), \qquad
-\dot q^d = \begin{bmatrix} \dot q_b^d \\ v_j^d \end{bmatrix} \in \mathbb{R}^{18}
+\begin{aligned}
+\dot q_b^d &= A_b(q^d)^{-1}\big(m h_{\mathrm{com}}^d - A_j(q^d) v_j^d\big), \\
+\dot q^d &= \begin{bmatrix} \dot q_b^d \\ v_j^d \end{bmatrix} \in \mathbb{R}^{18}
+\end{aligned}
 $$
 
 第二步，对质心动量方程 $h_G = A_G(q)\dot q$ 按乘积法则求全时间导数并按机身/关节分块：

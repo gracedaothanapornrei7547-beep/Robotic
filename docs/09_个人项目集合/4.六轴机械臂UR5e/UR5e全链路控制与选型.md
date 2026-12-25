@@ -30,9 +30,11 @@
 固定参数为竖直 $XY$ 平面（$Y$ 向上），$L_1=0.5\ \mathrm{m},\; L_2=0.4\ \mathrm{m},\; m_1=2\ \mathrm{kg},\; m_2=1\ \mathrm{kg},\; l_{c1}=0.25\ \mathrm{m},\; l_{c2}=0.2\ \mathrm{m},\; I_1=1/24\ \mathrm{kg\cdot m^2},\; I_2=1/75\ \mathrm{kg\cdot m^2},\; g=9.81\ \mathrm{m/s^2}$，$q_2$ 为相对角。在 $q=(0, \pi/2),\; \dot q=0$ 处，解析锚点如下（已由 `code/projects/test_projects_and_eng.py` 验算，属 2R 解析基准非 UR5e 真机值）：
 
 $$
-M(q) = \begin{bmatrix} 0.47 & 0.0533333 \\ 0.0533333 & 0.0533333 \end{bmatrix}\ \mathrm{kg\cdot m^2}, \qquad
-G(q) = \begin{bmatrix} 9.81 \\ 0 \end{bmatrix}\ \mathrm{N\cdot m}, \qquad
-J_p(q) = \begin{bmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{bmatrix}\ \mathrm{m/rad}
+\begin{aligned}
+M(q) &= \begin{bmatrix} 0.47 & 0.0533333 \\ 0.0533333 & 0.0533333 \end{bmatrix}\ \mathrm{kg\cdot m^2}, \\
+G(q) &= \begin{bmatrix} 9.81 \\ 0 \end{bmatrix}\ \mathrm{N\cdot m}, \\
+J_p(q) &= \begin{bmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{bmatrix}\ \mathrm{m/rad}
+\end{aligned}
 $$
 
 ![2R 平面解析基准构型与动力学数值锚点](../../assets/figures/ur5e_2r_benchmark_pose.svg)
