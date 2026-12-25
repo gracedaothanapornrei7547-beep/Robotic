@@ -3,13 +3,13 @@
 !!! abstract "本章定位"
     - **核心工程目标**：在第 21 届智能车单车定向组室外赛题约束下，将经典汽车版 Stanley 改造为适配无飞轮自平衡单车的**增广 Stanley + 双曲率前馈 + 单调滑窗**统一跟踪器，同时支撑科目一（15~30m 直线往返竞速）、科目二（$R \le 2\ \mathrm{m}$ 八字慢速）与科目三（坡道滞回 + 草地抗扰 + 锥桶绕桩）。
     - **学习收获**：掌握 `1 ms` 带坡度水平投影航位推算与可选非 RTK GPS 融合边界，理解“横向反馈禁直驱舵机、运动学曲率前馈同步低通”的嵌套隔离架构，掌握精确 $G^1$ 切线圆弧八字几何与科三抗扰策略。
-    - **前置与后续**：前序 [倒立摆机理与三环控制](倒立摆机理与三环控制.md)、[实时任务调度与上车调参](实时任务调度与上车调参.md) 与 [Stanley 横向路径跟踪控制](../../06_运动规划与轨迹生成/4.移动平台路径跟踪/Stanley横向控制.md)；文中数值算例均对齐 `TC264` 仓库 `main` 分支（`18f4bcc`）并经 `code/projects/test_projects_and_eng.py` 核验。
+    - **前置与后续**：前序 [倒立摆机理与三环控制](倒立摆机理与三环控制.md)、[实时任务调度与上车调参](实时任务调度与上车调参.md) 与 [Stanley 横向路径跟踪控制](../../06_运动规划与轨迹生成/4.移动平台路径跟踪/Stanley横向控制.md)；文中数值算例均对齐 `TC264` 仓库 `main` 分支（`51b53ff`）并经 `code/projects/test_projects_and_eng.py` 核验。
 
 > **本节核心主线**：把路径跟踪算法移植至无飞轮单车面临三大挑战——**反向转向控制权冲突**、**八字慢速低速奇异与交叉点跳段**，以及**室外坡道/草地打滑漂移**。全篇围绕统一增广 Stanley 架构展开，逐一给出定位投影、双曲率前馈接口、三科目几何规划与抗扰验收清单。
 
 ## 1. 航位推算、坡度水平投影与可选非 RTK GPS 融合
 
-在进入横向路径跟踪之前，先确立定位输入层 `code/Map_Nav.h/.c` 的硬件基线、前轴投影与可选组合导航边界：
+在进入横向路径跟踪之前，先确立定位输入层 `code/algorithm/Map_Nav.h/.c` 的硬件基线、前轴投影与可选组合导航边界：
 
 | 平台基线项 | TC264 工程配置 | 对路径跟踪的直接约束 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | 传感基线 | `IMU660RB`（倾斜补偿航向 + 坡度）+ 无刷电调回传（`285 counts/cm`） | 短时 `yaw` 可信，草地打滑时 $(x, y)$ 易累积漂移 |
 | 可选扩展 | 非 RTK GPS `TAU1201`（默认 `ENABLE_GPS_FUSION=0`） | 开启须将 `GNSS_UART` 改为 `UART_1`；**科二强制禁用** |
 
-`Map_SampleFast()` 在 `1 ms` 最高优先级中断内执行。当纵向坡度角 `|balance_roll| > 4.0°`（`MAP_SLOPE_PROJ_MIN_DEG`）时，先将斜坡位移投影至水平面（上限钳位 `60°`），再沿相对航向角积分更新后轴位姿与**前轴参考点 $(x_f, y_f)$**：
+`Map_SampleFast()` 在 `1 ms` 最高优先级中断内执行，是内部位姿结构体 `s_pose`（含 `s_pose.speed`）的**唯一写者**；其余模块统一经 `Map_GetPose()` 在嵌套安全短临界区内获取防撕裂快照。当纵向坡度角 `|balance_roll| > 4.0°`（`MAP_SLOPE_PROJ_MIN_DEG`）时，先将斜坡位移投影至水平面（上限钳位 `60°`），再沿相对航向角积分更新后轴位姿与**前轴参考点 $(x_f, y_f)$**：
 
 $$
 \begin{aligned}
@@ -52,7 +52,7 @@ $$
 
 ### 2.2 增广 Stanley 核心公式与三套跟踪原语
 
-`code/Stanley.c` 的 `stanley_eval()` 以单精度浮点实现完整增广 Stanley 与双曲率前馈：
+`code/algorithm/Stanley.c` 的 `stanley_eval()` 以单精度浮点实现完整增广 Stanley 与双曲率前馈：
 
 **步骤 1：有符号横偏投影与一阶低通**
 
@@ -183,6 +183,6 @@ $$
 
 ## 7. 参考资料
 
-- 固件源码：`TC264` 仓库 `main` 分支（`18f4bcc`）—— `code/Map_Nav.h/.c`、`code/Stanley.h/.c`、`code/Subject_Tasks.h/.c`
+- 固件源码：`TC264` 仓库 `main` 分支（`51b53ff`）—— `code/algorithm/Map_Nav.h/.c`、`code/algorithm/Stanley.h/.c`、`code/app/Subject_Tasks.h/.c`
 - 关联章节：[倒立摆机理与三环控制](倒立摆机理与三环控制.md)、[实时任务调度与上车调参](实时任务调度与上车调参.md)、[Stanley 横向路径跟踪控制](../../06_运动规划与轨迹生成/4.移动平台路径跟踪/Stanley横向控制.md)
 - 同仓数值检验：`code/projects/test_projects_and_eng.py`（`test_bicycle_steady_turn_radius_and_stanley_yaw_interface`）

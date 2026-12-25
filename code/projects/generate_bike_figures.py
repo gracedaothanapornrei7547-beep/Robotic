@@ -439,7 +439,7 @@ def gen_multirate_timing() -> str:
     # 泳道 1: CPU0 CCU60_CH0 (1ms, Prio 35)
     y1 = 84
     s.append(f'  <text x="34" y="{y1 + 14}" font-size="12.5" font-weight="700" fill="{C_INDIGO_DK}">CPU0 CH0 (1ms · Prio 35)</text>')
-    s.append(f'  <text x="34" y="{y1 + 32}" font-size="12" fill="{C_MUTED}">最高优先 · 零 UART 发送</text>')
+    s.append(f'  <text x="34" y="{y1 + 32}" font-size="12" fill="{C_MUTED}">单调时基 · 零 UART 发送</text>')
     for ms in range(10):
         x = tx(ms)
         w_blk = 20 if ms not in (5, 9) else 24
@@ -464,27 +464,27 @@ def gen_multirate_timing() -> str:
     s.append(f'  <text x="{tx(0.76) + 117:.1f}" y="{y2 + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_TEAL_DK}">邮箱/心跳/里程/状态机/Speed→TX</text>')
     s.append(f'  <text x="{tx(4.6):.1f}" y="{y2 + 22}" font-size="12" fill="{C_MUTED}">(t=1,2,3,4ms 到点时由 CH0 抢占)</text>')
 
-    # 泳道 3: CPU0 主循环 (~20Hz)
+    # 泳道 3: CPU0 主循环 (空载待机)
     y3 = 200
-    s.append(f'  <text x="34" y="{y3 + 14}" font-size="12.5" font-weight="700" fill="{C_SUB}">CPU0 主循环 (~20Hz)</text>')
-    s.append(f'  <text x="34" y="{y3 + 32}" font-size="12" fill="{C_MUTED}">IPS114 240×135 屏显</text>')
-    s.append(f'  <rect x="{tx(5.6):.1f}" y="{y3}" width="170" height="36" rx="6" fill="#f1f5f9" stroke="{C_BORDER}" stroke-width="1.3"/>')
-    s.append(f'  <text x="{tx(5.6) + 85:.1f}" y="{y3 + 22}" text-anchor="middle" font-size="12" fill="{C_SUB}">IPS114 刷新 (50ms 节拍)</text>')
+    s.append(f'  <text x="34" y="{y3 + 14}" font-size="12.5" font-weight="700" fill="{C_SUB}">CPU0 主循环 (空载)</text>')
+    s.append(f'  <text x="34" y="{y3 + 32}" font-size="12" fill="{C_MUTED}">剥离屏显与无线防争用</text>')
+    s.append(f'  <rect x="{tx(2.2):.1f}" y="{y3}" width="364" height="36" rx="6" fill="#f1f5f9" stroke="{C_BORDER}" stroke-width="1.3"/>')
+    s.append(f'  <text x="{tx(2.2) + 182:.1f}" y="{y3 + 22}" text-anchor="middle" font-size="12" fill="{C_SUB}">system_delay_ms(50) 空载待机，消除总线争用</text>')
 
-    # 泳道 4: CPU1 (按键 + 上位机 + UART3_RX Prio 20)
+    # 泳道 4: CPU1 (按键 + IPS114 + Debug_Comm + UART0/2/3_RX)
     y4 = 252
-    s.append(f'  <text x="34" y="{y4 + 14}" font-size="12.5" font-weight="700" fill="{C_AMBER_DK}">CPU1 + UART3_RX (Prio 20)</text>')
-    s.append(f'  <text x="34" y="{y4 + 32}" font-size="12" fill="{C_MUTED}">无锁单写者邮箱投递</text>')
-    s.append(f'  <rect x="{tx(0.0):.1f}" y="{y4}" width="214" height="34" rx="6" fill="{C_AMBER_BG}" stroke="{C_AMBER}" stroke-width="1.3"/>')
-    s.append(f'  <text x="{tx(0.0) + 107:.1f}" y="{y4 + 21}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_AMBER_DK}">25ms 非阻塞按键扫描</text>')
-    s.append(f'  <rect x="{tx(3.6):.1f}" y="{y4}" width="234" height="34" rx="6" fill="{C_INDIGO_BG}" stroke="{C_INDIGO}" stroke-width="1.3"/>')
-    s.append(f'  <text x="{tx(3.6) + 117:.1f}" y="{y4 + 21}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_INDIGO_DK}">逐飞助手 50Hz / 8ch 调参</text>')
-    s.append(f'  <rect x="{tx(7.6):.1f}" y="{y4}" width="144" height="34" rx="6" fill="{C_GREEN_BG}" stroke="{C_GREEN}" stroke-width="1.3"/>')
-    s.append(f'  <text x="{tx(7.6) + 72:.1f}" y="{y4 + 21}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_GREEN_DK}">异步 RX 速度帧</text>')
+    s.append(f'  <text x="34" y="{y4 + 14}" font-size="12.5" font-weight="700" fill="{C_AMBER_DK}">CPU1 + UART0/2/3_RX</text>')
+    s.append(f'  <text x="34" y="{y4 + 32}" font-size="12" fill="{C_MUTED}">人机/调试独占 · 屏障邮箱</text>')
+    s.append(f'  <rect x="236" y="{y4}" width="192" height="34" rx="6" fill="{C_AMBER_BG}" stroke="{C_AMBER}" stroke-width="1.3"/>')
+    s.append(f'  <text x="332" y="{y4 + 21}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_AMBER_DK}">按键 / IPS114 (20Hz)</text>')
+    s.append(f'  <rect x="440" y="{y4}" width="242" height="34" rx="6" fill="{C_INDIGO_BG}" stroke="{C_INDIGO}" stroke-width="1.3"/>')
+    s.append(f'  <text x="561" y="{y4 + 21}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_INDIGO_DK}">Debug_Comm (50Hz · 0~6)</text>')
+    s.append(f'  <rect x="694" y="{y4}" width="192" height="34" rx="6" fill="{C_GREEN_BG}" stroke="{C_GREEN}" stroke-width="1.3"/>')
+    s.append(f'  <text x="790" y="{y4 + 21}" text-anchor="middle" font-size="12" font-weight="700" fill="{C_GREEN_DK}">UART3_RX 速度帧 (P20)</text>')
 
     # 图例条
     s.append(f'  <rect x="20" y="342" width="900" height="34" rx="7" fill="{C_INDIGO_BG}" stroke="{C_INDIGO_BD}" stroke-width="1"/>')
-    s.append(f'  <text x="470" y="363" text-anchor="middle" font-size="12" font-weight="600" fill="{C_INDIGO_DK}">图例：G = IMU+Map_Fast+摔倒消抖+Gyro(1ms)  |  A+G = 叠加 Angle(5ms)  |  S+A+G = 叠加 Steering(10ms)  |  共享量均为普通 DSPR ≤32位 volatile</text>')
+    s.append(f'  <text x="470" y="363" text-anchor="middle" font-size="12" font-weight="600" fill="{C_INDIGO_DK}">图例：G = 时基+IMU+Map+Gyro(1ms)  |  A+G = 叠加 Angle(5ms)  |  S+A+G = 叠加 Steering(10ms)  |  DSPR 邮箱 + __dsync()</text>')
 
     s.append("</svg>")
     return "\n".join(s)

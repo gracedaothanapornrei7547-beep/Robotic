@@ -172,6 +172,14 @@ def test_bicycle_steady_turn_radius_and_stanley_yaw_interface() -> None:
     assert np.isclose(ds_horiz, 0.001482, atol=1e-6)
     assert np.isclose(570.0 / 285.0, 2.00, atol=1e-12)
 
+    # (f) uint32 单调 1ms 时基 g_sys_tick_ms 回绕安全差值 vs system_getval_ms() 42.95s 回绕
+    u32_max = 0xFFFFFFFF
+    assert ((0x00000010 - 0xFFFFFFF0) & u32_max) == 32
+    seekfree_wrap_ms = (u32_max * 10e-9) * 1e3
+    sys_tick_wrap_days = (u32_max + 1) / (1000.0 * 86400.0)
+    assert np.isclose(seekfree_wrap_ms, 42949.67, atol=0.1)
+    assert np.isclose(sys_tick_wrap_days, 49.71, atol=0.05)
+
 
 # ---------------------------------------------------------------------------
 # 4. 十二自由度并联腿 26->18 闭链投影、18-DoF 约化动力学、18 维 KF 与 SRBD-MPC / WeightedWbc ADMM
