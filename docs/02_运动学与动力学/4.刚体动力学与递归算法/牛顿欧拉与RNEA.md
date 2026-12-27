@@ -1,246 +1,287 @@
 # 牛顿欧拉与 RNEA
 
 !!! abstract "本章定位"
-    - **解决什么问题**：把上一章复杂度高达 $O(n^4)$ 的符号动力学压缩为 1 kHz 实时可用的 $O(n)$ 逆动力学引擎——沿着“**双向因果律 → 三维向量 RNEA → Featherstone 6D 空间算子与对偶 → 空间/经典加速度辨析 → 五种高频退化调用**”打通 Pinocchio / RBDL / MuJoCo 的底层核心。
-    - **范围与前置**：前置 [拉格朗日动力学](拉格朗日动力学.md)、[雅可比矩阵 Jacobian](../2.微分运动学与静力学/雅可比矩阵Jacobian.md) 与 [SO3 与 SE3 李代数扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)；正文聚焦给定 $(q,\dot q,\ddot q)$ 求力矩 $\tau$ 与偏置项 $h$，所有算例均在 `code/dynamics/test_rigid_body_dynamics.py` 通过双精度核验。
-    - **下游衔接**：本章建立的 6D 空间算子 $(X_i, \mathcal{I}_i, S_i, \operatorname{crm}, \operatorname{crf})$ 原封不动地被 [CRBA 与 ABA 正动力学](CRBA与ABA正动力学.md) 复用；退化算出的 $h(q,\dot q)$ 与 $\dot J\dot q$ 直接供数给 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md) 与 WBC。
+    - **核心问题与动机**：为什么在 1 kHz 实时全身控制中要抛弃复杂度随自由度立方膨胀的符号拉格朗日法？如何利用树形拓扑的双向因果律，通过两趟 $O(n)$ 扫掠同时解决逆动力学前馈 $\tau$、重力补偿 $G$、偏置力 $h$ 以及任务空间偏置加速度 $\dot J\dot q$？
+    - **前置依赖**：[拉格朗日动力学](拉格朗日动力学.md)（标准方程 $\tau = M\ddot q + h$）、[雅可比矩阵 Jacobian](../2.微分运动学与静力学/雅可比矩阵Jacobian.md)（任务速度与偏置加速度口径）、[SO(3)、SE(3) 与李代数局部扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)。
+    - **下游衔接**：本篇确立的 6D 空间算子 $X, X^T, \operatorname{crm}, \operatorname{crf}, \mathcal{I}_i$ 被 [CRBA 与 ABA 正动力学](CRBA与ABA正动力学.md) 原封不动地复用；算出的偏置项 $h$ 与经典偏置加速度直接馈入 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md)。
+    - **配套验证**：`code/dynamics/test_rigid_body_dynamics.py`（2R 基准上 RNEA 与拉格朗日法对随机状态的逆动力学对齐精度 $<10^{-11}$）。
 
-## 1. 全章主线与符号约定
+## 1. 为什么 1 kHz 控制器抛弃显式克氏符号，拥抱 $O(n)$ 双向扫掠
 
-拉格朗日法揭示了动力学方程的对称与无源结构，但自由度升高时符号求导代价高达 $O(n^4)$，无法支撑 1 kHz 实时前馈。**递归牛顿–欧拉算法（RNEA）**直接利用刚体树的两趟扫掠，将逆动力学压到<span class="ekf-key">最优线性复杂度 $O(n)$</span>。全章按五步推进：
+如果把一台 18 自由度四足机器人或 30 自由度人形机器人的拉格朗日方程硬展开成符号公式，单是科氏张量 $\Gamma_{kij}$ 的独立项数就会随着 $n^3$ 狂飙至上万项；在控制器中做一次稠密矩阵乘加与求解更是 $O(n^3)$ 量级，根本塞不进 1 毫秒的硬实时控制周期。
 
-- **§2.1–§2.2 双向因果律与三维向量版**：先建立“正向（根 $\to$ 叶）递推运动、反向（叶 $\to$ 根）回传受力”的物理直观，写出完整三维递推式。
-- **§2.3 Featherstone 6D 空间向量版**：把线量与角量打包为 6D 旋量，在局部系下让空间惯量 $\mathcal{I}_i$ 成为常矩阵，将整套 RNEA 浓缩为 4 行公式并用虚拟基座加速度 $a_0 = [0;\; -g_0]$ 统一注入重力。
-- **§2.4 空间加速度 vs 经典加速度**：厘清对接 IMU 与 OSC 偏置 $\dot J\dot q$ 时最易混淆的交叉项差异 $a_{\mathrm{cl}} = a_{\mathrm{sp}} + \omega \times v_O$。
-- **§2.5–§3 统一退化调用与 2R 交叉核验**：展示同一 RNEA 接口如何按输入配置导出 $G, h, C\dot q, M_{:,j}, \dot J\dot q$，并在统一 2R 基准上验证与拉格朗日方程精确一致。
+但仔细审视逆动力学问题——已知运动状态 $(q, \dot q, \ddot q)$ 反求关节力矩 $\tau$——物理世界里的信息传递其实极其朴素：
+- **运动学是向外（根 $\to$ 叶）传导的**：只有先知道大臂的角速度与线加速度，才能叠加肘关节转速算出小臂的加速度；
+- **受力是向内（叶 $\to$ 根）累加的**：小臂只需平衡自身惯性力，而肩关节必须把自身惯性负载与所有下游连杆传回的反作用力一并扛住。
+
+**递归牛顿–欧拉算法（Recursive Newton–Euler Algorithm, RNEA）** 正是抓住了这条树形双向因果律，彻底绕开显式计算 $M(q)$ 与科氏张量，将单次逆动力学计算压低到线性复杂度 $O(n)$——每根连杆只做常数次局部向量运算。本篇先用三维叉乘写透物理直观（§2），再升维至现代刚体库（Pinocchio / Featherstone）通用的 6D 空间向量常矩阵形式（§3），最后展示如何用同一个 RNEA 接口按需退化出 $G, h, C\dot q$ 乃至 $M$ 的列向量（§4）。
+
+先固定全篇符号（三维关节力记为 $F_i^J, N_i^J$，避免与 6D 空间力旋量 $f_i$ 混用），并明确本篇适用前提为刚体、无闭链树形拓扑、单自由度理想关节与固定基座（外力旋量统一约定为**环境作用于连杆上**）：
 
 | 符号 | 维度 | 物理意义 | 单位 |
 |---|---|---|---|
-| $\omega_i, \alpha_i$ | $3\times 1$ | 连杆 $i$ 的三维角速度与角加速度 | $\mathrm{rad/s},\;\mathrm{rad/s^2}$ |
-| $a_{O_i}, a_{ci}$ | $3\times 1$ | 关节原点 $O_i$ 与连杆质心 $p_{ci}$ 的经典线加速度 | $\mathrm{m/s^2}$ |
-| $F_i, N_i$ | $3\times 1$ | 产生该加速度所需的非重力合力与质心合力矩 | $\mathrm{N},\;\mathrm{N\cdot m}$ |
-| $v_i, a_i, f_i$ | $6\times 1$ | 空间速度、空间加速度与空间力旋量 | 混合 |
-| $X_i$ | $6\times 6$ | 从父系到连杆 $i$ 系的运动变换矩阵（Featherstone 约定） | 混合 |
-| $\mathcal{I}_i$ | $6\times 6$ | 连杆 $i$ 在其局部系原点表达的空间惯量矩阵 | 混合 |
-| $S_i$ | $6\times 1$ | 单自由度关节的运动子空间轴向量 | 无量纲 |
-| $f_{\mathrm{ext},i}, I_{a,i}$ | $6\times 1,\;$ 标量 | 外界环境作用在连杆 $i$ 上的外力旋量、折算转子惯量 | 混合 |
+| $q,\ \dot q,\ \ddot q,\ \tau$ | $n\times 1$ | 关节位置、速度、加速度与驱动力/力矩 | $\mathrm{rad}, \mathrm{m}$ 及其导数、$\mathrm{N\cdot m}$ |
+| $\omega_i,\ \alpha_i$ | $3\times 1$ | 连杆 $i$ 的角速度与角加速度 | $\mathrm{rad/s},\ \mathrm{rad/s^2}$ |
+| $O_i,\ p_{ci},\ a_{O_i},\ a_{ci}$ | $3\times 1$ | 关节 $i$ 原点、质心位置及两者的经典线加速度 | $\mathrm{m},\ \mathrm{m/s^2}$ |
+| $F_i,\ N_i$ | $3\times 1$ | 维持运动所需的非重力净力与绕质心合力矩 | $\mathrm{N},\ \mathrm{N\cdot m}$ |
+| $F_i^J,\ N_i^J$ | $3\times 1$ | 父连杆经关节 $i$ 施加的力与绕 $O_i$ 的力矩 | $\mathrm{N},\ \mathrm{N\cdot m}$ |
+| $g_0$ | $3\times 1$ | 重力加速度向量（指向地面） | $\mathrm{m/s^2}$ |
+| $v_i,\ a_i,\ f_i$ | $6\times 1$ | 空间速度、空间加速度与空间力旋量（**角量在前**） | 混合 |
+| $X_i,\ \mathcal{I}_i,\ S_i$ | $6\times 6,\ 6\times 6,\ 6\times 1$ | 父到子运动变换、局部原点空间惯量与关节轴 | 混合 |
+| $I_{a,i},\ b_i$ | 标量 | 折算转子反射惯量与粘性摩擦系数 | $\mathrm{kg\cdot m^2},\ \mathrm{N\cdot m\cdot s/rad}$ |
 
-## 2. 核心数学推导
+## 2. 双向因果律与三维向量 RNEA
 
-### 2.1 双向递推因果律
+### 2.1 两趟扫掠的信息流结构
 
-RNEA 之所以能把逆动力学复杂度压到严格 $O(n)$，核心源于刚体树中<span class="ekf-key">正向递推运动（根 $\to$ 叶）、反向回传受力（叶 $\to$ 根）的双向因果律</span>：
+图 1 清晰描绘了 RNEA 沿运动学树的双向数据流：第一遍从基座向末端推进速度、角加速度与质心加速度；扫到叶节点后折返，第二遍从末端向基座累加所有直接子连杆传回的力与力矩，并向关节轴投影出驱动力矩 $\tau_i$。由于每根连杆在两趟中各访问一次，单次逆动力学耗时严格正比于自由度数 $O(n)$（注意：若要靠调用 $n$ 次 RNEA 逐列拼出完整质量阵 $M(q)$，总代价仍是 $O(n^2)$）。
 
-- **正向运动因果律（基座 $\to$ 末端）**：父连杆的角速度与角加速度决定了子关节转轴的切向与向心加速度，运动学只能由基座逐级推向末端。
-- **反向受力因果律（末端 $\to$ 基座）**：近端关节必须同时承载自身惯性负载与所有下游子连杆的净力及力矩之和，受力平衡只能从末端逐级回传至基座。
+![RNEA 双向递推](../../assets/figures/rnea_two_pass_flow.svg)
 
-下图概括了这两趟扫掠的数据流向与物理量传递路径：
+*图 1　RNEA 双向扫掠因果律：正向（根到叶）递推运动状态，反向（叶到根）汇总负载并投影驱动力矩*
 
-![RNEA 双向递推流程图](../../assets/figures/rnea_two_pass_flow.svg)
+### 2.2 第一遍：正向运动学递推（基座 $\to$ 末端）
 
-### 2.2 三维向量形式 RNEA
+以转动关节为例（所有向量暂表达在基座固定系中）：记 $z_i$ 为关节 $i$ 的单位转轴，$r_{i-1,i} = O_i - O_{i-1}$ 为父关节原点到本关节原点的臂矢（固连于父连杆，随 $\omega_{i-1}$ 旋转），$r_i = p_{ci} - O_i$ 为关节原点到本连杆质心的臂矢（固连于连杆 $i$，随 $\omega_i$ 旋转）。注意转轴 $z_i$ 固连于父连杆，其时间导数为 $\dot z_i = \omega_{i-1}\times z_i$。
 
-明确双向因果后，先在基座系下用直观的三维向量和叉乘把两趟扫掠写成可执行公式。设所有向量在基座系下表达，$O_i$ 为第 $i$ 关节原点，$z_i$ 为其单位转轴，记 $r_{i-1,i} = O_i - O_{i-1}$、$r_i = p_{ci} - O_i$。
-
-**第一遍：正向递推运动与惯性净负载（$i = 1 \to n$）**。利用随动转轴导数 $\dot z_i = \omega_{i-1}\times z_i$ 与 $\dot r_{i-1,i} = \omega_{i-1}\times r_{i-1,i}$ 求导：
+逐级递推角速度、角加速度、关节原点加速度与质心加速度：
 
 $$
 \begin{aligned}
-\omega_i &= \omega_{i-1} + z_i \dot q_i \\
-\alpha_i &= \alpha_{i-1} + z_i \ddot q_i + \omega_{i-1} \times (z_i \dot q_i) \\
-a_{O_i} &= a_{O_{i-1}} + \alpha_{i-1}\times r_{i-1,i} + \omega_{i-1}\times(\omega_{i-1}\times r_{i-1,i}) \\
-a_{ci} &= a_{O_i} + \alpha_i \times r_i + \omega_i \times (\omega_i \times r_i)
+\omega_i &= \omega_{i-1} + z_i\dot q_i, \\
+\alpha_i &= \alpha_{i-1} + z_i\ddot q_i + \omega_{i-1}\times(z_i\dot q_i), \\
+a_{O_i} &= a_{O_{i-1}} + \alpha_{i-1}\times r_{i-1,i} + \omega_{i-1}\times(\omega_{i-1}\times r_{i-1,i}), \\
+a_{ci} &= a_{O_i} + \alpha_i\times r_i + \omega_i\times(\omega_i\times r_i).
 \end{aligned}
 $$
 
-由牛顿–欧拉方程计算维持该运动所需的非重力净力与质心合力矩：
-
-$$
-F_i = m_i (a_{ci} - g_0), \qquad N_i = I_{ci}^0 \alpha_i + \omega_i \times (I_{ci}^0 \omega_i)
-$$
-
-**第二遍：反向累加关节力并投影出驱动力矩（$i = n \to 1$）**：
+运动量求出后，立即由牛顿–欧拉方程算出维持连杆 $i$ 当前运动所需的非重力净力与合力矩：
 
 $$
 \begin{aligned}
-f_i &= F_i - F_{\mathrm{ext},i} + \sum_{j \in \mathcal{C}(i)} f_j \\
-n_i &= N_i - N_{\mathrm{ext},i} + r_i \times F_i \\
-&\quad + \sum_{j \in \mathcal{C}(i)} \bigl[n_j + (O_j - O_i)\times f_j\bigr] \\
-\tau_i &= z_i^T n_i + I_{a,i}\ddot q_i + b_i\dot q_i
-\end{aligned}
+F_i &= m_i(a_{ci} - g_0), \\
+N_i &= I_{ci}^0 \alpha_i + \omega_i\times(I_{ci}^0 \omega_i).
+\end{aligned}\tag{1}
 $$
 
-其中 $\mathcal{C}(i)$ 表示连杆 $i$ 的所有直接子连杆集合，这一求和写法使 RNEA 原生支持四足、人形等**树形分支结构**。
+（若为移动棱柱关节，则角速度不叠加 $\omega_i = \omega_{i-1}$，原点线加速度则额外多出沿轴平移加速度与科氏耦合项 $z_i\ddot q_i + 2\omega_{i-1}\times(z_i\dot q_i)$。）仔细看式 (1) 中的 $I_{ci}^0 = R_i I_{ci}^B R_i^T$：在世界系写三维递推，每一拍都必须随着构型重新旋转每根连杆的惯量张量，代码既繁琐又低效——这正是 §3 切换到局部连杆系 6D 空间向量的根本动力。
 
-### 2.3 六维空间向量形式与伴随矩阵对偶
+### 2.3 第二遍：反向受力累加与投影（末端 $\to$ 基座）
 
-三维向量版虽直观，但每步都要把各连杆惯量张量旋转到基座系且方程分散。为消除重复旋转并统一后续 CRBA/ABA 的算法底座，现代刚体库（Pinocchio / RBDL / MuJoCo）全部采用 **Featherstone 六维空间向量形式**——将线量与角量合并为单个 6D 旋量并在各连杆局部系下递推，使空间惯量成为常矩阵、整个 RNEA 浓缩为 4 行公式。
-
-具体而言，令空间速度旋量 $v = [\omega;\; v_O] \in \mathbb{R}^6$ 与空间力旋量 $f = [n;\; F] \in \mathbb{R}^6$（采用 Featherstone 经典的**角量在前、线量在后** Plücker 约定；注意它与 [雅可比矩阵 Jacobian](../2.微分运动学与静力学/雅可比矩阵Jacobian.md) 和 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md) 中的线量在前 $[v;\; \omega]$ 上下 3 维互换，写代码对接 Pinocchio 时务必统一顺序）。物理上，这里的 $v_O$ 是固连在刚体上、此刻恰处于坐标系原点 $O$ 处的点线速度，$n$ 是合外力相对原点 $O$ 的合力矩，因此两者内积 $f^T v = n^T\omega + F^T v_O$ 恰好等于刚体瞬时机械功率。设子系 $\{c\}$ 原点在父系 $\{p\}$ 下的位置为 $p$、姿态为 $R = {}^p R_c$，即刚体位姿 $T_{pc} = \begin{bmatrix} R & p \\ 0 & 1 \end{bmatrix} \in SE(3)$。
-
-**1. 运动变换 $X$ 与 $SE(3)$ 伴随矩阵 $\operatorname{Ad}_T$ 的对偶**。由刚体两点速度关系，父系中 $O_c$ 点速度为 $v_{O_p} + \omega_p \times p = v_{O_p} - [p]_\times\omega_p$，再左乘 $R^T$ 投影到子系得 $v_{O_c} = R^T(v_{O_p} - [p]_\times\omega_p)$；与 $\omega_c = R^T\omega_p$ 合并成 $6\times 6$ 矩阵，再由虚功功率不变性 $f_p^T v_p = f_c^T X v_p$ 严格推出力变换为 $X^T$：
+设 $\mathcal{C}(i)$ 为连杆 $i$ 的直接子连杆集合，环境作用在连杆 $i$ 上的外力与绕 $O_i$ 的外力矩为 $F_{\mathrm{ext},i}, N_{\mathrm{ext},i}^O$。对连杆 $i$ 列牛顿平动平衡 $F_i^J - \sum_{j\in\mathcal{C}(i)} F_j^J + F_{\mathrm{ext},i} + m_i g_0 = m_i a_{ci}$，结合式 (1) $F_i = m_i(a_{ci}-g_0)$ 移项即得关节力递推：
 
 $$
-\begin{aligned}
-X &= \begin{bmatrix} R^T & 0 \\ -R^T[p]_\times & R^T \end{bmatrix} = \operatorname{Ad}_{T_{cp}}, \\
-f_p &= X^T f_c
-\end{aligned}
+F_i^J = F_i - F_{\mathrm{ext},i} + \sum_{j\in\mathcal{C}(i)} F_j^J . \tag{2}
 $$
 
-对照模块 01 第 3 章定义的 $SE(3)$ 伴随矩阵 $\operatorname{Ad}_{T_{pc}}$（调整为角速度在前顺序），可见 Featherstone 的运动变换矩阵 $X = {}^c X_p$ **正是逆位姿 $T_{cp} = T_{pc}^{-1}$ 的伴随矩阵 $\operatorname{Ad}_{T_{cp}}$**；力变换 $X^T$ 则对应余伴随变换（coadjoint）。
-
-**2. 空间叉乘算子 $\operatorname{crm}$ 与 $\operatorname{crf}$**。纯刚体坐标系运动不对外做功，故 $\frac{d}{dt}(f^T v) = 0$，证明<span class="ekf-key">力叉乘算子是运动叉乘算子的负转置</span>：
+再列绕质心的欧拉转动平衡，把作用在 $O_i$ 与 $O_j$ 处的力矩通过力臂搬运至质心 $p_{ci}$ 合并消元（其中外力距 $O_i$ 与质心的偏移恰好抵消，子连杆合力臂合并为 $O_j - O_i$），得到绕 $O_i$ 的关节力矩：
 
 $$
-\begin{aligned}
-\operatorname{crm}(v) &= \begin{bmatrix} [\omega]_\times & 0 \\ [v_O]_\times & [\omega]_\times \end{bmatrix}, \\
-\operatorname{crf}(v) &= -\operatorname{crm}(v)^T = \begin{bmatrix} [\omega]_\times & [v_O]_\times \\ 0 & [\omega]_\times \end{bmatrix}
-\end{aligned}
+N_i^J = N_i - N_{\mathrm{ext},i}^O + r_i \times F_i + \sum_{j\in\mathcal{C}(i)}\bigl[N_j^J + (O_j - O_i)\times F_j^J\bigr]. \tag{3}
 $$
 
-对照模块 01 第 3 章的 $\mathfrak{se}(3)$ 李括号 $\operatorname{ad}_v$，空间运动叉乘 $\operatorname{crm}(v)w$ 恰好就是旋量李代数上的伴随算子 $\operatorname{ad}_v(w)$。在质心与原点重合处验证，$\operatorname{crf}(v)(\mathcal{I}v) = [\omega\times(I_c\omega);\; m(\omega\times v_O)]$ 精确还原欧拉陀螺力矩与科氏惯性力。
-
-**3. 局部原点 $6\times 6$ 空间惯量 $\mathcal{I}$**。设局部质心偏移为 $c$，将 $v_c = v_O - [c]_\times \omega$ 代入刚体动能 $K = \frac{1}{2}\omega^T I_c \omega + \frac{1}{2}m v_c^T v_c$，并结合[拉格朗日动力学](拉格朗日动力学.md)第 2.1 节的平行轴定理整理得：
+最后沿关节运动轴投影，并补入电机折算转子惯量与粘性阻尼：
 
 $$
-\mathcal{I} = \begin{bmatrix} I_c + m [c]_\times [c]_\times^T & m [c]_\times \\ m [c]_\times^T & m I_3 \end{bmatrix}
+\tau_i =
+\begin{cases}
+z_i^T N_i^J + I_{a,i}\ddot q_i + b_i\dot q_i, & \text{转动关节}, \\
+z_i^T F_i^J + I_{a,i}\ddot q_i + b_i\dot q_i, & \text{移动关节}.
+\end{cases}\tag{4}
 $$
 
-在连杆局部系中，质量 $m$、质心偏移 $c$ 与惯量 $I_c$ 均为常数，因此 $\mathcal{I}_i$ **只需在初始化时计算一次**，无需像世界系三维 RNEA 那样每步旋转惯量张量。
+## 3. 六维空间向量形式：让惯量变成常矩阵 {: .derivation-heading }
 
-在固定基座上初始化 $v_0 = 0$、<span class="ekf-key">基座虚拟加速度 $a_0 = [0;\; -g_0]$（统一计入整机重力）</span>——由等效原理，整机向上以 $+g$ 加速产生的表观惯性力与地球重力场完全等价。空间 RNEA 三步浓缩为：
+### 3.1 运动变换 $X$ 与力变换 $X^T$ 的功率对偶
+
+Featherstone 空间向量代数采用**角量在前、线量在后**的排列：空间速度 $v = [\omega^T,\ v_O^T]^T \in \mathbb{R}^6$（$v_O$ 为刚体上此刻重合于坐标系原点 $O$ 的点速度），空间力旋量 $f = [n^T,\ F^T]^T \in \mathbb{R}^6$（$n$ 为绕原点 $O$ 的合力矩）。==两者的内积 $f^T v = n^T \omega + F^T v_O$ 恰等于瞬时机械功率==，这一标量不变性锁死了全部空间变换法则。
+
+> **跨章 6D 排列对齐提醒**：前两节（PoE 与雅可比矩阵）采用 Pinocchio 的线量在前 $[v;\ \omega]$，而本篇与下篇 CRBA/ABA 遵循 Featherstone 原著采用角量在前 $[\omega;\ v_O]$。工程对接时只需把上下三维分块对调，伴随矩阵的非对角块也随之在左下与右上之间对调。
+
+设子系 $\{c\}$ 原点在父系 $\{p\}$ 中位置为 $p$、姿态为 $R = {}^p R_c$。同一刚体运动在子系的角速度与原点线速度分别为 $\omega_c = R^T\omega_p$、$v_{O_c} = R^T(v_{O_p} + \omega_p\times p) = R^T(v_{O_p} - [p]_\times\omega_p)$。整理为父系到子系的运动变换矩阵 $X = {}^c X_p$：
 
 $$
-\begin{aligned}
-v_i &= X_i v_{p(i)} + S_i \dot q_i \\
-a_i &= X_i a_{p(i)} + S_i \ddot q_i + \operatorname{crm}(v_i)(S_i \dot q_i) \\
-f_i &= \mathcal{I}_i a_i + \operatorname{crf}(v_i)(\mathcal{I}_i v_i) - f_{\mathrm{ext},i} \\
-\tau_i &= S_i^T f_i + I_{a,i}\ddot q_i + b_i\dot q_i \\
-f_{p(i)} &\mathrel{+}= X_i^T f_i
-\end{aligned}
+v_c = X v_p, \qquad
+X = \begin{bmatrix}R^T & 0 \\ -R^T[p]_\times & R^T\end{bmatrix}. \tag{5}
 $$
 
-对于单自由度旋转关节（局部 $z$ 轴），$S_i = [0,0,1,0,0,0]^T$；对于移动关节（局部 $z$ 轴），$S_i = [0,0,0,0,0,1]^T$。
+由功率不变性 $f_p^T v_p = f_c^T v_c = f_c^T X v_p$ 对任意 $v_p$ 成立，力旋量从子系回传至父系的变换矩阵必然是运动变换的转置：
 
-![Featherstone 6D 空间对偶：运动变换 X、力变换 X^T 与叉乘算子 crf = -crm^T](../../assets/figures/rnea_spatial_duality.svg)
+$$
+f_p = X^T f_c . \tag{6}
+$$
 
-### 2.4 空间加速度与经典加速度辨析
+### 3.2 空间叉乘算子与常空间惯量 $\mathcal{I}$
 
-采用 6D 空间递推后，在阅读 Pinocchio / RBDL 源码、对接 IMU 或计算操作空间控制（OSC）偏置加速度 $\dot J\dot q$ 时，最易混淆的一点是将空间加速度 $a_i$ 直接等同于真实质点加速度。两者物理定义不同，必须严格区分：
-
-- **空间加速度（Spatial Acceleration）** $a_i = \dot v_i = [\alpha_i;\; a_{\mathrm{sp},i}]$ 是**空间速度场在惯性系中的时间导数**（描述“通过固定空间点 $O_i$ 的刚体微元速度变化率”），因此在平移运动时不含 $\omega_i \times v_{O_i}$。
-- **经典加速度（Classical Acceleration）** $a_{\mathrm{cl},i} = \frac{d}{dt}\big|_0(v_{O_i})$ 是**固连在刚体上的物质点 $O_i$ 的真实线加速度**（IMU 加速度计在无重力下测得的物理量）。
-
-<span class="ekf-key">经典加速度与空间加速度精确相差一个速度交叉项 $a_{\mathrm{cl},i} = a_{\mathrm{sp},i} + \omega_i \times v_{O_i}$</span>：
+为了描述旋转刚体坐标系内的矢量时间导数，定义运动空间叉乘 $\operatorname{crm}(v)$ 与力旋量空间叉乘 $\operatorname{crf}(v)$：
 
 $$
 \begin{aligned}
-a_{\mathrm{cl},i} &= a_{\mathrm{sp},i} + \omega_i \times v_{O_i}, \\
-\dot J_i \dot q &= \bigl[\alpha_i;\; a_{\mathrm{cl},i}\bigr]_{\ddot q = 0,\; g_0 = 0}
-\end{aligned}
+\operatorname{crm}(v) &= \begin{bmatrix}[\omega]_\times & 0 \\ [v_O]_\times & [\omega]_\times\end{bmatrix}, \\
+\operatorname{crf}(v) &= -\operatorname{crm}(v)^T = \begin{bmatrix}[\omega]_\times & [v_O]_\times \\ 0 & [\omega]_\times\end{bmatrix}.
+\end{aligned}\tag{7}
 $$
 
-这正是 [雅可比矩阵 Jacobian](../2.微分运动学与静力学/雅可比矩阵Jacobian.md) 中提到的 Pinocchio 经典偏置加速度 `pin.getFrameClassicalAcceleration(model, data, id)` 底层公式。
+其中 $\operatorname{crm}(v)w$ 即李代数伴随 $\operatorname{ad}_v(w)$，而 $\operatorname{crf}(v)f = [\omega\times n + v_O\times F;\ \omega\times F]$ 正是力旋量在运动参考系中的输运率；负转置关系保证 $f^T\operatorname{crm}(v)w + (\operatorname{crf}(v)f)^T w = 0$（纯坐标输运不作虚功）。
 
-![空间加速度 a_sp 与经典质点加速度 a_cl 的物理差异](../../assets/figures/rnea_spatial_vs_classical_acc.svg)
-
-### 2.5 五种高频退化与扩展调用
-
-明确加速度口径后，工程实现中无需为重力补偿、科氏力、非线性偏置与质量阵单列分别编写独立求解器——<span class="ekf-key">仅需调整输入参数 $(q, \dot q, \ddot q, g_0)$，同一个 $O(n)$ RNEA 接口即可统一导出 $G, h, C\dot q, M_{:,j}, \dot J\dot q$ 五类核心动力学量</span>：
+将连杆质心相对自身局部系原点的偏移记为 $c$，由 $v_c = v_O - [c]_\times\omega$ 代入动能 $K = \frac{1}{2}\omega^T I_c \omega + \frac{1}{2}m v_c^T v_c$ 并展开合并（利用 $[c]_\times^T = -[c]_\times$），提取出 6D <span class="ekf-key">空间惯量张量 $\mathcal{I}$</span>：
 
 $$
-\begin{aligned}
-G(q) &= \operatorname{RNEA}(q, 0, 0) && \text{（重力补偿向量）} \\
-h(q,\dot q) &= \operatorname{RNEA}(q, \dot q, 0) = C\dot q + G && \text{（非线性偏置项）} \\
-C(q,\dot q)\dot q &= \operatorname{RNEA}(q, \dot q, 0) - \operatorname{RNEA}(q, 0, 0) && \text{（纯科氏与离心力）} \\
-M_{:,j}(q) &= \operatorname{RNEA}_{g_0=0}(q, 0, e_j) && \text{（逐列构造质量阵）} \\
-\dot J_k \dot q &= \operatorname{FK/Acc}_{g_0=0}(q, \dot q, 0) && \text{（任务空间偏置加速度）}
-\end{aligned}
+\mathcal{I} = \begin{bmatrix}
+I_c + m[c]_\times[c]_\times^T & m[c]_\times \\
+m[c]_\times^T & m I_3
+\end{bmatrix}. \tag{8}
 $$
 
-其中 $e_j$ 为第 $j$ 分量为 $1$、其余为 $0$ 的单位向量。从这里可以看到本章与下一章 [CRBA 与 ABA 正动力学](CRBA与ABA正动力学.md) 的**直接算法演化关系**：
+由于 $m, c, I_c$ 在连杆局部坐标系中全为恒定几何参数，==$\mathcal{I}_i$ 只在机器人模型初始化时计算一次即可永久固化为常矩阵==，所有构型旋转和平移耦合均被封装进帧间矩阵 $X_i(q_i)$ 中。这正是现代刚体库用 6D 空间向量替代世界系三维公式的核心加速秘诀。
 
-- **为什么从 RNEA 演进到 CRBA**：逐列调用 $n$ 次 RNEA 虽能算出 $M(q)$，但重复做了 $n$ 遍整树扫掠；下一章的 CRBA 直接复用本章同一套 $(X_i, S_i, \mathcal{I}_i)$ 算子，把反向回传的“力旋量累加”改为“子树空间惯量累加 $\mathcal{I}_i^C = \mathcal{I}_i + \sum X_j^T \mathcal{I}_j^C X_j$”，常数因子大幅缩小且天然保留四足的箭头型块稀疏结构。
-- **为什么从 RNEA 演进到 ABA**：RNEA 要求已知 $\ddot q$ 才能正向递推；当仿真器只给定力矩 $\tau$ 求 $\ddot q$ 时，下一章的 ABA 沿用本章完全相同的 $(X_i, S_i, \mathcal{I}_i, \operatorname{crm}, \operatorname{crf})$，在反向遍里用 Schur 补消去子关节未知量 $\ddot q_i$，从而把逆动力学两趟扫掠升级为正动力学三趟 $O(n)$ 扫掠。
-- **向上游与下游闭环供数**：在 Pinocchio + WBC 实时控制中，每周期由本章 RNEA 算出的偏置项 $h(q, \dot q) = \operatorname{RNEA}(q, \dot q, 0)$ 与 CRBA 算出的 $M(q)$ 并排送入 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md) 构成 WBC-QP 的硬等式约束。
+![空间对偶](../../assets/figures/rnea_spatial_duality.svg)
 
-!!! derivation "核心推导结论 · 6D 空间 RNEA 与对偶算子体系"
-    1. **空间对偶法则**：运动变换 $X_i = \operatorname{Ad}_{T_{cp}}$ 与力变换 $X_i^T$ 保持功率不变，$\operatorname{crf}(v) = -\operatorname{crm}(v)^T$，局部系空间惯量 $\mathcal{I}_i$ 为常矩阵。
-    2. **经典加速度修正**：空间加速度 $a_{\mathrm{sp},i}$ 须叠加 $\omega_i \times v_{O_i}$ 才等于固连物质点或 OSC 偏置所需的经典加速度 $a_{\mathrm{cl},i}$。
+*图 2　Featherstone 6D 空间向量对偶体系：运动与力变换互为转置（式 (5)–(6)），运动与力叉乘互为负转置（式 (7)），局部空间惯量成为常阵（式 (8)）*
 
-## 3. 完整数值算例
+### 3.3 空间 RNEA 四行核心递推与虚拟重力注入
 
-沿用[拉格朗日动力学](拉格朗日动力学.md)第 3 节同一 2R 模型（$L_1=0.5,\; L_2=0.4,\; m_1=2,\; m_2=1,\; I_1=0.0416667,\; I_2=0.0133333,\; g_0=[0,-9.81,0]^T$），在 $q=[0,\pi/2]^T,\; \dot q=[0,0]^T$ 下取 $\ddot q = [2, 0]^T\;\mathrm{rad/s^2}$ 进行 RNEA 与拉格朗日法交叉核对。
+选定标准关节轴子空间 $S_i$（如绕局部 $z$ 轴转动取 $S_i=[0,0,1,0,0,0]^T$，移动取 $[0,0,0,0,0,1]^T$），固定基座置 $v_0 = 0$，并利用爱因斯坦等效原理将重力通过基座**虚拟向上加速度 $a_0 = [0_{3\times 1};\ -g_0]$** 一次性注入系统。
 
-![竖直平面 2R 刚体动力学统一基准模型](../../assets/figures/dynamics_2r_vertical_model.svg)
-
-**步骤 1：正向运动递推**（$z_1 = z_2 = [0,0,1]^T$，$r_1=[0.25,0,0]^T$，$r_{12}=[0.5,0,0]^T$，$r_2=[0,0.2,0]^T$）：
+- **正向递推（$i = 1 \to n$）**：
 
 $$
 \begin{aligned}
-\alpha_1 &= \alpha_2 = [0, 0, 2]^T\;\mathrm{rad/s^2} \\
-a_{c1} &= \alpha_1 \times r_1 = [0,\; 0.5,\; 0]^T\;\mathrm{m/s^2} \\
-a_{O_2} &= \alpha_1 \times r_{12} = [0,\; 1.0,\; 0]^T\;\mathrm{m/s^2} \\
-a_{c2} &= a_{O_2} + \alpha_2 \times r_2 = [-0.4,\; 1.0,\; 0]^T\;\mathrm{m/s^2}
-\end{aligned}
+v_i &= X_i v_{p(i)} + S_i \dot q_i, \\
+a_i &= X_i a_{p(i)} + S_i \ddot q_i + \operatorname{crm}(v_i)(S_i \dot q_i).
+\end{aligned}\tag{9}
 $$
 
-**步骤 2：计算各连杆非重力净力与质心合力矩**：
+- **反向累加与投影（先全员初始化局部净负载，再按叶 $\to$ 根逆序执行累加）**：
 
 $$
 \begin{aligned}
-F_1 &= 2([0, 0.5, 0]^T - [0,-9.81,0]^T) = [0,\; 20.62,\; 0]^T\;\mathrm{N} \\
-F_2 &= 1([-0.4, 1.0, 0]^T - [0,-9.81,0]^T) = [-0.4,\; 10.81,\; 0]^T\;\mathrm{N} \\
-N_1 &= 0.0833333\;\mathrm{N\cdot m}, \qquad N_2 = 0.0266667\;\mathrm{N\cdot m}
-\end{aligned}
+f_i &\leftarrow \mathcal{I}_i a_i + \operatorname{crf}(v_i)(\mathcal{I}_i v_i) - f_{\mathrm{ext},i}, \\
+\tau_i &= S_i^T f_i + I_{a,i}\ddot q_i + b_i\dot q_i, \\
+f_{p(i)} &\mathrel{+}= X_i^T f_i .
+\end{aligned}\tag{10}
 $$
 
-**步骤 3：反向叉乘回传**（二维叉乘取 $Z$ 分量 $r_x F_y - r_y F_x$）：
+> **重力注入唯一性法则**：一旦设置了虚拟向上加速度 $a_0 = [0;\ -g_0]$，所有下游连杆已经自动带上了 $-g_0$ 偏置，**绝不可再在力旋量 $f_i$ 中减去重力项**。哪怕机器人倒立吸顶安装（基座 $+z$ 朝下），公式依然写为 $a_0 = [0;\ -g_0]$，只因 $g_0$ 在基座系的分量变为正 $+z$，$-g_0$ 永远指向物理竖直上方。
+
+### 3.4 警惕空间加速度与经典加速度的 $\omega \times v_O$ 鸿沟
+
+RNEA 正向扫掠给出的空间加速度 $a_i = [\alpha_i;\ a_{\mathrm{sp},i}]$ 度量的是**空间速度场在空间固定点处的偏导数**，而非固连在连杆上的物质点 $O_i$ 跟随运动的真实加速度（**经典加速度 $a_{\mathrm{cl},i}$**）。在随动旋转系中对其物质点速度 $v_{O_i}$ 求惯性系导数，输运定理多出一项交叉项：
+
+$$
+a_{\mathrm{cl},i} = a_{\mathrm{sp},i} + \omega_i \times v_{O_i} . \tag{11}
+$$
+
+千万不要以为这一项微不足道：取 $\omega_i = [0, 0, 2]^T\ \mathrm{rad/s}$、$v_{O_i} = [1, 0, 0]^T\ \mathrm{m/s}$，即使空间线加速度为 $0$，交叉项 $\omega_i \times v_{O_i} = [0, 2, 0]^T\ \mathrm{m/s^2}$ 也高达 $2\ \mathrm{m/s^2}$！因此，计算 WBC/OSC 所需的任务空间偏置加速度 $\dot J\dot q$ 时，务必关闭重力与加速度、提取**经典加速度**（对应 Pinocchio 的 `getFrameClassicalAcceleration`）：
+
+$$
+\dot J_k \dot q = \begin{bmatrix}\alpha_k \\ a_{\mathrm{cl},k}\end{bmatrix}_{\ddot q = 0,\ g_0 = 0}. \tag{12}
+$$
+
+![空间与经典加速度](../../assets/figures/rnea_spatial_vs_classical_acc.svg)
+
+*图 3　空间加速度与经典加速度的量级对比：高速转动时漏掉 $\omega \times v_O$ 交叉项会导致任务空间偏置出现数米每二次方秒的系统偏差*
+
+## 4. 一个接口五种用法：RNEA 的退化调用矩阵
+
+观察含电机转子、摩擦及外力的逆动力学仿射总式：
+
+$$
+\tau = M(q)\ddot q + C(q,\dot q)\dot q + G(q) - J_{\mathrm{ext}}^T f_{\mathrm{ext}} + I_a\ddot q + b\dot q . \tag{13}
+$$
+
+只需按需开关 $\dot q, \ddot q, g_0$（调用前须置 $f_{\mathrm{ext}}=0$），同一个 RNEA 函数即可无痛复用为全控制栈所需的五种核心算子：
 
 $$
 \begin{aligned}
-\tau_2 &= 0.0266667 + (0 - 0.2\times(-0.4)) = 0.1066667\;\mathrm{N\cdot m} \\
-\tau_1 &= 0.0833333 + 0.25\times 20.62 + 0.1066667 + 0.5\times 10.81 = 10.75\;\mathrm{N\cdot m}
+G(q) &= \operatorname{RNEA}(q, 0, 0), \\
+h(q,\dot q) &= \operatorname{RNEA}(q, \dot q, 0) = C\dot q + G + b\dot q, \\
+C(q,\dot q)\dot q &= \operatorname{RNEA}(q, \dot q, 0) - \operatorname{RNEA}(q, 0, 0) - b\dot q, \\
+M_{:,j}(q) &= \operatorname{RNEA}_{g_0=0}(q, 0, e_j) - I_{a,j}e_j, \\
+\dot J_k \dot q &= \text{正向递推}_{g_0=0}(q, \dot q, 0)\text{ 取经典加速度}.
+\end{aligned}\tag{14}
+$$
+
+![RNEA 退化调用](../../assets/figures/rnea_degenerate_calls.svg)
+
+*图 4　RNEA 的五种退化配置：通过开关速度、单位加速度和重力向量，在同一套递归内核上导出五类关键动力学量*
+
+其中逐列提取 $M(q)$ 需要调用 $n$ 次 RNEA，代价为 $O(n^2)$；在需要显式质量阵的场景中，下一篇的 CRBA 算法只需一趟扫掠即可一次组装出整个对称矩阵 $M(q)$。
+
+## 5. 2R 基准算例与拉格朗日法交叉核验
+
+沿用 [拉格朗日动力学](拉格朗日动力学.md) 统一 2R 基准模型：$L_1=0.5\ \mathrm{m},\ L_2=0.4\ \mathrm{m},\ m_1=2\ \mathrm{kg},\ m_2=1\ \mathrm{kg}$，质心在中点，$I_1=0.0416667\ \mathrm{kg\cdot m^2},\ I_2=0.0133333\ \mathrm{kg\cdot m^2}$，$g_0 = [0, -9.81, 0]^T\ \mathrm{m/s^2}$，取直角构型 $q = [0, \pi/2]^T$。
+
+![2R 算例模型](../../assets/figures/rnea_2r_model.svg)
+
+*图 5　竖直平面 2R 算例直角构型（$q = [0, 90^\circ]^T$）：第一杆水平，第二杆竖直向上*
+
+### 5.1 静止加速工况：$\dot q = 0,\ \ddot q = [2, 0]^T$
+
+此时 $z_1=z_2=[0,0,1]^T,\ r_1=[0.25,0,0]^T,\ r_{12}=[0.5,0,0]^T,\ r_2=[0,0.2,0]^T$（单位 $\mathrm{m}$）。正向递推得 $\alpha_1=\alpha_2=[0,0,2]^T\ \mathrm{rad/s^2}$，线加速度为 $a_{c1}=[0, 0.5, 0]^T$、$a_{O_2}=[0, 1.0, 0]^T$、$a_{c2}=[-0.4, 1.0, 0]^T\ \mathrm{m/s^2}$。由式 (1) 算净负载：
+
+$$
+\begin{aligned}
+F_1 &= 2\bigl([0,0.5,0]^T - [0,-9.81,0]^T\bigr) = [0,\ 20.62,\ 0]^T\ \mathrm{N}, \\
+F_2 &= 1\bigl([-0.4,1.0,0]^T - [0,-9.81,0]^T\bigr) = [-0.4,\ 10.81,\ 0]^T\ \mathrm{N}, \\
+N_1 &= 0.0833333\ \mathrm{N\cdot m}, \qquad N_2 = 0.0266667\ \mathrm{N\cdot m}.
 \end{aligned}
 $$
 
-结果 $[10.75,\; 0.1066667]^T\;\mathrm{N\cdot m}$ 与拉格朗日法完全一致。
+反向回传投影（取 $z$ 分量 $r_x F_y - r_y F_x$）：
 
-![2R 直角构型 RNEA 数值算例：正向加速度递推与反向力矩回传](../../assets/figures/rnea_2r_worked_example.svg)
+$$
+\begin{aligned}
+\tau_2 &= 0.0266667 + \bigl(0\times 10.81 - 0.2(-0.4)\bigr) = 0.1066667\ \mathrm{N\cdot m}, \\
+\tau_1 &= 0.0833333 + 0.25\times 20.62 + 0.1066667 + 0.5\times 10.81 = 10.75\ \mathrm{N\cdot m}.
+\end{aligned}
+$$
 
-**步骤 4：非零速度偏置校验（$\dot q=[1,2]^T,\; \ddot q=[0,0]^T$）**。此时仅存向心加速度 $a_{c1}=[-0.25,0,0]^T$、$a_{O_2}=[-0.5,0,0]^T$ 与 $a_{c2}=[-0.5,-1.8,0]^T\;\mathrm{m/s^2}$，反向回传得 $\tau_2 = 0.10$、$\tau_1 = 9.01\;\mathrm{N\cdot m}$，精确等于拉格朗日法 $h = C\dot q + G = [-0.8, 0.1]^T + [9.81, 0]^T$。
+![2R 算例数值](../../assets/figures/rnea_2r_worked_example.svg)
 
-**步骤 5：逐列提取 $M(q)$**。关闭重力（$g_0 = 0$），分别调用 $\operatorname{RNEA}_{g_0=0}(q, 0, [1,0]^T) = [0.47, 0.0533333]^T$ 与 $\operatorname{RNEA}_{g_0=0}(q, 0, [0,1]^T) = [0.0533333, 0.0533333]^T$，完整还原质量矩阵。
+*图 6　RNEA 两遍扫掠数值全流程：左栏展示正向加速度与净负载，右栏展示反向力矩累计传递*
 
-## 4. 验证覆盖与工程调用速查
+交叉验证：拉格朗日法在同一构型算出 $\tau = M[2,0]^T + G = [10.75,\ 0.1066667]^T\ \mathrm{N\cdot m}$，双算法分毫不差。
 
-仓库脚本 `code/dynamics/test_rigid_body_dynamics.py` 已在 100 组随机位形/速度/加速度下核验 6D 空间向量 RNEA 与拉格朗日解析方程的严格等价性（最大误差 $1.986 \times 10^{-15}$）。工程调用速查如下：
+### 5.2 非零速度偏置验证：$\dot q = [1, 2]^T,\ \ddot q = 0$
 
-| 调用模式 | 函数输入 | 输出物理量 | 典型控制用途 | 高频工程注意 |
-|---|---|---|---|---|
-| **重力补偿** | $\operatorname{RNEA}(q, 0, 0)$ | $G(q)$ | 示教拖动、PD+G 补偿 | 仅依赖 $q$，对速度噪声免疫 |
-| **非线性偏置** | $\operatorname{RNEA}(q, \dot q, 0)$ | $h(q, \dot q) = C\dot q + G$ | CTC/WBC 动力学右端 | $\dot q$ 需低通滤波，防科氏项放大抖动 |
-| **纯科氏离心** | $h(q, \dot q) - G(q)$ | $C(q, \dot q)\dot q$ | 摩擦辨识、动力学调试 | 也可将 $g_0$ 置零调用 $\operatorname{RNEA}_{g_0=0}$ |
-| **完整逆动力学** | $\operatorname{RNEA}(q, \dot q, \ddot q_{\mathrm{ref}})$ | $\tau_{\mathrm{ff}}$ | 高速轨迹前馈力矩 | $f_{\mathrm{ext}}$ 统一为“环境作用于连杆” |
-| **单列质量阵** | $\operatorname{RNEA}_{g_0=0}(q, 0, e_j)$ | $M_{:,j}(q)$ | 调试/校验 CRBA 输出 | 线上批量求 $M$ 应优先用 CRBA |
+此时 $\omega_1=[0,0,1]^T,\ \omega_2=[0,0,3]^T\ \mathrm{rad/s}$，向心加速度给出 $a_{c1}=[-0.25,0,0]^T$、$a_{c2}=[-0.5,-1.8,0]^T\ \mathrm{m/s^2}$，净力为 $F_1=[-0.5, 19.62, 0]^T\ \mathrm{N},\ F_2=[-0.5, 8.01, 0]^T\ \mathrm{N}$。反向回传立即得到 $\tau_2 = -0.2\times(-0.5) = 0.10\ \mathrm{N\cdot m}$，$\tau_1 = 0.25\times 19.62 + 0.10 + 0.5\times 8.01 = 9.01\ \mathrm{N\cdot m}$，恰好等于拉格朗日法的 $h = C\dot q + G = [-0.8, 0.1]^T + [9.81, 0]^T = [9.01, 0.10]^T\ \mathrm{N\cdot m}$。进一步关闭重力与速度并输入单位加速度 $[1,0]^T$ 和 $[0,1]^T$，可逐列还原出完全对称的 $M(q)$。`code/dynamics/test_rigid_body_dynamics.py` 已在多组随机 $(q, \dot q, \ddot q)$ 下验证 RNEA 与拉格朗日法误差小于 $10^{-11}$。
 
-## 5. 易混概念与工程红线
+## 6. 工程速查与高频红线
 
-!!! warning "高频错误排查清单"
-    1. **重复计入重力**：使用 $a_0 = [0; -g_0]$ 虚拟基座加速法时，<span class="ekf-key">切勿再在连杆力方程中额外减去重力</span>。
-    2. **旋转系与基座系惯量混插**：在局部系做空间 RNEA 时，$\mathcal{I}_i$ 与 $S_i$ 为常量；若在世界系做三维向量 RNEA，必须每步更新 $I_{ci}^0 = R_i I_{ci}^B R_i^T$。
-    3. **外力旋量 $f_{\mathrm{ext}}$ 符号反转**：$f_i = \dots - f_{\mathrm{ext},i}$ 假定 $f_{\mathrm{ext},i}$ 是“外界环境作用在连杆上的外力”（如地面向上托足端的支持力），符号写反会使足式机器人算出的力矩翻倍。
-    4. **空间加速度误当经典质心加速度**：空间加速度线分量与经典质点加速度相差交叉项 $\omega_i \times v_{O_i}$，在操作空间控制求 $\dot J\dot q$ 时必须加上该项。
+| 目标调用 | 输入配置 | 典型工程场景 | 易错注意 |
+|---|---|---|---|
+| 重力补偿 $G(q)$ | $\operatorname{RNEA}(q, 0, 0)$ | 机械臂零力示教拖动、PD+G | 仅依赖 $q$，免疫编码器速度噪声 |
+| 偏置项 $h(q,\dot q)$ | $\operatorname{RNEA}(q, \dot q, 0)$ | 计算力矩 CTC、WBC 动力学约束右端 | 含粘性摩擦模型时结果包含 $b\dot q$ |
+| 完整前馈 $\tau$ | $\operatorname{RNEA}(q, \dot q, \ddot q_{\mathrm{ref}})$ | 高速圆弧轨迹前馈 | $f_{\mathrm{ext}}$ 须统一为环境作用力 |
+| 质量阵列 $M_{:,j}$ | 关重力、$\dot q=0$、$\ddot q=e_j$ | 单元测试校验 CRBA | 结果含 $I_{a,j}$；整阵构造优先用 CRBA |
 
-## 6. 自测题
+!!! warning "RNEA 工程开发六条红线"
+    1. **重复注入重力**：用了虚拟基座加速度 $a_0=[0;\ -g_0]$ 就绝对不能再在 $f_i$ 里减一次重力。
+    2. **世界系/局部系惯量混插**：6D 局部系 RNEA 的 $\mathcal{I}_i, S_i$ 是常阵；三维世界系实现则必须在每步重算 $I_{ci}^0 = R_i I_{ci}^B R_i^T$。
+    3. **外力旋量符号写反**：式 (10) 中 $-f_{\mathrm{ext},i}$ 假定外力是环境作用在连杆上的力，反写会使足式接触力矩错算为两倍。
+    4. **混淆空间加速度与经典加速度**：计算 $\dot J\dot q$ 或对接 IMU 时必须补入 $\omega_i \times v_{O_i}$（式 (11)）。
+    5. **反向累加未按拓扑逆序完成就投影**：计算 $\tau_i$ 前 $f_i$ 必须已吸纳全部直接子连杆贡献。
+    6. **6D 旋量上下顺序错位**：本篇角量在前，雅可比篇线量在前，代码接口拼接时先置换上下三维块。
 
-1. RNEA 为什么不能单靠一次调用就替代 ABA 算出正动力学加速度 $\ddot q$？
-2. 若机器人在固定基座上倒立安装（基座 Z 轴朝向地面），虚拟基座加速度 $a_0$ 应如何设置？
-3. 在局部连杆系实现 6D 空间 RNEA 时，为什么空间惯量 $\mathcal{I}_i$ 和运动子空间轴 $S_i$ 都可以作为常量预先存储？
-4. 在 Pinocchio 等动力学库中，计算操作空间加速度偏置 $\dot J\dot q$ 时为什么必须使用经典加速度而非空间加速度？
+### 自测题
 
-??? info "自测参考解析（点击展开核对）"
-    - **第 1 题**：RNEA 需已知 $\ddot q$ 作为正向递推输入以求 $\tau$；正动力学已知 $\tau$ 而 $\ddot q$ 未知，必须反解 $M\ddot q = \tau - h$ 或使用 ABA 反向消元。
-    - **第 2 题**：世界系重力 $g_0$ 始终竖直向下，倒立安装时基座 $+z_0$ 与 $g_0$ 同向，故 $-g_0$ 在基座系下为 $[0, 0, -9.81]^T\;\mathrm{m/s^2}$，虚拟加速度 $a_0 = [0;\; -g_0]$ 依然指向物理竖直上方。
-    - **第 3 题**：连杆自身质量分布相对局部系不变，且单自由度关节在自身局部系下始终绕固定轴（如 $z$ 轴）转动/平移，因此 $\mathcal{I}_i$ 和 $S_i$ 不随构型 $q$ 改变；位姿变化全部封装在帧间变换矩阵 $X_i(q_i)$ 中。
-    - **第 4 题**：任务空间末端线速度的真实时间导数是固连于末端点上的经典加速度 $a_{\mathrm{cl}} = a_{\mathrm{sp}} + \omega \times v_O$；若直接取空间加速度 $a_{\mathrm{sp}}$ 会漏掉 $\omega \times v_O$ 项，导致高速旋转时操作空间控制出现加速度偏差。
+1. 为什么单次 RNEA 调用无法直接替代 ABA 算出正动力学加速度 $\ddot q$？
+2. 若固定基座机械臂倒立吸顶安装（基座 $+z$ 轴垂直指向地面），虚拟基座加速度 $a_0$ 应如何设置？
+3. 改用连杆局部坐标系编写 6D RNEA 时，为何空间惯量 $\mathcal{I}_i$ 与关节轴 $S_i$ 都无需随 $q$ 更新？
+4. 计算任务空间偏置 $\dot J\dot q$ 时为何不能直接读取 RNEA 正向递推的 $a_i$？举例说明量级。
+5. 若 RNEA 源码已开启粘性摩擦 $b$ 与转子惯量 $I_a$，按式 (14) 提取纯科氏力 $C\dot q$ 与纯刚体质量阵列各需减去什么？
+
+??? example "参考解析"
+    - **第 1 题**：RNEA 需要已知 $\ddot q$ 作为正向输入来求 $\tau$；正动力学恰恰已知 $\tau$ 反求 $\ddot q$，因此必须对 $M\ddot q=\tau-h$ 求逆或在反向扫掠中用 ABA 消去未知加速度。
+    - **第 2 题**：$g_0$ 始终定义为指向地面的物理重力向量。倒立安装时基座 $+z$ 指向地面，故 $g_0=[0,0,+9.81]^T\ \mathrm{m/s^2}$，代入 $a_0=[0;\ -g_0]=[0,0,0,0,0,-9.81]^T$ 形式不变，仍指向物理正上方。
+    - **第 3 题**：连杆质量分布相对于自身固连坐标系不变，单自由度关节在自身局部系下绕固定轴运动，所有关节构型变化均已完全由帧间变换阵 $X_i(q_i)$ 接管。
+    - **第 4 题**：$a_i$ 是空间速度场在空间定点的时间变化率，而 $\dot J\dot q$ 对应物质点的真实经典加速度，两者相差 $\omega_i\times v_{O_i}$。在 §3.4 例中（$\omega=2\ \mathrm{rad/s},\ v_O=1\ \mathrm{m/s}$）偏差高达 $2\ \mathrm{m/s^2}$。
+    - **第 5 题**：纯科氏力须在 $\operatorname{RNEA}(q,\dot q,0)-\operatorname{RNEA}(q,0,0)$ 的基础上再减 $b\dot q$；纯刚体质量矩阵第 $j$ 列须在 $\operatorname{RNEA}_{g_0=0}(q,0,e_j)$ 的基础上减去对角转子惯量 $I_{a,j}e_j$。
+
+## 7. 参考资料
+
+- Featherstone, R. *Rigid Body Dynamics Algorithms*. Springer, 2008.
+- Murray, R. M., Li, Z., Sastry, S. S. *A Mathematical Introduction to Robotic Manipulation*. CRC Press, 1994.
+- Siciliano, B., et al. *Robotics: Modelling, Planning and Control*. Springer, 2009.
+- Carpentier, J., et al. "The Pinocchio C++ Library: A Fast and Flexible Implementation of Rigid Body Dynamics Algorithms and Their Analytical Derivatives." *IEEE/SICE SII*, 2019.

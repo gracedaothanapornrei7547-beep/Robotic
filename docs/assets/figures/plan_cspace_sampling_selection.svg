@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 406" width="720" height="406" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#64748b"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker>
+</defs>
+<rect width="720" height="406" fill="#ffffff"/>
+<text x="360" y="32" font-size="14.5" fill="#1e293b" text-anchor="middle" font-weight="bold">维度灾难：每轴切 50 格，节点数随维数指数增长（对数尺度）</text>
+<rect x="110" y="197" width="110" height="65" rx="6" fill="#16a34a" opacity="0.85"/>
+<text x="165" y="187.4391398352313" font-size="14" fill="#16a34a" text-anchor="middle" font-weight="bold">2.5×10^3</text>
+<text x="165" y="284" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">2 维</text>
+<text x="165" y="304" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">平面底盘</text>
+<rect x="300" y="165" width="110" height="97" rx="6" fill="#2563eb" opacity="0.85"/>
+<text x="355" y="155.15870975284693" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">1.25×10^5</text>
+<text x="355" y="284" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">3 维</text>
+<rect x="490" y="68" width="110" height="194" rx="6" fill="#dc2626" opacity="0.85"/>
+<text x="545" y="58.31741950569386" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold">1.56×10^10</text>
+<text x="545" y="284" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">6 维</text>
+<text x="545" y="304" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">六轴机械臂</text>
+<line x1="70" y1="262" x2="670" y2="262" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="70" y="330" width="580" height="58" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="360" y="354" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="bold">高维改用概率采样：不建全网格，只连接经边检查的局部边</text>
+<text x="360" y="376" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="normal">固定站反复查用 PRM · 动态单查用 RRT-Connect · 要短路径用 RRT* / Informed</text></svg>

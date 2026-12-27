@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+    <marker id="arp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="720" height="320" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Newton–KKT 线性系统就是局部 QP 的 KKT 条件</text>
+
+  <!-- Card 1 -->
+  <rect x="20" y="70" width="166" height="148" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="103" y="106" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">非线性 KKT</text>
+  <text x="103" y="132" text-anchor="middle" font-size="12" fill="#334155">驻点条件</text>
+  <text x="103" y="156" text-anchor="middle" font-size="12" fill="#334155">等式可行条件</text>
+  <text x="103" y="180" text-anchor="middle" font-size="12" fill="#334155">在当前点线性化</text>
+
+  <!-- Gap 1 (186 -> 266, 80px wide) -->
+  <line x1="186" y1="144" x2="262" y2="144" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="226" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">牛顿步</text>
+
+  <!-- Card 2 -->
+  <rect x="266" y="70" width="182" height="148" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="357" y="106" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">四块线性系统</text>
+  <text x="357" y="132" text-anchor="middle" font-size="12" fill="#334155">左上：拉格朗日海森</text>
+  <text x="357" y="156" text-anchor="middle" font-size="12" fill="#334155">右上：约束雅可比转置</text>
+  <text x="357" y="180" text-anchor="middle" font-size="12" fill="#334155">左下：约束雅可比</text>
+
+  <!-- Gap 2 (448 -> 544, 96px wide) -->
+  <line x1="448" y1="144" x2="540" y2="144" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="496" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">合并新乘子</text>
+  <text x="496" y="164" text-anchor="middle" font-size="11.5" fill="#475569">旧乘子被吸收</text>
+
+  <!-- Card 3 -->
+  <rect x="544" y="70" width="156" height="148" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+  <text x="622" y="106" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="700">局部 QP</text>
+  <text x="622" y="132" text-anchor="middle" font-size="12" fill="#334155">二次目标</text>
+  <text x="622" y="156" text-anchor="middle" font-size="12" fill="#334155">线性等式</text>
+  <text x="622" y="180" text-anchor="middle" font-size="12" fill="#334155">线性不等式</text>
+
+  <rect x="120" y="246" width="480" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="360" y="268" text-anchor="middle" font-size="12.5" fill="#0f172a" font-weight="700">内层 QP 返回的乘子 = 下一轮乘子估计</text>
+  <text x="360" y="288" text-anchor="middle" font-size="12" fill="#334155">不等式激活集由内层 QP 自动切换</text>
+  <path d="M 622 218 L 622 272 L 604 272" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
+</svg>

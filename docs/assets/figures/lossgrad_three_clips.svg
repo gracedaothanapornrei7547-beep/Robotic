@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="248" viewBox="0 0 720 248" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="720" height="248" fill="#ffffff"/>
+<text x="360" y="28" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">三种 Clip 分属三层：裁的对象完全不同（数值均为示意）</text>
+<rect x="18" y="48" width="220" height="150" rx="8" fill="#fee2e2" stroke="#334155" stroke-width="1.5"/>
+<text x="128" y="76" font-size="13.5" fill="#0f172a" text-anchor="middle" font-weight="bold">动作 / 力矩裁剪</text>
+<text x="128" y="98" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">硬件安全层</text>
+<text x="128" y="128" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">指令 1.4 → 限幅 1.0</text>
+<text x="128" y="149" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">裁的是下发量本身</text>
+<text x="128" y="170" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">超限区导数为零</text>
+<rect x="252" y="48" width="220" height="150" rx="8" fill="#fef3c7" stroke="#334155" stroke-width="1.5"/>
+<text x="362" y="76" font-size="13.5" fill="#0f172a" text-anchor="middle" font-weight="bold">PPO 概率比裁剪</text>
+<text x="362" y="98" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">策略优化层</text>
+<text x="362" y="128" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">概率比 1.3 → 上限 1.2</text>
+<text x="362" y="149" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">裁的是代理目标里的比值</text>
+<text x="362" y="170" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">优势为负时不裁（见正文）</text>
+<rect x="486" y="48" width="220" height="150" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="596" y="76" font-size="13.5" fill="#0f172a" text-anchor="middle" font-weight="bold">梯度范数裁剪</text>
+<text x="596" y="98" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">数值稳定层</text>
+<text x="596" y="128" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">梯度 (3, 4) 范数 5</text>
+<text x="596" y="149" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">按比例缩到 (0.6, 0.8)</text>
+<text x="596" y="170" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="normal">方向不变，长度封顶</text>
+<text x="360" y="228" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">调错层解决不了问题：力矩限幅治不了策略崩塌，PPO 裁剪也保护不了电机</text>
+</svg>

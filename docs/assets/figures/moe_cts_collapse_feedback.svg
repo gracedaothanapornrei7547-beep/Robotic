@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="292" viewBox="0 0 720 292" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="292" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#374151"/></marker></defs>
+<text x="360" y="28" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">赢者通吃：梯度份额随权重同步放大</text>
+<text x="96" y="76" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">专家 1</text>
+<rect x="108" y="58" width="252" height="26" fill="#2563eb"/>
+<text x="368.0" y="76" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">权重 0.60，梯度份额 60%</text>
+<text x="96" y="120" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">专家 2</text>
+<rect x="108" y="102" width="126" height="26" fill="#60a5fa"/>
+<text x="242.0" y="120" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">权重 0.30，梯度份额 30%</text>
+<text x="96" y="164" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">专家 3</text>
+<rect x="108" y="146" width="34" height="26" fill="#f59e0b"/>
+<text x="149.6" y="164" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">权重 0.08，梯度份额 8%</text>
+<text x="96" y="208" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">专家 4</text>
+<rect x="108" y="190" width="8" height="26" fill="#dc2626"/>
+<text x="124.4" y="208" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">权重 0.02，梯度份额 2%</text>
+<text x="108" y="248" font-size="12" fill="#b91c1c" text-anchor="start" font-weight="normal">其余专家权重约 0：梯度近乎为零，参数被冻结</text>
+<rect x="470" y="238" width="230" height="34" rx="8" fill="#fee2e2" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="585" y="260" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">更准 → 权重升 → 梯度更多 → 更准</text>
+</svg>

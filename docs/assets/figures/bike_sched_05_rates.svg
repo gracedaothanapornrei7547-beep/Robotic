@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="360" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">标称频率与有效频率：逐项交叉核对（对数感示意，数值看标注）</text>
+<text x="195" y="75" text-anchor="end" font-size="12.5" font-weight="bold" fill="#333">角速度内环计算</text>
+<rect x="205" y="57" width="380.0" height="26" rx="4" fill="#3366aa" opacity="0.8"/>
+<text x="595.0" y="75" text-anchor="start" font-size="12" fill="#333">1000 Hz</text>
+<text x="195" y="117" text-anchor="end" font-size="12.5" font-weight="bold" fill="#333">舵机执行更新</text>
+<rect x="205" y="99" width="247.19569917615644" height="26" rx="4" fill="#3366aa" opacity="0.8"/>
+<text x="462.19569917615644" y="117" text-anchor="start" font-size="12" fill="#333">200 Hz（周期 5 ms）</text>
+<text x="195" y="159" text-anchor="end" font-size="12.5" font-weight="bold" fill="#333">角度中环</text>
+<rect x="205" y="141" width="247.19569917615644" height="26" rx="4" fill="#3366aa" opacity="0.8"/>
+<text x="462.19569917615644" y="159" text-anchor="start" font-size="12" fill="#333">200 Hz</text>
+<text x="195" y="201" text-anchor="end" font-size="12.5" font-weight="bold" fill="#333">转向/速度环</text>
+<rect x="205" y="183" width="190.0" height="26" rx="4" fill="#3366aa" opacity="0.8"/>
+<text x="405.0" y="201" text-anchor="start" font-size="12" fill="#333">100 Hz</text>
+<text x="195" y="243" text-anchor="end" font-size="12.5" font-weight="bold" fill="#333">上位机收发</text>
+<rect x="205" y="225" width="132.8043008238436" height="26" rx="4" fill="#3366aa" opacity="0.8"/>
+<text x="347.8043008238436" y="243" text-anchor="start" font-size="12" fill="#333">50 Hz</text>
+<text x="195" y="285" text-anchor="end" font-size="12.5" font-weight="bold" fill="#333">屏幕刷新</text>
+<rect x="205" y="267" width="57.19569917615643" height="26" rx="4" fill="#3366aa" opacity="0.8"/>
+<text x="272.19569917615644" y="285" text-anchor="start" font-size="12" fill="#333">20 Hz</text>
+<text x="360" y="340" text-anchor="middle" font-size="12" fill="#333">条长按频率对数缩放，仅作量级对照；瓶颈看串联链中最慢一环</text>
+</svg>

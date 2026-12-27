@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#334155"/></marker>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+<marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#059669"/></marker></defs>
+<rect width="720" height="350" fill="#ffffff"/>
+<text x="360.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">自适应 β：重建误差越大，KL 约束越松</text>
+<path d="M90,285 L640,285 M90,285 L90,75" fill="none" stroke="#94a3b8" stroke-width="1.8"  />
+<path d="M90.0,102.2 L96.8,106.7 L103.5,111.1 L110.2,115.4 L117.0,119.6 L123.8,123.7 L130.5,127.7 L137.2,131.6 L144.0,135.4 L150.8,139.0 L157.5,142.6 L164.2,146.2 L171.0,149.6 L177.8,152.9 L184.5,156.2 L191.2,159.4 L198.0,162.5 L204.8,165.5 L211.5,168.5 L218.2,171.3 L225.0,174.1 L231.8,176.9 L238.5,179.5 L245.2,182.1 L252.0,184.7 L258.8,187.2 L265.5,189.6 L272.2,191.9 L279.0,194.2 L285.8,196.5 L292.5,198.7 L299.2,200.8 L306.0,202.9 L312.8,204.9 L319.5,206.9 L326.2,208.8 L333.0,210.7 L339.8,212.5 L346.5,214.3 L353.2,216.1 L360.0,217.8 L366.8,219.4 L373.5,221.0 L380.2,222.6 L387.0,224.2 L393.8,225.7 L400.5,227.1 L407.2,228.6 L414.0,229.9 L420.8,231.3 L427.5,232.6 L434.2,233.9 L441.0,235.2 L447.8,236.4 L454.5,237.6 L461.2,238.8 L468.0,239.9 L474.8,241.0 L481.5,242.1 L488.2,243.2 L495.0,244.2 L501.8,245.2 L508.5,246.2 L515.2,247.2 L522.0,248.1 L528.8,249.0 L535.5,249.9 L542.2,250.8 L549.0,251.6 L555.8,252.4 L562.5,253.2 L569.2,254.0 L576.0,254.8 L582.8,255.5 L589.5,256.3 L596.2,257.0 L603.0,257.7 L609.8,258.3 L616.5,259.0 L623.2,259.6 L630.0,260.3" fill="none" stroke="#059669" stroke-width="2.4"  />
+<circle cx="225.0" cy="174.11896551724138" r="5" fill="#059669" stroke="#059669" stroke-width="1.5"/>
+<text x="225.0" y="160.11896551724138" text-anchor="middle" font-size="11.5" fill="#1e293b">1.649 倍</text>
+<circle cx="360.0" cy="217.75862068965517" r="5" fill="#059669" stroke="#059669" stroke-width="1.5"/>
+<text x="360.0" y="203.75862068965517" text-anchor="middle" font-size="11.5" fill="#1e293b">1 倍</text>
+<circle cx="630.0" cy="260.2551724137931" r="5" fill="#059669" stroke="#059669" stroke-width="1.5"/>
+<text x="630.0" y="246.2551724137931" text-anchor="middle" font-size="11.5" fill="#1e293b">0.368 倍</text>
+<path d="M360,285 L360,90" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" />
+<text x="360" y="312" text-anchor="middle" font-size="12" fill="#1e293b">重建误差等于阈值</text>
+<text x="180" y="312" text-anchor="middle" font-size="12" fill="#1e293b">重建已达标：收紧正则</text>
+<text x="545" y="312" text-anchor="middle" font-size="12" fill="#1e293b">重建太差：放宽正则</text>
+<text x="360" y="338" text-anchor="middle" font-size="12" fill="#475569">横轴为重建误差减阈值（示意参数）；曲线为 β 的乘性因子</text>
+</svg>

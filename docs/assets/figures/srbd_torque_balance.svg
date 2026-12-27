@@ -1,60 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 343" width="900" height="343" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
-  <defs>
-    <marker id="sr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
-    </marker>
-    <marker id="sr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488" />
-    </marker>
-    <marker id="sr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
-    </marker>
-  </defs>
-  <rect x="3" y="3" width="894" height="337" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
-  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
-  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
-  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">浮动基座 SRBD 力矩平衡：足力差值独立控制机身俯仰</text>
-  <line x1="52.5" y1="275" x2="455" y2="275" stroke="#475569" stroke-width="2" />
-  <line x1="70" y1="275" x2="60" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="102.5" y1="275" x2="92.5" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="135" y1="275" x2="125" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="167.5" y1="275" x2="157.5" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="200" y1="275" x2="190" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="232.5" y1="275" x2="222.5" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="265" y1="275" x2="255" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="297.5" y1="275" x2="287.5" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="330" y1="275" x2="320" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="362.5" y1="275" x2="352.5" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="395" y1="275" x2="385" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <line x1="427.5" y1="275" x2="417.5" y2="285" stroke="#94a3b8" stroke-width="1.2" />
-  <g transform="translate(253.75 130.00) rotate(-5)">
-    <rect x="-127.5" y="-13.75" width="255" height="47.5" rx="11.25" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" />
-  </g>
-  <line x1="150" y1="142.5" x2="122.5" y2="207.5" stroke="#475569" stroke-width="4" stroke-linecap="round" />
-  <line x1="122.5" y1="207.5" x2="140" y2="275" stroke="#475569" stroke-width="3.5" stroke-linecap="round" />
-  <line x1="357.5" y1="120" x2="337.5" y2="200" stroke="#475569" stroke-width="4" stroke-linecap="round" />
-  <line x1="337.5" y1="200" x2="365" y2="275" stroke="#475569" stroke-width="3.5" stroke-linecap="round" />
-  <circle cx="150" cy="142.5" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
-  <circle cx="357.5" cy="120" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
-  <circle cx="140" cy="275" r="5.62" fill="#0f172a" />
-  <circle cx="365" cy="275" r="5.62" fill="#0f172a" />
-  <line x1="253.75" y1="130" x2="140" y2="275" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#sr-teal)" />
-  <line x1="253.75" y1="130" x2="365" y2="275" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#sr-teal)" />
-  <text x="185" y="230" font-size="12.4" font-weight="700" fill="#0f766e">r<tspan dy="3.75" font-size="9.7">2</tspan></text>
-  <text x="310" y="230" font-size="12.4" font-weight="700" fill="#0f766e">r<tspan dy="3.75" font-size="9.7">1</tspan></text>
-  <line x1="140" y1="275" x2="140" y2="205" stroke="#2563eb" stroke-width="2.4" marker-end="url(#sr-blue)" />
-  <line x1="365" y1="275" x2="365" y2="187.5" stroke="#2563eb" stroke-width="2.4" marker-end="url(#sr-blue)" />
-  <text x="130" y="210" text-anchor="end" font-size="12.4" font-weight="700" fill="#1e40af">F<tspan dy="3.75" font-size="9.7">2</tspan><tspan dy="-3.75"> (45 N)</tspan></text>
-  <text x="375" y="195" font-size="12.4" font-weight="700" fill="#1e40af">F<tspan dy="3.75" font-size="9.7">1</tspan><tspan dy="-3.75"> (55 N)</tspan></text>
-  <line x1="253.75" y1="130" x2="253.75" y2="212.5" stroke="#d97706" stroke-width="2.4" marker-end="url(#sr-amber)" />
-  <text x="265" y="202.5" font-size="12.4" font-weight="700" fill="#92400e">mg = 100 N</text>
-  <circle cx="253.75" cy="130" r="6.88" fill="#f59e0b" stroke="#0f172a" stroke-width="1.6" />
-  <text x="253.75" y="90" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f172a">质心 p<tspan dy="3.75" font-size="9.7">com</tspan><tspan dy="-3.75"> (I</tspan><tspan dy="3.75" font-size="9.7">W</tspan><tspan dy="-3.75"> = R I</tspan><tspan dy="3.75" font-size="9.7">B</tspan><tspan dy="-3.75"> R</tspan><tspan dy="-5" font-size="9.7">T</tspan><tspan dy="5">)</tspan></text>
-  <line x1="485" y1="70" x2="485" y2="297.5" stroke="#e2e8f0" stroke-width="1.2" />
-  <text x="512.5" y="95" font-size="14" font-weight="700" fill="#0f172a">双足俯仰算例要点</text>
-  <text x="512.5" y="132.5" font-size="13" fill="#334155">m = 10 kg,  I<tspan dy="3.75" font-size="9.7">W,yy</tspan><tspan dy="-3.75"> = 0.5 kg·m</tspan><tspan dy="-5" font-size="9.7">2</tspan><tspan dy="5">,  g = 10 m/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></text>
-  <text x="512.5" y="170" font-size="13" font-weight="700" fill="#1e40af">竖直合力平衡：F<tspan dy="3.75" font-size="9.7">1z</tspan><tspan dy="-3.75"> + F</tspan><tspan dy="3.75" font-size="9.7">2z</tspan><tspan dy="-3.75"> = 100 N (dv</tspan><tspan dy="3.75" font-size="9.7">z</tspan><tspan dy="-3.75">/dt = 0)</tspan></text>
-  <text x="512.5" y="205" font-size="13" font-weight="700" fill="#0f766e">净俯仰力矩：tau<tspan dy="3.75" font-size="9.7">y</tspan><tspan dy="-3.75"> = -11 + 9 = -2.0 N·m</tspan></text>
-  <text x="512.5" y="240" font-size="13" font-weight="700" fill="#5b21b6">俯仰角加速：dw<tspan dy="3.75" font-size="9.7">y</tspan><tspan dy="-3.75">/dt = -2 / 0.5 = -4.0 rad/s</tspan><tspan dy="-5" font-size="9.7">2</tspan></text>
-  <text x="512.5" y="282.5" font-size="12.4" fill="#475569">力臂方向必须从质心指向足端：r<tspan dy="3.75" font-size="9.7">i</tspan><tspan dy="-3.75"> = p</tspan><tspan dy="3.75" font-size="9.7">f,i</tspan><tspan dy="-3.75"> - p</tspan><tspan dy="3.75" font-size="9.7">com</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+<text x="360" y="30" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="700">侧视图：合力不变，力分配差产生俯仰力矩（§5 步骤 2 数值）</text>
+<line x1="60" y1="300" x2="660" y2="300" stroke="#94a3b8" stroke-width="2"/>
+<line x1="80" y1="300" x2="70" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="120" y1="300" x2="110" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="160" y1="300" x2="150" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="200" y1="300" x2="190" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="240" y1="300" x2="230" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="280" y1="300" x2="270" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="320" y1="300" x2="310" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="360" y1="300" x2="350" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="400" y1="300" x2="390" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="440" y1="300" x2="430" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="480" y1="300" x2="470" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="520" y1="300" x2="510" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="560" y1="300" x2="550" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="600" y1="300" x2="590" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<line x1="640" y1="300" x2="630" y2="312" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="190" y="116" width="340" height="60" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="300" y="142" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">机身（单刚体）</text>
+<text x="300" y="166" font-size="12.5" fill="#334155" text-anchor="middle">质量 10 kg</text>
+<circle cx="360" cy="146" r="6" fill="#dc2626"/>
+<text x="374" y="151" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">质心</text>
+<line x1="360" y1="176" x2="360" y2="246" stroke="#dc2626" stroke-width="2.5"/><polygon points="360,246 356.3,237.8 363.7,237.8" fill="#dc2626"/>
+<text x="374" y="220" font-size="12.5" fill="#dc2626" text-anchor="start">重力 100 N</text>
+<line x1="270" y1="176" x2="230" y2="300" stroke="#475569" stroke-width="3"/>
+<circle cx="230" cy="300" r="5" fill="#0f172a"/>
+<line x1="230" y1="300" x2="230" y2="212" stroke="#059669" stroke-width="3"/><polygon points="230,212 233.7,220.2 226.3,220.2" fill="#059669"/>
+<text x="216" y="228" font-size="13" fill="#059669" text-anchor="end" font-weight="700">后足 45 N</text>
+<line x1="360" y1="262" x2="230" y2="262" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="450" y1="176" x2="490" y2="300" stroke="#475569" stroke-width="3"/>
+<circle cx="490" cy="300" r="5" fill="#0f172a"/>
+<line x1="490" y1="300" x2="490" y2="192" stroke="#059669" stroke-width="3"/><polygon points="490,192 493.7,200.2 486.3,200.2" fill="#059669"/>
+<text x="504" y="208" font-size="13" fill="#059669" text-anchor="start" font-weight="700">前足 55 N</text>
+<line x1="360" y1="262" x2="490" y2="262" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="295" y="254" font-size="12" fill="#7c3aed" text-anchor="middle">力臂 0.2 m</text>
+<text x="425" y="254" font-size="12" fill="#7c3aed" text-anchor="middle">力臂 0.2 m</text>
+<text x="360" y="338" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="700">合力 55 + 45 = 100 N（高度保持）；力矩 −11 + 9 = −2 N·m（低头方向）</text>
 </svg>

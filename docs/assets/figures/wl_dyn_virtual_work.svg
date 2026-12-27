@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="340" fill="#ffffff"/>
+<text x="360" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1a1a2e">虚功读广义力：电机只对相对转角做功</text>
+<rect x="30" y="70" width="320" height="200" rx="8" fill="#e8f0fe" stroke="#5b7fa6" stroke-width="1.5"/>
+<text x="190" y="100" font-size="15" text-anchor="middle" fill="#3367d6" font-weight="bold">轮电机</text>
+<text x="190" y="132" font-size="12.5" text-anchor="middle" fill="#222">定子固连等效腿（倾角 θ）</text>
+<text x="190" y="158" font-size="12.5" text-anchor="middle" fill="#222">转子带动车轮（转角 s／r）</text>
+<text x="190" y="192" font-size="14" text-anchor="middle" fill="#1a1a2e" font-weight="bold">相对转角 ＝ s／r − θ</text>
+<text x="190" y="224" font-size="12.5" text-anchor="middle" fill="#a33">反作用力矩压在腿上</text>
+<text x="190" y="248" font-size="12.5" text-anchor="middle" fill="#222">广义力：平动 +、摆腿 −</text>
+<rect x="370" y="70" width="320" height="200" rx="8" fill="#e6f4ea" stroke="#4a9e6b" stroke-width="1.5"/>
+<text x="530" y="100" font-size="15" text-anchor="middle" fill="#137333" font-weight="bold">髋电机</text>
+<text x="530" y="132" font-size="12.5" text-anchor="middle" fill="#222">定子固连机身（俯仰 φ）</text>
+<text x="530" y="158" font-size="12.5" text-anchor="middle" fill="#222">转子带动等效腿（倾角 θ）</text>
+<text x="530" y="192" font-size="14" text-anchor="middle" fill="#1a1a2e" font-weight="bold">相对转角 ＝ θ − φ</text>
+<text x="530" y="224" font-size="12.5" text-anchor="middle" fill="#a33">反作用力矩压在机身上</text>
+<text x="530" y="248" font-size="12.5" text-anchor="middle" fill="#222">广义力：摆腿 +、俯仰 −</text>
+<text x="360" y="306" font-size="12.5" text-anchor="middle" fill="#444">把两份虚功按广义虚位移合并同类项，系数即输入映射阵（式 8）</text>
+</svg>

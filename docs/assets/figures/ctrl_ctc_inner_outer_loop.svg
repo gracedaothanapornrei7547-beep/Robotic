@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#a21caf"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="290" fill="#ffffff"/>
+  <rect x="1" y="1" width="718" height="288" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="28" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">CTC 内外环：外环定加速度，内环算力矩</text>
+
+  <!-- Forward path -->
+  <rect x="22" y="64" width="130" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="87" y="92" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">期望轨迹</text>
+  <text x="87" y="114" font-size="11.5" fill="#334155" text-anchor="middle">位置 · 速度 · 加速度</text>
+
+  <rect x="192" y="60" width="160" height="76" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="272" y="88" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">外环：虚拟加速度</text>
+  <text x="272" y="112" font-size="11.5" fill="#334155" text-anchor="middle">u = 参考加速度 + PD 修正</text>
+  <text x="272" y="128" font-size="11.5" fill="#15803d" text-anchor="middle">线性误差动态</text>
+
+  <rect x="392" y="60" width="166" height="76" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="475" y="88" font-size="13" font-weight="700" fill="#701a75" text-anchor="middle">内环：逆动力学</text>
+  <text x="475" y="112" font-size="11.5" fill="#334155" text-anchor="middle">τ = RNEA(位置, 速度, u)</text>
+  <text x="475" y="128" font-size="11.5" fill="#701a75" text-anchor="middle">非线性耦合抵消</text>
+
+  <rect x="596" y="64" width="102" height="68" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="647" y="92" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">机械臂本体</text>
+  <text x="647" y="114" font-size="11.5" fill="#334155" text-anchor="middle">实际加速度 = u</text>
+
+  <line x1="152" y1="98" x2="189" y2="98" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+  <line x1="352" y1="98" x2="389" y2="98" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+  <line x1="558" y1="98" x2="593" y2="98" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+
+  <!-- Feedback paths (drawn before junction dot & pill) -->
+  <path d="M647 132 V218 H272 V139" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arr-b)"/>
+  <path d="M475 218 V139" fill="none" stroke="#a21caf" stroke-width="1.9" marker-end="url(#arr-p)"/>
+
+  <!-- Junction dot drawn AFTER wires so nothing occludes it -->
+  <circle cx="475" cy="218" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+
+  <!-- Pill label positioned cleanly below feedback wire, never covering junction dot -->
+  <rect x="300" y="168" width="150" height="24" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="375" y="184" font-size="11.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">同一实测位置与速度</text>
+
+  <!-- Centered summary line & footer -->
+  <rect x="26" y="166" width="180" height="28" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>
+  <text x="116" y="184" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">外环线性 · 内环非线性</text>
+
+  <text x="360" y="250" font-size="11.5" fill="#475569" text-anchor="middle">传感器实测状态在节点处分两路：同时送入外环算误差与内环算惯量/科氏/重力</text>
+  <text x="360" y="272" font-size="12" font-weight="700" fill="#701a75" text-anchor="middle">前提：动力学模型准确且无未建模摩擦与力矩饱和</text>
+</svg>

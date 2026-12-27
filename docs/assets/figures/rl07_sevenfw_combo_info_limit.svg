@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="385" viewBox="0 0 720 385" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="385" fill="#ffffff"/>
+<text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">图 4  跨层可组合，但摩擦非零、信息有底线</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#555555"/></marker></defs>
+<rect x="30" y="60" width="300" height="92" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="180.0" y="93" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">信息侧：表征编码器</text>
+<text x="180.0" y="110" text-anchor="middle" font-size="12.5" fill="#1a1a1a">决定 Actor 看见什么</text>
+<text x="180.0" y="128" text-anchor="middle" font-size="12.5" fill="#1a1a1a">HIM / CTS / DreamWaQ 等</text>
+<rect x="390" y="60" width="300" height="92" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+<text x="540.0" y="93" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">奖励侧：AMP 风格奖励</text>
+<text x="540.0" y="110" text-anchor="middle" font-size="12.5" fill="#1a1a1a">决定什么动作拿高分</text>
+<text x="540.0" y="128" text-anchor="middle" font-size="12.5" fill="#1a1a1a">判别器只经奖励影响策略</text>
+<line x1="330" y1="106" x2="390" y2="106" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="360" y="94" text-anchor="middle" font-size="12" fill="#333333">可叠加</text>
+<rect x="30" y="180" width="660" height="66" rx="8" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+<text x="360.0" y="209" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">非零摩擦：平地示范 + 过大风格权重，会压低越障探脚动作</text>
+<text x="360.0" y="226" text-anchor="middle" font-size="12.5" fill="#1a1a1a">组合后须重校观测尺度、梯度截断位置与多优化器顺序</text>
+<rect x="30" y="268" width="660" height="92" rx="8" fill="#ffffff" stroke="#d93025" stroke-width="1.5"/>
+<text x="360.0" y="301" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">信息论底线（定量锚点）：两类地形在可用历史下不可分辨且等概率时</text>
+<text x="360.0" y="318" text-anchor="middle" font-size="12.5" fill="#1a1a1a">任何只依赖该历史的判断正确率上限为 50%</text>
+<text x="360.0" y="336" text-anchor="middle" font-size="12.5" fill="#1a1a1a">蒸馏不能无中生有；出路是加感知、主动探测或限制任务域</text>
+
+</svg>

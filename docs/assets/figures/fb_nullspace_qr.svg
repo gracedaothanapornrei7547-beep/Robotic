@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="352" fill="#ffffff"/>
+<text x="360.0" y="32" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">无滑移解耦两条路线：同一约束、两种消元</text>
+<rect x="30" y="60" width="320" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="190" y="90" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">路线一：动力学一致零空间</text>
+<text x="190" y="122" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">先求接触空间表观惯量</text>
+<text x="190" y="150" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">再把任务力矩投影到零空间</text>
+<text x="190" y="182" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">投影后的力矩在足端</text>
+<text x="190" y="206" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">产生的加速度严格为零</text>
+<text x="190" y="234" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">物理直观，需显式求逆</text>
+<rect x="370" y="60" width="320" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="530" y="90" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">路线二：QR 分解消元</text>
+<text x="530" y="122" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">把接触力方向与运动方向</text>
+<text x="530" y="150" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">用正交变换分开</text>
+<text x="530" y="182" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">左乘正交补后</text>
+<text x="530" y="206" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">接触力整项消失</text>
+<text x="530" y="234" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">不显式求逆，近奇异更稳</text>
+<rect x="150" y="278" width="420" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="360" y="302" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">共同前提：接触雅可比行满秩</text>
+<text x="360" y="322" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">冗余接触或奇异时两条路线都要改处理</text>
+</svg>

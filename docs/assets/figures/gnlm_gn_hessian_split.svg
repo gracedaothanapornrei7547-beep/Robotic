@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 342" width="720" height="342" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<defs><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#334155"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#0d9488"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#dc2626"/></marker><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#7c3aed"/></marker></defs>
+<rect x="1" y="1" width="718" height="340" fill="#ffffff"/>
+<text x="360.0" y="32.0" font-size="16" fill="#334155" text-anchor="middle" font-weight="bold">高斯牛顿：只保留一阶项，舍弃残差二阶曲率项</text>
+<rect x="30" y="64" width="200" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="130.0" y="94.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">残差一阶线性化</text>
+<text x="130.0" y="120.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">残差 ≈ 当前残差</text>
+<text x="130.0" y="140.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">＋ 雅可比 × 增量</text>
+<line x1="230.0" y1="107.0" x2="262.0" y2="107.0" stroke="#334155" stroke-width="1.8" marker-end="url(#ad)"/>
+<rect x="262" y="64" width="200" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="362.0" y="94.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">局部二次代理模型</text>
+<text x="362.0" y="120.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">代回加权平方和</text>
+<text x="362.0" y="140.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">对增量求极小</text>
+<line x1="462.0" y1="107.0" x2="494.0" y2="107.0" stroke="#334155" stroke-width="1.8" marker-end="url(#ad)"/>
+<rect x="494" y="64" width="196" height="86" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="592.0" y="94.0" font-size="14" fill="#0d9488" text-anchor="middle" font-weight="bold">高斯牛顿方程</text>
+<text x="592.0" y="120.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">近似海森 × 增量</text>
+<text x="592.0" y="140.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">＝ －梯度</text>
+<text x="360.0" y="190.0" font-size="13.5" fill="#334155" text-anchor="middle" font-weight="bold">精确海森的两部分（式 (5)）</text>
+<rect x="60" y="206" width="280" height="84" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="200.0" y="234.0" font-size="14" fill="#0d9488" text-anchor="middle" font-weight="bold">保留：一阶项</text>
+<text x="200.0" y="258.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">雅可比转置 × 权重 × 雅可比</text>
+<text x="200.0" y="278.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">恒半正定，只用一阶导</text>
+<rect x="380" y="206" width="280" height="84" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="520.0" y="234.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold">舍弃：二阶曲率项</text>
+<text x="520.0" y="258.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">残差 × 残差二阶导之和</text>
+<text x="520.0" y="278.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">昂贵，且可致非正定</text>
+<text x="360.0" y="322.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="normal">小残差或残差近线性时被舍项近零，收敛接近牛顿；大残差强非线性时须靠阻尼兜底</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <rect x="1" y="1" width="718" height="298" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="28" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">滚动执行：优化未来多步，只执行第一步</text>
+
+  <!-- Forward 4-stage loop -->
+  <rect x="24" y="54" width="132" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="90" y="80" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">当前状态</text>
+  <text x="90" y="102" font-size="11.5" fill="#334155" text-anchor="middle">估计与参考轨迹</text>
+
+  <rect x="196" y="54" width="152" height="62" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="272" y="80" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">凸 QP 优化</text>
+  <text x="272" y="102" font-size="11.5" fill="#334155" text-anchor="middle">未来 N 步足力序列</text>
+
+  <rect x="388" y="54" width="144" height="62" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="460" y="80" font-size="13" font-weight="700" fill="#701a75" text-anchor="middle">只取首步</text>
+  <text x="460" y="102" font-size="11.5" fill="#334155" text-anchor="middle">接触力参考下发</text>
+
+  <rect x="572" y="54" width="124" height="62" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="634" y="80" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">全身控制</text>
+  <text x="634" y="102" font-size="11.5" fill="#334155" text-anchor="middle">反演关节力矩</text>
+
+  <line x1="156" y1="85" x2="193" y2="85" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+  <line x1="348" y1="85" x2="385" y2="85" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+  <line x1="532" y1="85" x2="569" y2="85" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+
+  <!-- Receding horizon inner window diagram -->
+  <rect x="132" y="138" width="456" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="158" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">滚动时域窗口移位示意（预测 N 步，每拍仅执行首步）</text>
+
+  <!-- Row k -->
+  <text x="150" y="182" font-size="11.5" font-weight="600" fill="#1e3a8a" text-anchor="start">第 k 拍</text>
+  <rect x="206" y="168" width="60" height="20" rx="3" fill="#2563eb"/>
+  <text x="236" y="182" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">执行 u₀*</text>
+  <rect x="270" y="168" width="56" height="20" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="298" y="182" font-size="11.5" fill="#1e40af" text-anchor="middle">u₁*</text>
+  <rect x="330" y="168" width="56" height="20" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="358" y="182" font-size="11.5" fill="#1e40af" text-anchor="middle">u₂*</text>
+  <rect x="390" y="168" width="56" height="20" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="418" y="182" font-size="11.5" fill="#1e40af" text-anchor="middle">…</text>
+  <rect x="450" y="168" width="64" height="20" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="482" y="182" font-size="11.5" fill="#1e40af" text-anchor="middle">uₙ₋₁*</text>
+  <text x="524" y="182" font-size="11.5" fill="#64748b" text-anchor="start">丢弃后重算</text>
+
+  <!-- Row k+1 -->
+  <text x="150" y="207" font-size="11.5" font-weight="600" fill="#0f766e" text-anchor="start">第 k+1 拍</text>
+  <rect x="270" y="193" width="56" height="20" rx="3" fill="#0d9488"/>
+  <text x="298" y="207" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">新 u₀*</text>
+  <rect x="330" y="193" width="56" height="20" rx="3" fill="#ccfbf1" stroke="#2dd4bf"/>
+  <text x="358" y="207" font-size="11.5" fill="#115e59" text-anchor="middle">新 u₁*</text>
+  <rect x="390" y="193" width="56" height="20" rx="3" fill="#ccfbf1" stroke="#2dd4bf"/>
+  <text x="418" y="207" font-size="11.5" fill="#115e59" text-anchor="middle">新 u₂*</text>
+  <rect x="450" y="193" width="64" height="20" rx="3" fill="#ccfbf1" stroke="#2dd4bf"/>
+  <text x="482" y="207" font-size="11.5" fill="#115e59" text-anchor="middle">…</text>
+  <rect x="518" y="193" width="60" height="20" rx="3" fill="#ccfbf1" stroke="#2dd4bf"/>
+  <text x="548" y="207" font-size="11.5" fill="#115e59" text-anchor="middle">新 uₙ₋₁*</text>
+
+  <!-- Feedback closed loop -->
+  <path d="M634 116 V246 H90 V119" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arr-b)"/>
+  <rect x="266" y="234" width="188" height="24" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="360" y="250" font-size="11.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">下一拍重新测量并滚动求解</text>
+
+  <!-- Centered footer -->
+  <text x="360" y="283" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">预测时域 N·Δt 不等于控制周期；每拍仅下发首步接触力参考</text>
+</svg>

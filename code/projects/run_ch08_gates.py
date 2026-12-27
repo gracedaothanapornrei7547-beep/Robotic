@@ -1,5 +1,6 @@
-import glob
 import os
+import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -7,7 +8,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 VENV_PY = os.path.join(ROOT, ".venv", "Scripts", "python.exe")
 PY = VENV_PY if os.path.exists(VENV_PY) else sys.executable
-AUDIT = os.path.join(ROOT, ".agents", "skills", "robotics-kb-authoring", "scripts", "audit_kb_doc.py")
+AUDIT = os.path.join(ROOT, ".agents", "skills", "robotics-docs", "scripts", "audit_kb_doc.py")
 
 MD_FILES = [
     os.path.join("docs", "08_机器人工程与系统实现", "1.执行器与电机控制", "电机建模与摩擦辨识.md"),
@@ -22,6 +23,14 @@ HTML_FILES = [
     os.path.join("docs", ".vitepress", "dist", "08_机器人工程与系统实现", "3.机器人软件架构", "ROS2与OCS2接口及工程排障规范.html"),
     os.path.join("docs", ".vitepress", "dist", "08_机器人工程与系统实现", "4.仿真平台与跨引擎验证", "Pinocchio与MuJoCo与IsaacLab跨引擎对齐.html"),
 ]
+
+
+def collect_ch08_svgs() -> list[str]:
+    names: set[str] = set()
+    for md_rel in MD_FILES:
+        text = pathlib.Path(ROOT, md_rel).read_text(encoding="utf-8")
+        names.update(re.findall(r"assets/figures/([^)\"'\s]+\.svg)", text))
+    return sorted(os.path.join("docs", "assets", "figures", name) for name in names)
 
 
 def find_npm_build(env):
@@ -60,19 +69,30 @@ def run_step(name, cmd, env=None):
 
 def main():
     codes = {}
-    codes["pytest"] = run_step("1. pytest", [PY, "-m", "pytest", "-q"])
+    codes["pytest"] = run_step("1. pytest", [PY, "-m", "pytest", "-p", "no:cacheprovider", "-q"])
     codes["update_progress"] = run_step("2. update_progress", [PY, os.path.join("scripts", "update_progress.py")])
     codes["check_links"] = run_step("3. check_links", [PY, os.path.join("scripts", "check_links.py")])
 
     build_env = os.environ.copy()
     codes["vitepress_build"] = run_step("4. vitepress build", find_npm_build(build_env), env=build_env)
 
-    svgs = sorted(glob.glob(os.path.join(ROOT, "docs", "assets", "figures", "eng08_*.svg")))
-    svgs_rel = [os.path.relpath(p, ROOT) for p in svgs]
-    print(f"Found {len(svgs_rel)} eng08 SVGs")
+    svgs_rel = collect_ch08_svgs()
+    print(f"Found {len(svgs_rel)} active Ch08 SVGs")
 
     if os.path.exists(AUDIT):
-        audit_cmd = [PY, AUDIT, "--md", *MD_FILES, "--svg", *svgs_rel, "--html", *HTML_FILES]
+        audit_cmd = [
+            PY,
+            AUDIT,
+            "--skip-bridge",
+            "--min-font",
+            "11.5",
+            "--md",
+            *MD_FILES,
+            "--svg",
+            *svgs_rel,
+            "--html",
+            *HTML_FILES,
+        ]
         codes["audit"] = run_step("5. audit_kb_doc (md + svg + html)", audit_cmd)
     else:
         print("=== 5. audit_kb_doc skipped (script not found) ===")

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="356" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#374151"/></marker></defs>
+<text x="360" y="28" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">双熵诊断：批平均熵不小于单样本熵</text>
+<rect x="303" y="66" width="169" height="32" fill="#dcfce7" stroke="#16a34a"/>
+<text x="387.0454545454545" y="86.30909090909091" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">健康区</text>
+<line x1="110" y1="300" x2="640" y2="300" stroke="#374151" stroke-width="1.4"/>
+<line x1="110" y1="52" x2="110" y2="300" stroke="#374151" stroke-width="1.4"/>
+<line x1="110" y1="300" x2="611" y2="66" stroke="#9ca3af" stroke-dasharray="5,4"/>
+<text x="500.27272727272725" y="136.54545454545456" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">对角线以下不可达</text>
+<text x="110.0" y="320" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<text x="302.72727272727275" y="320" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">0.80</text>
+<text x="471.3636363636363" y="320" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">1.50</text>
+<text x="611.090909090909" y="320" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">2.08</text>
+<text x="100" y="213.8181818181818" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">0.80</text>
+<text x="100" y="101.0909090909091" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">1.80</text>
+<text x="100" y="69.52727272727273" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="normal">2.08</text>
+<circle cx="459" cy="66" r="6" fill="#16a34a"/>
+<text x="447.3181818181818" y="55.52727272727273" font-size="12" fill="#16a34a" text-anchor="end" font-weight="bold">算例：专一且均衡</text>
+<circle cx="146" cy="261" r="6" fill="#dc2626"/>
+<text x="180.13636363636363" y="264.54545454545456" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">坍缩</text>
+<circle cx="611" cy="66" r="6" fill="#b45309"/>
+<text x="601.090909090909" y="53.52727272727273" font-size="12" fill="#b45309" text-anchor="end" font-weight="bold">过度均摊</text>
+<text x="375" y="340" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">单样本平均熵 →</text>
+<text x="36" y="180" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">批平均熵</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="306" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#374151"/></marker></defs>
+<text x="360" y="28" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">两类均衡公式的取值：差 64 倍缩放再加常数 1</text>
+<text x="104" y="78" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">完美均匀</text>
+<rect x="116" y="62" width="2" height="18" fill="#2563eb"/>
+<text x="126" y="77" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">甲式 0</text>
+<rect x="116" y="86" width="150" height="18" fill="#dc2626"/>
+<text x="274.0" y="101" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">乙式 1.0000</text>
+<text x="104" y="140" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">偏置分布</text>
+<rect x="116" y="124" width="21" height="18" fill="#2563eb"/>
+<text x="145.26035042044228" y="139" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">甲式 0.0201</text>
+<rect x="116" y="148" width="227" height="18" fill="#dc2626"/>
+<text x="350.7786696318682" y="163" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">乙式 2.2857</text>
+<text x="104" y="202" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">彻底坍缩</text>
+<rect x="116" y="186" width="50" height="18" fill="#2563eb"/>
+<text x="173.60783708246106" y="201" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">甲式 0.1094</text>
+<rect x="116" y="210" width="424" height="18" fill="#dc2626"/>
+<text x="548.2640687119285" y="225" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">乙式 8.0000</text>
+<text x="360" y="262" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">条长按数值平方根缩放（仅为同图可读）；恒等式：乙式 = 64×甲式 + 1</text>
+<text x="360" y="286" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="normal">原始梯度差常数向量；经 Softmax 的有效梯度才精确差 64 倍</text>
+</svg>

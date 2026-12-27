@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="352" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">无锁单生产者单消费者环形队列（容量 8 格、可用 7 格）</text>
+<rect x="24" y="86" width="128" height="64" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="88" y="112" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">生产者</text>
+<text x="88" y="134" font-size="12.5" fill="#475569" text-anchor="middle">规划线程</text>
+<rect x="568" y="86" width="128" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="632" y="112" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">消费者</text>
+<text x="632" y="134" font-size="12.5" fill="#475569" text-anchor="middle">力矩环</text>
+<rect x="176" y="92" width="42" height="52" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="197.0" y="123" font-size="11.5" fill="#2563eb" text-anchor="middle">已写</text>
+<rect x="222" y="92" width="42" height="52" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="243.0" y="123" font-size="11.5" fill="#2563eb" text-anchor="middle">已写</text>
+<rect x="268" y="92" width="42" height="52" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="289.0" y="123" font-size="11.5" fill="#2563eb" text-anchor="middle">已写</text>
+<rect x="314" y="92" width="42" height="52" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="335.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">待写</text>
+<rect x="360" y="92" width="42" height="52" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="381.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">空</text>
+<rect x="406" y="92" width="42" height="52" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="427.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">空</text>
+<rect x="452" y="92" width="42" height="52" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="473.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">空</text>
+<rect x="498" y="92" width="42" height="52" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="519.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">空</text>
+<line x1="154" y1="118" x2="172" y2="118" stroke="#7c3aed" stroke-width="1.8"/><polygon points="172,118 163.8,121.7 163.8,114.3" fill="#7c3aed"/>
+<line x1="548" y1="118" x2="564" y2="118" stroke="#2563eb" stroke-width="1.8"/><polygon points="564,118 555.8,121.7 555.8,114.3" fill="#2563eb"/>
+<text x="335" y="80" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">写指针</text>
+<line x1="335" y1="84" x2="335" y2="90" stroke="#7c3aed" stroke-width="1.8"/><polygon points="335,90 331.3,81.8 338.7,81.8" fill="#7c3aed"/>
+<text x="197" y="168" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold">读指针</text>
+<line x1="197" y1="162" x2="197" y2="148" stroke="#2563eb" stroke-width="1.8"/><polygon points="197,148 200.7,156.2 193.3,156.2" fill="#2563eb"/>
+<text x="360" y="196" font-size="12.5" fill="#475569" text-anchor="middle">先写满数据格，再以 release 发布写指针；消费者以 acquire 读到新指针后才读数据</text>
+<rect x="60" y="224" width="270" height="78" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="195" y="250" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold">缓存行甲：只放写指针</text>
+<text x="195" y="276" font-size="12.5" fill="#475569" text-anchor="middle">64 字节对齐隔离，防伪共享</text>
+<rect x="390" y="224" width="270" height="78" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="525" y="250" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold">缓存行乙：只放读指针</text>
+<text x="525" y="276" font-size="12.5" fill="#475569" text-anchor="middle">两核各写一行，互不失效对方缓存</text>
+<text x="360" y="332" font-size="12.5" fill="#dc2626" text-anchor="middle">一格用于区分满与空（位置随指针移动）；队满立即返回失败、绝不阻塞</text>
+</svg>

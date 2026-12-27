@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="340" fill="#ffffff"/>
+<text x="360.0" y="32" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">单层加权 WBC-QP 组装与闭环</text>
+<rect x="24" y="70" width="150" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="99" y="100" font-size="13.5" font-weight="700" fill="#7c3aed" text-anchor="middle">上层 MPC</text>
+<text x="99" y="128" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">期望足力</text>
+<text x="99" y="150" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">躯干任务</text>
+<rect x="214" y="56" width="292" height="120" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="360" y="86" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">WBC-QP（1 kHz）</text>
+<text x="360" y="114" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">优化：广义加速度、接触力</text>
+<text x="360" y="138" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">约束：欠驱动行、无滑移</text>
+<text x="360" y="160" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">摩擦内接锥、力矩限幅</text>
+<rect x="546" y="70" width="150" height="92" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="621" y="100" font-size="13.5" font-weight="700" fill="#15803d" text-anchor="middle">还原力矩</text>
+<text x="621" y="128" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">由下 12 行反解</text>
+<text x="621" y="150" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">下发电机</text>
+<line x1="174" y1="116" x2="205" y2="116" stroke="#7c3aed" stroke-width="1.9"/><path d="M 214 116 l -9 -5 l 0 10 z" fill="#7c3aed"/>
+<line x1="506" y1="116" x2="537" y2="116" stroke="#15803d" stroke-width="1.9"/><path d="M 546 116 l -9 -5 l 0 10 z" fill="#15803d"/>
+<rect x="214" y="232" width="292" height="64" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="360" y="258" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="middle">机器人与状态估计</text>
+<text x="360" y="282" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">回传位形、速度与接触状态</text>
+<path d="M 621 162 V 264 H 506" fill="none" stroke="#7c3aed" stroke-width="1.9"/><path d="M 498 264 l 9 -5 l 0 10 z" fill="#7c3aed"/>
+<path d="M 214 264 H 99 V 170" fill="none" stroke="#7c3aed" stroke-width="1.9"/><path d="M 99 162 l -5 9 l 10 0 z" fill="#7c3aed"/>
+<circle cx="621" cy="264" r="4" fill="#7c3aed"/>
+<text x="360" y="322" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">紫色为反馈回路：接触状态一变，约束集合必须同步增删</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="332" fill="#ffffff"/>
+  <rect x="3" y="3" width="714" height="326" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="360" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">iLQR / DDP 双向迭代架构：Bellman 后向传播与 Armijo 线搜索前向推演</text>
+
+  <!-- Top row: Backward Pass (k = N -> 0) -->
+  <rect x="16" y="46" width="688" height="126" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.3"/>
+  <text x="30" y="68" font-size="12.5" font-weight="700" fill="#6d28d9">1. 后向传播（k = N-1 递推至 0）：沿名义轨线求局部二阶 Q 函数</text>
+
+  <rect x="500" y="80" width="188" height="78" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="594" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">终端边界 k = N</text>
+  <text x="594" y="122" text-anchor="middle" font-size="11.5" fill="#334155">Vx = Φx(x_N)</text>
+  <text x="594" y="142" text-anchor="middle" font-size="11.5" fill="#334155">Vxx = Φxx(x_N)</text>
+
+  <rect x="256" y="80" width="212" height="78" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="362" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">展开 Q + LM 正则化</text>
+  <text x="362" y="122" text-anchor="middle" font-size="11.5" fill="#334155">Quu_reg = luu + Bᵀ(Vxx+μI)B</text>
+  <text x="362" y="142" text-anchor="middle" font-size="11.5" fill="#b45309">DDP 另含 Vx·fxx / fux / fuu</text>
+
+  <rect x="28" y="80" width="196" height="78" rx="6" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="126" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">提取局部最优增益</text>
+  <text x="126" y="122" text-anchor="middle" font-size="11.5" fill="#0f172a">k_k = -Quu_reg⁻¹ Qu</text>
+  <text x="126" y="142" text-anchor="middle" font-size="11.5" fill="#0f172a">K_k = -Quu_reg⁻¹ Qux</text>
+
+  <line x1="500" y1="119" x2="472" y2="119" stroke="#6d28d9" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <line x1="256" y1="119" x2="228" y2="119" stroke="#6d28d9" stroke-width="2" marker-end="url(#arr-indigo)"/>
+
+  <!-- Bottom row: Forward Rollout (k = 0 -> N) -->
+  <rect x="16" y="188" width="688" height="128" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3"/>
+  <text x="30" y="210" font-size="12.5" font-weight="700" fill="#0f766e">2. 前向非线性推演（k = 0 递推至 N-1）：始终保证新轨线动力学严格可行</text>
+
+  <rect x="28" y="222" width="210" height="80" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="133" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">反馈修正控制律</text>
+  <text x="133" y="264" text-anchor="middle" font-size="11.5" fill="#0f172a">u = u_bar + α k_k + K_k δx</text>
+  <text x="133" y="284" text-anchor="middle" font-size="11.5" fill="#475569">闭环纠偏防线性漂移</text>
+
+  <rect x="268" y="222" width="204" height="80" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="370" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">真实非线性积分</text>
+  <text x="370" y="264" text-anchor="middle" font-size="11.5" fill="#0f172a">x_{k+1} = f(x_k, u_k)</text>
+  <text x="370" y="284" text-anchor="middle" font-size="11.5" fill="#475569">单重打靶零缺陷</text>
+
+  <rect x="502" y="222" width="186" height="80" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="595" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Armijo 接受判据</text>
+  <text x="595" y="264" text-anchor="middle" font-size="11.5" fill="#334155">ΔJ &lt;= c₁ (α ΔV₁ + α² ΔV₂)</text>
+  <text x="595" y="284" text-anchor="middle" font-size="11.5" fill="#b45309">未过则缩 α 或增大 μ</text>
+
+  <line x1="238" y1="262" x2="264" y2="262" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="472" y1="262" x2="498" y2="262" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+<rect x="0.5" y="0.5" width="719" height="319" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="360" y="28" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">返回差不等式：开环曲线避开禁区圆（单输入示意）</text>
+<g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+<!-- plot area origin (330,175), scale 95 -->
+<line x1="60" y1="175" x2="470" y2="175" stroke="#64748b" stroke-width="1.2"/>
+<line x1="330" y1="62" x2="330" y2="292" stroke="#64748b" stroke-width="1.2"/>
+<text x="458" y="193" font-size="11.5" fill="#475569">实轴</text>
+<text x="340" y="74" font-size="11.5" fill="#475569">虚轴</text>
+<!-- forbidden disk center (-1,0) -> (235,175) r=95 -->
+<circle cx="235" cy="175" r="95" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<!-- unit circle center origin r=95 dashed -->
+<circle cx="330" cy="175" r="95" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4"/>
+<circle cx="235" cy="175" r="3.5" fill="#dc2626"/>
+<text x="235" y="162" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">临界点 (-1, 0)</text>
+<text x="235" y="205" font-size="11.5" fill="#dc2626" text-anchor="middle">禁区圆</text>
+<text x="235" y="223" font-size="11.5" fill="#dc2626" text-anchor="middle">半径 1</text>
+<!-- intersection points angle 120: (282.5, 92.7) and (282.5,257.3) -->
+<circle cx="282.5" cy="92.7" r="4" fill="#0f172a"/>
+<circle cx="282.5" cy="257.3" r="4" fill="#0f172a"/>
+<line x1="330" y1="175" x2="282.5" y2="92.7" stroke="#0f172a" stroke-width="1.1" stroke-dasharray="3,3"/>
+<rect x="336" y="96" width="90" height="20" fill="#ffffff" opacity="0.85"/><text x="340" y="111" font-size="11.5" fill="#0f172a">交点相位 120°</text>
+<!-- L curve outside forbidden disk -->
+<path d="M455 250 C430 170 405 105 350 82 C310 66 268 62 228 74 C180 88 128 122 108 160" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M108 160 l14 -3 l-6 12 z" fill="#2563eb"/>
+<text x="392" y="70" font-size="11.5" font-weight="700" fill="#2563eb">开环频率特性</text>
+<text x="88" y="212" font-size="11.5" fill="#2563eb" text-anchor="middle">始终在禁区外</text>
+<!-- right conclusions -->
+<rect x="492" y="70" width="204" height="190" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="594" y="96" font-size="12" font-weight="700" fill="#16a34a" text-anchor="middle">由此得到的保证</text>
+<text x="510" y="126" font-size="11.5" fill="#334155">增益放大：无上限</text>
+<text x="510" y="152" font-size="11.5" fill="#334155">增益缩小：不低于一半</text>
+<text x="510" y="178" font-size="11.5" fill="#334155">相位裕度：至少 60°</text>
+<text x="510" y="212" font-size="11.5" fill="#991b1b">前提：连续时间、</text>
+<text x="510" y="232" font-size="11.5" fill="#991b1b">全状态直接反馈</text>
+<text x="360" y="308" font-size="11.5" fill="#475569" text-anchor="middle">加观测器或采样保持后，此图保证不再自动成立，须重新校验完整闭环</text>
+</g></svg>

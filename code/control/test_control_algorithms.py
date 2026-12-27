@@ -460,3 +460,302 @@ def test_nmpc_cmm_two_round_sqp() -> None:
         options={"ftol": 1e-12},
     )
     assert res.success and np.allclose(res.x, [1.5, np.sqrt(1.5)], atol=1e-6)
+
+
+def test_mpc_wbc_bridge_and_relaxed_barrier() -> None:
+    """验证 MPC与WBC耦合架构及OCS2.md §3.3 贯穿算例与 NMPC与SQP.md §4.2 松弛障碍函数。"""
+    # 1. 一维垂直伸缩腿 MPC->CMM->WBC->混合限幅->延迟外推贯穿算例
+    m, g = 4.0, 10.0
+    Ab, Aj = 4.0, -1.0
+    h_com_d, vj_d, vj_prev, dt_wbc, F_d = 0.30, 0.40, 0.394, 0.002, 49.0
+
+    ddq_j_d = (vj_d - vj_prev) / dt_wbc
+    dh_G_d = F_d - m * g
+    dz_d = (m * h_com_d - Aj * vj_d) / Ab
+    ddz_d = (dh_G_d - Aj * ddq_j_d) / Ab
+    ddz_naive = dh_G_d / Ab
+
+    assert np.isclose(ddq_j_d, 3.0, atol=1e-10)
+    assert np.isclose(dz_d, 0.40, atol=1e-10)
+    assert np.isclose(ddz_d, 3.00, atol=1e-10)
+    assert np.isclose(ddz_naive, 2.25, atol=1e-10)
+    assert np.isclose((ddz_naive - ddz_d) / ddz_d, -0.25, atol=1e-10)
+
+    # WBC 实测状态重分配 (t_max = 36.0 N)
+    z_hat, dz_hat, t_max = 0.295, 0.35, 36.0
+    t_uncon = 30.0 + 3.0 * ddz_d
+    a_wbc = (t_max - 30.0) / 3.0
+    F_wbc = 40.0 + 3.0 * a_wbc
+    t_wbc = 30.0 + 3.0 * a_wbc
+    assert np.isclose(t_uncon, 39.0, atol=1e-10)
+    assert np.isclose(a_wbc, 2.0, atol=1e-10)
+    assert np.isclose(F_wbc, 46.0, atol=1e-10)
+    assert np.isclose(t_wbc, 36.0, atol=1e-10)
+
+    # 底层混合阻尼溢出与末级限幅 (Kp=0, Kd=3.0 N*s/m)
+    Kd = 3.0
+    t_raw = t_wbc + Kd * (vj_d - dz_hat)
+    t_cmd = min(t_raw, t_max)
+    assert np.isclose(t_raw, 36.15, atol=1e-10)
+    assert np.isclose(t_cmd, 36.0, atol=1e-10)
+
+    # 8 ms 延迟前向状态外推
+    tau_mpc = 0.008
+    z_ext = z_hat + dz_hat * tau_mpc + 0.5 * a_wbc * tau_mpc**2
+    v_ext = dz_hat + a_wbc * tau_mpc
+    assert np.isclose(z_ext, 0.297864, atol=1e-9)
+    assert np.isclose(v_ext, 0.366, atol=1e-9)
+
+    # 2. RelaxedBarrierPenalty (mu=1.0, delta=0.25) C2 连续性与数值校验
+    mu, delta = 1.0, 0.25
+
+    def rbp(h: float) -> float:
+        if h > delta:
+            return float(-mu * np.log(h))
+        return float(0.5 * mu * (((h - 2.0 * delta) / delta) ** 2 - 1.0) - mu * np.log(delta))
+
+    def rbp_d1(h: float) -> float:
+        return float(-mu / h) if h > delta else float(mu * (h - 2.0 * delta) / (delta**2))
+
+    def rbp_d2(h: float) -> float:
+        return float(mu / (h**2)) if h > delta else float(mu / (delta**2))
+
+    assert np.isclose(rbp(1.0), 0.0, atol=1e-10)
+    assert np.isclose(rbp(0.5), np.log(2.0), atol=1e-10)
+    assert np.isclose(rbp(0.25), 1.3862943611, atol=1e-8)
+    assert np.isclose(rbp(0.0), 2.8862943611, atol=1e-8)
+    assert np.isclose(rbp(-0.25), 5.3862943611, atol=1e-8)
+    # 衔接点 h=delta 左右 C2 连续
+    eps = 1e-8
+    assert np.isclose(rbp(delta + eps), rbp(delta - eps), atol=1e-6)
+    assert np.isclose(rbp_d1(delta + eps), -4.0, atol=1e-6)
+    assert np.isclose(rbp_d1(delta - eps), -4.0, atol=1e-6)
+    assert np.isclose(rbp_d2(delta + eps), 16.0, atol=1e-5)
+    assert np.isclose(rbp_d2(delta - eps), 16.0, atol=1e-5)
+
+
+def test_vmc_leg_torque_and_constrained_grasp_qp() -> None:
+    """验证 虚拟模型控制VMC与足力分配.md：单腿虚拟弹簧力矩符号与约束 Grasp QP 分配。"""
+    # 1. 平面 2R 单腿 VMC 符号校验 (x=l1*sin(q1)+l2*sin(q1+q2), z=-l1*cos(q1)-l2*cos(q1+q2))
+    l1, l2 = 0.25, 0.25
+    q = np.array([-np.pi / 6.0, np.pi / 3.0])
+    x = l1 * np.sin(q[0]) + l2 * np.sin(q[0] + q[1])
+    z = -l1 * np.cos(q[0]) - l2 * np.cos(q[0] + q[1])
+    assert np.allclose([x, z], [0.0, -0.25 * np.sqrt(3.0)], atol=1e-10)
+
+    J = np.array(
+        [
+            [l1 * np.cos(q[0]) + l2 * np.cos(q[0] + q[1]), l2 * np.cos(q[0] + q[1])],
+            [l1 * np.sin(q[0]) + l2 * np.sin(q[0] + q[1]), l2 * np.sin(q[0] + q[1])],
+        ]
+    )
+    # 机身下沉导致足端相对位置误差 e_p = p_d - p = [-0.01, -0.02] m
+    Kp_leg = np.diag([500.0, 800.0])
+    e_p = np.array([-0.01, -0.02])
+    f_foot_on_ground = Kp_leg @ e_p  # [-5, -16] N
+    f_grf = -f_foot_on_ground  # [5, 16] N (地面对足端反作用力)
+    tau_leg = J.T @ f_foot_on_ground
+    assert np.allclose(tau_leg, -J.T @ f_grf, atol=1e-12)
+    assert np.allclose(tau_leg, [-2.16506351, -3.08253175], atol=1e-6)
+
+    # 2. 矢状面 2 腿手算算例：前足 (+0.20, -0.25), 后足 (-0.20, -0.25), w_d = [20, 120, 12]
+    # f_Fz + f_Rz = 120, -0.25*(f_Fx + f_Rx) - 0.20*f_Fz + 0.20*f_Rz = 12 -> f_Rz = 102.5, f_Fz = 17.5
+    f_Fz, f_Rz = 17.5, 102.5
+    mu = 0.5
+    assert np.isclose(mu * f_Fz, 8.75)
+    assert np.isclose(mu * f_Rz, 51.25)
+    assert 10.0 > mu * f_Fz  # 均分水平力 10 N 会在前足打滑
+
+    # 3. 四足 3D 约束 Grasp QP vs 无约束最小范数 + 后置裁剪对比
+    feet = np.array(
+        [
+            [0.20, 0.15, -0.25],
+            [0.20, -0.15, -0.25],
+            [-0.20, 0.15, -0.25],
+            [-0.20, -0.15, -0.25],
+        ]
+    )
+
+    def skew(p: np.ndarray) -> np.ndarray:
+        return np.array([[0, -p[2], p[1]], [p[2], 0, -p[0]], [-p[1], p[0], 0]], dtype=float)
+
+    G = np.hstack([np.vstack([np.eye(3), skew(p)]) for p in feet])
+    w_des = np.array([40.0, 0.0, 120.0, 16.0, 0.0, 0.0])
+    mu_3d = 0.45
+
+    f_min = G.T @ np.linalg.solve(G @ G.T, w_des)
+    assert f_min.reshape(4, 3)[1, 2] < -9.0  # FR 出现负法向拉力 (-9.17 N)
+
+    f_clamp = f_min.reshape(4, 3).copy()
+    f_clamp[:, 2] = np.clip(f_clamp[:, 2], 0.0, 200.0)
+    f_clamp[:, 0] = np.clip(f_clamp[:, 0], -mu_3d * f_clamp[:, 2], mu_3d * f_clamp[:, 2])
+    f_clamp[:, 1] = np.clip(f_clamp[:, 1], -mu_3d * f_clamp[:, 2], mu_3d * f_clamp[:, 2])
+    w_clamp = G @ f_clamp.ravel()
+    assert np.allclose(w_clamp, [27.125, 0.0, 129.16666667, 14.625, 1.38541667, -1.93125], atol=1e-6)
+    clamp_err = np.linalg.norm(w_clamp - w_des)
+    assert clamp_err > 15.0
+
+    W = np.diag([1.0, 1.0, 1.0, 10.0, 10.0, 10.0])
+    cons = []
+    for i in range(4):
+        k = 3 * i
+        cons.append({"type": "ineq", "fun": lambda f, k=k: f[k + 2]})
+        cons.append({"type": "ineq", "fun": lambda f, k=k: 200.0 - f[k + 2]})
+        cons.append({"type": "ineq", "fun": lambda f, k=k: mu_3d * f[k + 2] - f[k]})
+        cons.append({"type": "ineq", "fun": lambda f, k=k: mu_3d * f[k + 2] + f[k]})
+        cons.append({"type": "ineq", "fun": lambda f, k=k: mu_3d * f[k + 2] - f[k + 1]})
+        cons.append({"type": "ineq", "fun": lambda f, k=k: mu_3d * f[k + 2] + f[k + 1]})
+
+    res = minimize(
+        lambda f: 0.5 * (G @ f - w_des) @ W @ (G @ f - w_des) + 0.5 * 1e-6 * (f @ f),
+        f_clamp.ravel(),
+        constraints=cons,
+        method="SLSQP",
+        options={"ftol": 1e-14, "maxiter": 500},
+    )
+    assert res.success
+    f_qp = res.x.reshape(4, 3)
+    qp_err = np.linalg.norm(G @ res.x - w_des)
+    assert qp_err < 1e-3
+    assert np.all(f_qp[:, 2] >= -1e-9)
+    assert np.all(np.abs(f_qp[:, 0]) <= mu_3d * f_qp[:, 2] + 1e-8)
+    assert np.all(np.abs(f_qp[:, 1]) <= mu_3d * f_qp[:, 2] + 1e-8)
+
+    # 4. 单腿点接触秩亏验证：rank(A_1leg) = 3 < 6
+    A_1leg = G[:, :3]
+    assert np.linalg.matrix_rank(A_1leg) == 3
+
+
+def test_ilqr_ddp_2step_and_pendulum() -> None:
+    """验证 迭代LQR与微分动态规划iLQR.md：两步标量解析算例与单摆摆起 iLQR 收敛。"""
+    # 1. 两步非线性标量算例: x_{k+1} = x_k + u_k - 0.2 * x_k^2
+    def f_step(x: float, u: float) -> float:
+        return x + u - 0.2 * x * x
+
+    def cost_2step(u_seq: np.ndarray, x0: float = 1.0) -> float:
+        xs = [x0]
+        for uk in u_seq:
+            xs.append(f_step(xs[-1], float(uk)))
+        return 0.5 * (xs[0] ** 2 + xs[1] ** 2) + 0.5 * float(np.sum(u_seq**2)) + 2.0 * (xs[2] ** 2)
+
+    x0 = 1.0
+    u_nom = np.array([0.0, 0.0])
+    xs_nom = np.array([x0, f_step(x0, 0.0), f_step(f_step(x0, 0.0), 0.0)])
+    assert np.allclose(xs_nom, [1.0, 0.8, 0.672], atol=1e-12)
+    J0 = cost_2step(u_nom)
+    assert np.isclose(J0, 1.723168, atol=1e-10)
+
+    def one_pass_2step(use_ddp: bool) -> tuple[np.ndarray, np.ndarray, float]:
+        Vx, Vxx = 4.0 * xs_nom[-1], 4.0
+        ks, Ks = [0.0, 0.0], [0.0, 0.0]
+        for k in (1, 0):
+            xk = float(xs_nom[k])
+            A = 1.0 - 0.4 * xk
+            B = 1.0
+            Qx = xk + A * Vx
+            Qu = float(u_nom[k]) + B * Vx
+            Qxx = 1.0 + A * Vxx * A + (Vx * (-0.4) if use_ddp else 0.0)
+            Qux = B * Vxx * A
+            Quu = 1.0 + B * Vxx * B
+            kk = -Qu / Quu
+            Kk = -Qux / Quu
+            ks[k], Ks[k] = kk, Kk
+            Vx = Qx + Kk * Quu * kk + Kk * Qu + Qux * kk
+            Vxx = Qxx + Kk * Quu * Kk + 2.0 * Kk * Qux
+        x_new = [x0]
+        u_new = []
+        for k in (0, 1):
+            uk = float(u_nom[k]) + ks[k] + Ks[k] * (x_new[-1] - float(xs_nom[k]))
+            u_new.append(uk)
+            x_new.append(f_step(x_new[-1], uk))
+        return np.array(ks), np.array(Ks), cost_2step(np.array(u_new))
+
+    k_gn, K_gn, J_gn = one_pass_2step(use_ddp=False)
+    k_ddp, K_ddp, J_ddp = one_pass_2step(use_ddp=True)
+    assert np.allclose(k_gn, [-0.49181661, -0.5376], atol=1e-6)
+    assert np.allclose(K_gn, [-0.34682684, -0.544], atol=1e-6)
+    assert np.isclose(J_gn, 0.70562678, atol=1e-6)
+    assert np.allclose(k_ddp, [-0.90024667, -0.5376], atol=1e-6)
+    assert J_ddp > J_gn  # DDP 无调节直接步长过冲
+
+    # 2. 单摆摆起 iLQR (m=1, l=1, g=9.81, dt=0.05, N=50)
+    m_p, l_p, g_p, dt, N = 1.0, 1.0, 9.81, 0.05, 50
+    I_p = m_p * l_p**2
+
+    def pend_step(x: np.ndarray, u: float) -> np.ndarray:
+        th, om = float(x[0]), float(x[1])
+        acc = (u - m_p * g_p * l_p * np.sin(th)) / I_p
+        return np.array([th + dt * om + 0.5 * dt**2 * acc, om + dt * acc])
+
+    def pend_jac(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        th = float(x[0])
+        c = -(m_p * g_p * l_p / I_p) * np.cos(th)
+        A = np.array([[1.0 + 0.5 * dt**2 * c, dt], [dt * c, 1.0]])
+        B = np.array([[0.5 * dt**2 / I_p], [dt / I_p]])
+        return A, B
+
+    x_goal = np.array([np.pi, 0.0])
+    Q = np.diag([2.0, 0.2])
+    Qf = np.diag([80.0, 8.0])
+    R = np.array([[0.05]])
+
+    def eval_cost(xs: np.ndarray, us: np.ndarray) -> float:
+        dx = xs[:-1] - x_goal
+        dxf = xs[-1] - x_goal
+        return float(
+            0.5 * np.sum(np.einsum("ki,ij,kj->k", dx, Q, dx))
+            + 0.5 * float(R[0, 0]) * np.sum(us**2)
+            + 0.5 * (dxf @ Qf @ dxf)
+        )
+
+    x_init = np.array([0.0, 0.0])
+    us = np.zeros((N, 1))
+    xs = np.zeros((N + 1, 2))
+    xs[0] = x_init
+    for k in range(N):
+        xs[k + 1] = pend_step(xs[k], float(us[k, 0]))
+    J_cur = eval_cost(xs, us)
+    J_start = J_cur
+
+    mu_lm = 1e-4
+    for _ in range(25):
+        Vx = Qf @ (xs[-1] - x_goal)
+        Vxx = Qf.copy()
+        ks_p = np.zeros((N, 1))
+        Ks_p = np.zeros((N, 1, 2))
+        dV1, dV2 = 0.0, 0.0
+        for k in range(N - 1, -1, -1):
+            A, B = pend_jac(xs[k])
+            lx = Q @ (xs[k] - x_goal)
+            lu = R @ us[k]
+            Qx = lx + A.T @ Vx
+            Qu = lu + B.T @ Vx
+            Qxx = Q + A.T @ Vxx @ A
+            Qux = B.T @ Vxx @ A
+            Quu = R + B.T @ Vxx @ B
+            Quu_reg = Quu + mu_lm * np.eye(1)
+            kk = -np.linalg.solve(Quu_reg, Qu)
+            Kk = -np.linalg.solve(Quu_reg, Qux)
+            ks_p[k], Ks_p[k] = kk, Kk
+            dV1 += float(kk @ Qu)
+            dV2 += float(0.5 * kk @ Quu @ kk)
+            Vx = Qx + Kk.T @ Quu @ kk + Kk.T @ Qu + Qux.T @ kk
+            Vxx = Qxx + Kk.T @ Quu @ Kk + Kk.T @ Qux + Qux.T @ Kk
+            Vxx = 0.5 * (Vxx + Vxx.T)
+
+        for alpha in (1.0, 0.5, 0.25, 0.125, 0.0625):
+            xs_try = np.zeros_like(xs)
+            us_try = np.zeros_like(us)
+            xs_try[0] = x_init
+            for k in range(N):
+                us_try[k] = us[k] + alpha * ks_p[k] + Ks_p[k] @ (xs_try[k] - xs[k])
+                xs_try[k + 1] = pend_step(xs_try[k], float(us_try[k, 0]))
+            J_try = eval_cost(xs_try, us_try)
+            expected = alpha * dV1 + alpha**2 * dV2
+            if J_try < J_cur and (expected >= 0 or (J_try - J_cur) <= 1e-4 * expected):
+                xs, us, J_cur = xs_try, us_try, J_try
+                break
+
+    assert J_cur < 0.2 * J_start
+    assert abs(xs[-1, 0] - np.pi) < 0.01
+    assert abs(xs[-1, 1]) < 0.02

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <rect width="720" height="330" fill="#ffffff"/>
+  <text x="360" y="28" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">库仑二阶摩擦锥 (SOCP) 与四棱锥线性化对比 (mu=0.6, fz=100 N)</text>
+  <line x1="360" y1="46" x2="360" y2="308" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- Left Panel: Cross-section at fixed fz = 100 N -->
+  <text x="176" y="54" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">水平切向力断面 (fx, fy)</text>
+
+  <!-- Axes -->
+  <line x1="56" y1="172.0" x2="298" y2="172.0" stroke="#64748b" stroke-width="1.4"/>
+  <polygon points="298,172.0 290,168.5 290,175.5" fill="#64748b"/>
+  <line x1="176.0" y1="286" x2="176.0" y2="70" stroke="#64748b" stroke-width="1.4"/>
+  <polygon points="176.0,70 172.5,78 179.5,78" fill="#64748b"/>
+  <text x="312" y="176.0" font-size="12.5" fill="#334155" text-anchor="middle">fx</text>
+  <text x="192.0" y="78" font-size="12.5" fill="#334155" text-anchor="start">fy</text>
+
+  <!-- Circumscribed box |fx|,|fy| <= mu*fz (risky slip at 45 deg) -->
+  <rect x="102.0" y="98.0" width="148.0" height="148.0" fill="#fff1f2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+  <!-- Exact SOCP disk fx^2 + fy^2 <= (mu*fz)^2 -->
+  <circle cx="176.0" cy="172.0" r="74.0" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.4"/>
+
+  <!-- Inscribed 4-sided pyramid |fx|,|fy| <= (mu/sqrt(2))*fz -->
+  <rect x="123.7" y="119.7" width="104.7" height="104.7" fill="#ccfbf1" fill-opacity="0.65" stroke="#0d9488" stroke-width="2.2"/>
+
+  <!-- Key points -->
+  <circle cx="250.0" cy="172.0" r="4.2" fill="#2563eb"/>
+  <circle cx="228.3" cy="172.0" r="4.2" fill="#0d9488"/>
+  <circle cx="228.3" cy="119.7" r="4.2" fill="#0d9488"/>
+  <circle cx="250.0" cy="98.0" r="4.2" fill="#dc2626"/>
+
+  <!-- Annotations left panel (all x <= 354) -->
+  <text x="258.0" y="94.0" font-size="12" fill="#dc2626" text-anchor="start">84.9 N</text>
+  <text x="258.0" y="110.0" font-size="11.5" fill="#dc2626" text-anchor="start">(+41.4% 越界)</text>
+  <text x="224.3" y="192.0" font-size="11.5" fill="#0f766e" text-anchor="end">42.4 N</text>
+  <text x="254.0" y="192.0" font-size="11.5" fill="#1d4ed8" text-anchor="start">60.0 N</text>
+
+  <text x="176" y="304" font-size="12" fill="#334155" text-anchor="middle">内接四棱锥丢失正轴 29.3% 切向附着力</text>
+
+  <!-- Right Panel: Legend & Trade-off Cards (all x >= 374) -->
+  <text x="540" y="54" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">数学形式与工程权衡对比</text>
+
+  <!-- Card 1: Exact SOCP -->
+  <rect x="376" y="68" width="328" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="390" y="88" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="start">1. 精确二阶锥 (SOCP)</text>
+  <text x="390" y="108" font-size="12" fill="#1e293b" text-anchor="start">约束: sqrt(fx^2 + fy^2) &lt;= mu * fz (各向同性)</text>
+  <text x="390" y="128" font-size="12" fill="#334155" text-anchor="start">求解器: ECOS / Clarabel / Mosek (内点法)</text>
+
+  <!-- Card 2: Inscribed Pyramid -->
+  <rect x="376" y="152" width="328" height="72" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="390" y="172" font-size="12.5" font-weight="bold" fill="#0f766e" text-anchor="start">2. 保守内接四棱锥 (QP 主流)</text>
+  <text x="390" y="192" font-size="12" fill="#1e293b" text-anchor="start">约束: |fx|, |fy| &lt;= (mu / sqrt(2)) * fz (4 条线性)</text>
+  <text x="390" y="212" font-size="12" fill="#334155" text-anchor="start">求解器: OSQP / qpOASES / HPIPM (纯 QP 高速)</text>
+
+  <!-- Card 3: Circumscribed Box -->
+  <rect x="376" y="236" width="328" height="68" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="390" y="256" font-size="12.5" font-weight="bold" fill="#be123c" text-anchor="start">3. 危险外切方盒 (工程禁用)</text>
+  <text x="390" y="276" font-size="12" fill="#1e293b" text-anchor="start">约束: |fx|, |fy| &lt;= mu * fz (对角线达 1.414*mu*fz)</text>
+  <text x="390" y="294" font-size="12" fill="#be123c" text-anchor="start">后果: 45度斜向切向力超限，真机必打滑失稳</text>
+</svg>

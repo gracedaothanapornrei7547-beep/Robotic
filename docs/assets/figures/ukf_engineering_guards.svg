@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272" font-family="Noto Sans CJK SC, Microsoft YaHei, Segoe UI, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#059669"/></marker><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#475569"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker></defs>
+<rect x="4" y="4" width="712" height="264" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="30" font-size="14" font-weight="700" fill="#0f172a">三道工程护栏：数值正定、流形约束与计算成本</text>
+<rect x="18" y="54" width="220" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="128.0" y="80.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#7f1d1d">风险</text>
+<text x="128.0" y="100.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">负中心权重加减法更新</text>
+<text x="128.0" y="120.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">协方差可能失去正定性</text>
+<line x1="128" y1="140" x2="128" y2="168" stroke="#059669" stroke-width="2.2" marker-end="url(#ag)"/>
+<rect x="18" y="170" width="220" height="84" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="128.0" y="196.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#064e3b">护栏</text>
+<text x="128.0" y="216.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#064e3b">平方根形式递推因子</text>
+<text x="128.0" y="236.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#064e3b">用正交变换与秩一修正</text>
+<rect x="254" y="54" width="220" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="364.0" y="80.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#7f1d1d">风险</text>
+<text x="364.0" y="100.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">直接对四元数加减采样</text>
+<text x="364.0" y="120.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">破坏单位模长、协方差秩亏</text>
+<line x1="364" y1="140" x2="364" y2="168" stroke="#059669" stroke-width="2.2" marker-end="url(#ag)"/>
+<rect x="254" y="170" width="220" height="84" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="364.0" y="196.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#064e3b">护栏</text>
+<text x="364.0" y="216.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#064e3b">切空间采样再映射回流形</text>
+<text x="364.0" y="236.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#064e3b">角度残差先回绕到主值</text>
+<rect x="490" y="54" width="220" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="600.0" y="80.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#7f1d1d">风险</text>
+<text x="600.0" y="100.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">每步多次调用完整模型</text>
+<text x="600.0" y="120.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">维数与观测规模推高成本</text>
+<line x1="600" y1="140" x2="600" y2="168" stroke="#059669" stroke-width="2.2" marker-end="url(#ag)"/>
+<rect x="490" y="170" width="220" height="84" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="600.0" y="196.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#064e3b">护栏</text>
+<text x="600.0" y="216.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#064e3b">先估调用次数再选滤波器</text>
+<text x="600.0" y="236.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#064e3b">稠密观测优先迭代线性化</text>
+
+</svg>

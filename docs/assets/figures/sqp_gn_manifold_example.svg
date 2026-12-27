@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+<rect width="720" height="380" fill="#ffffff"/>
+<text x="360.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">算例两轮迭代：切线跨步后重线性化修复缺陷</text>
+<line x1="90" y1="320" x2="490" y2="320" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="90" y1="320" x2="90" y2="55" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="495" y="325" text-anchor="start" font-size="12" fill="#0f172a">控制 u</text>
+<text x="90" y="45" text-anchor="middle" font-size="12" fill="#0f172a">状态 x1</text>
+<polyline points="90.0,302.9 96.3,299.3 102.7,295.7 109.0,292.0 115.3,288.4 121.7,284.6 128.0,280.9 134.3,277.0 140.7,273.2 147.0,269.3 153.3,265.4 159.7,261.4 166.0,257.4 172.3,253.3 178.7,249.2 185.0,245.1 191.3,240.9 197.7,236.7 204.0,232.5 210.3,228.2 216.7,223.9 223.0,219.5 229.3,215.1 235.7,210.7 242.0,206.2 248.3,201.6 254.7,197.1 261.0,192.5 267.3,187.8 273.7,183.1 280.0,178.4 286.3,173.6 292.7,168.8 299.0,164.0 305.3,159.1 311.7,154.2 318.0,149.2 324.3,144.2 330.7,139.2 337.0,134.1 343.3,129.0 349.7,123.8 356.0,118.6 362.3,113.4 368.7,108.1 375.0,102.8 381.3,97.4 387.7,92.0 394.0,86.6 400.3,81.1 406.7,75.6 413.0,70.0 419.3,64.4 425.7,58.8 432.0,53.1 438.3,47.4 444.7,41.6 451.0,35.8 457.3,30.0 463.7,24.1 470.0,18.2" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+<text x="145.2727272727273" y="298.3636363636364" text-anchor="middle" font-size="12.5" fill="#2563eb" font-weight="bold">约束曲线 x1 = u²</text>
+<line x1="179.8181818181818" y1="249.09090909090907" x2="387.0909090909091" y2="107.27272727272728" stroke="#d97706" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<text x="283.4545454545455" y="208.1818181818182" text-anchor="middle" font-size="12" fill="#b45309">第 1 轮切线</text>
+<circle cx="214.36363636363637" cy="225.45454545454544" r="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="214.36363636363637" y1="225.45454545454544" x2="352.5454545454545" y2="130.90909090909093" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<circle cx="352.5454545454545" cy="130.90909090909093" r="6" fill="#dc2626" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="352.5454545454545" y1="130.90909090909093" x2="367.26320000000004" y2="109.37069090909097" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<circle cx="367.26320000000004" cy="109.37069090909097" r="6" fill="#7c3aed" stroke="#0f172a" stroke-width="1.4"/>
+<circle cx="369.642" cy="107.27272727272728" r="6" fill="#15803d" stroke="#0f172a" stroke-width="1.4"/>
+<text x="202.36363636363637" y="213.45454545454544" text-anchor="end" font-size="12" fill="#0f172a">初值 (1, 1)</text>
+<text x="342.5454545454545" y="116.90909090909093" text-anchor="end" font-size="12" fill="#dc2626" font-weight="bold">第 1 轮</text>
+<text x="381.61090909090905" y="99.27272727272728" text-anchor="start" font-size="12" fill="#15803d" font-weight="bold">最优点 (1.2247, 1.5)</text>
+<line x1="366.5454545454545" y1="121.45454545454547" x2="366.5454545454545" y2="130.90909090909093" stroke="#dc2626" stroke-width="2.5"/>
+<text x="378.5454545454545" y="148.1818181818182" text-anchor="start" font-size="12" fill="#dc2626">缺陷 0.04</text>
+<rect x="520" y="80" width="180" height="190" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="610.0" y="120.0" text-anchor="middle" font-size="12.5" fill="#0f172a" font-weight="bold">缺陷变化</text>
+<text x="610.0" y="140.0" text-anchor="middle" font-size="12.5" fill="#0f172a">初值 0</text>
+<text x="610.0" y="160.0" text-anchor="middle" font-size="12.5" fill="#0f172a">第 1 轮 0.04</text>
+<text x="610.0" y="180.0" text-anchor="middle" font-size="12.5" fill="#0f172a">第 2 轮 0.000454</text>
+<text x="610.0" y="200.0" text-anchor="middle" font-size="12.5" fill="#0f172a">价值函数</text>
+<text x="610.0" y="220.0" text-anchor="middle" font-size="12.5" fill="#0f172a">1.0000 → 0.9400</text>
+<text x="610.0" y="240.0" text-anchor="middle" font-size="12.5" fill="#0f172a">→ 0.8757</text>
+<text x="360" y="358" text-anchor="middle" font-size="12" fill="#475569">坐标顺序为 (u, x1)；第 2 轮点与最优点在图中几乎重合</text>
+</svg>

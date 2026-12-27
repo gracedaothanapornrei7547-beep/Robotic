@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+<rect x="0.5" y="0.5" width="719" height="299" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="360" y="28" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">导纳控制因果链：力进、位置出</text><g font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+<rect x="24" y="70" width="128" height="58" rx="8" fill="#fef2f2" stroke="#991b1b"/><text x="88" y="94" font-size="12" font-weight="700" fill="#7f1d1d" text-anchor="middle">环境接触</text><text x="88" y="114" font-size="11.5" fill="#334155" text-anchor="middle">测量接触外力</text>
+<rect x="196" y="64" width="150" height="70" rx="8" fill="#fdf4ff" stroke="#a21caf"/><text x="271" y="90" font-size="12" font-weight="700" fill="#701a75" text-anchor="middle">虚拟 MSD 积分</text><text x="271" y="112" font-size="11.5" fill="#334155" text-anchor="middle">解出偏移 Δx</text>
+<rect x="390" y="64" width="150" height="70" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="465" y="90" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">轨迹修正</text><text x="465" y="112" font-size="11.5" fill="#334155" text-anchor="middle">指令 = 参考 + 偏移</text>
+<rect x="584" y="70" width="112" height="58" rx="8" fill="#f8fafc" stroke="#64748b"/><text x="640" y="94" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">位置伺服</text><text x="640" y="114" font-size="11.5" fill="#334155" text-anchor="middle">IK + 高刚度闭环</text>
+<g stroke="#64748b" stroke-width="1.6" fill="none"><path d="M152 99 H188"/><path d="M346 99 H382"/><path d="M540 99 H576"/></g>
+<g fill="#64748b"><path d="M196 99 l-8 -4 v8 z"/><path d="M390 99 l-8 -4 v8 z"/><path d="M584 99 l-8 -4 v8 z"/></g>
+<path d="M640 128 V196 H88 V136" fill="none" stroke="#991b1b" stroke-width="1.6"/><path d="M88 132 l-4 8 h8 z" fill="#991b1b"/>
+<rect x="300" y="182" width="130" height="16" fill="#ffffff"/><text x="365" y="194" font-size="11.5" fill="#7f1d1d" text-anchor="middle">物理接触闭环</text>
+<text x="360" y="240" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">瓶颈：力噪声积分漂移 + 位置内环延迟</text>
+</g></svg>

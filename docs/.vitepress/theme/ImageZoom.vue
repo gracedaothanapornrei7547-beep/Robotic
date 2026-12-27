@@ -3,10 +3,12 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const activeSrc = ref('')
 const activeAlt = ref('')
+const activeCaptionHtml = ref('')
 
 function close() {
   activeSrc.value = ''
   activeAlt.value = ''
+  activeCaptionHtml.value = ''
 }
 
 function handleClick(e: MouseEvent) {
@@ -16,6 +18,8 @@ function handleClick(e: MouseEvent) {
     const img = target as HTMLImageElement
     activeSrc.value = img.currentSrc || img.src
     activeAlt.value = img.alt || ''
+    const figcaption = img.closest('.kb-figure')?.querySelector('.kb-figcaption')
+    activeCaptionHtml.value = figcaption ? figcaption.innerHTML : ''
   }
 }
 
@@ -42,7 +46,8 @@ onBeforeUnmount(() => {
       <div v-if="activeSrc" class="kb-lightbox" @click="close">
         <div class="kb-lightbox-card" @click.stop="close">
           <img :src="activeSrc" :alt="activeAlt" class="kb-lightbox-img" />
-          <div v-if="activeAlt" class="kb-lightbox-caption">{{ activeAlt }}</div>
+          <div v-if="activeCaptionHtml" class="kb-lightbox-caption" v-html="activeCaptionHtml"></div>
+          <div v-else-if="activeAlt" class="kb-lightbox-caption">{{ activeAlt }}</div>
           <div class="kb-lightbox-hint">点击任意处或按 Esc 关闭</div>
         </div>
       </div>
@@ -90,6 +95,13 @@ onBeforeUnmount(() => {
   font-size: 0.92rem;
   font-weight: 500;
   text-align: center;
+  line-height: 1.5;
+}
+
+.kb-lightbox-caption :deep(mjx-container),
+.kb-lightbox-caption :deep(svg) {
+  color: #334155;
+  fill: currentColor;
 }
 
 .kb-lightbox-hint {

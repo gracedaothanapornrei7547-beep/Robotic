@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#15803d"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#7c3aed"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="298" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="360" y="30" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700">质量矩阵组装：每根连杆的动能相加</text>
+<rect x="28" y="62" width="410" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="233.0" y="86.0" font-size="12.5" fill="#1e293b" text-anchor="middle">连杆 1：质心速度给平动动能，角速度给转动动能</text>
+<line x1="438" y1="86" x2="492" y2="150" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
+<rect x="28" y="124" width="410" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="233.0" y="148.0" font-size="12.5" fill="#1e293b" text-anchor="middle">连杆 2：质心速度给平动动能，角速度给转动动能</text>
+<line x1="438" y1="148" x2="492" y2="150" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
+<rect x="28" y="186" width="410" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="233.0" y="210.0" font-size="12.5" fill="#1e293b" text-anchor="middle">连杆 3：质心速度给平动动能，角速度给转动动能</text>
+<line x1="438" y1="210" x2="492" y2="150" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
+<rect x="492" y="102" width="200" height="96" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="592.0" y="130.0" font-size="13" fill="#1e293b" text-anchor="middle">求和得到总动能</text>
+<text x="592.0" y="150.0" font-size="13" fill="#1e293b" text-anchor="middle">提取中间矩阵</text>
+<text x="592.0" y="170.0" font-size="13" fill="#1e293b" text-anchor="middle">质量矩阵 M</text>
+<text x="360" y="290" font-size="12.5" fill="#7c3aed" text-anchor="middle">每项都是雅可比转置乘惯量再乘雅可比，故总和对称</text>
+</svg>

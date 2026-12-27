@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">图 7  证据分层与配置数字审计</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#555555"/></marker></defs>
+<rect x="18" y="70" width="164" height="92" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="100.0" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">论文公式与图</text>
+<text x="100.0" y="120" text-anchor="middle" font-size="12" fill="#1a1a1a">机制定义</text>
+<text x="100.0" y="137" text-anchor="middle" font-size="12" fill="#1a1a1a">查变量与连接</text>
+<line x1="182" y1="116" x2="194" y2="116" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="194" y="70" width="164" height="92" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="276.0" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">固定提交代码</text>
+<text x="276.0" y="120" text-anchor="middle" font-size="12" fill="#1a1a1a">实现事实</text>
+<text x="276.0" y="137" text-anchor="middle" font-size="12" fill="#1a1a1a">查截断与优化器</text>
+<line x1="358" y1="116" x2="370" y2="116" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="370" y="70" width="164" height="92" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+<text x="452.0" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">社区复现代码</text>
+<text x="452.0" y="120" text-anchor="middle" font-size="12" fill="#1a1a1a">参照实现</text>
+<text x="452.0" y="137" text-anchor="middle" font-size="12" fill="#1a1a1a">不可推广到官方</text>
+<line x1="534" y1="116" x2="546" y2="116" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="546" y="70" width="164" height="92" rx="8" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+<text x="628.0" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">未核实说法</text>
+<text x="628.0" y="120" text-anchor="middle" font-size="12" fill="#1a1a1a">待核边界</text>
+<text x="628.0" y="137" text-anchor="middle" font-size="12" fill="#1a1a1a">不写成定论</text>
+<rect x="70" y="192" width="580" height="96" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="360.0" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">审计顺序：先定证据层级，再引用结论</text>
+<text x="360.0" y="244" text-anchor="middle" font-size="12.5" fill="#1a1a1a">维度与频率是配置不是定义：45×10=450，32+45=77</text>
+<text x="360.0" y="262" text-anchor="middle" font-size="12.5" fill="#1a1a1a">16384 个环境 × 24 步 = 393216 条转移 / 轮（该提交默认）</text>
+<text x="360" y="318" text-anchor="middle" font-size="12.5" fill="#555555">换仓库、换提交、改启动参数后，这些数字必须重新静态核算。</text>
+
+</svg>

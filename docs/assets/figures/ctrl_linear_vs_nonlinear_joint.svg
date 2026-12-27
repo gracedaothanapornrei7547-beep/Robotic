@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
   <rect x="4" y="4" width="712" height="272" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <text x="360" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">
@@ -42,7 +42,8 @@
 
   <!-- Operating point -->
   <circle cx="236.7" cy="97.0" r="4.5" fill="#0f172a"/>
-  <text x="247" y="88" font-size="11.5" font-weight="600" fill="#0f172a">工作点 (π/6, 8.66)</text>
+  <text x="247" y="85" font-size="11.5" font-weight="600" fill="#0f172a">工作点</text>
+  <text x="247" y="100" font-size="11.5" fill="#0f172a">(π/6, 8.66)</text>
 
   <!-- Large-angle mismatch bracket at q = 1.2 -->
   <line x1="387.9" y1="147.0" x2="387.9" y2="171.4" stroke="#dc2626" stroke-width="1.6"/>
@@ -50,7 +51,8 @@
   <line x1="383" y1="171.4" x2="393" y2="171.4" stroke="#dc2626" stroke-width="1.6"/>
   <circle cx="387.9" cy="171.4" r="3.5" fill="#0f766e"/>
   <circle cx="387.9" cy="147.0" r="3.5" fill="#dc2626"/>
-  <text x="379" y="192" text-anchor="end" font-size="11.5" font-weight="600" fill="#dc2626">q=1.2 时失配 1.65 N·m</text>
+  <text x="379" y="191" text-anchor="end" font-size="11.5" font-weight="600" fill="#dc2626">q=1.2 失配</text>
+  <text x="379" y="206" text-anchor="end" font-size="11.5" font-weight="600" fill="#dc2626">1.65 N·m</text>
 
   <!-- Right panel -->
   <rect x="472" y="55" width="232" height="170" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
@@ -63,8 +65,9 @@
 
   <line x1="484" y1="122" x2="692" y2="122" stroke="#cbd5e1" stroke-width="1"/>
 
-  <text x="484" y="143" font-size="11.5" font-weight="600" fill="#1e293b">工程边界结论:</text>
-  <text x="484" y="163" font-size="11.5" fill="#334155">1. 工作点附近可按线性 MSD 调参</text>
-  <text x="484" y="183" font-size="11.5" fill="#334155">2. 大摆幅时等效刚度随姿态漂移</text>
-  <text x="484" y="203" font-size="11.5" fill="#0f766e" font-weight="600">3. 大范围运动须切入重力/逆动力学前馈</text>
+  <text x="484" y="141" font-size="11.5" font-weight="600" fill="#1e293b">工程边界结论:</text>
+  <text x="484" y="160" font-size="11.5" fill="#334155">1. 工作点附近可按线性 MSD 调参</text>
+  <text x="484" y="179" font-size="11.5" fill="#334155">2. 大摆幅时等效刚度随姿态漂移</text>
+  <text x="484" y="198" font-size="11.5" fill="#0f766e" font-weight="600">3. 大范围运动须切入重力/</text>
+  <text x="498" y="214" font-size="11.5" fill="#0f766e" font-weight="600">逆动力学前馈</text>
 </svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="352" fill="#ffffff"/>
+<text x="360.0" y="32" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">位形 19 维、速度 18 维：四元数多出的 1 维是约束</text>
+<rect x="30" y="60" width="300" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="180" y="90" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">广义位形 q（19 维）</text>
+<text x="180" y="120" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">基座位置 3 维</text>
+<text x="180" y="146" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">单位四元数 4 个数、3 个自由度</text>
+<text x="180" y="172" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">关节角 12 维</text>
+<text x="180" y="196" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">模长恒为 1</text>
+<rect x="390" y="60" width="300" height="150" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="540" y="90" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">切空间速度 v（18 维）</text>
+<text x="540" y="120" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">基座线速度 3 维</text>
+<text x="540" y="146" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">基座角速度 3 维</text>
+<text x="540" y="172" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">关节速度 12 维</text>
+<text x="540" y="196" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">质量阵为 18×18</text>
+<line x1="330" y1="135" x2="381" y2="135" stroke="#94a3b8" stroke-width="1.9"/><path d="M 390 135 l -9 -5 l 0 10 z" fill="#94a3b8"/>
+<text x="360" y="122" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">求导</text>
+<rect x="30" y="244" width="300" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="180" y="274" font-size="13.5" font-weight="700" fill="#dc2626" text-anchor="middle">错误：欧氏相加</text>
+<text x="180" y="300" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">位形加上速度乘步长</text>
+<text x="180" y="320" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">四元数模长被破坏</text>
+<rect x="390" y="244" width="300" height="86" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="540" y="274" font-size="13.5" font-weight="700" fill="#15803d" text-anchor="middle">正确：流形指数映射</text>
+<text x="540" y="300" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">按角速度转过一个小转角</text>
+<text x="540" y="320" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">模长保持为 1</text>
+</svg>

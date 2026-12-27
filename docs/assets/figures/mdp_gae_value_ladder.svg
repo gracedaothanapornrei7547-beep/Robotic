@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="266" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="360" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">从当步奖励到优势：逐层剥离基础分（示例数值）</text>
+<rect x="70" y="48" width="250" height="36" rx="8" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="195" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">折扣回报 G</text>
+<text x="340" y="71" text-anchor="start" font-size="12.5" font-weight="400" fill="#0f172a">未来奖励加权和，单次采样</text>
+<text x="650" y="71" text-anchor="end" font-size="11.5" font-weight="400" fill="#475569">随机性大</text>
+<line x1="195" y1="85" x2="195" y2="93" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="70" y="94" width="250" height="36" rx="8" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="195" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">状态价值 V</text>
+<text x="340" y="117" text-anchor="start" font-size="12.5" font-weight="400" fill="#0f172a">局面平均分 = 80</text>
+<text x="650" y="117" text-anchor="end" font-size="11.5" font-weight="400" fill="#475569">去掉采样随机</text>
+<line x1="195" y1="131" x2="195" y2="139" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="70" y="140" width="250" height="36" rx="8" fill="#fef9c3" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="195" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">动作价值 Q</text>
+<text x="340" y="163" text-anchor="start" font-size="12.5" font-weight="400" fill="#0f172a">局面＋减速动作 = 85</text>
+<text x="650" y="163" text-anchor="end" font-size="11.5" font-weight="400" fill="#475569">给具体动作打分</text>
+<line x1="195" y1="177" x2="195" y2="185" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="70" y="186" width="250" height="36" rx="8" fill="#f0fdf4" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="195" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">优势 A = Q − V</text>
+<text x="340" y="209" text-anchor="start" font-size="12.5" font-weight="400" fill="#0f172a">85 − 80 = +5</text>
+<text x="650" y="209" text-anchor="end" font-size="11.5" font-weight="400" fill="#475569">只剩动作净增量</text>
+<text x="360" y="248" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">当步奖励可为负，优势仍可为正：看的是相对平均预期的净增量</text>
+</svg>

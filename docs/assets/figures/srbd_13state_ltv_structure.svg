@@ -1,58 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 336" width="900" height="336" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
-  <rect x="3" y="3" width="894" height="330" rx="12" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.4" />
-  <path d="M 15 3 H 885 A 12 12 0 0 1 897 15 V 46 H 3 V 15 A 12 12 0 0 1 15 3 Z" fill="#f1f5f9" />
-  <line x1="3" y1="46" x2="897" y2="46" stroke="#e2e8f0" stroke-width="1.2" />
-  <text x="450" y="31" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Convex MPC 13 维齐次状态空间结构：dx/dt = A<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">(psi) x + B</tspan><tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">(psi, r) u</tspan></text>
-  <text x="72.5" y="113.75" text-anchor="end" font-size="12.4" font-weight="700" fill="#334155">Theta (3)</text>
-  <text x="72.5" y="158.75" text-anchor="end" font-size="12.4" font-weight="700" fill="#334155">p (3)</text>
-  <text x="72.5" y="203.75" text-anchor="end" font-size="12.4" font-weight="700" fill="#334155">w<tspan dy="-5" font-size="9.7">W</tspan><tspan dy="5"> (3)</tspan></text>
-  <text x="72.5" y="248.75" text-anchor="end" font-size="12.4" font-weight="700" fill="#334155">v (3)</text>
-  <text x="72.5" y="285" text-anchor="end" font-size="12.4" font-weight="700" fill="#b45309">g<tspan dy="3.75" font-size="9.7">z</tspan><tspan dy="-3.75"> (1)</tspan></text>
-  <text x="197.5" y="77.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">A<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">(psi) [13 x 13]</tspan></text>
-  <rect x="82.5" y="87.5" width="230" height="205" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
-  <rect x="182.5" y="87.5" width="50" height="45" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.2" />
-  <text x="207.5" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">R<tspan dy="3.75" font-size="9.2">z</tspan><tspan dy="-7.5" font-size="9.2">T</tspan></text>
-  <rect x="232.5" y="132.5" width="50" height="45" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" />
-  <text x="257.5" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">E<tspan dy="3.75" font-size="9.2">3</tspan></text>
-  <rect x="282.5" y="222.5" width="30" height="45" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
-  <text x="297.5" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">e<tspan dy="3.75" font-size="9.2">z</tspan></text>
-  <line x1="82.5" y1="132.5" x2="312.5" y2="132.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="82.5" y1="177.5" x2="312.5" y2="177.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="82.5" y1="222.5" x2="312.5" y2="222.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="82.5" y1="267.5" x2="312.5" y2="267.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="132.5" y1="87.5" x2="132.5" y2="292.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="182.5" y1="87.5" x2="182.5" y2="292.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="232.5" y1="87.5" x2="232.5" y2="292.5" stroke="#e2e8f0" stroke-width="1" />
-  <line x1="282.5" y1="87.5" x2="282.5" y2="292.5" stroke="#e2e8f0" stroke-width="1" />
-  <text x="335" y="195" text-anchor="middle" font-size="17.3" font-weight="700" fill="#475569">+</text>
-  <text x="477.5" y="77.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">B<tspan dy="3.75" font-size="10.3">c</tspan><tspan dy="-3.75">(psi, r) [13 x 12]</tspan></text>
-  <rect x="357.5" y="87.5" width="240" height="205" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
-  <rect x="357.5" y="177.5" width="60" height="45" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1" />
-  <rect x="417.5" y="177.5" width="60" height="45" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1" />
-  <rect x="477.5" y="177.5" width="60" height="45" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1" />
-  <rect x="537.5" y="177.5" width="60" height="45" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1" />
-  <text x="387.5" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">I<tspan dy="-3.75" font-size="8.6">-1</tspan><tspan dy="3.75">[r</tspan><tspan dy="2.5" font-size="8.6">1</tspan><tspan dy="-2.5">]</tspan></text>
-  <text x="447.5" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">I<tspan dy="-3.75" font-size="8.6">-1</tspan><tspan dy="3.75">[r</tspan><tspan dy="2.5" font-size="8.6">2</tspan><tspan dy="-2.5">]</tspan></text>
-  <text x="507.5" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">I<tspan dy="-3.75" font-size="8.6">-1</tspan><tspan dy="3.75">[r</tspan><tspan dy="2.5" font-size="8.6">3</tspan><tspan dy="-2.5">]</tspan></text>
-  <text x="567.5" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">I<tspan dy="-3.75" font-size="8.6">-1</tspan><tspan dy="3.75">[r</tspan><tspan dy="2.5" font-size="8.6">4</tspan><tspan dy="-2.5">]</tspan></text>
-  <rect x="357.5" y="222.5" width="60" height="45" fill="#ccfbf1" stroke="#0d9488" stroke-width="1" />
-  <rect x="417.5" y="222.5" width="60" height="45" fill="#ccfbf1" stroke="#0d9488" stroke-width="1" />
-  <rect x="477.5" y="222.5" width="60" height="45" fill="#ccfbf1" stroke="#0d9488" stroke-width="1" />
-  <rect x="537.5" y="222.5" width="60" height="45" fill="#ccfbf1" stroke="#0d9488" stroke-width="1" />
-  <text x="387.5" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">E<tspan dy="2.5" font-size="8.6">3</tspan><tspan dy="-2.5">/m</tspan></text>
-  <text x="447.5" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">E<tspan dy="2.5" font-size="8.6">3</tspan><tspan dy="-2.5">/m</tspan></text>
-  <text x="507.5" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">E<tspan dy="2.5" font-size="8.6">3</tspan><tspan dy="-2.5">/m</tspan></text>
-  <text x="567.5" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">E<tspan dy="2.5" font-size="8.6">3</tspan><tspan dy="-2.5">/m</tspan></text>
-  <text x="387.5" y="311.25" text-anchor="middle" font-size="12" fill="#475569">F<tspan dy="2.5" font-size="9.2">1</tspan></text>
-  <text x="447.5" y="311.25" text-anchor="middle" font-size="12" fill="#475569">F<tspan dy="2.5" font-size="9.2">2</tspan></text>
-  <text x="507.5" y="311.25" text-anchor="middle" font-size="12" fill="#475569">F<tspan dy="2.5" font-size="9.2">3</tspan></text>
-  <text x="567.5" y="311.25" text-anchor="middle" font-size="12" fill="#475569">F<tspan dy="2.5" font-size="9.2">4</tspan></text>
-  <rect x="622.5" y="87.5" width="252.5" height="205" rx="7.5" fill="#fef3c7" />
-  <text x="640" y="117.5" font-size="13" font-weight="700" fill="#b45309">为何增广重力 g<tspan dy="3.75" font-size="9.7">z</tspan><tspan dy="-3.75"> ？</tspan></text>
-  <text x="640" y="146.25" font-size="12.4" fill="#78350f">1. dg<tspan dy="3.75" font-size="9.7">z</tspan><tspan dy="-3.75">/dt = 0，消除仿射</tspan></text>
-  <text x="657.5" y="170" font-size="12.4" fill="#78350f">常数偏移向量 d<tspan dy="3.75" font-size="9.7">k</tspan></text>
-  <text x="640" y="200" font-size="12.4" fill="#78350f">2. 直接套用 Van Loan</text>
-  <text x="657.5" y="223.75" font-size="12.4" fill="#78350f">矩阵指数做 ZOH 离散化</text>
-  <text x="640" y="253.75" font-size="12.4" fill="#78350f">3. 多步展开为纯线性</text>
-  <text x="657.5" y="277.5" font-size="12.4" font-weight="700" fill="#92400e">X = A<tspan dy="3.75" font-size="9.7">qp</tspan><tspan dy="-3.75"> x</tspan><tspan dy="3.75" font-size="9.7">0</tspan><tspan dy="-3.75"> + B</tspan><tspan dy="3.75" font-size="9.7">qp</tspan><tspan dy="-3.75"> U</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="380" fill="#ffffff"/>
+<text x="360" y="32" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="700">13 维状态的耦合结构：两条积分链加一个常值重力</text>
+<rect x="285" y="70" width="150" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="360" y="94" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">角速度 ω</text>
+<text x="360" y="114" font-size="12" fill="#475569" text-anchor="middle">3 维</text>
+<rect x="510" y="70" width="150" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="585" y="94" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">姿态角 Θ</text>
+<text x="585" y="114" font-size="12" fill="#475569" text-anchor="middle">3 维</text>
+<rect x="285" y="190" width="150" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="360" y="214" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">线速度 v</text>
+<text x="360" y="234" font-size="12" fill="#475569" text-anchor="middle">3 维</text>
+<rect x="510" y="190" width="150" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="585" y="214" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">质心位置 p</text>
+<text x="585" y="234" font-size="12" fill="#475569" text-anchor="middle">3 维</text>
+<rect x="285" y="300" width="150" height="52" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="360" y="324" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">重力 gz</text>
+<text x="360" y="344" font-size="12" fill="#475569" text-anchor="middle">1 维</text>
+<rect x="45" y="130" width="165" height="90" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="127" y="162" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">四足足力 u</text>
+<text x="127" y="188" font-size="12.5" fill="#334155" text-anchor="middle">12 维输入</text>
+<line x1="210" y1="150" x2="278" y2="102" stroke="#059669" stroke-width="2.2"/><polygon points="278,102 273.4,109.7 269.2,103.7" fill="#059669"/>
+<text x="228" y="112" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">力矩</text>
+<line x1="210" y1="200" x2="278" y2="212" stroke="#059669" stroke-width="2.2"/><polygon points="278,212 269.3,214.2 270.5,207.0" fill="#059669"/>
+<text x="244" y="196" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">合力</text>
+<line x1="435" y1="96" x2="503" y2="96" stroke="#7c3aed" stroke-width="2.2"/><polygon points="503,96 494.8,99.7 494.8,92.3" fill="#7c3aed"/>
+<text x="469" y="84" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">积分</text>
+<line x1="435" y1="216" x2="503" y2="216" stroke="#7c3aed" stroke-width="2.2"/><polygon points="503,216 494.8,219.7 494.8,212.3" fill="#7c3aed"/>
+<text x="469" y="204" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">积分</text>
+<line x1="360" y1="300" x2="360" y2="250" stroke="#7c3aed" stroke-width="2.2"/><polygon points="360,250 363.7,258.2 356.3,258.2" fill="#7c3aed"/>
+<text x="374" y="282" font-size="12.5" fill="#7c3aed" text-anchor="start">只进竖直分量</text>
+<text x="127" y="282" font-size="12.5" fill="#475569" text-anchor="middle">足力不直接驱动</text>
+<text x="127" y="304" font-size="12.5" fill="#475569" text-anchor="middle">姿态与位置</text>
+<text x="585" y="282" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="700">共 3+3+3+3+1</text>
+<text x="585" y="304" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="700">= 13 维</text>
 </svg>

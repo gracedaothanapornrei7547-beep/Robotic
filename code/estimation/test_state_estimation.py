@@ -801,6 +801,226 @@ def test_ukf_sut_moment_recovery_and_second_order_mean() -> None:
         assert np.isclose(y_sut, y_exact, atol=1e-12)
 
 
+def test_legged_odometry_contact_kf_and_momentum_observer() -> None:
+    """验证足式广义动量/力矩残差触地估计、迟滞/连续权重滤波、18 维接触融合 KF 及顺序/批更新等价性。"""
+    # 1. 二连杆矢状面腿运动学 Jacobian 有限差分核验与足端接触力反解
+    l1, l2 = 0.22, 0.22
+    q = np.array([0.6, -1.2], dtype=float)
+
+    def foot_xz(qv: np.ndarray) -> np.ndarray:
+        q1, q2 = float(qv[0]), float(qv[1])
+        return np.array(
+            [
+                -l1 * np.sin(q1) - l2 * np.sin(q1 + q2),
+                -l1 * np.cos(q1) - l2 * np.cos(q1 + q2),
+            ],
+            dtype=float,
+        )
+
+    J_ana = np.array(
+        [
+            [-l1 * np.cos(q[0]) - l2 * np.cos(q[0] + q[1]), -l2 * np.cos(q[0] + q[1])],
+            [l1 * np.sin(q[0]) + l2 * np.sin(q[0] + q[1]), l2 * np.sin(q[0] + q[1])],
+        ],
+        dtype=float,
+    )
+    eps = 1e-7
+    J_fd = np.zeros((2, 2), dtype=float)
+    for k in range(2):
+        dq = np.zeros(2)
+        dq[k] = eps
+        J_fd[:, k] = (foot_xz(q + dq) - foot_xz(q - dq)) / (2.0 * eps)
+    assert np.allclose(J_fd, J_ana, atol=1e-7)
+
+    # 真实地面反力 f_xz = [5.0, 35.0] N (作用于足端，向前 5 N、向上 35 N)
+    # 静态下关节需输出力矩补偿外力: tau_ext = -J^T f_xz (或测得残差 tau_meas - tau_dyn = -J^T f_xz)
+    f_true = np.array([5.0, 35.0], dtype=float)
+    tau_ext = -J_ana.T @ f_true
+    f_est = -np.linalg.solve(J_ana.T, tau_ext)
+    assert np.allclose(f_est, f_true, atol=1e-12)
+    assert np.linalg.norm(tau_ext) > 1.0  # 远超 1.0 N*m 触地阈值
+
+    # 2. 广义动量残差观测器 (1-DoF 等效验证: 无加速度 d^2q/dt^2 仍可指数追踪外力矩)
+    M_inertia = 0.05
+    ko = 40.0  # 截止频率 40 rad/s
+    dt_dob = 0.002
+    r_dob = 0.0
+    p_int = 0.0
+    tau_cmd = 1.2
+    tau_ext_true = -3.5
+    qdot = 0.0
+    for _ in range(150):  # 0.30 s -> exp(-40*0.3) < 1e-5
+        qddot = (tau_cmd + tau_ext_true) / M_inertia
+        qdot_next = qdot + qddot * dt_dob
+        p_mom = M_inertia * qdot_next
+        p_int += (tau_cmd + r_dob) * dt_dob
+        r_dob = ko * (p_mom - p_int)
+        qdot = qdot_next
+    assert np.isclose(r_dob, tau_ext_true, atol=0.05)
+
+    # 3. 双阈值迟滞与连续支撑权重平滑
+    dt_ctrl = 0.002
+    alpha_w = dt_ctrl / (0.015 + dt_ctrl)
+    assert np.isclose(alpha_w, 2.0 / 17.0, atol=1e-12)
+    c_i = float(np.clip(0.5 * 0.9 + 0.3 * 1.0 + 0.2 * 0.5, 0.0, 1.0))
+    assert np.isclose(c_i, 0.85, atol=1e-12)
+    w_k = alpha_w * c_i + (1.0 - alpha_w) * 0.20
+    assert np.isclose(w_k, 0.276470588235, atol=1e-10)
+
+    # 4. 刚体足端速度含 omega x p_i 杆臂校验
+    omega_B = np.array([0.0, 1.0, 0.0])
+    p_f_B = np.array([0.20, 0.14, -0.25])
+    v_b_true_B = np.array([0.60, 0.0, 0.0])
+    v_f_B = -v_b_true_B - np.cross(omega_B, p_f_B)
+    assert np.allclose(np.cross(omega_B, p_f_B), [-0.25, 0.0, -0.20], atol=1e-12)
+    assert np.allclose(v_f_B, [-0.35, 0.0, 0.20], atol=1e-12)
+    assert np.allclose(-(v_f_B + np.cross(omega_B, p_f_B)), v_b_true_B, atol=1e-12)
+
+    # 5. 18 维接触融合 KF 单步完整更新 + 逐腿 7x7 顺序更新 vs 28x28 批更新等价性
+    dt_kf = 0.002
+    A = np.eye(18)
+    A[0:3, 3:6] = np.eye(3) * dt_kf
+    B_u = np.zeros((18, 3))
+    B_u[0:3, :] = 0.5 * (dt_kf**2) * np.eye(3)
+    B_u[3:6, :] = dt_kf * np.eye(3)
+
+    x_prev = np.zeros(18)
+    x_prev[0:3] = [0.0, 0.0, 0.25]
+    x_prev[3:6] = [0.30, 0.0, 0.0]
+    p_hip_B = np.array(
+        [
+            [0.20, 0.14, -0.25],
+            [0.20, -0.14, -0.25],
+            [-0.20, 0.14, -0.25],
+            [-0.20, -0.14, -0.25],
+        ]
+    )
+    for leg in range(4):
+        x_prev[6 + 3 * leg : 9 + 3 * leg] = x_prev[0:3] + p_hip_B[leg]
+
+    P_prev = np.diag([0.001] * 3 + [0.01] * 3 + [0.0005] * 12)
+    # 假设第 0, 3 腿支撑 (tau=1.0)，第 1, 2 腿摆动 (tau=0.0)
+    taus = [1.0, 0.0, 0.0, 1.0]
+    h_sus = 100.0
+    sig_p, sig_v, sig_f = 0.02, 0.02, 0.002
+    q_diag = [sig_p**2 * dt_kf] * 3 + [sig_v**2 * dt_kf] * 3
+    for leg in range(4):
+        qf = (sig_f**2) * dt_kf * (1.0 + (1.0 - taus[leg]) * h_sus)
+        q_diag.extend([qf] * 3)
+    Q = np.diag(q_diag)
+
+    a_W = np.array([0.5, 0.0, 0.0])
+    x_minus = A @ x_prev + B_u @ a_W
+    P_minus = A @ P_prev @ A.T + Q
+
+    # 构造四腿 7 维观测模型 C_i, z_i, R_i
+    sig_zp, sig_zv, sig_zh = 0.005, 0.08, 0.005
+    C_list, z_list, R_list = [], [], []
+    v_true_meas = np.array([0.35, 0.0, 0.0])
+    for leg in range(4):
+        Ci = np.zeros((7, 18))
+        Ci[0:3, 0:3] = -np.eye(3)
+        Ci[0:3, 6 + 3 * leg : 9 + 3 * leg] = np.eye(3)
+        Ci[3:6, 3:6] = np.eye(3)
+        Ci[6, 6 + 3 * leg + 2] = 1.0
+
+        zi = np.concatenate([p_hip_B[leg], v_true_meas, [0.0]])
+        inf_s = 1.0 + (1.0 - taus[leg]) * (h_sus**2)
+        ri_diag = [sig_zp**2] * 3 + [(sig_zv**2) * inf_s] * 3 + [(sig_zh**2) * inf_s]
+        C_list.append(Ci)
+        z_list.append(zi)
+        R_list.append(np.diag(ri_diag))
+
+    # 逐腿 7x7 顺序 Joseph 更新
+    x_seq = x_minus.copy()
+    P_seq = P_minus.copy()
+    nis_leg0 = 0.0
+    for leg in range(4):
+        Ci, zi, Ri = C_list[leg], z_list[leg], R_list[leg]
+        yi = zi - Ci @ x_seq
+        Si = Ci @ P_seq @ Ci.T + Ri
+        Ki = P_seq @ Ci.T @ np.linalg.inv(Si)
+        if leg == 0:
+            nis_leg0 = float(yi.T @ np.linalg.inv(Si) @ yi)
+        x_seq = x_seq + Ki @ yi
+        I_KC = np.eye(18) - Ki @ Ci
+        P_seq = I_KC @ P_seq @ I_KC.T + Ki @ Ri @ Ki.T
+        P_seq = 0.5 * (P_seq + P_seq.T)
+
+    # 28x28 批更新对比
+    C_batch = np.vstack(C_list)
+    z_batch = np.concatenate(z_list)
+    R_batch = np.block(
+        [[R_list[i] if i == j else np.zeros((7, 7)) for j in range(4)] for i in range(4)]
+    )
+    S_batch = C_batch @ P_minus @ C_batch.T + R_batch
+    K_batch = P_minus @ C_batch.T @ np.linalg.inv(S_batch)
+    x_batch = x_minus + K_batch @ (z_batch - C_batch @ x_minus)
+    I_KC_b = np.eye(18) - K_batch @ C_batch
+    P_batch = I_KC_b @ P_minus @ I_KC_b.T + K_batch @ R_batch @ K_batch.T
+
+    assert np.allclose(x_seq, x_batch, atol=1e-12)
+    assert np.allclose(P_seq, P_batch, atol=1e-12)
+    assert np.min(np.linalg.eigvalsh(P_seq)) > 0.0
+    assert nis_leg0 < 14.07  # chi2_0.95(7) = 14.067
+    # 支撑腿速度拉近 0.35，且摆动腿相对位置保持更新但世界速度未被摆动腿假观测拉偏
+    assert x_seq[3] > x_minus[3]
+
+    # 6. 多拍融合收敛校验: 存在 0.30 m/s^2 加速度偏置时，0.5 s (250 拍) 后纯 IMU 漂移 0.15 m/s，KF 抑制偏置
+    x_kf = np.array([0.0, 0.0, 0.25] + [0.0] * 3 + list((np.array([0.0, 0.0, 0.25]) + p_hip_B).ravel()))
+    P_kf = np.diag([0.01] * 3 + [0.05] * 3 + [0.01] * 12)
+    v_imu_only = 0.0
+    a_bias = 0.30
+    v_step = 0.35
+    for step in range(250):
+        t_cur = (step + 1) * dt_kf
+        v_imu_only += a_bias * dt_kf
+        x_kf = A @ x_kf + B_u @ np.array([a_bias, 0.0, 0.0])
+        P_kf = A @ P_kf @ A.T + Q
+        for leg in range(4):
+            Ci, Ri = C_list[leg], R_list[leg]
+            # 支撑足踩在地面不动时，相对位置随机身前进向后扫动
+            p_rel = p_hip_B[leg] - np.array([v_step * t_cur, 0.0, 0.0])
+            zi = np.concatenate([p_rel, [v_step, 0.0, 0.0], [0.0]])
+            yi = zi - Ci @ x_kf
+            Si = Ci @ P_kf @ Ci.T + Ri
+            Ki = P_kf @ Ci.T @ np.linalg.inv(Si)
+            x_kf = x_kf + Ki @ yi
+            I_KC = np.eye(18) - Ki @ Ci
+            P_kf = 0.5 * (I_KC @ P_kf @ I_KC.T + Ki @ Ri @ Ki.T + (I_KC @ P_kf @ I_KC.T + Ki @ Ri @ Ki.T).T)
+
+    assert np.isclose(v_imu_only, 0.15, atol=1e-12)
+    assert abs(x_kf[3] - v_step) < 0.040  # 18D 无 b_a 状态下稳态偏置被有界抑制 (~0.036 m/s)
+    assert abs(x_kf[2] - 0.25) < 0.005
+
+    # 7. 若增广加速度计零偏状态 b_a (21 维 / ESKF 架构)，同偏置下稳态速度误差收敛至 < 0.002 m/s
+    A_aug = np.eye(21)
+    A_aug[0:3, 3:6] = np.eye(3) * dt_kf
+    A_aug[0:3, 18:21] = -0.5 * (dt_kf**2) * np.eye(3)
+    A_aug[3:6, 18:21] = -dt_kf * np.eye(3)
+    Q_aug = np.diag(q_diag + [1e-2 * dt_kf] * 3)
+    x_aug = np.zeros(21)
+    x_aug[:18] = np.array([0.0, 0.0, 0.25] + [0.0] * 3 + list((np.array([0.0, 0.0, 0.25]) + p_hip_B).ravel()))
+    P_aug = np.diag([0.01] * 3 + [0.05] * 3 + [0.01] * 12 + [0.2] * 3)
+    for step in range(750):  # 1.5 s
+        t_cur = (step + 1) * dt_kf
+        x_aug = A_aug @ x_aug + np.concatenate([B_u @ np.array([a_bias, 0.0, 0.0]), np.zeros(3)])
+        P_aug = A_aug @ P_aug @ A_aug.T + Q_aug
+        for leg in range(4):
+            Ci_aug = np.hstack([C_list[leg], np.zeros((7, 3))])
+            Ri = R_list[leg]
+            p_rel = p_hip_B[leg] - np.array([v_step * t_cur, 0.0, 0.0])
+            zi = np.concatenate([p_rel, [v_step, 0.0, 0.0], [0.0]])
+            yi = zi - Ci_aug @ x_aug
+            Si = Ci_aug @ P_aug @ Ci_aug.T + Ri
+            Ki = P_aug @ Ci_aug.T @ np.linalg.inv(Si)
+            x_aug = x_aug + Ki @ yi
+            I_KC = np.eye(21) - Ki @ Ci_aug
+            P_aug = 0.5 * (I_KC @ P_aug @ I_KC.T + Ki @ Ri @ Ki.T + (I_KC @ P_aug @ I_KC.T + Ki @ Ri @ Ki.T).T)
+    assert abs(x_aug[3] - v_step) < 0.002
+    assert abs(x_aug[18] - a_bias) < 0.02
+
+
 def test_opt_preintegration_residual_and_schur_fillin_svd() -> None:
     """验证 15 维 IMU 预积分残差与零偏雅可比补偿、星形因子图 Schur Fill-in、特征分解重构及 Huber IRLS 抗错误回环。"""
     def so3_log(R: np.ndarray) -> np.ndarray:

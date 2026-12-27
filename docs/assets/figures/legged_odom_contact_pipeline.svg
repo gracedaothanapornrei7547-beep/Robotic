@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="372" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">无足底传感器触地检测与三路下游信号隔离</text>
+
+  <!-- 左栏：双判据输入 -->
+  <rect x="18" y="54" width="174" height="74" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">广义动量 / 力矩残差</text>
+  <text x="105" y="96" text-anchor="middle" font-size="11.5" fill="#334155">扣前馈与摆动空载基线</text>
+  <text x="105" y="115" text-anchor="middle" font-size="11.5" fill="#1d4ed8">接触力反演与阈值得分 s_t</text>
+
+  <rect x="18" y="148" width="174" height="74" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">运动学高度误差监测</text>
+  <text x="105" y="190" text-anchor="middle" font-size="11.5" fill="#334155">下降阻挡 e_z &gt; +5 mm</text>
+  <text x="105" y="209" text-anchor="middle" font-size="11.5" fill="#1d4ed8">悬空下沉限幅 e_z &lt; -12 mm</text>
+
+  <!-- 中栏：综合置信度 -->
+  <rect x="228" y="94" width="144" height="88" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="300" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">瞬时触地置信度</text>
+  <text x="300" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">c_i in [0, 1]</text>
+  <text x="300" y="157" text-anchor="middle" font-size="11.5" fill="#334155">0.5 s_t + 0.3 I + 0.2 s_z</text>
+  <text x="300" y="174" text-anchor="middle" font-size="11.5" fill="#78350f">单判据误报不超过 0.70</text>
+
+  <!-- 连线：左到中 -->
+  <path d="M 192 91 L 210 91 L 210 124 L 226 124" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <path d="M 192 185 L 210 185 L 210 152 L 226 152" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+
+  <!-- 步态时序独立输入 -->
+  <rect x="228" y="222" width="144" height="60" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="300" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">步态调度计划相位</text>
+  <text x="300" y="264" text-anchor="middle" font-size="11.5" fill="#5b21b6">摆动沿立即切断锚定</text>
+
+  <!-- 右栏：三路隔离输出 -->
+  <rect x="424" y="52" width="276" height="72" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="562" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. 连续支撑权重 w_i（去往 WBC / PD）</text>
+  <text x="562" y="94" text-anchor="middle" font-size="11.5" fill="#334155">一阶低通 15 ms (alpha_w = 0.1176)</text>
+  <text x="562" y="113" text-anchor="middle" font-size="11.5" fill="#0f766e">消除换相支撑力与阻尼阶跃</text>
+
+  <rect x="424" y="142" width="276" height="74" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="562" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. 非对称双阈值迟滞布尔状态</text>
+  <text x="562" y="184" text-anchor="middle" font-size="11.5" fill="#334155">触地 &gt;= 0.70 保持 5 ms；离地 &lt;= 0.30 保持 20 ms</text>
+  <text x="562" y="203" text-anchor="middle" font-size="11.5" fill="#475569">仅作高层步态监控与状态参考</text>
+
+  <rect x="424" y="234" width="276" height="76" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="562" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. 零延迟 KF 信任度 tau_i（去往 18D KF）</text>
+  <text x="562" y="276" text-anchor="middle" font-size="11.5" fill="#334155">计划摆动置 0；已触地置 1；过渡期 0.3 c_i</text>
+  <text x="562" y="295" text-anchor="middle" font-size="11.5" fill="#0f766e">控制 q_f 与 (r_v, r_h) 噪声自适应膨胀</text>
+
+  <!-- 分支连线 -->
+  <circle cx="394" cy="138" r="3.5" fill="#d97706"/>
+  <line x1="372" y1="138" x2="394" y2="138" stroke="#d97706" stroke-width="1.8"/>
+  <path d="M 394 138 L 394 88 L 422 88" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <path d="M 394 138 L 394 179 L 422 179" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-a)"/>
+  <path d="M 394 138 L 394 256 L 422 256" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <path d="M 372 252 L 386 252 L 386 286 L 422 286" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+
+  <!-- 底部红线警告 -->
+  <rect x="18" y="324" width="682" height="38" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="359" y="348" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">工程红线：严禁将带 20 ms 离地延迟的迟滞布尔直接喂给 KF —— 摆动腿残留锚定会系统性拉低机身速度估计</text>
+</svg>

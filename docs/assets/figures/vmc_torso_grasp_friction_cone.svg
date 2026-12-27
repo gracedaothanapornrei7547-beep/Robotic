@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" width="720" height="338" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect x="0" y="0" width="720" height="338" fill="#ffffff"/>
+  <rect x="3" y="3" width="714" height="332" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="360" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Grasp 足力分配对比：最小二乘裁剪失真 vs 摩擦棱锥约束 QP（w_d=[40,0,120,16,0,0]）</text>
+
+  <!-- Left panel -->
+  <rect x="14" y="44" width="338" height="278" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="183" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">四足法向反力 fz 分配 (N，单边约束 fz >= 0)</text>
+
+  <!-- Legend -->
+  <rect x="32" y="76" width="12" height="12" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="48" y="87" font-size="11.5" fill="#1d4ed8">无约束最小范数</text>
+  <rect x="158" y="76" width="12" height="12" rx="2" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="174" y="87" font-size="11.5" fill="#0f766e">约束 Grasp QP</text>
+
+  <!-- Zero line & grid -->
+  <line x1="42" y1="176.0" x2="334" y2="176.0" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="42" y1="122.0" x2="334" y2="122.0" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="42" y1="230.0" x2="334" y2="230.0" stroke="#334155" stroke-width="1.4"/>
+  <text x="36" y="234.0" text-anchor="end" font-size="11.5" fill="#475569">0</text>
+  <text x="36" y="180.0" text-anchor="end" font-size="11.5" fill="#475569">40</text>
+  <text x="36" y="126.0" text-anchor="end" font-size="11.5" fill="#475569">80</text>
+
+  <rect x="56.0" y="170.4" width="21" height="59.6" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/><text x="66.5" y="165.4" text-anchor="middle" font-size="11.5" fill="#1d4ed8">44.2</text><rect x="83.0" y="182.7" width="21" height="47.3" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/><text x="93.5" y="177.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">35.0</text><text x="80.0" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">FL</text><rect x="128.0" y="230.0" width="21" height="12.4" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><text x="138.5" y="256.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">-9.2</text><rect x="155.0" y="227.0" width="21" height="3.0" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/><text x="165.5" y="222.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">0.0</text><text x="152.0" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">FR</text><rect x="200.0" y="136.6" width="21" height="93.4" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/><text x="210.5" y="131.6" text-anchor="middle" font-size="11.5" fill="#1d4ed8">69.2</text><rect x="227.0" y="124.3" width="21" height="105.7" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/><text x="237.5" y="119.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">78.3</text><text x="224.0" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">RL</text><rect x="272.0" y="208.6" width="21" height="21.4" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/><text x="282.5" y="203.6" text-anchor="middle" font-size="11.5" fill="#1d4ed8">15.8</text><rect x="299.0" y="221.0" width="21" height="9.0" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/><text x="309.5" y="216.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">6.7</text><text x="296.0" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">RR</text>
+
+  <text x="183" y="304" text-anchor="middle" font-size="11.5" fill="#dc2626">FR 无约束拉力 -9.2 N 被 QP 自动置 0 并重分配给左腿</text>
+
+  <!-- Right panel: Wrench tracking comparison -->
+  <rect x="368" y="44" width="338" height="278" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="537" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">机身广义力复现精度（μ=0.45 摩擦棱锥）</text>
+
+  <!-- Comparison card 1: Post-clamp -->
+  <rect x="382" y="84" width="310" height="100" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="394" y="106" font-size="12" font-weight="700" fill="#b91c1c">方案 A：无约束解后置硬裁剪</text>
+  <text x="394" y="128" font-size="11.5" fill="#334155">实际 Fx = 27.12 N（目标 40.0 N，欠冲 -12.9 N）</text>
+  <text x="394" y="149" font-size="11.5" fill="#334155">实际 Fz = 129.17 N（目标 120.0 N，超抬 +9.2 N）</text>
+  <text x="394" y="170" font-size="11.5" font-weight="600" fill="#b91c1c">寄生俯仰/偏航力矩 = [1.39, -1.93] N·m</text>
+
+  <!-- Comparison card 2: Constrained QP -->
+  <rect x="382" y="198" width="310" height="108" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="394" y="220" font-size="12" font-weight="700" fill="#0f766e">方案 B：可行域内约束 Grasp QP</text>
+  <text x="394" y="242" font-size="11.5" fill="#334155">实际 Fx = 40.00 N，Fz = 120.00 N，Mx = 16.00 N·m</text>
+  <text x="394" y="263" font-size="11.5" fill="#334155">FL/RL/RR 在摩擦锥内协同分担前向推力</text>
+  <text x="394" y="284" font-size="11.5" font-weight="700" fill="#0f766e">6D 合力矩残差 ||Af - w_d|| = 0.00010</text>
+</svg>

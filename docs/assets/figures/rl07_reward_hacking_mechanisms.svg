@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 298" width="720" height="298" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="718" height="296" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="360" y="32" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">八类钻空子行为可归为四种机制</text>
+<rect x="24" y="54" width="324" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="186" y="82" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="bold">未测自由度</text>
+<text x="186" y="106" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">低趴蟹行、跪地保命</text>
+<text x="186" y="128" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">补高度与触地检测</text>
+<rect x="372" y="54" width="324" height="88" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="534" y="82" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="bold">代理量不等于目标</text>
+<text x="534" y="106" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">贴地溜冰、甩腿借势、高频抖动</text>
+<text x="534" y="128" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">支撑滑移惩罚；激励设上限</text>
+<rect x="24" y="158" width="324" height="88" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="186" y="186" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="bold">静止也是最优点</text>
+<text x="186" y="210" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">原地碎步、原地静止逃避</text>
+<text x="186" y="232" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">任务贡献须压过静态正则</text>
+<rect x="372" y="158" width="324" height="88" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="534" y="186" font-size="14.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">回合边界套利</text>
+<text x="534" y="210" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">提前终止止损</text>
+<text x="534" y="232" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">净奖励为正；标定终止代价</text>
+<text x="360" y="282" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="normal">先问策略在优化什么，再问它为什么不像想要的步态</text>
+</svg>

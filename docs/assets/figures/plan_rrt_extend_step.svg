@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#64748b"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker>
+</defs>
+<rect width="720" height="392" fill="#ffffff"/>
+<text x="360" y="30" font-size="14.5" fill="#1e293b" text-anchor="middle" font-weight="bold">RRT 单步延伸：随机点牵引最近节点迈出一步，再由边检查裁决</text>
+<rect x="28" y="50" width="440" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<ellipse cx="310" cy="128" rx="52" ry="36" fill="#fecaca" stroke="#dc2626" stroke-width="1.8"/>
+<text x="310" y="132" font-size="12.5" fill="#991b1b" text-anchor="middle" font-weight="bold">障碍区</text>
+<line x1="80" y1="320" x2="130" y2="270" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="130" y1="270" x2="105" y2="215" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="130" y1="270" x2="175" y2="235" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="175" y1="235" x2="165" y2="160" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="175" y1="235" x2="235" y2="265" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="80" cy="320" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="130" cy="270" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="105" cy="215" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="175" cy="235" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="165" cy="160" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="235" cy="265" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<text x="80" y="344" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="normal">起点</text>
+<circle cx="235" cy="265" r="95" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="352" y="352" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">紫色虚线圆：步长上限 η</text>
+<line x1="235" y1="265" x2="415" y2="105" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<line x1="235" y1="265" x2="306.0" y2="201.9" stroke="#16a34a" stroke-width="3" marker-end="url(#ag)"/>
+<circle cx="235" cy="265" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+<text x="227" y="291" font-size="12" fill="#92400e" text-anchor="middle" font-weight="normal">最近节点</text>
+<circle cx="306.0" cy="201.9" r="7" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+<text x="316.00388527494766" y="189.8854353111576" font-size="12" fill="#166534" text-anchor="start" font-weight="bold">新节点</text>
+<text x="415" y="87" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="bold">随机样本</text>
+<path d="M408 98 L422 112 M422 98 L408 112" stroke="#334155" stroke-width="2.4"/>
+<text x="215" y="82" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">大片空白更易吸到随机点（Voronoi 偏置）</text>
+<rect x="492" y="70" width="200" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="592" y="98" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">1 采样：以小概率直接取终点</text>
+<line x1="592" y1="116" x2="592" y2="126" stroke="#64748b" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="492" y="128" width="200" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="592" y="156" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">2 找最近节点</text>
+<line x1="592" y1="174" x2="592" y2="184" stroke="#64748b" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="492" y="186" width="200" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="592" y="214" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">3 沿方向截断到步长上限</text>
+<line x1="592" y1="232" x2="592" y2="242" stroke="#64748b" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="492" y="244" width="200" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="592" y="272" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">4 边检查通过才入树</text>
+<line x1="592" y1="290" x2="592" y2="300" stroke="#64748b" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="492" y="302" width="200" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="592" y="330" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">碰撞则整步丢弃、重采样</text></svg>

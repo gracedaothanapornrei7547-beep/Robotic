@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="410" fill="#ffffff"/>
+<text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">图 2  五大功能切面与按目标选型</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#555555"/></marker></defs>
+<rect x="18" y="58" width="128" height="66" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="87" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">1 接口</text>
+<text x="82.0" y="104" text-anchor="middle" font-size="12.5" fill="#1a1a1a">动作与 PD</text>
+<rect x="158" y="58" width="128" height="66" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="222.0" y="87" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">2 时序记忆</text>
+<text x="222.0" y="104" text-anchor="middle" font-size="12.5" fill="#1a1a1a">历史窗口对齐</text>
+<rect x="298" y="58" width="128" height="66" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="362.0" y="87" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">3 表征估计</text>
+<text x="362.0" y="104" text-anchor="middle" font-size="12.5" fill="#1a1a1a">隐状态推断</text>
+<rect x="438" y="58" width="128" height="66" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="502.0" y="87" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">4 训练优化</text>
+<text x="502.0" y="104" text-anchor="middle" font-size="12.5" fill="#1a1a1a">梯度与监督</text>
+<rect x="578" y="58" width="128" height="66" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="642.0" y="87" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">5 行为目标</text>
+<text x="642.0" y="104" text-anchor="middle" font-size="12.5" fill="#1a1a1a">奖励与课程</text>
+<text x="360" y="152" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1a1a1a">按工程目标选型（先看传感条件，再看框架名）</text>
+<rect x="70" y="170" width="210" height="42" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="175.0" y="195" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">只要打通基线</text>
+<line x1="280" y1="191" x2="305" y2="191" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="305" y="170" width="345" height="42" rx="8" fill="#ffffff" stroke="#34a853" stroke-width="1.5"/>
+<text x="477.5" y="195" text-anchor="middle" font-size="12.5" fill="#1a1a1a">PPO + 五层奖励 + 课程</text>
+<rect x="70" y="222" width="210" height="42" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="175.0" y="247" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">无外感知盲走</text>
+<line x1="280" y1="243" x2="305" y2="243" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="305" y="222" width="345" height="42" rx="8" fill="#ffffff" stroke="#4285f4" stroke-width="1.5"/>
+<text x="477.5" y="247" text-anchor="middle" font-size="12.5" fill="#1a1a1a">HiMLoco / CTS / MoE-CTS / DreamWaQ</text>
+<rect x="70" y="274" width="210" height="42" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="175.0" y="299" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">有前视深度或雷达</text>
+<line x1="280" y1="295" x2="305" y2="295" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="305" y="274" width="345" height="42" rx="8" fill="#ffffff" stroke="#9334e6" stroke-width="1.5"/>
+<text x="477.5" y="299" text-anchor="middle" font-size="12.5" fill="#1a1a1a">DreamWaQ++（历史外感知对齐）</text>
+<rect x="70" y="326" width="210" height="42" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+<text x="175.0" y="351" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">步态不够自然</text>
+<line x1="280" y1="347" x2="305" y2="347" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="305" y="326" width="345" height="42" rx="8" fill="#ffffff" stroke="#f9ab00" stroke-width="1.5"/>
+<text x="477.5" y="351" text-anchor="middle" font-size="12.5" fill="#1a1a1a">在基架构奖励侧叠加 AMP</text>
+<text x="360" y="392" text-anchor="middle" font-size="12.5" fill="#b06000">五大切面是职责划分，不是数学正交：改一层要复查其余层的尺度与梯度边界。</text>
+
+</svg>

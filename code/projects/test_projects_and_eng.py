@@ -869,3 +869,102 @@ def test_ur5e_2r_baseline_and_cross_engine_consistency_checks() -> None:
         st = st + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
     e1 = energy(st[:2], st[2:])
     assert np.isclose(e1, e0, atol=1e-7)
+
+
+# ---------------------------------------------------------------------------
+# 8. 研究前沿：Sim2Real 延迟相位裕度侵蚀、在线 RLS 辨识与 ECBF-QP 安全滤镜
+# ---------------------------------------------------------------------------
+def test_frontier_sim2real_phase_margin_and_rls_id() -> None:
+    # (a) 延迟相位裕度侵蚀核算：fc = 15 Hz, nominal PM = 45 deg
+    f_c = 15.0
+    pm_0 = 45.0
+    t_d_max = pm_0 / (360.0 * f_c)
+    assert np.isclose(t_d_max, 1.0 / 120.0, atol=1e-12)
+
+    # 500 Hz WBC (Td = 2.5 ms) vs 50 Hz 未插值 RL (Td = 12.0 ms)
+    pm_wbc = pm_0 - 360.0 * f_c * 0.0025
+    pm_rl = pm_0 - 360.0 * f_c * 0.012
+    assert np.isclose(pm_wbc, 31.50, atol=1e-12)
+    assert np.isclose(pm_rl, -19.80, atol=1e-12)
+    assert pm_wbc > 0.0 and pm_rl < 0.0
+
+    # (b) 遗忘因子递推最小二乘 (RLS) 在线辨识有效负载质量与粘性阻尼
+    rng = np.random.default_rng(seed=7)
+    lam = 0.98
+    theta_true = np.array([2.25, 0.14])  # [delta_m (kg), b_visc (N*m*s/rad)]
+    theta_hat = np.zeros(2)
+    p_cov = 100.0 * np.eye(2)
+    g_val, r_arm = 9.81, 0.45
+
+    for k in range(120):
+        q = 0.6 * np.sin(0.15 * k)
+        dq = 1.2 * np.cos(0.15 * k)
+        phi = np.array([g_val * r_arm * np.cos(q), dq])
+        y = float(phi @ theta_true + rng.normal(0.0, 0.02))
+        denom = lam + float(phi @ p_cov @ phi)
+        gain = (p_cov @ phi) / denom
+        theta_hat = theta_hat + gain * (y - float(phi @ theta_hat))
+        p_cov = (np.eye(2) - np.outer(gain, phi)) @ p_cov / lam
+        p_cov = 0.5 * (p_cov + p_cov.T)
+
+    assert np.allclose(theta_hat, theta_true, atol=0.03)
+    assert float(np.min(np.linalg.eigvalsh(p_cov))) > 0.0
+
+
+def test_frontier_ecbf_qp_safety_filter_and_rate_limit() -> None:
+    # 双积分/单轴转动惯量模型 I * ddtheta = u, I = 0.5 kg*m^2 -> g2 = 1/I = 2.0
+    inertia = 0.5
+    g2 = 1.0 / inertia
+    theta_max = 0.30
+    alpha1, alpha2 = 4.0, 5.0
+    u_min, u_max = -8.0, 8.0
+    du_max = 2.0
+
+    def solve_ecbf_scalar(
+        theta: float, dtheta: float, u_nom: float, u_prev: float, p_delta: float = 1e4
+    ) -> tuple[float, float, float]:
+        # ECBF 约束: -g2 * u - (a1+a2)*dtheta + a1*a2*(theta_max - theta) + delta >= 0
+        # 即 g2 * u <= (a1*a2)*(theta_max - theta) - (a1+a2)*dtheta + delta
+        rhs_no_slack = (alpha1 * alpha2) * (theta_max - theta) - (alpha1 + alpha2) * dtheta
+        u_cbf_max = rhs_no_slack / g2
+        u_lo = max(u_min, u_prev - du_max)
+        u_hi_rate = min(u_max, u_prev + du_max)
+
+        if u_lo <= min(u_hi_rate, u_cbf_max):
+            u_star = float(np.clip(u_nom, u_lo, min(u_hi_rate, u_cbf_max)))
+            delta = 0.0
+        else:
+            # 速率下限 u_lo > u_cbf_max 时，松弛变量最小化激活：min 0.5*(u-u_nom)^2 + p_delta*(g2*u - rhs)^2
+            # 近似大惩罚 p_delta -> u 贴紧 u_lo
+            num = u_nom + 2.0 * p_delta * g2 * rhs_no_slack
+            den = 1.0 + 2.0 * p_delta * (g2**2)
+            u_star = float(np.clip(num / den, u_lo, u_hi_rate))
+            delta = max(0.0, g2 * u_star - rhs_no_slack)
+        return u_star, delta, u_cbf_max
+
+    # 1. 工作算例点: x = (0.24 rad, 0.20 rad/s), u_nom = +3.0, u_prev = +1.5
+    u_star, delta, u_cbf_max = solve_ecbf_scalar(0.24, 0.20, u_nom=3.0, u_prev=1.5)
+    assert np.isclose(u_cbf_max, -0.30, atol=1e-12)
+    assert np.isclose(u_star, -0.30, atol=1e-12)
+    assert np.isclose(delta, 0.0, atol=1e-12)
+    # 验证 KKT 对偶乘子 lambda = u_nom - u_star > 0
+    assert np.isclose(3.0 - u_star, 3.30, atol=1e-12)
+
+    # 2. 过紧速率限制诱发可行性冲突: u_prev = +2.5 -> u_lo = +0.50 > -0.30
+    u_tight, delta_tight, _ = solve_ecbf_scalar(0.24, 0.20, u_nom=3.0, u_prev=2.5)
+    assert np.isclose(u_tight, 0.50, atol=1e-4)
+    assert np.isclose(delta_tight, 1.60, atol=1e-4)
+
+    # 3. 闭环前向不变性仿真 (t = 0..0.70 s, dt = 2 ms, 对抗性持续 u_nom = +3.0)
+    th, dth, u_prev = 0.15, 0.45, 0.0
+    dt = 0.002
+    max_th = th
+    for _ in range(350):
+        u_cmd, d_slk, _ = solve_ecbf_scalar(th, dth, u_nom=3.0, u_prev=u_prev)
+        assert d_slk == 0.0
+        dth = dth + g2 * u_cmd * dt
+        th = th + dth * dt
+        u_prev = u_cmd
+        max_th = max(max_th, th)
+    assert max_th <= theta_max
+

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="720" height="320" fill="#ffffff"/>
+<text x="360" y="28" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">MoE-CTS 五项损失 × 五大模块：谁更新谁</text>
+<rect x="150" y="32" width="102" height="30" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="201.0" y="52" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="bold">教师编码器</text>
+<rect x="256" y="32" width="102" height="30" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="307.0" y="52" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="bold">共享 Actor</text>
+<rect x="362" y="32" width="102" height="30" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="413.0" y="52" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="bold">共享 Critic</text>
+<rect x="468" y="32" width="102" height="30" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="519.0" y="52" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="bold">学生专家</text>
+<rect x="574" y="32" width="102" height="30" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="625.0" y="52" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="bold">学生门控</text>
+<rect x="18" y="66" width="126" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="81" y="91" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="bold">教师组 PPO</text>
+<rect x="150" y="66" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="201.0" y="91" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<rect x="256" y="66" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="307.0" y="91" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<rect x="362" y="66" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="413.0" y="91" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="468" y="66" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="519.0" y="91" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="574" y="66" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="625.0" y="91" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="18" y="108" width="126" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="81" y="133" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="bold">学生组 PPO</text>
+<rect x="150" y="108" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="201.0" y="133" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="256" y="108" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="307.0" y="133" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<rect x="362" y="108" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="413.0" y="133" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="468" y="108" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="519.0" y="133" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="574" y="108" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="625.0" y="133" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="18" y="150" width="126" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="81" y="175" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="bold">联合价值损失</text>
+<rect x="150" y="150" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="201.0" y="175" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="256" y="150" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="307.0" y="175" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="362" y="150" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="413.0" y="175" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<rect x="468" y="150" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="519.0" y="175" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="574" y="150" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="625.0" y="175" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="18" y="192" width="126" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="81" y="217" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="bold">潜特征对齐</text>
+<rect x="150" y="192" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="201.0" y="217" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="256" y="192" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="307.0" y="217" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="362" y="192" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="413.0" y="217" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="468" y="192" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="519.0" y="217" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<rect x="574" y="192" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="625.0" y="217" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<rect x="18" y="234" width="126" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="81" y="259" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="bold">负载均衡</text>
+<rect x="150" y="234" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="201.0" y="259" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="256" y="234" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="307.0" y="259" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="362" y="234" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="413.0" y="259" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="468" y="234" width="102" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="519.0" y="259" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="normal">—</text>
+<rect x="574" y="234" width="102" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="625.0" y="259" font-size="13" fill="#166534" text-anchor="middle" font-weight="bold">更新</text>
+<text x="360" y="300" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">每行恰好点亮一至两格：损失分工靠停梯度与优化器管辖共同划定，不是靠损失名字</text>
+</svg>

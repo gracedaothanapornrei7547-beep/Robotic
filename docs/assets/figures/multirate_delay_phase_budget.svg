@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="384" viewBox="0 0 720 384" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="384" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">纯延迟的相位侵蚀与 1 千赫兹环延迟预算（示例）</text>
+<text x="245" y="52" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="bold">相位损失随穿越频率线性增长</text>
+<line x1="70" y1="300" x2="420" y2="300" stroke="#475569" stroke-width="1.6"/>
+<line x1="70" y1="64" x2="70" y2="300" stroke="#475569" stroke-width="1.6"/>
+<line x1="70" y1="300.0" x2="420" y2="300.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="304.0" font-size="11.5" fill="#475569" text-anchor="end">0°</text>
+<line x1="70" y1="260.6666666666667" x2="420" y2="260.6666666666667" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="264.6666666666667" font-size="11.5" fill="#475569" text-anchor="end">15°</text>
+<line x1="70" y1="221.33333333333334" x2="420" y2="221.33333333333334" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="225.33333333333334" font-size="11.5" fill="#475569" text-anchor="end">30°</text>
+<line x1="70" y1="142.66666666666669" x2="420" y2="142.66666666666669" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="146.66666666666669" font-size="11.5" fill="#475569" text-anchor="end">60°</text>
+<line x1="70" y1="64.0" x2="420" y2="64.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="68.0" font-size="11.5" fill="#475569" text-anchor="end">90°</text>
+<text x="70.0" y="320" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+<text x="140.0" y="320" font-size="11.5" fill="#475569" text-anchor="middle">10</text>
+<text x="280.0" y="320" font-size="11.5" fill="#475569" text-anchor="middle">30</text>
+<text x="350.0" y="320" font-size="11.5" fill="#475569" text-anchor="middle">40</text>
+<text x="420.0" y="320" font-size="11.5" fill="#475569" text-anchor="middle">50</text>
+<text x="245" y="342" font-size="12.5" fill="#475569" text-anchor="middle">穿越频率（赫兹）</text>
+<line x1="70" y1="260.6666666666667" x2="420" y2="260.6666666666667" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="416" y="253.66666666666669" font-size="12" fill="#dc2626" text-anchor="end">15° 红线</text>
+<line x1="70.0" y1="300.0" x2="420.0" y2="205.6" stroke="#0d9488" stroke-width="2.4"/>
+<text x="416.0" y="197.6" font-size="12" fill="#0d9488" text-anchor="end">延迟 2.0 毫秒</text>
+<line x1="70.0" y1="300.0" x2="420.0" y2="191.44" stroke="#ea580c" stroke-width="2.4"/>
+<text x="416.0" y="171.44" font-size="12" fill="#ea580c" text-anchor="end">延迟 2.3 毫秒</text>
+<line x1="70.0" y1="300.0" x2="420.0" y2="64.00000000000003" stroke="#dc2626" stroke-width="2.4"/>
+<text x="416.0" y="56.00000000000003" font-size="12" fill="#dc2626" text-anchor="end">延迟 5.0 毫秒</text>
+<circle cx="196.8" cy="260.7" r="4.5" fill="#ea580c"/>
+<line x1="196.81159420289856" y1="260.6666666666667" x2="196.81159420289856" y2="300" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="196.81159420289856" y="320" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="bold">18.1</text>
+<text x="555" y="52" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="bold">延迟预算分解（示例值）</text>
+<rect x="454" y="64.0" width="76" height="61.6" fill="#2563eb"/>
+<text x="540" y="98.78260869565217" font-size="12.5" fill="#1e293b" text-anchor="start">传感滤波 0.6 毫秒</text>
+<rect x="454" y="125.6" width="76" height="82.1" fill="#0d9488"/>
+<text x="540" y="170.6086956521739" font-size="12.5" fill="#1e293b" text-anchor="start">总线往返 0.8 毫秒</text>
+<rect x="454" y="207.7" width="76" height="41.0" fill="#7c3aed"/>
+<text x="540" y="232.17391304347828" font-size="12.5" fill="#1e293b" text-anchor="start">全身控制计算 0.4 毫秒</text>
+<rect x="454" y="248.7" width="76" height="51.3" fill="#ea580c"/>
+<text x="540" y="278.34782608695656" font-size="12.5" fill="#1e293b" text-anchor="start">零阶保持半周期 0.5 毫秒</text>
+<text x="492" y="322" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold">合计 2.3 毫秒</text>
+<text x="360" y="366" font-size="12.5" fill="#475569" text-anchor="middle">预算为示例量级，须以实测时间戳替换；红线是分配额度而非物理定律</text>
+</svg>

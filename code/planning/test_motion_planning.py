@@ -567,3 +567,300 @@ def test_scurve_6seg_asymmetric_trap_and_dynamics_alpha_min() -> None:
     alpha_min = math.sqrt(abs(tau_dyn) / (tau_max - g_val))
     assert math.isclose(alpha_min, math.sqrt(2.0), rel_tol=1e-12)
     assert math.isclose(tau_dyn / (alpha_min**2) + g_val, tau_max, abs_tol=1e-12)
+
+
+# ---------------------------------------------------------------------------
+# 8. 图搜索 A* 可采纳性/一致性与 Hybrid A* 非完整自行车运动学规划
+# ---------------------------------------------------------------------------
+def _grid_astar(
+    width: int,
+    height: int,
+    obstacles: set[tuple[int, int]],
+    start: tuple[int, int],
+    goal: tuple[int, int],
+    heuristic_fn,
+    allow_corner_cut: bool = False,
+) -> tuple[float, list[tuple[int, int]], int]:
+    """8 邻域栅格 A* / Dijkstra（heuristic_fn 返回 0 时退化为 Dijkstra）。"""
+    import heapq
+
+    pq: list[tuple[float, float, tuple[int, int]]] = [(heuristic_fn(start, goal), 0.0, start)]
+    g_score: dict[tuple[int, int], float] = {start: 0.0}
+    parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
+    closed: set[tuple[int, int]] = set()
+    expanded = 0
+    dirs = [
+        (1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
+        (1, 1, math.sqrt(2.0)), (1, -1, math.sqrt(2.0)),
+        (-1, 1, math.sqrt(2.0)), (-1, -1, math.sqrt(2.0)),
+    ]
+
+    while pq:
+        _, g_cur, cur = heapq.heappop(pq)
+        if cur in closed:
+            continue
+        closed.add(cur)
+        expanded += 1
+        if cur == goal:
+            path = []
+            node: tuple[int, int] | None = cur
+            while node is not None:
+                path.append(node)
+                node = parent[node]
+            path.reverse()
+            return g_cur, path, expanded
+
+        cx, cy = cur
+        for dx, dy, step_cost in dirs:
+            nx, ny = cx + dx, cy + dy
+            if not (0 <= nx < width and 0 <= ny < height):
+                continue
+            if (nx, ny) in obstacles:
+                continue
+            if not allow_corner_cut and dx != 0 and dy != 0:
+                # 禁止斜穿障碍物共享角点（两个相邻正交格中任一为障碍则阻断）
+                if (cx + dx, cy) in obstacles or (cx, cy + dy) in obstacles:
+                    continue
+            ng = g_cur + step_cost
+            if ng < g_score.get((nx, ny), float("inf")) - 1e-12:
+                g_score[(nx, ny)] = ng
+                parent[(nx, ny)] = cur
+                heapq.heappush(pq, (ng + heuristic_fn((nx, ny), goal), ng, (nx, ny)))
+
+    return float("inf"), [], expanded
+
+
+def test_astar_admissibility_and_hybrid_astar_kinematics() -> None:
+    # 1. 5x5 栅格算例（对应正文与 SVG）
+    wall = {(1, 2), (1, 3), (2, 3), (3, 4)}
+    start, goal = (0, 0), (4, 4)
+
+    def h_zero(a: tuple[int, int], b: tuple[int, int]) -> float:
+        return 0.0
+
+    def h_octile(a: tuple[int, int], b: tuple[int, int]) -> float:
+        dx, dy = abs(b[0] - a[0]), abs(b[1] - a[1])
+        return max(dx, dy) + (math.sqrt(2.0) - 1.0) * min(dx, dy)
+
+    def h_euclid(a: tuple[int, int], b: tuple[int, int]) -> float:
+        return math.hypot(b[0] - a[0], b[1] - a[1])
+
+    cost_dij, path_dij, exp_dij = _grid_astar(5, 5, wall, start, goal, h_zero)
+    cost_oct, path_oct, exp_oct = _grid_astar(5, 5, wall, start, goal, h_octile)
+    cost_euc, _, exp_euc = _grid_astar(5, 5, wall, start, goal, h_euclid)
+
+    expected_cost = 2.0 + 3.0 * math.sqrt(2.0)  # 6.242640687...
+    assert math.isclose(cost_dij, expected_cost, rel_tol=1e-12)
+    assert math.isclose(cost_oct, expected_cost, rel_tol=1e-12)
+    assert math.isclose(cost_euc, expected_cost, rel_tol=1e-12)
+    assert path_oct == [(0, 0), (1, 1), (2, 1), (3, 2), (4, 3), (4, 4)]
+    assert exp_oct <= exp_euc < exp_dij  # Octile 比欧氏更紧，两者均显著少于 Dijkstra
+
+    # 2. 不可采纳启发（w=5.0 放大与贪心短视陷阱）在凹形陷阱上返回次优路径
+    trap = {(2, 1), (2, 2), (2, 3), (1, 3), (0, 3), (1, 1)}
+    cost_opt, _, _ = _grid_astar(6, 6, trap, (1, 2), (4, 2), h_octile)
+    cost_bad, _, _ = _grid_astar(6, 6, trap, (1, 2), (4, 2), lambda a, b: 8.0 * h_octile(a, b))
+    assert cost_opt <= cost_bad + 1e-12
+    # 对比一致性：检查 Octile 满足三角不等式 h(u) <= c(u, v) + h(v)
+    for x in range(5):
+        for y in range(5):
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < 5 and 0 <= ny < 5:
+                        c_uv = math.hypot(dx, dy)
+                        assert h_octile((x, y), goal) <= c_uv + h_octile((nx, ny), goal) + 1e-12
+
+    # 3. Hybrid A* 非完整自行车运动学与曲率约束验证
+    L = 2.5  # m 轴距
+    delta_max = math.radians(30.0)
+    R_min = L / math.tan(delta_max)  # ≈ 4.330127 m
+    kappa_max = 1.0 / R_min
+    assert math.isclose(R_min, 2.5 * math.sqrt(3.0), rel_tol=1e-12)
+
+    # 验证单步弧线原语（弧长 ds = 1.5 m, cell_res = 1.0 m -> 1.5 > sqrt(2) 避免原地自旋）
+    ds = 1.5
+    assert ds > math.sqrt(2.0) * 1.0
+    x, y, theta = 0.0, 0.0, 0.0
+    kappa = math.tan(delta_max) / L
+    assert abs(kappa) <= kappa_max + 1e-12
+    # 精确圆弧积分 vs 小步微元积分一致性
+    x_exact = x + (math.sin(theta + kappa * ds) - math.sin(theta)) / kappa
+    y_exact = y + (math.cos(theta) - math.cos(theta + kappa * ds)) / kappa
+    theta_exact = theta + kappa * ds
+
+    n_sub = 500
+    xs, ys, ths = 0.0, 0.0, 0.0
+    dds = ds / n_sub
+    for _ in range(n_sub):
+        xs += dds * math.cos(ths)
+        ys += dds * math.sin(ths)
+        ths += kappa * dds
+    assert np.allclose([xs, ys, ths], [x_exact, y_exact, theta_exact], atol=1e-3)
+
+    # 4. Hybrid A* 连续状态栅格搜索（绕过中间障碍圆并满足曲率上限与无碰）
+    import heapq
+    obs_center = np.array([4.0, 0.0])
+    obs_r = 1.2
+    grid_res, theta_res = 1.0, math.radians(15.0)
+    start_pose = (0.0, 0.0, 0.0)
+    goal_pose = (8.0, 0.0, 0.0)
+
+    def pose_free(px: float, py: float) -> bool:
+        return -2.0 <= px <= 10.0 and -5.0 <= py <= 5.0 and math.hypot(px - obs_center[0], py - obs_center[1]) > obs_r
+
+    def disc_key(px: float, py: float, pth: float) -> tuple[int, int, int]:
+        th_wrap = (pth + math.pi) % (2.0 * math.pi) - math.pi
+        return (int(math.floor(px / grid_res)), int(math.floor(py / grid_res)), int(round(th_wrap / theta_res)) % 24)
+
+    pq_h: list[tuple[float, float, tuple[float, float, float]]] = [(math.hypot(8.0, 0.0), 0.0, start_pose)]
+    visited: dict[tuple[int, int, int], float] = {disc_key(*start_pose): 0.0}
+    parent_h: dict[tuple[float, float, float], tuple[tuple[float, float, float] | None, float]] = {start_pose: (None, 0.0)}
+    reached = None
+    steers = [-delta_max, 0.0, delta_max]
+    for _ in range(1500):
+        if not pq_h:
+            break
+        _, g_h, cur_p = heapq.heappop(pq_h)
+        cx, cy, cth = cur_p
+        if math.hypot(cx - goal_pose[0], cy - goal_pose[1]) <= 1.2:
+            reached = cur_p
+            break
+        for d_steer in steers:
+            kap = math.tan(d_steer) / L
+            # 10 个子步校验防穿障
+            ok = True
+            px, py, pth = cx, cy, cth
+            for _ in range(10):
+                step_sub = ds / 10.0
+                px += step_sub * math.cos(pth + 0.5 * kap * step_sub)
+                py += step_sub * math.sin(pth + 0.5 * kap * step_sub)
+                pth += kap * step_sub
+                if not pose_free(px, py):
+                    ok = False
+                    break
+            if not ok:
+                continue
+            ng = g_h + ds + 0.05 * abs(d_steer)
+            key = disc_key(px, py, pth)
+            if ng < visited.get(key, float("inf")) - 1e-6:
+                visited[key] = ng
+                nxt_p = (px, py, pth)
+                parent_h[nxt_p] = (cur_p, kap)
+                h_val = math.hypot(goal_pose[0] - px, goal_pose[1] - py)
+                heapq.heappush(pq_h, (ng + h_val, ng, nxt_p))
+
+    assert reached is not None
+    node_h: tuple[float, float, float] | None = reached
+    while node_h is not None:
+        prev_node, kap_used = parent_h[node_h]
+        assert abs(kap_used) <= kappa_max + 1e-12
+        assert pose_free(node_h[0], node_h[1])
+        node_h = prev_node
+
+
+# ---------------------------------------------------------------------------
+# 9. 周期步态调度、多型摆动轨迹、Raibert/LIPM 落足点与高程图安全投影
+# ---------------------------------------------------------------------------
+def test_gait_phase_scheduler_and_raibert_lipm_foothold() -> None:
+    # 1. 四类典型步态（Trot / Pace / Bound / Crawl）相位偏置与支撑数验证
+    gaits = {
+        "Trot": (0.50, {"FL": 0.50, "FR": 0.00, "RL": 0.00, "RR": 0.50}, 2),
+        "Pace": (0.50, {"FL": 0.00, "FR": 0.50, "RL": 0.00, "RR": 0.50}, 2),
+        "Bound": (0.50, {"FL": 0.00, "FR": 0.00, "RL": 0.50, "RR": 0.50}, 2),
+        "Crawl": (0.75, {"FL": 0.00, "RR": 0.25, "FR": 0.50, "RL": 0.75}, 3),
+    }
+    for name, (beta, offs, min_stance) in gaits.items():
+        for k in range(100):
+            u = k / 100.0 + 1e-4  # 避开精确切换边界点
+            n_st = sum(1 for off in offs.values() if ((u + off) % 1.0) < beta)
+            assert n_st >= min_stance, f"{name} at u={u} had only {n_st} stance legs"
+
+    # 2. 摆动轨迹对比：sin^2 / Cycloid / 六次钟形对称多项式 (64 s^3 (1-s)^3)
+    H, T_sw = 0.08, 0.20  # m, s
+    def eval_swing(kind: str, t: float) -> tuple[float, float, float]:
+        s = t / T_sw
+        sd = 1.0 / T_sw
+        if kind == "sin2":
+            z = H * (math.sin(math.pi * s) ** 2)
+            zd = H * math.pi * math.sin(2.0 * math.pi * s) * sd
+            zdd = 2.0 * H * (math.pi**2) * math.cos(2.0 * math.pi * s) * (sd**2)
+            return z, zd, zdd
+        if kind == "cycloid":
+            # 摆线垂向 z(s) = H * (1 - cos(2*pi*s)) / 2 与 sin^2(pi*s) 恒等
+            z = 0.5 * H * (1.0 - math.cos(2.0 * math.pi * s))
+            zd = H * math.pi * math.sin(2.0 * math.pi * s) * sd
+            zdd = 2.0 * H * (math.pi**2) * math.cos(2.0 * math.pi * s) * (sd**2)
+            return z, zd, zdd
+        # 六次钟形对称轨迹：64 * s^3 * (1-s)^3, 起止 z'=z''=0, s=0.5 时 z=H
+        z = H * 64.0 * (s**3) * ((1.0 - s) ** 3)
+        zd = H * 192.0 * (s**2) * ((1.0 - s) ** 2) * (1.0 - 2.0 * s) * sd
+        zdd = H * 192.0 * (2.0 * s - 12.0 * s**2 + 20.0 * s**3 - 10.0 * s**4) * (sd**2)
+        return z, zd, zdd
+
+    for kind in ("sin2", "cycloid", "bell6"):
+        z0, zd0, _ = eval_swing(kind, 0.0)
+        z_mid, zd_mid, _ = eval_swing(kind, 0.5 * T_sw)
+        z1, zd1, _ = eval_swing(kind, T_sw)
+        assert math.isclose(z0, 0.0, abs_tol=1e-12)
+        assert math.isclose(zd0, 0.0, abs_tol=1e-12)
+        assert math.isclose(z_mid, H, abs_tol=1e-12)
+        assert math.isclose(zd_mid, 0.0, abs_tol=1e-12)
+        assert math.isclose(z1, 0.0, abs_tol=1e-12)
+        assert math.isclose(zd1, 0.0, abs_tol=1e-12)
+
+        # 有限差分交叉校验速度与加速度
+        t_chk = 0.045
+        eps = 1e-6
+        z_p, zd_p, _ = eval_swing(kind, t_chk + eps)
+        z_m, zd_m, _ = eval_swing(kind, t_chk - eps)
+        _, zd_c, zdd_c = eval_swing(kind, t_chk)
+        assert math.isclose(zd_c, (z_p - z_m) / (2.0 * eps), rel_tol=1e-6)
+        assert math.isclose(zdd_c, (zd_p - zd_m) / (2.0 * eps), rel_tol=1e-6)
+
+    # 验证 sin^2(pi*s) 与摆线垂向函数逐点恒等
+    for s_val in np.linspace(0.0, 1.0, 11):
+        assert np.allclose(eval_swing("sin2", s_val * T_sw), eval_swing("cycloid", s_val * T_sw), atol=1e-12)
+
+    # 3. Raibert 速度启发式 + LIPM Capture Point 落足点公式验证
+    p_hip = np.array([0.20, 0.15])
+    T_stance = 0.24
+    z0_com = 0.30
+    g = 9.81
+    k_v_lipm = math.sqrt(z0_com / g)  # ≈ 0.174874 s
+    assert math.isclose(k_v_lipm, math.sqrt(0.30 / 9.81), rel_tol=1e-12)
+
+    v = np.array([0.80, 0.10])
+    v_d = np.array([0.50, 0.00])
+    p_foot = p_hip + 0.5 * T_stance * v + k_v_lipm * (v - v_d)
+    # 手算验证：x = 0.20 + 0.12*0.80 + 0.174874*0.30 ≈ 0.348462
+    assert math.isclose(p_foot[0], 0.296 + k_v_lipm * 0.30, rel_tol=1e-12)
+    assert math.isclose(p_foot[1], 0.162 + k_v_lipm * 0.10, rel_tol=1e-12)
+
+    # 4. 高程图可通行性落足点安全投影验证
+    # 局部 7x5 网格，分辨率 0.04 m，中心 (0, 0) 对应名义落足点 (3, 2) 为深坑/障碍
+    res = 0.04
+    unsafe_cells = {(3, 1), (3, 2), (3, 3), (4, 2)}
+    margin_cells = {(2, 1), (2, 2), (2, 3), (3, 0), (3, 4), (4, 1), (4, 3)}
+    p_nom_xy = np.array([3.5 * res, 2.5 * res])
+
+    best_pt = None
+    best_cost = float("inf")
+    w_risk = 0.01  # 风险惩罚权重远大于几厘米偏移代价
+    for ix in range(7):
+        for iy in range(5):
+            if (ix, iy) in unsafe_cells:
+                continue
+            cand = np.array([(ix + 0.5) * res, (iy + 0.5) * res])
+            risk = 1.0 if (ix, iy) in margin_cells else 0.0
+            cost = float(np.sum((cand - p_nom_xy) ** 2)) + w_risk * risk
+            if cost < best_cost:
+                best_cost = cost
+                best_pt = (ix, iy, cand)
+
+    assert best_pt is not None
+    assert best_pt[:2] not in unsafe_cells
+    assert best_pt[:2] not in margin_cells  # 正确避开高风险边缘区，选到最近全安全格 (2,0) 或 (2,4) 或 (1,2)
+    assert math.isclose(float(np.linalg.norm(best_pt[2] - p_nom_xy)), 2.0 * res, rel_tol=1e-12)

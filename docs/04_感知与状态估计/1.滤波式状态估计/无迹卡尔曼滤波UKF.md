@@ -1,231 +1,195 @@
 # 无迹卡尔曼滤波（UKF）：Sigma Points 无迹变换与强非线性估计
 
 !!! abstract "本章定位"
-    - **主线任务**：针对 EKF 在强弯曲非线性（如大角度极坐标测距测角）下丢失二阶曲率、且必须手推复杂解析雅可比的痛点，以**二维雷达极坐标定位**为贯穿案例，建立缩放无迹变换（SUT）二/三阶均值精度证明、基于联合高斯 Schur 补的无雅可比五步递推、双精度数值算例，以及平方根 SR-UKF 与流形 `UKF-M` 的工程防护边界。
-    - **关键对象**：$2n+1$ 个确定性 Sigma Points、缩放超参数 $(\alpha, \beta, \kappa)$、状态—观测交叉协方差 $P_{xz}$、联合高斯 Schur 补更新、平方根 SR-UKF 与流形 `UKF-M`。
-    - **前置与下游**：前置 [扩展卡尔曼滤波（EKF）](扩展卡尔曼滤波EKF.md)、[误差状态卡尔曼滤波（ESKF）](误差状态卡尔曼滤波ESKF.md)、[协方差传播与卡方分布](../../01_数学基础/5.概率统计与随机过程/协方差传播与卡方分布.md)；下游承接 [滤波式状态估计算法对比与工程选型](滤波式状态估计算法对比与工程选型.md)。
+    - **核心问题**：当非线性模型曲率极强导致一阶切线出现明显均值偏置与方差低估，或黑盒动力学根本无法写出解析雅可比时，如何仅用 $2n+1$ 个确定性采样点实现二阶矩高精度递推？
+    - **输入 / 输出**：状态先验 $(\hat x, P)$、非线性黑盒映射 $f, h$ 与超参数 $(\alpha, \beta, \kappa)$ $\to$ 捕获曲率偏移的无雅可比滤波更新与平方根/流形稳定实现。
+    - **前置依赖**：[误差状态卡尔曼滤波（ESKF）](误差状态卡尔曼滤波ESKF.md)、[扩展卡尔曼滤波（EKF）](扩展卡尔曼滤波EKF.md)、[协方差传播与卡方分布](../../01_数学基础/5.概率统计与随机过程/协方差传播与卡方分布.md)。
+    - **后续与验证**：下游由 [滤波式状态估计算法对比与工程选型](滤波式状态估计算法对比与工程选型.md) 收束选型决策；数值验算见 `code/estimation/test_state_estimation.py`（`test_ukf_vs_ekf_polar_to_cartesian`、`test_ukf_full_five_step_update` 与 `test_ukf_sut_moment_recovery_and_second_order_mean`）。
 
-前两章的 EKF 和 ESKF 走的都是同一条数学路线——**用一阶泰勒切线（雅可比矩阵）去逼近非线性函数**。但当遇到两类棘手场景时，这条路线便会失效：（1）模型高度复杂或呈黑盒形式，难以写出解析雅可比；（2）观测或运动函数曲率显著（如大角度误差下的极坐标转直角坐标），一阶切线会丢失二阶海森曲率，导致均值偏置、方差严重低估。**无迹卡尔曼滤波（Unscented Kalman Filter, UKF）换了一条思路：“与其费力将复杂的非线性函数局部线性化为切线，不如选取 $2n+1$ 个确定性代表点（Sigma Points）直接穿过真实非线性函数，再从输出点重构均值与协方差。”**
+想象一台雷达追踪一架距离 $2.0\,\mathrm{m}$、方位角在 $\pi/2$ 附近且带有 $0.25\,\mathrm{rad}$（约 $14.3^\circ$）不确定度的目标。在直角坐标系里，这片不确定区域根本不是一个扁平椭圆，而是一段**向圆心内弯的圆弧带**。如果直接用 EKF 在顶点画一条水平切线，会发生两重灾难：首先，切线均值会自信地停在 $(0,\; 2.000)\,\mathrm{m}$，比真实弧带质心 $(0,\; 1.9385)\,\mathrm{m}$ 偏高整整 $6.15\,\mathrm{cm}$；更致命的是，切线完全看不见弧带两翼的下弯厚度，直接把纵向方差算成 $0.0025\,\mathrm{m^2}$，比真实方差 $0.0097\,\mathrm{m^2}$ **低估了 $74\%$**！
 
-全章围绕“**免求雅可比、攻克强弯曲雷达极坐标估计并守住数值正定底线**”这一条主线，按五个里程碑推进：
+无迹卡尔曼滤波（Unscented Kalman Filter, UKF）提出了一个反直觉却无比犀利的哲学：**与其近似非线性函数，不如近似概率分布本身**。它不去费力对 $f$ 和 $h$ 求解析偏导，而是精心挑选 $2n+1$ 个确定性代表点（Sigma Points）直接穿过真实非线性黑盒，再从输出点云中把均值与协方差统计重构出来。
 
-| 章节里程碑 | 要解决的核心问题 | 学完拿到的关键成果 |
-|---|---|---|
-| **1. 无迹变换与高阶证明** | 采样点放哪、权重怎么设，才能免求导还比 EKF 更准？ | SUT 构造公式、输入一二阶矩恢复与二/三阶泰勒均值严格证明 |
-| **2. 无雅可比五步闭环** | 没算雅可比 $H$，增益 $K$ 和后验协方差 $P$ 怎么闭环？ | 用样本交叉协方差 $P_{xz}$ + 联合高斯 Schur 补导出五步更新与增广法 |
-| **3. 二维雷达双精度手算** | 5 个 Sigma 点穿过极坐标观测模型具体怎么算？ | 完整一步雷达距离—方位角更新算例与正向二阶曲率偏移验证 |
-| **4. 强非线性定量对照** | 面对极坐标转直角坐标，UKF 到底比 EKF 准多少？ | 解析真值 vs EKF vs UKF 定量对比（均值误差降为 **1/76**） |
-| **5. 工程护栏与流形边界** | 为什么标准 UKF 运行中易发生 Cholesky 分解失效？三维如何扩展？ | 负中心权诱因、平方根 **SR-UKF**、流形 **`UKF-M`** 与高维算力红线 |
+---
 
-## 1. 怎么免求雅可比还更准：缩放无迹变换（SUT）
+## 1. 缩放无迹变换（SUT）：矩无损恢复与二阶曲率证明 {: .derivation-heading }
 
-既然希望免去解析求导，为何不直接采用随机采样数千个点的粒子滤波？因为实时嵌入式平台难以承受数千次前向传播的计算开销。UKF 的核心突破在于**缩放无迹变换（Scaled Unscented Transform, SUT）**：只用 **$2n+1$ 个确定性对称点**，就能在输入端无损复原任意相关协方差矩阵，并在穿过非线性函数后自动捕获二阶海森曲率偏移。
+### 1.1 Sigma 点构造与病态超参数陷阱
 
-### 1.1 Sigma 点构造与输入一二阶矩无损恢复
-
-设 $n$ 维欧氏状态的当前均值与对称正定协方差为 $\hat x \in \mathbb{R}^n$、$P \in \mathbb{R}^{n\times n}$。对 $P$ 做 Cholesky 分解得下三角平方根 $P = L L^T$（第 $i$ 列记为 $L_{:,i}$）。定义复合尺度参数 $\lambda = \alpha^2(n + \kappa) - n$：
-
-| 超参数 | 物理含义 | 推荐取值 | 工程影响 |
-|---|---|---|---|
-| **$\alpha$** | 主缩放因子 | $10^{-3} \le \alpha \le 1$ | 控制点群散布半径 $\sqrt{n+\lambda} = \alpha\sqrt{n+\kappa}$；越小越贴近均值 |
-| **$\kappa$** | 二级缩放因子 | $0$ 或 $3-n$ | 高维通常取 $0$ 并靠 $\alpha$ 调节 |
-| **$\beta$** | 先验分布形态参数 | **高斯先验最优取 $\beta = 2$** | 仅修正中心点协方差权重 $W_0^{(c)}$，用于抑制四阶峰度残差 |
-
-$2n+1$ 个 Sigma 点及其**均值权重 $W_i^{(m)}$**、**协方差权重 $W_i^{(c)}$** 定义如下：
+设 $n$ 维欧氏状态的均值为 $\hat x \in \mathbb{R}^n$、对称正定协方差为 $P \in \mathbb{R}^{n\times n}$。对 $P$ 做 Cholesky 分解 $P = L L^{\mathrm T}$（记第 $i$ 列为 $L_{:,i}$），定义复合缩放因子 $\lambda = \alpha^2(n + \kappa) - n$，生成 $2n+1$ 个对称 Sigma 点及两组权重（均值权重 $W_i^{(m)}$ 与协方差权重 $W_i^{(c)}$，图 1）：
 
 $$
 \begin{aligned}
 \mathcal{X}_0 &= \hat x, \\
-\mathcal{X}_i &= \hat x + \sqrt{n+\lambda}\,L_{:,i}, \\
-\mathcal{X}_{i+n} &= \hat x - \sqrt{n+\lambda}\,L_{:,i} && \text{（}i = 1,\dots,n\text{）} \\
+\mathcal{X}_i &= \hat x + \sqrt{n+\lambda}\, L_{:,i}, \\
+\mathcal{X}_{i+n} &= \hat x - \sqrt{n+\lambda}\, L_{:,i} && (i = 1, \dots, n), \\
 W_0^{(m)} &= \frac{\lambda}{n+\lambda}, \\
 W_0^{(c)} &= \frac{\lambda}{n+\lambda} + (1 - \alpha^2 + \beta), \\
-W_i^{(m)} &= W_i^{(c)} = \frac{1}{2(n+\lambda)} && \text{（}i = 1,\dots,2n\text{）}
-\end{aligned}
+W_i^{(m)} &= W_i^{(c)} = \frac{1}{2(n+\lambda)} && (i = 1, \dots, 2n)
+\end{aligned} \tag{1}
 $$
 
-**输入端无损恢复检验**：均值权重之和 $\sum_{i=0}^{2n} W_i^{(m)} = 1$ 且正负对称点偏移互消，故还原均值为 $\hat x$；二阶外积求和满足：
+| 超参数 | 物理控制角色 | 推荐取值 | 典型失效方式 |
+|---|---|---|---|
+| $\alpha$ | 控制采样点散布半径 $\sqrt{n+\lambda} = \alpha\sqrt{n+\kappa}$ | $0.1 \le \alpha \le 1.0$（算例取 $0.5$） | 盲取 $10^{-3}$ 会引爆大数相消（见下账） |
+| $\kappa$ | 二级缩放因子（须满足 $n + \kappa > 0$） | $0$ 或 $3 - n$ | $n + \kappa \le 0$ 导致散布因子无实数根 |
+| $\beta$ | 仅修正中心点协方差权重以补偿四阶峰度 | 高斯先验最优取 $\beta = 2$ | 设错仅影响高阶方差匹配，不影响均值 |
+
+必须警惕许多教材盲目推荐 $\alpha = 10^{-3}$ 的数值灾难：当 $n = 2,\; \kappa = 0,\; \alpha = 10^{-3}$ 时，$n + \lambda = 2\times 10^{-6}$，导致中心权重飙升为 $W_0^{(m)} \approx -10^6$、其余权重各 $+2.5\times 10^5$——加权重构瞬间变成放大六个数量级的大数相消！在强非线性分布下，工程更常用 $\alpha \in [0.1, 1.0]$ 在局部精度与数值条件数之间取得稳健折中。
+
+![缩放无迹变换（SUT）采样、穿行与二阶曲率捕获机制](../../assets/figures/ukf_sut_sigma_sampling.svg)
+
+*图 1　缩放无迹变换（SUT）：$2n+1$ 个确定性点精确承载输入一、二阶矩并直接穿过真实非线性黑盒，输出点群质心自动包含二阶曲率内缩偏移。*
+
+### 1.2 输入端矩恢复与输出端二阶曲率精度证明
+
+**步骤 1｜输入端一、二阶矩精确恢复**：所有均值权重之和 $\sum_{i=0}^{2n} W_i^{(m)} = \frac{\lambda}{n+\lambda} + \frac{2n}{2(n+\lambda)} = 1$，正负点对称抵消，故加权均值严格等于 $\hat x$；中心点偏移为零外积不贡献方差，其余 $2n$ 个点的协方差加权和为：
 
 $$
-\sum_{i=0}^{2n} W_i^{(c)}(\mathcal{X}_i - \hat x)(\mathcal{X}_i - \hat x)^T = 2\sum_{i=1}^{n}\frac{1}{2(n+\lambda)}(n+\lambda)\,L_{:,i}L_{:,i}^T = L L^T = P
+\sum_{i=0}^{2n} W_i^{(c)} (\mathcal{X}_i - \hat x)(\mathcal{X}_i - \hat x)^{\mathrm T}
+= 2 \sum_{i=1}^{n} \frac{n+\lambda}{2(n+\lambda)} L_{:,i} L_{:,i}^{\mathrm T}
+= L L^{\mathrm T} = P
 $$
 
-### 1.2 为什么 SUT 能自动匹配二/三阶泰勒均值
-
-把任意光滑非线性函数 $g_r(x)$ 在 $\hat x$ 附近按偏移 $\Delta_i = \sqrt{n+\lambda}\,L_{:,i}$ 展开至三阶：
-
-$$
-g_r(\hat x \pm \Delta_i) = g_r(\hat x) \pm \nabla g_r(\hat x)\Delta_i + \frac{1}{2}\Delta_i^T \nabla^2 g_r(\hat x)\Delta_i \pm \frac{1}{6} D_{\Delta_i}^3 g_r(\hat x) + \mathcal O(\|\Delta_i\|^4)
-$$
-
-将对称点 $g_r(\hat x + \Delta_i) + g_r(\hat x - \Delta_i)$ 加权求和时，**所有奇数阶导数（一阶梯度与三阶张量）因正负抵消严格归零**，留下精确的二阶海森曲率项：
-
-$$
-\begin{aligned}
-\hat y_r^{\mathrm{SUT}} &= W_0^{(m)} g_r(\hat x) + \sum_{i=1}^{n}\frac{1}{2(n+\lambda)}\bigl[g_r(\hat x + \Delta_i) + g_r(\hat x - \Delta_i)\bigr] \\
-&= g_r(\hat x) + \frac{1}{2}\operatorname{tr}\!\left(\nabla^2 g_r(\hat x)\sum_{i=1}^{n} L_{:,i}L_{:,i}^T\right) + \mathcal O(\|P\|^2) \\
-&= g_r(\hat x) + \frac{1}{2}\operatorname{tr}\!\left(\nabla^2 g_r(\hat x)\,P\right) + \mathcal O(\|P\|^2)
-\end{aligned}
-$$
-
-**核心结论**：SUT 既不需要算二阶海森矩阵 $\nabla^2 g_r$，又能让输出均值自动达到**二阶精度（对对称高斯先验达三阶精度）**，彻底补上了 EKF 丢失的曲率偏移。
-
-![缩放无迹变换 SUT 对称采样与自动捕获二阶海森曲率偏移机理](../../assets/figures/ukf_sut_sigma_sampling.svg)
-
-## 2. 没有雅可比 H 怎么更新：联合高斯 Schur 补五步闭环
-
-理解单次无迹变换后，把它装进递归滤波器会碰到一个关键疑问：**标准 KF/EKF 算增益 $K = P^- H^T S^{-1}$ 时离不开观测雅可比 $H$；UKF 根本不求 $H$，怎么把观测残差反推回状态更新？** 答案是把成对传播点 $(\mathcal{X}_k^{-(i)}, \mathcal{Z}_k^{(i)})$ 的样本外积直接算成**交叉协方差 $P_{xz,k}$**，再套用**多元联合高斯条件分布（Schur 补）定理**。
-
-```mermaid
-flowchart TD
-    A["上次后验 x_k-1, P_k-1"] --> B["1. Cholesky 分解 P_k-1 = L L^T 并生成 Sigma 点，穿过 f(X_i, u_k)"]
-    B --> C["2. 加权重建先验均值 x_k^- 与先验协方差 P_k^- (+ Q_k)"]
-    C --> D["3. 对 P_k^- 重采样并穿过非线性观测模型 Z_i = h(X_i^-)"]
-    D --> E["4. 统计预测观测 z_k^-、创新协方差 S_k 与交叉协方差 P_xz"]
-    E --> F["5. Schur 补闭环：K_k = P_xz S_k^-1，更新 x_k 与 P_k"]
-    F -.->|下一周期| A
-```
-
-### 2.1 加性噪声下的完整五步递推
-
-**步骤 1（预测传播与先验统计重构）**（对 $P_{k-1} = L L^T$ 生成 $\mathcal{X}_{k-1}$，令 $\mathcal{X}_{k|k-1}^{(i)} = f(\mathcal{X}_{k-1}^{(i)}, u_k)$）：
+**步骤 2｜输出端二阶（对称分布下三阶）均值精度证明**：令 $\Delta_i = \sqrt{n+\lambda}\,L_{:,i}$，将光滑非线性标量输出 $g_r(\hat x \pm \Delta_i)$ 泰勒展开至三阶。由于正负对称点相加时所有奇次阶导数（一阶梯度与三阶导数）精确消去，代入式 (1) 权重求均值：
 
 $$
 \begin{aligned}
-\hat x_k^- &= \sum_{i=0}^{2n} W_i^{(m)} \mathcal{X}_{k|k-1}^{(i)}, \\
-P_k^- &= \sum_{i=0}^{2n} W_i^{(c)} \big(\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-\big)\big(\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-\big)^T + Q_k
-\end{aligned}
+\hat y_r^{\mathrm{SUT}}
+&= W_0^{(m)} g_r(\hat x) + \sum_{i=1}^{n} \frac{1}{2(n+\lambda)}\bigl[g_r(\hat x + \Delta_i) + g_r(\hat x - \Delta_i)\bigr] \\
+&= g_r(\hat x) + \frac{1}{2(n+\lambda)} \sum_{i=1}^{n} \Delta_i^{\mathrm T}\nabla^2 g_r(\hat x)\Delta_i + \mathcal{O}(\|P\|^2) \\
+&= g_r(\hat x) + \frac{1}{2}\sum_{i=1}^{n} L_{:,i}^{\mathrm T}\nabla^2 g_r(\hat x) L_{:,i} + \mathcal{O}(\|P\|^2) \\
+&= g_r(\hat x) + \frac{1}{2}\operatorname{tr}\!\big(\nabla^2 g_r(\hat x)\, P\big) + \mathcal{O}(\|P\|^2)
+\end{aligned} \tag{2}
 $$
 
-**步骤 2（量测传播与交叉协方差重构）**：加完 $Q_k$ 后通常对 $P_k^-$ 重新 Cholesky 分解生成 $\mathcal{X}_k^-$（以完整包络 $Q_k$ 注入的新散度），穿过观测模型 $\mathcal{Z}_k^{(i)} = h(\mathcal{X}_k^{-(i)})$：
+式 (2) 右端与真实分布期望 $E[g_r(x)]$ 的二阶泰勒展开逐项重合（对于对称高斯输入，三阶中心矩本身为零，故均值精度直达三阶）。==SUT 全程没有求取任何海森矩阵或雅可比矩阵，却自动捕获了 EKF 丢掉的 $\frac{1}{2}\operatorname{tr}(\nabla^2 g_r P)$ 曲率偏移==。需清醒认识到的是：输出协方差对一般非线性映射仍属近似（$\beta=2$ 仅在轴向匹配四阶峰度），“均值极准”并不代表“方差精确”。
+
+---
+
+## 2. 无雅可比五步递推闭环
+
+不求观测雅可比 $H$，UKF 靠什么算出卡尔曼增益 $K$？答案是利用成对穿行样本的外积直接统计出**状态-观测交叉协方差 $P_{xz,k}$**，再依据线性最小均方准则闭合增益（图 2）。
+
+![UKF 无雅可比五步闭环流程图](../../assets/figures/ukf_five_step_loop.svg)
+
+*图 2　UKF 五步闭环：预测与更新阶段各执行一次采样穿行，量测前须按膨胀后的 $P_k^-$ 重新 Cholesky 采样，最后由交叉协方差 $P_{xz}$ 闭合增益。*
+
+对于加性噪声模型 $x_k = f(x_{k-1}, u_k) + w_{k-1}$、$z_k = h(x_k) + \nu_k$：
+
+**步骤 1｜预测步**：由 $(\hat x_{k-1}, P_{k-1})$ 生成点群 $\mathcal{X}_{k-1}^{(i)}$ 穿过运动模型 $\mathcal{X}_{k|k-1}^{(i)} = f(\mathcal{X}_{k-1}^{(i)}, u_k)$，加权重构 $\hat x_k^-$ 与 $P_k^- = \sum W_i^{(c)} (\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-)(\cdot)^{\mathrm T} + Q_k$。
+
+**步骤 2｜量测重采样与交叉协方差统计**：对加入 $Q_k$ 后的 $P_k^-$ 重新采样 $\mathcal{X}_k^{-(i)}$ 并穿过观测模型得 $\mathcal{Z}_k^{(i)} = h(\mathcal{X}_k^{-(i)})$：
 
 $$
 \begin{aligned}
-\hat z_k^- &= \sum_{i=0}^{2n} W_i^{(m)} \mathcal{Z}_k^{(i)} && \text{（预测观测均值）} \\
-S_k &= \sum_{i=0}^{2n} W_i^{(c)} \big(\mathcal{Z}_k^{(i)} - \hat z_k^-\big)\big(\mathcal{Z}_k^{(i)} - \hat z_k^-\big)^T + R_k && \text{（替代 }H P^- H^T + R\text{）} \\
-P_{xz,k} &= \sum_{i=0}^{2n} W_i^{(c)} \big(\mathcal{X}_k^{-(i)} - \hat x_k^-\big)\big(\mathcal{Z}_k^{(i)} - \hat z_k^-\big)^T && \text{（替代 }P^- H^T\text{）}
-\end{aligned}
+\hat z_k^- &= \sum_{i=0}^{2n} W_i^{(m)} \mathcal{Z}_k^{(i)}, \\
+S_k &= \sum_{i=0}^{2n} W_i^{(c)} \bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)\bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)^{\mathrm T} + R_k, \\
+P_{xz,k} &= \sum_{i=0}^{2n} W_i^{(c)} \bigl(\mathcal{X}_k^{-(i)} - \hat x_k^-\bigr)\bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)^{\mathrm T}
+\end{aligned} \tag{3}
 $$
 
-**步骤 3（联合高斯 Schur 补无雅可比更新）**：将 $[x_k,\; z_k]^T$ 近似为均值为 $[\hat x_k^-,\; \hat z_k^-]^T$、协方差为 $\begin{bmatrix} P_k^- & P_{xz,k} \\ P_{xz,k}^T & S_k \end{bmatrix}$ 的联合高斯分布，由 Schur 补条件分布定理直接闭合：
+**步骤 3｜线性 MMSE 更新**：对 $\hat x_k = \hat x_k^- + K_k(z_k - \hat z_k^-)$ 极小化后验协方差迹，导出无雅可比更新律：
 
 $$
 \begin{aligned}
 K_k &= P_{xz,k} S_k^{-1}, \\
-\hat x_k &= \hat x_k^- + K_k (z_k - \hat z_k^-), \\
-P_k &= P_k^- - K_k S_k K_k^T
+\hat x_k &= \hat x_k^- + K_k(z_k - \hat z_k^-), \\
+P_k &= P_k^- - K_k S_k K_k^{\mathrm T}
 \end{aligned}
+\tag{4}
 $$
 
-### 2.2 非加性噪声的状态增广法
+当噪声以非加性方式耦合（如旋转调制噪声）时，将噪声并入增广状态 $x^a = [x^{\mathrm T}, w^{\mathrm T}, \nu^{\mathrm T}]^{\mathrm T} \in \mathbb{R}^{n_a}$ 联合采样；当分量含角度（如 $\pm\pi$ 边界附近方位角）时，必须以中心点角度为基准将各采样点角度差回绕至 $(-\pi, \pi]$ 后再线性加权平均。
 
-若过程或测量噪声以非线性方式耦合进模型（如 IMU 比力噪声经旋转矩阵调制），只需构造增广状态 $x^a = [x,\; w,\; \nu]^T \in \mathbb{R}^{n_a}$ 与分块协方差 $P^a = \operatorname{blkdiag}(P, Q, R)$，生成 $2n_a + 1$ 个 Sigma 点一次联合传播即可捕获高阶噪声耦合。
+---
 
-!!! tip "无迹递推核心要点"
-    - **免求导本质**：用采样点样本外积 $P_{xz}$ 替代 $P^- H^T$，用 $P_{zz} + R$ 替代 $H P^- H^T + R$，再靠联合高斯 Schur 补直接闭环。
-    - **重采样细节**：加完 $Q_k$ 后重新分解 $P_k^-$ 再过 $h(\cdot)$，才能准确反映过程噪声对观测散度的影响。
+## 3. 二维雷达极坐标更新完整算例
 
-## 3. 亲手算一遍：二维雷达距离—方位角双精度更新
+对照 `test_ukf_full_five_step_update`，取位置先验 $\hat x^- = [3.0, 4.0]^{\mathrm T}\,\mathrm{m}$、$P^- = \operatorname{diag}(0.25, 0.25)$，极坐标观测模型 $h(p_x, p_y) = [\sqrt{p_x^2 + p_y^2},\; \operatorname{atan2}(p_y, p_x)]^{\mathrm T}$、实测 $z = [5.20\,\mathrm{m},\; 0.90\,\mathrm{rad}]^{\mathrm T}$、量测方差 $R = \operatorname{diag}(0.04, 0.0001)$。选 $\alpha = 0.5,\; \beta = 2,\; \kappa = 0$（得 $\sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107,\; W_0^{(m)} = -3,\; W_0^{(c)} = -0.25,\; W_{1..4} = 1$）。
 
-下面代入一组完整双精度数据，亲手走完 5 个 Sigma 点穿过强非线性雷达模型 $h(p_x, p_y) = [\sqrt{p_x^2 + p_y^2},\; \operatorname{atan2}(p_y, p_x)]^T$ 的更新全过程。
-
-**给定先验与雷达量测**（取 $\alpha = 0.5,\; \beta = 2.0,\; \kappa = 0 \Rightarrow \lambda = -1.5,\; \sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107$）：
-
-$$
-\begin{aligned}
-\hat x^- &= \begin{bmatrix} 3.0 \\ 4.0 \end{bmatrix}, \\
-P^- &= \begin{bmatrix} 0.25 & 0 \\ 0 & 0.25 \end{bmatrix}, \\
-R &= \begin{bmatrix} 0.04 & 0 \\ 0 & 0.0001 \end{bmatrix}, \\
-z &= \begin{bmatrix} 5.20 \\ 0.90 \end{bmatrix}
-\end{aligned}
-$$
-
-**步骤 1（生成 5 个 Sigma 点并穿过观测模型 $h$）**（$L = \operatorname{diag}(0.5, 0.5)$，步长偏移 $0.353553$）：
-
-| 序号 | 状态 Sigma 点 $\mathcal{X}_i = [p_x, p_y]^T$ | 观测传播点 $\mathcal{Z}_i = [r, \theta]^T$ | $W_i^{(m)}$ | $W_i^{(c)}$ |
+| 序号 | 状态 Sigma 点 $[p_x, p_y]^{\mathrm T}$ | 观测传播点 $[r, \theta]^{\mathrm T}$ | $W_i^{(m)}$ | $W_i^{(c)}$ |
 |---|---|---|---|---|
-| $0$ | $[3.000000,\; 4.000000]^T$ | $[5.000000,\; 0.927295]^T$ | **$-3$** | **$-0.25$** |
-| $1$ | $[3.353553,\; 4.000000]^T$ | $[5.219801,\; 0.873082]^T$ | $1$ | $1$ |
-| $2$ | $[2.646447,\; 4.000000]^T$ | $[4.796215,\; 0.986302]^T$ | $1$ | $1$ |
-| $3$ | $[3.000000,\; 4.353553]^T$ | $[5.287100,\; 0.967429]^T$ | $1$ | $1$ |
-| $4$ | $[3.000000,\; 3.646447]^T$ | $[4.721925,\; 0.882355]^T$ | $1$ | $1$ |
+| 0 | $[3.000000,\; 4.000000]^{\mathrm T}$ | $[5.000000,\; 0.927295]^{\mathrm T}$ | $-3$ | $-0.25$ |
+| 1 | $[3.353553,\; 4.000000]^{\mathrm T}$ | $[5.219801,\; 0.873082]^{\mathrm T}$ | $1$ | $1$ |
+| 2 | $[3.000000,\; 4.353553]^{\mathrm T}$ | $[5.287100,\; 0.967429]^{\mathrm T}$ | $1$ | $1$ |
+| 3 | $[2.646447,\; 4.000000]^{\mathrm T}$ | $[4.796215,\; 0.986302]^{\mathrm T}$ | $1$ | $1$ |
+| 4 | $[3.000000,\; 3.646447]^{\mathrm T}$ | $[4.721925,\; 0.882355]^{\mathrm T}$ | $1$ | $1$ |
 
-**步骤 2（预测观测均值与创新）**：
-
-$$
-\begin{aligned}
-\hat z^- &= \sum_{i=0}^{4} W_i^{(m)} \mathcal{Z}_i \approx \begin{bmatrix} \mathbf{5.025041} \\ 0.927282 \end{bmatrix}, \\
-y &= z - \hat z^- \approx \begin{bmatrix} 0.174959 \\ -0.027282 \end{bmatrix}
-\end{aligned}
-$$
-
-**亮点观察**：欧氏距离 $r = \sqrt{p_x^2 + p_y^2}$ 是严格凸函数，EKF 停在 $5.000\,\mathrm m$，而 UKF 自动捕获出 **$5.025\,\mathrm m > 5.000\,\mathrm m$** 的正向二阶曲率偏移。
-
-**步骤 3（统计 $S, P_{xz}$ 并完成更新）**：
+按式 (3)–(4) 统计得：预测观测均值 $\hat z^- = [5.025041,\; 0.927282]^{\mathrm T}$——注意预测距离比 EKF 中心点 $5.000\,\mathrm{m}$ 多出 $0.025\,\mathrm{m}$，与海森曲率理论解 $5 + \frac{1}{2}\operatorname{tr}(\nabla^2 r\, P^-) = 5.025\,\mathrm{m}$ 吻合至小数点后第四位！继续算出：
 
 $$
 \begin{aligned}
-S &\approx \begin{bmatrix} 0.290690 & 0.000078 \\ 0.000078 & 0.010151 \end{bmatrix}, \\
-P_{xz} &\approx \begin{bmatrix} 0.149760 & -0.040029 \\ 0.199820 & 0.030078 \end{bmatrix} \\
-K &= P_{xz} S^{-1} \approx \begin{bmatrix} 0.516244 & -3.947283 \\ 0.686606 & 2.957771 \end{bmatrix}, \\
-\hat x &\approx \begin{bmatrix} \mathbf{3.198011} \\ \mathbf{4.039435} \end{bmatrix}, \\
-P &\approx \begin{bmatrix} \mathbf{0.014681} & 0.015571 \\ 0.015571 & \mathbf{0.023839} \end{bmatrix}
+S &= \begin{bmatrix}0.290690 & 0.000078 \\ 0.000078 & 0.010151\end{bmatrix}, \\
+P_{xz} &= \begin{bmatrix}0.149760 & -0.040029 \\ 0.199820 & 0.030078\end{bmatrix}, \\
+K &= \begin{bmatrix}0.516244 & -3.947283 \\ 0.686606 & 2.957771\end{bmatrix}, \\
+\hat x &= \begin{bmatrix}3.198011 \\ 4.039435\end{bmatrix}, \\
+P &= \begin{bmatrix}0.014681 & 0.015571 \\ 0.015571 & 0.023839\end{bmatrix}
 \end{aligned}
 $$
 
-后验位置换算回极坐标为距原点 **$5.152\,\mathrm m$**、方位角 **$0.901\,\mathrm{rad}$**，精准贴近实测 $[5.20,\; 0.90]$，方差由 $0.25$ 显著收缩至 $0.015/0.024$。
+如图 3 所示，后验位置（极坐标等价 $[5.152\,\mathrm{m}, 0.901\,\mathrm{rad}]$）紧贴精度极高的方位角观测线而略离噪声较大的距离测量，同时生成的交叉方差 $0.015571$ 使后验不确定椭圆沿雷达视线切向收缩。
 
-## 4. 强非线性定量对照：极坐标转直角坐标（真值 vs EKF vs UKF）
+![二维雷达距离-方位角 UKF 单步更新算例图](../../assets/figures/ukf_radar_example.svg)
 
-为了定量呈现 UKF 相对 EKF 的精度优势，考察最经典的强弯曲变换：极坐标先验 $\hat x = [r,\; \theta]^T = [2.0,\; \pi/2]^T$、$P_x = \operatorname{diag}(0.05^2,\; 0.25^2)$，经 $h(r,\theta) = [r\cos\theta,\; r\sin\theta]^T$ 映射至直角坐标。利用高斯特征函数 $E[\cos\delta] = e^{-\sigma_\theta^2/2}$ 可得解析真值：
+*图 3　二维雷达算例：5 个 Sigma 点穿过极坐标映射后自动捕获距离凸曲率，后验位置 $(3.198, 4.039)$ 在高精度方位角方向上迅速收敛。*
 
-| 对比方案 | 纵轴均值 $E[y]\,(\mathrm m)$ | 均值绝对误差（相对真值） | 横向方差 $\operatorname{Var}(x)\,(\mathrm m^2)$ | 纵向方差 $\operatorname{Var}(y)\,(\mathrm m^2)$ |
+---
+
+## 4. 强非线性定量对照：为何 UKF 均值误差仅 EKF 的 1/76
+
+回到开篇的极坐标转直角坐标强弯曲问题（`test_ukf_vs_ekf_polar_to_cartesian`）：设 $r \sim \mathcal{N}(2.0, 0.05^2)$、$\theta \sim \mathcal{N}(\pi/2, 0.25^2)$ 经 $[r\cos\theta, r\sin\theta]^{\mathrm T}$ 映射，UKF 取 $(\alpha=0.5, \beta=2, \kappa=0)$（**引用 UKF 数值必须绑定超参数**）：
+
+| 方法 | 纵轴均值 $E[y]\;(\mathrm{m})$ | 均值绝对误差 | 横向方差 ($\mathrm{m^2}$) | 纵向方差 ($\mathrm{m^2}$) |
 |---|---|---|---|---|
-| **精确解析真值** | **$1.938466$** | $0$ | **$0.235153$** | **$0.009695$** |
-| **EKF（一阶切线）** | $2.000000$ | $0.061534$ | $0.250000$ | **$0.002500$（低估近 4 倍）** |
-| **UKF（5 个 Sigma 点）** | **$1.937663$** | **$0.000804$（误差降为 EKF 的 1/76）** | **$0.247407$** | **$0.011243$** |
+| **解析真值** | $1.938466$ | $0$ | $0.235153$ | $0.009695$ |
+| **EKF（一阶切线）** | $2.000000$ | $0.061534$ | $0.250000$ | $0.002500$（**低估 74%**） |
+| **UKF（$\alpha=0.5$）** | $1.937663$ | $0.000804$（**EKF 的 1/76**） | $0.247407$ | $0.011243$（高估约 16%） |
 
-**物理直觉**：极坐标不确定区域呈圆弧向圆心内弯，真实质心必然缩进至 $1.9385\,\mathrm m$，且两翼弯曲拉厚了纵向方差（从 $0.0025$ 扩至 $0.0097$）。EKF 在顶点拉出一条水平直线，既丢了质心内缩又把纵向方差低估近 4 倍；UKF 凭借左右角扰动点直接感知圆弧内弯，把均值误差压缩到 EKF 的 **1/76**。
+如图 4 所示，弧带质心的真实内缩被左右两个角扰动点直接捕捉；但若把 $\alpha$ 换成 $1.0$，纵向方差高估反而恶化至 $44\%$——超参数没有“全统计量同时最优”的银定值。
 
-![极坐标转直角坐标强弯曲下 EKF 一阶切线与 UKF 精准捕获曲率数值对比](../../assets/figures/ukf_polar_curvature_vs_ekf.svg)
+![极坐标转直角坐标下真实圆弧分布与 EKF/UKF 对比](../../assets/figures/ukf_polar_curvature_vs_ekf.svg)
 
-## 5. 工程护栏与流形边界：SR-UKF、UKF-M 与算力红线
+*图 4　强弯曲分布定量对比（$\alpha = 0.5$）：EKF 一阶切线椭圆完全丢掉弧带质心内缩与纵向厚度，UKF 均值几乎贴合解析真值 $1.9385\,\mathrm{m}$。*
 
-UKF 虽然精度高且免求雅可比，但直接将标准公式部署到嵌入式平台极易触发三类工程隐患。下表先总览这三道工程关：
+---
 
-| 工程风险 | 触发根源 | 工程标准解法 |
-|---|---|---|
-| **运行时 Cholesky 崩溃** | 负中心权 $W_0^{(c)} < 0$ + 减法更新 $P^- - K S K^T$ 致失正定 | 改用递推平方根因子的 **SR-UKF**（QR 分解 + `cholupdate`） |
-| **三维姿态模长破坏与角度跳变** | 直接对 4 维四元数加减 $\pm\sqrt{n+\lambda}L$ 脱离单位球面 | 改用切空间流形采样 **`UKF-M`**（$\boxplus/\boxminus$ 映射） |
-| **高维稠密观测算力爆炸** | 每步须执行 $2n+1$ 次全量 $f, h$ 评估（增广时更多） | 仅用于中低维强非线性（$n \le 15$）；稠密 SLAM 选 **IEKF** |
+## 5. 三道工程护栏：SR-UKF、UKF-M 与求值成本边界
 
-1. **为什么标准 UKF 容易在 Cholesky 分解处崩溃？** 当 $\alpha < 1$（如第 3 节取 $\alpha = 0.5$ 得 $W_0^{(c)} = -0.25 < 0$）时，重构协方差要减去中心外积，叠加标准减法更新 $P_k = P_k^- - K_k S_k K_k^T$（不像 EKF 有 Joseph 正定结构），极易在浮点舍入下出现负特征值导致 `Cholesky decomposition failed`。高可靠工程必须采用 **平方根 UKF（SR-UKF）**：全程直接递推 Cholesky 因子 $S_x$（$P = S_x S_x^T$），用 **QR 分解** 与 **秩-1 降阶更新（`cholupdate`）** 替代显式相减，从结构上锁死半正定。
-2. **三维旋转不能直接对四元数采样**：直接对四元数加减 Sigma 偏移会破坏 $\|q\|=1$ 且遇到 $\pm\pi$ 角度回环时线性加权会算出反方向均值。正确做法是 **流形无迹滤波（UKF-M）**：在切空间 $T_{\hat x}\mathcal{M} \cong \mathbb{R}^d$ 生成 $2d+1$ 个切向量 $\xi_i$，经 $\mathcal{X}_i = \hat x \boxplus \xi_i$ 过物理模型，再用 $\boxminus$ 拉回切空间统计。
-3. **算力红线**：$n \le 15$ 且观测稀疏（如雷达目标跟踪、四足躯干估计）时 $2n+1$ 倍求值完全可控；面对每帧数千点面残差的稠密激光 SLAM（如 FAST-LIO2），调用 $2n+1$ 次全量近邻搜索代价远高于迭代 ESKF（IEKF）。
+标准 UKF 在实机长时间运行时有三道不可忽视的工程暗礁（图 5）：
 
-**向下一篇过渡**：至此，线性 KF、非线性 EKF、流形切空间 ESKF/IEKF 与无导数采样 UKF/SR-UKF 四大滤波支柱已经全部学完。拿到一台真实机器人立项时，究竟该选哪一套、如何避免多传感器重复计权、上线跑偏后按什么顺序排错？下一篇 [滤波式状态估计算法对比与工程选型](滤波式状态估计算法对比与工程选型.md) 将把这四类滤波器收束为一套可直接落地的工程决策与排障手册。
+![UKF 数值正定性、流形约束与计算成本三道工程护栏](../../assets/figures/ukf_engineering_guards.svg)
 
-!!! tip "工程护栏与边界核心要点"
-    - **防崩溃首选 SR-UKF**：标准减法更新 $P^- - K S K^T$ 叠加负中心权 $W_0^{(c)} < 0$ 极易触发 Cholesky 崩溃，高可靠部署应直接递推平方根因子。
-    - **流形与算力红线**：三维旋转严禁直接对四元数欧氏采样（须用切空间 `UKF-M`）；高维稠密点云场景（如每帧上千平面点）应优先选用 **IEKF** 而非 UKF。
+*图 5　UKF 三道工程护栏：负中心权重需升级平方根形式 SR-UKF，三维姿态须采用切空间 UKF-M，稠密观测须先行核算 $(2n+1)$ 倍模型调用代价。*
 
-## 6. 易混概念与工程红线
+1. **负中心权重导致 Cholesky 崩溃 $\to$ 平方根形式（SR-UKF）**：由于 $\alpha < 1$ 常使 $W_0^{(c)} < 0$，加之式 (4) 的减法更新 $P^- - K S K^{\mathrm T}$ 缺乏 EKF Joseph 形式的结构正定保障，浮点舍入累积常导致几分钟后 $P$ 出现负特征值并使 Cholesky 分解抛出异常。长期运行的高可靠系统应采用 **SR-UKF**，直接利用 QR 分解与秩一降阶（`cholupdate` downdate）递推协方差平方根因子 $S_x$，从结构上锁定 $P = S_x S_x^{\mathrm T} \succeq 0$。
+2. **三维旋转禁止欧氏采样 $\to$ 流形无迹滤波（UKF-M）**：绝不能对 4 分量单位四元数直接加减 $\pm\sqrt{n+\lambda} L_{:,i}$。**UKF-M** 在当前姿态的 3 维欧氏切空间中生成 $2d+1$ 个切向量 $\xi_i$，经指数映射 $\hat x \boxplus \xi_i$ 推至流形穿过模型，再用 $\boxminus$ 拉回切空间统计均值和方差。
+3. **计算成本红线在模型调用次数**：每步需调用 $2n+1$ 次运动与观测函数。对于低维稀疏追踪这是极小开销；但在每帧上千个平面点的稠密激光 SLAM 中，每次观测评估都包含全量近邻搜索，$2n+1$ 倍调用量使算力成本远高于 IEKF（见下一篇定量对照）。
 
-| 常见误区 | 准确认识与工程红线 |
-|---|---|
-| UKF 像粒子滤波一样靠随机撒点 | UKF 只用 **$2n+1$ 个确定性对称点**，无随机抖动、算力低几个量级 |
-| UKF 不用求雅可比，所以也不需要标定 $Q$ 和 $R$ | UKF 仍严格依赖准确的 $Q, R$ 标定，不能替代噪声建模 |
-| UKF 的协方差更新和 EKF 一样默认保正定 | 减法式 $P^- - K S K^T$ 叠加负权 $W_0^{(c)}<0$ 易失正定；**高可靠场景用 SR-UKF** |
-| UKF 精度比 EKF 高，所有三维 SLAM 都该换 UKF | 稠密点云/高维观测下 $2n+1$ 倍评估代价过高，**高维 SLAM 优先 IEKF/因子图** |
-| 直接把四元数放进标准 UKF 采样就行 | 会破坏单位模长且导致协方差秩亏；**三维姿态必须用流形 `UKF-M`** |
+---
 
-## 7. 自测题
+## 6. 总结与自测题
 
-1. UKF 不求观测雅可比 $H$，如何避免算增益 $K = P^- H^T S^{-1}$ 时“找不到 $H$”的困境？
-2. 在极坐标转直角坐标算例中，输入分布完全对称，为什么 EKF 的 $y$ 均值总是比真值偏高且纵向方差严重低估？
-3. 实机部署标准 UKF 运行数分钟后抛出 `Cholesky failed: not positive definite`，最先应排查哪三个诱因？
+UKF 用确定性对称采样穿行真实非线性函数，免除了繁琐的解析雅可比求导，并通过 $P_{xz} S^{-1}$ 完美闭合卡尔曼更新；面对极坐标等强弯曲映射，其均值精度远胜 EKF（算例误差压缩至 1/76）。工程部署时必须用 SR-UKF 守住正定性、用 UKF-M 守住三维流形几何，并把“$(2n+1)\times$ 单次模型调用耗时”作为选型准入门槛。
 
-??? info "自测参考解析（点击展开核对）"
-    1. UKF 将 $2n+1$ 个 Sigma 点同时穿过状态与观测模型，直接用成对传播点的加权样本外积算得**状态—观测交叉协方差 $P_{xz}$**（替代 $P^- H^T$）与**创新协方差 $S = P_{zz} + R$**（替代 $H P^- H^T + R$），再由联合高斯 Schur 补定理 $K = P_{xz} S^{-1}$ 闭合更新，全程无需解析求导。
-    2. 极坐标圆弧向圆心凹陷弯曲，对称角扰动使左右两翼点均向 $-y$ 方向回弯，真实质心内缩至 $r_0 e^{-\sigma_\theta^2/2} \approx 1.9385\,\mathrm m$ 且拉宽了纵向厚度；EKF 在切点拉直成水平线，丢掉二阶海森曲率，导致均值停在 $2.000\,\mathrm m$ 且纵向方差低估近 4 倍。
-    3. 一查 $\alpha$ 过小导致负中心协方差权重 $W_0^{(c)} < 0$ 破坏正定性（调大 $\alpha$ 或改用 **SR-UKF**）；二查标准减法更新 $P^- - K S K^T$ 浮点舍入失正定（用 SR-UKF 的 QR + 秩-1 降阶替代）；三查状态中是否混入过参数四元数导致秩亏（改用流形 **`UKF-M`**）。
+### 自测题
+
+1. UKF 既然完全不求观测雅可比 $H$，更新公式里的增益 $K$ 是怎么闭合出来的？哪两个样本统计量分别替代了 $P^- H^{\mathrm T}$ 与 $H P^- H^{\mathrm T} + R$？
+2. 在 §4 极坐标算例中，为什么 EKF 的 $E[y]$ 偏高、纵向方差被严重低估 $74\%$？为什么 UKF 的纵向方差也依然高估了 $16\%$ 而不是零误差？
+3. 标准 UKF 在真机跑了几分钟后突然报 Cholesky 分解失败，按什么顺序排查三个根因？
+4. 为什么把 $\alpha$ 从 $0.5$ 压小到 $10^{-3}$ 往往会让嵌入式单精度 UKF 变得更差而不是更准？
+
+??? example "参考解析"
+    1. 利用成对穿行点云的样本外积算出状态-观测交叉协方差 $P_{xz}$（替代 $P^- H^{\mathrm T}$）与创新协方差 $S = P_{zz} + R$（替代 $H P^- H^{\mathrm T} + R$），由线性 MMSE 准则直接闭合为 $K = P_{xz} S^{-1}$。
+    2. 极坐标圆弧带向圆心内弯，真实质心内缩至 $1.9385\,\mathrm{m}$ 且两翼弯曲拉开纵向方差；EKF 沿顶点切线线性化完全丢失曲率。UKF 虽精确捕获了二阶曲率均值，但输出协方差只是加权样本近似，$\beta=2$ 仅在轴向匹配四阶峰度，无法消除高阶交叉曲率误差。
+    3. 按顺序排查：① $\alpha$ 是否过小导致负中心权重放大量级与舍入；② 减法更新 $P^- - K S K^{\mathrm T}$ 是否累积浮点误差破坏正定（应升级 SR-UKF）；③ 状态向量是否混入过参数化四元数导致秩亏（应改用切空间 UKF-M）。
+    4. $n=2, \kappa=0, \alpha=10^{-3}$ 时 $n+\lambda = 2\times 10^{-6}$，中心点权重 $W_0^{(m)} \approx -10^6$、轴向权重 $+2.5\times 10^5$，加权重构退化为大数相消，将浮点舍入误差放大六个数量级。
+
+---
+
+## 参考资料
+
+- Julier, S. J., & Uhlmann, J. K. A New Extension of the Kalman Filter to Nonlinear Systems. *Proc. SPIE*, 1997.
+- Wan, E. A., & van der Merwe, R. The Unscented Kalman Filter for Nonlinear Estimation. *IEEE AS-SPCC*, 2000.
+- van der Merwe, R., & Wan, E. A. The Square-Root Unscented Kalman Filter for State and Parameter-Estimation. *IEEE ICASSP*, 2001.
+- Hertzberg, C., et al. Integrating Generic Sensor Fusion Algorithms with Sound State Representations Through Encapsulation of Manifolds. *Information Fusion*, 2013.（UKF-M 流形框架）

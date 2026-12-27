@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="360" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">单步 TD 误差：实际一步结果与原预期的差（手算例）</text>
+<rect x="30" y="60" width="200" height="80" rx="8" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="130" y="90" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">原预期</text>
+<text x="130" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">本拍旧估值 = 50</text>
+<rect x="260" y="60" width="200" height="80" rx="8" fill="#fef9c3" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="360" y="86" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">实际一步</text>
+<text x="360" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">当步奖励 −2</text>
+<text x="360" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#0f172a">下拍估值 60，折扣 0.9</text>
+<rect x="490" y="60" width="200" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="590" y="90" text-anchor="middle" font-size="12.5" font-weight="400" fill="#475569">TD 误差</text>
+<text x="590" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">52 − 50 = +2.0</text>
+<line x1="232" y1="100" x2="258" y2="100" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="462" y1="100" x2="488" y2="100" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="360" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">一步目标 = −2 + 0.9 × 60 = 52</text>
+<text x="360" y="198" text-anchor="middle" font-size="12.5" font-weight="400" fill="#334155">负奖励不等于负优势：下拍估值跃升覆盖了当步扣分</text>
+</svg>

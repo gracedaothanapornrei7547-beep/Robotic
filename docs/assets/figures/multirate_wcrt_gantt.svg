@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="290" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">临界瞬间甘特图：慢任务最坏响应 6.95 毫秒（周期 10 毫秒）</text>
+<text x="140" y="83" font-size="12.5" fill="#1e293b" text-anchor="end">快采（1 毫秒）</text>
+<rect x="150" y="66" width="520" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<rect x="150.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<rect x="202.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<rect x="254.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<rect x="306.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<rect x="358.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<rect x="410.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<rect x="462.0" y="66" width="13.0" height="26" fill="#2563eb"/>
+<text x="140" y="127" font-size="12.5" fill="#1e293b" text-anchor="end">平衡（5 毫秒）</text>
+<rect x="150" y="110" width="520" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<rect x="163.0" y="110" width="39.0" height="26" fill="#0d9488"/>
+<rect x="215.0" y="110" width="23.4" height="26" fill="#0d9488"/>
+<rect x="423.0" y="110" width="39.0" height="26" fill="#0d9488"/>
+<rect x="475.0" y="110" width="23.4" height="26" fill="#0d9488"/>
+<text x="140" y="171" font-size="12.5" fill="#1e293b" text-anchor="end">慢任务（10 毫秒）</text>
+<rect x="150" y="154" width="520" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<rect x="238.4" y="154" width="15.6" height="26" fill="#ea580c"/>
+<rect x="267.0" y="154" width="39.0" height="26" fill="#ea580c"/>
+<rect x="319.0" y="154" width="39.0" height="26" fill="#ea580c"/>
+<rect x="371.0" y="154" width="39.0" height="26" fill="#ea580c"/>
+<rect x="498.4" y="154" width="13.0" height="26" fill="#ea580c"/>
+<line x1="150" y1="52" x2="150" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="150" y="200" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+<line x1="202" y1="52" x2="202" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="202" y="200" font-size="11.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="254" y1="52" x2="254" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="254" y="200" font-size="11.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="306" y1="52" x2="306" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="306" y="200" font-size="11.5" fill="#475569" text-anchor="middle">3</text>
+<line x1="358" y1="52" x2="358" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="358" y="200" font-size="11.5" fill="#475569" text-anchor="middle">4</text>
+<line x1="410" y1="52" x2="410" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="410" y="200" font-size="11.5" fill="#475569" text-anchor="middle">5</text>
+<line x1="462" y1="52" x2="462" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="462" y="200" font-size="11.5" fill="#475569" text-anchor="middle">6</text>
+<line x1="514" y1="52" x2="514" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="514" y="200" font-size="11.5" fill="#475569" text-anchor="middle">7</text>
+<line x1="566" y1="52" x2="566" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="566" y="200" font-size="11.5" fill="#475569" text-anchor="middle">8</text>
+<line x1="618" y1="52" x2="618" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="618" y="200" font-size="11.5" fill="#475569" text-anchor="middle">9</text>
+<line x1="670" y1="52" x2="670" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+<text x="670" y="200" font-size="11.5" fill="#475569" text-anchor="middle">10</text>
+<text x="684" y="200" font-size="11.5" fill="#475569" text-anchor="start">毫秒</text>
+<line x1="511.40000000000003" y1="52" x2="511.40000000000003" y2="180" stroke="#16a34a" stroke-width="2.2"/>
+<text x="511.40000000000003" y="46" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">6.95 完工</text>
+<line x1="670" y1="52" x2="670" y2="180" stroke="#dc2626" stroke-width="2.2"/>
+<text x="666" y="46" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="bold">10 截止</text>
+<line x1="511.40000000000003" y1="224" x2="670" y2="224" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="511.40000000000003" y1="219" x2="511.40000000000003" y2="229" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="670" y1="219" x2="670" y2="229" stroke="#16a34a" stroke-width="1.8"/>
+<text x="590.7" y="246" font-size="12.5" fill="#16a34a" text-anchor="middle">裕度 3.05 毫秒</text>
+<text x="360" y="272" font-size="12.5" fill="#475569" text-anchor="middle">三任务在 0 时刻同时触发；慢任务被抢占 7 次快采与 2 次平衡后完工</text>
+</svg>

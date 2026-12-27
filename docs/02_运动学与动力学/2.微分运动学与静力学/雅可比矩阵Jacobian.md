@@ -1,311 +1,314 @@
 # 雅可比矩阵 Jacobian
 
 !!! abstract "本章定位"
-    - **解决什么问题**：围绕关节空间与任务空间之间的一阶微分映射，把同一个雅可比矩阵 $J(q)$ 展开为四把控制工具——**速度映射 $V = J\dot q$、加速度偏置 $\dot V = J\ddot q + \dot J\dot q$、虚功静力矩对偶 $\tau = J^T F$，以及 SVD 奇异谱/可操作度椭球/冗余零空间**。
-    - **范围与前置**：前置 [正运动学与 DH 参数](../1.刚体与串联运动学/正运动学与DH参数.md)、[分块矩阵、伪逆与零空间投影](../../01_数学基础/1.线性代数与矩阵计算/分块矩阵伪逆与零空间投影.md) 与 [$SO(3)$、$SE(3)$ 与李代数局部扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)；正文聚焦串联机构（闭链五杆见 [闭链动力学与 MPC+WBC 核心算法](../../09_个人项目集合/2.十二自由度并联腿四足/闭链动力学与MPC_WBC核心算法.md)），数值算例均在 `code/kinematics/test_jacobian.py` 通过双精度核验。
-    - **下游衔接**：质心雅可比直连 [拉格朗日动力学](../4.刚体动力学与递归算法/拉格朗日动力学.md) 的 $M(q)$ 组装，虚功项 $J_c^T F_c$ 与无滑移约束 $J_c\ddot q + \dot J_c\dot q = 0$ 直连 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md) 与 WBC。
+    - **核心问题与动机**：正运动学只回答“末端此刻在哪”，而实时控制发生在速度、加速度与力层面——如何用同一个矩阵 $J(q)$ 统领关节速度映射、$\dot J\dot q$ 偏置加速度、虚功静力对偶 $\tau = J^T F$ 以及奇异可操作度诊断？
+    - **前置依赖**：[正运动学与 DH 参数](../1.刚体与串联运动学/正运动学与DH参数.md)、[旋量理论与指数积 PoE 正运动学](../1.刚体与串联运动学/旋量理论与指数积PoE正运动学.md)、[逆运动学与奇异性](../1.刚体与串联运动学/逆运动学与奇异性.md)、[分块矩阵、伪逆与零空间投影](../../01_数学基础/1.线性代数与矩阵计算/分块矩阵伪逆与零空间投影.md) 与 [SO(3)、SE(3) 与李代数局部扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)。
+    - **下游衔接**：质心雅可比直接组装 [拉格朗日动力学](../4.刚体动力学与递归算法/拉格朗日动力学.md) 的质量矩阵 $M(q)$；接触雅可比转置 $J_c^T F_c$ 与加速度无滑移约束直连 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md)；并联五杆隐函数雅可比见 [闭链动力学与 MPC+WBC 核心算法](../../09_个人项目集合/2.十二自由度并联腿四足/闭链动力学与MPC_WBC核心算法.md)。
+    - **配套验证**：`code/kinematics/test_jacobian.py`（20 组随机有限差分校验 $<10^{-8}$、虚功功率守恒与奇异行列式测试）。
 
-## 1. 全章主线与符号约定
+## 1. 一个矩阵，控制全链条的五种读法
 
-正运动学 $p = f(q)$ 只能回答“末端此刻位于何处”，而实时控制必须同时回答四个瞬时问题：关节速度如何映射为末端速度、高速运动时末端加速度会产生怎样的偏置项、末端施加广义力 $F$ 时关节需提供多大静力矩、以及奇异构型与冗余自由度如何量化和利用。这四个问题的共同枢纽正是<span class="ekf-key">雅可比矩阵（Jacobian）</span>，全章按五步依次展开：
+在工业机械臂高速画圆弧、或者四足机器人用足端力抗拒地面冲击时，最常遇到的两类“玄学故障”其实都源自同一个矩阵：第一类是机器人高速过弯时末端轨迹明显往弯心外侧“飘”，即使关节加速度跟踪完美也不顶用——这是控制器漏掉了加速度映射里的**偏置项 $\dot J\dot q$**；第二类是足式虚拟模型控制（VMC）或机械臂笛卡尔阻抗上电的一瞬间，关节猛地向反方向弹飞——往往是因为把“环境作用在末端的外力 $F_{\mathrm{ext}}$”和“末端向外输出的作用力 $F$”符号写反，或者混用了 Pinocchio 的 `WORLD` 与 `LOCAL_WORLD_ALIGNED` 参考系。
 
-- **§2.1 2R 位置雅可比**：从平面 2R 直接求导，建立“第 $j$ 列 = 单关节单位转速对应的末端速度”与“两列共线即奇异”的几何直觉。
-- **§2.2 三维 6D 几何/空间/解析 Jacobian**：用 FK 副产物 $(z_{i-1}, p_{i-1})$ 叉乘组装三维雅可比，并厘清伴随互换与欧拉角解析奇异。
-- **§2.3 加速度映射与 $\dot J\dot q$**：对速度式再求一次导，分离出 CTC/OSC/WBC 不可漏掉的向心/科氏偏置加速度。
-- **§2.4 虚功原理与静力对偶**：用虚功守恒三步导出 $\tau = J^T F$，打通 VMC 与笛卡尔阻抗的力矩分配。
-- **§2.5 SVD 奇异谱、椭球对偶与零空间**：揭示速度椭球（$\sigma_i$）与静力椭球（$1/\sigma_i$）的互逆关系，以及冗余臂如何用 $(I - J^+ J)\dot q_0$ 叠加次级任务。
+正运动学 $p = f(q)$ 只是静态的几何位置映射，把它在当前构型处一阶线性化，得到的**雅可比矩阵（Jacobian）$J(q)$** 才是连接关节空间与任务空间的物理枢纽：
+- 正向乘 $J$，把关节转速变成末端线/角速度；
+- 对时间再求一次导，分离出高速运动时的离心与科氏偏置 $\dot J\dot q$；
+- 借助虚功原理反向乘 $J^T$，把末端接触力直接分配成关节力矩；
+- 对 $J$ 做奇异值分解（SVD），立刻量化哪条方向会“动不了却白承力”，以及冗余自由度能在哪个零空间里自由调整姿态。
+
+## 2. 旋量顺序、力符号与适用边界
+
+在推导五组核心映射之前，必须先把工程实现中最易引发灾难的**旋量排列顺序**与**广义力符号方向**完全锁死：
+
+- **6D 速度排列约定（线量在前）**：本章沿用第一章李代数与 PoE 篇的约定，六维速度旋量取先线量后角量 $V = [v^T,\ \omega^T]^T$，与 Pinocchio、MuJoCo 及 WBC 一致；而后续 [牛顿欧拉与 RNEA](../4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 及 [CRBA 与 ABA 正动力学](../4.刚体动力学与递归算法/CRBA与ABA正动力学.md) 沿用 Featherstone 教材的角量在前 $[\omega^T,\ v_O^T]^T$。跨节拼接代码时必须做上下三维分块置换。
+- **力方向约定**：本篇中的 $F$ 统一定义为**机器人对环境主动施加的末端广义力**，$\tau$ 是产生该输出力所需的关节驱动力矩，对应虚功对偶 $\tau = J^T F$。若输入量是**环境反作用于机器人的外力 $F_{\mathrm{ext}}$**（例如地面支撑力或六维力传感器读数），则 $F_{\mathrm{ext}} = -F$：此时在动力学方程右侧它贡献广义推力 $+J^T F_{\mathrm{ext}}$，而电机为平衡它需要输出的静态力矩为 $-J^T F_{\mathrm{ext}}$。
 
 | 符号 | 维度 | 物理意义 | 单位 |
 |---|---|---|---|
-| $q$ | $n\times 1$ | 转动关节广义位置向量 | $\mathrm{rad}$ |
-| $\dot q, \ddot q$ | $n\times 1$ | 关节速度与加速度向量 | $\mathrm{rad/s},\;\mathrm{rad/s^2}$ |
-| $p$ | $m\times 1$ | 末端位置向量（2R 中 $m=2$，三维空间 $m=3$） | $\mathrm{m}$ |
-| $V = [v^T, \omega^T]^T$ | $6\times 1$ | 三维末端线速度与角速度旋量 | $\mathrm{m/s},\;\mathrm{rad/s}$ |
-| $J(q)$ | $6\times n$（或 $m\times n$） | 雅可比矩阵（分块 $J = [J_v;\, J_\omega]$） | $\mathrm{m/rad},\;1$ |
-| $F$ | $6\times 1$（或 $m\times 1$） | 机器人对环境施加的末端广义力（与 $V$ 同向约定） | $\mathrm{N},\;\mathrm{N\cdot m}$ |
-| $\tau$ | $n\times 1$ | 平衡该末端作用力所需的关节驱动力矩 | $\mathrm{N\cdot m}$ |
+| $q,\ \dot q,\ \ddot q$ | $n\times 1$ | 关节位置、速度、加速度 | $\mathrm{rad},\ \mathrm{rad/s},\ \mathrm{rad/s^2}$ |
+| $p,\ \dot p$ | $m\times 1$ | 末端位置与线速度（平面 2R 取 $m=2$） | $\mathrm{m},\ \mathrm{m/s}$ |
+| $V = [v^T,\ \omega^T]^T$ | $6\times 1$ | 六维末端线速度与角速度旋量（线量在前） | $\mathrm{m/s},\ \mathrm{rad/s}$ |
+| $J(q) = [J_v;\ J_\omega]$ | $6\times n$（或 $m\times n$） | 几何雅可比矩阵，上块对应线量、下块对应角量 | $\mathrm{m/rad}$ 与 $1$ |
+| $F,\ \tau$ | $6\times 1,\ n\times 1$ | 机器人对外输出广义力与对应平衡关节力矩 | $\mathrm{N},\ \mathrm{N\cdot m}$ |
+| $z_{i-1},\ p_{i-1},\ p_e$ | $3\times 1$ | 第 $i$ 关节单位轴向、关节原点与末端参考点（基座系） | $1,\ \mathrm{m},\ \mathrm{m}$ |
 
-基准推导采用刚体无变形、无间隙的平面 2R 机械臂（连杆长 $l_1, l_2$，相对转角 $q_1, q_2$），其正运动学为：
+本章以理想刚体、无弹性、无背隙的光滑机构为前提，重点围绕平面 2R（正运动学 $x = l_1\cos q_1 + l_2\cos(q_1+q_2)$，$y = l_1\sin q_1 + l_2\sin(q_1+q_2)$）与通用三维串联链展开。$J(q)$ 是当前构型处的局部一阶线性化，只对瞬时速度和无穷小虚位移严格成立，有限步位移必须通过积分或迭代处理。
 
-$$
-\begin{aligned}
-x &= l_1\cos q_1 + l_2\cos(q_1 + q_2) \\
-y &= l_1\sin q_1 + l_2\sin(q_1 + q_2)
-\end{aligned}
-$$
+## 3. 核心推导 {: .derivation-heading }
 
-## 2. 核心数学推导
+### 3.1 平面 2R 位置雅可比：列的几何直觉与奇异本质
 
-### 2.1 平面 2R 位置雅可比与行列式
-
-为了直观揭示“关节角速度如何线性映射到末端速度”以及“伸直构型为何丧失自由度”，先对平面 2R 正运动学求一次时间导数，建立最简位置雅可比 $J_p(q)$。设关节轨迹为 $q = q(t)$，末端轨迹为 $p(t) = f(q(t))$，对时间应用多元复合函数链式法则：
+直接对平面 2R 正运动学 $p(t) = f(q(t))$ 应用多元链式求导，得 $\dot p = J_p(q)\dot q$。记 $s_1=\sin q_1,\, c_1=\cos q_1,\, s_{12}=\sin(q_1+q_2),\, c_{12}=\cos(q_1+q_2)$，逐项求偏导：
 
 $$
-\begin{aligned}
-\dot x &= \frac{\partial x}{\partial q_1}\dot q_1 + \frac{\partial x}{\partial q_2}\dot q_2 \\
-\dot y &= \frac{\partial y}{\partial q_1}\dot q_1 + \frac{\partial y}{\partial q_2}\dot q_2
-\end{aligned}
-$$
-
-写成矩阵形式，定义位置雅可比 $J_p(q) = \partial f(q)/\partial q$，即 $\dot p = J_p(q)\dot q$。记 $s_1=\sin q_1$、$c_1=\cos q_1$、$s_{12}=\sin(q_1+q_2)$、$c_{12}=\cos(q_1+q_2)$，逐项求偏导组装得：
-
-$$
-J_p(q) =
+J_p(q) = \frac{\partial f(q)}{\partial q} =
 \begin{bmatrix}
 -l_1 s_1 - l_2 s_{12} & -l_2 s_{12} \\
-l_1 c_1 + l_2 c_{12} & l_2 c_{12}
-\end{bmatrix}
+\phantom{-}l_1 c_1 + l_2 c_{12} & \phantom{-}l_2 c_{12}
+\end{bmatrix}.
 $$
 
-按二阶行列式展开、消去交叉项并应用差角正弦公式：
+如果将 $J_p = [J_1\ \ J_2]$ 按列拆解，$\dot p = J_1\dot q_1 + J_2\dot q_2$ 立刻展现出极强的几何直觉：令 $\dot q = e_j$（仅让第 $j$ 关节以 $1\ \mathrm{rad/s}$ 旋转、其余锁死），则 $\dot p = J_j$。也就是说，==**雅可比矩阵的第 $j$ 列，正是第 $j$ 关节单独作单位转速运动时所贡献的末端速度**==。具体到 2R：$J_1$ 是末端绕肩关节 $O$ 刚性旋转的切向速度（垂直于肩-腕连线）；$J_2$ 是末端绕肘关节 $P_1$ 旋转的切向速度（垂直于小臂）。
+
+展开 $J_p$ 的行列式并用正弦差角公式化简（$l_2^2 s_{12}c_{12}$ 精确抵消）：
 
 $$
 \begin{aligned}
 \det J_p(q)
-&= (-l_1 s_1 - l_2 s_{12})(l_2 c_{12}) \\
-&\quad - (-l_2 s_{12})(l_1 c_1 + l_2 c_{12}) \\
-&= l_1 l_2 (s_{12} c_1 - c_{12} s_1) = l_1 l_2 \sin q_2
+&= (-l_1 s_1 - l_2 s_{12})(l_2 c_{12}) - (-l_2 s_{12})(l_1 c_1 + l_2 c_{12}) \\
+&= l_1 l_2\,(s_{12}c_1 - c_{12}s_1) = l_1 l_2 \sin q_2 .
 \end{aligned}
 $$
 
-把 $J_p = [J_1\;\; J_2]$ 按列拆开，$\dot p = J_1\dot q_1 + J_2\dot q_2$。第 $j$ 列的物理意义就是锁死其余关节、仅令第 $j$ 关节以 $1\;\mathrm{rad/s}$ 旋转时末端的速度矢量；<span class="ekf-key">当两列共线（$\det J_p = l_1 l_2 \sin q_2 = 0$，即伸直或折叠）时，雅可比降秩奇异</span>。
+当肘角 $q_2 = 0$（手臂全伸直）或 $q_2 = \pm\pi$（全折叠）时，$\det J_p = 0$：此时肩-腕连线与小臂重合，$J_1$ 与 $J_2$ 两列向量严格共线，无论电机转得多快，末端沿臂杆径向的速度输出都恒为零——这就是运动学奇异的纯粹几何来源。
 
 ![平面 2R 位置雅可比逐列几何意义](../../assets/figures/jacobian_2r_columns.svg)
 
-### 2.2 三维六维几何雅可比、空间/体 Jacobian 与解析 Jacobian 换算
+*图 1　平面 2R 位置雅可比列的几何意义（$l_1=0.3, l_2=0.2, q=[35^\circ, 55^\circ]$）：$J_1$ 垂直于肩到末端连线，$J_2$ 垂直于第二连杆*
 
-直接对位置方程求偏导只适合 2R 这类低维平面机构；对于三维 6 轴/7 轴机械臂，旋转矩阵无法直接按标量求偏导且符号展开极其繁琐。沿用上一节“第 $i$ 列即单关节单位转速带来的末端速度”这一直觉，工程上直接用正运动学递推出的关节轴 $z_{i-1}$ 与原点 $p_{i-1}$ 按叉乘逐列组装**六维几何雅可比**，再经伴随变换与欧拉角雅可比打通不同参考系之间的换算。在三维空间中，末端线速度 $v \in \mathbb{R}^3$ 与角速度 $\omega \in \mathbb{R}^3$ 构成六维速度旋量：
+### 3.2 三维六维几何雅可比：叉乘组装、伴随换系与解析雅可比
+
+面对三维空间机械臂的 $3\times 3$ 旋转矩阵时，对欧拉角或旋转矩阵逐元素求导极其冗长。直接沿用“第 $i$ 列等于第 $i$ 关节单独单位转动产生的末端旋量”这把钥匙，三维六维<span class="ekf-key">几何雅可比</span>可以一行写就。
+
+令线量在前的 6D 速度旋量满足：
+
+$$
+\boxed{
+\begin{aligned}
+V &= \begin{bmatrix}v \\ \omega\end{bmatrix} = J(q)\dot q, \\
+J(q) &= \begin{bmatrix}J_v(q) \\ J_\omega(q)\end{bmatrix} \in \mathbb{R}^{6\times n}
+\end{aligned}
+} \tag{1}
+$$
+
+在任意瞬时构型下，冻结其余所有关节，只让第 $i$ 个转动关节以角速度 $\dot q_i$ 绕轴 $z_{i-1}$（经过点 $p_{i-1}$）旋转。此时整段下游连杆携末端 $p_e$ 作纯刚体定轴转动：其角速度为 $z_{i-1}\dot q_i$，而末端点相对于转轴点的位置矢量为 $p_e - p_{i-1}$，由刚体速度公式 $v = \omega \times r$ 得线速度贡献为 $\bigl[z_{i-1}\times(p_e-p_{i-1})\bigr]\dot q_i$。令 $\dot q_i = 1$ 即得第 $i$ 列；对于移动（棱柱）关节，由于不产生角速度，列向量为 $[z_{i-1};\ 0_{3\times 1}]$：
+
+$$
+\boxed{
+\begin{aligned}
+J_i^{\mathrm{rot}} &= \begin{bmatrix}z_{i-1}\times(p_e-p_{i-1}) \\ z_{i-1}\end{bmatrix}, \\
+J_i^{\mathrm{pris}} &= \begin{bmatrix}z_{i-1} \\ 0_{3\times 1}\end{bmatrix}
+\end{aligned}
+} \tag{2}
+$$
+
+式 (2) 直接消费正运动学保存的中间帧 $T_{0,i-1}$ 数据（若基于 URDF，则直接取基座系下的真实关节轴向与原点），所得到的线速度是末端参考点 $p_e$ 在世界方向下的瞬时速度，对应于 Pinocchio 中的 `LOCAL_WORLD_ALIGNED` 参考系约定。
+
+如果控制器需要切换在 **空间固定系 $\{s\}$（`WORLD`）** 与 **末端随体系 $\{b\}$（`LOCAL`）** 之间表达速度旋量，则通过我们在 [旋量理论与指数积 PoE 正运动学](../1.刚体与串联运动学/旋量理论与指数积PoE正运动学.md) 已推得的 $SE(3)$ 伴随矩阵（位姿 $T_{sb}=(R_{sb}, p_{sb})$）完成转换：
+
+$$
+\boxed{
+\begin{aligned}
+J_s(q) &= \operatorname{Ad}_{T_{sb}(q)}\,J_b(q), \\
+\operatorname{Ad}_{T_{sb}} &= \begin{bmatrix}R_{sb} & [p_{sb}]_\times R_{sb} \\ 0 & R_{sb}\end{bmatrix}
+\end{aligned}
+}\tag{3}
+$$
+
+务必注意右上耦合块 $[p_{sb}]_\times R_{sb}$ 的物理含义：`WORLD` 空间系线速度 $v_s = R_{sb}v_b + p_{sb}\times(R_{sb}\omega_b)$ 描述的是刚体上经过世界原点处的速度，比末端点真实速度 $\dot p_e = R_{sb}v_b$ 多出了杠杆叉乘项 $p_{sb}\times\omega$。切勿直接拿 `WORLD` 雅可比的上三行去控制末端点轨迹！
+
+此外，还需严格区分**几何雅可比 $J_{\mathrm{geom}}$** 与**解析雅可比 $J_a(q) = \partial\chi/\partial q$**。后者是对某套最小姿态参数（如 ZYX 欧拉角 $\Theta=[\phi,\theta,\psi]^T$）直接求偏导，输出的下半块是 $\dot\Theta$ 而非物理角速度 $\omega$。由 $\omega^W = E_W(\Theta)\dot\Theta$ 可得两者换算：
 
 $$
 \begin{aligned}
-V &= \begin{bmatrix} v \\ \omega \end{bmatrix} = \begin{bmatrix} J_v(q) \\ J_\omega(q) \end{bmatrix}\dot q = J(q)\dot q, \\
-J(q) &\in \mathbb{R}^{6\times n}
+J_{\mathrm{geom}}(q) &= \begin{bmatrix}I_3 & 0 \\ 0 & E_W(\Theta)\end{bmatrix} J_a(q), \\
+J_a(q) &= \begin{bmatrix}I_3 & 0 \\ 0 & E_W(\Theta)^{-1}\end{bmatrix} J_{\mathrm{geom}}(q).
 \end{aligned}
 $$
 
-冻结其余所有关节，仅令第 $i$ 个转动关节旋转。设其在基座系下的单位旋转轴为 $z_{i-1}$，关节原点为 $p_{i-1}$，末端参考点为 $p_e$。由刚体定轴转动关系与线性叠加原理，<span class="ekf-key">几何 Jacobian 的转动关节第 $i$ 列</span>为：
+在俯仰角 $\theta = \pm 90^\circ$ 的万向节锁处，$E_W(\Theta)^{-1}$ 奇异导致 $J_a$ 虚假发散，但机械臂机构本身并未奇异。因此，动力学计算与虚功静力映射必须始终使用几何雅可比。
+
+![三维几何雅可比的叉乘杠杆与三种参考系](../../assets/figures/jacobian_3d_screw_and_frames.svg)
+
+*图 2　三维几何雅可比的叉乘组装（左）及 `LOCAL`、`LOCAL_WORLD_ALIGNED` 与 `WORLD` 三种参考系表达差异（右）*
+
+### 3.3 二阶加速度映射：偏置加速度 $\dot J\dot q$ 从何而来
+
+速度级控制只用到式 (1)，但在计算力矩控制（CTC）、操作空间控制（OSC）和全身控制（WBC）中，期望轨迹直接给定在任务空间加速度 $\dot V_d$ 上。对 $V(t) = J(q(t))\dot q(t)$ 按时间应用乘积法则，由于 $J(q)$ 的每一列随连杆转动都在实时旋转，求导后必然多出第二项：
 
 $$
-J_i =
-\begin{bmatrix}
-z_{i-1} \times (p_e - p_{i-1}) \\
-z_{i-1}
+\boxed{\dot V = J(q)\ddot q + \dot J(q,\dot q)\dot q.} \tag{4}
+$$
+
+其中 $\dot J(q,\dot q)\dot q$ 称为<span class="ekf-key">偏置加速度（Bias Acceleration）</span>。即便所有电机停止加速（$\ddot q = 0$），只要关节在高速匀速转动（$\dot q \ne 0$），末端速度方向仍会不断转向，从而产生非零的向心与科氏加速度。
+
+以平面 2R 为例对 $J_p$ 逐元素求时间导数再右乘 $\dot q$：
+
+$$
+\begin{aligned}
+\dot J_p\dot q
+&=\begin{bmatrix}
+-l_1 c_1 \dot q_1 - l_2 c_{12}(\dot q_1 + \dot q_2) & -l_2 c_{12}(\dot q_1 + \dot q_2) \\
+-l_1 s_1 \dot q_1 - l_2 s_{12}(\dot q_1 + \dot q_2) & -l_2 s_{12}(\dot q_1 + \dot q_2)
 \end{bmatrix}
-$$
-
-若第 $i$ 个关节为移动（棱柱）关节，它不产生角速度，对应列为 $[z_{i-1};\, 0_{3\times 1}]$。使用 URDF 等非 DH 坐标系时，直接取各关节在基座系下的真实转轴方向与原点坐标代入叉乘即可。
-
-**空间 Jacobian $J_s$ 与体 Jacobian $J_b$ 的伴随互换**：在旋量指数积（PoE）表述中，若把速度旋量分别表达在基座空间系 $\{s\}$ 与末端随体系 $\{b\}$ 下（顺序记为**线速度在前** $[v^T, \omega^T]^T$，与第一章 [SO(3)、SE(3) 与李代数局部扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md) 及 Pinocchio / WBC 一致），两者的 Jacobian 直接通过 $SE(3)$ 伴随矩阵 $\operatorname{Ad}_{T_{sb}}$ 互换：
-
-$$
-\begin{aligned}
-J_s(q) &= \operatorname{Ad}_{T_{sb}(q)}\, J_b(q), \\
-\operatorname{Ad}_{T_{sb}} &= \begin{bmatrix} R_{sb} & [p_{sb}]_\times R_{sb} \\ 0 & R_{sb} \end{bmatrix}
-\end{aligned}
-$$
-
-注意：后续第 4 节（[牛顿欧拉与 RNEA](../4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 与 [CRBA 与 ABA 正动力学](../4.刚体动力学与递归算法/CRBA与ABA正动力学.md)）采用 Featherstone 经典的**角速度在前**排列 $v = [\omega^T, v_O^T]^T$，此时对应的 $6\times 6$ 运动变换矩阵非对角块位于左下角而非右上角；在跨章对照或写代码时务必先核对上下 3 维的排列顺序。
-
-**几何 Jacobian 与解析 Jacobian 的显式换算**：解析 Jacobian $J_a(q) = \partial \chi/\partial q$ 映射到最小姿态参数（如 ZYX 欧拉角 $\Theta = [\phi, \theta, \psi]^T$）的导数 $\dot\Theta$。由第一章 §3.5 已推导的 $\omega^W = E_W(\Theta)\dot\Theta$ 可知，两者满足：
-
-$$
-\begin{aligned}
-J_{\mathrm{geom}}(q) &= \begin{bmatrix} I_3 & 0 \\ 0 & E_W(\Theta) \end{bmatrix} J_a(q) \\[6pt]
-J_a(q) &= \begin{bmatrix} I_3 & 0 \\ 0 & E_W(\Theta)^{-1} \end{bmatrix} J_{\mathrm{geom}}(q)
-\end{aligned}
-$$
-
-可见当俯仰角 $\theta \to \pm 90^\circ$ 时，$E_W(\Theta)^{-1}$ 奇异，解析 Jacobian 会引入表示奇异（万向节锁）；而<span class="ekf-key">几何 Jacobian 始终只反映真实的机构运动学奇异性</span>，可直接用于虚功映射 $\tau = J^T F$ 与动力学建模。下图对比了三维几何 Jacobian 的叉乘杠杆直观及三种常用参考系约定：
-
-![三维几何 Jacobian 叉乘杠杆直观与三种参考系对比](../../assets/figures/jacobian_3d_screw_and_frames.svg)
-
-### 2.3 加速度映射与向心附加项
-
-一阶速度映射 $V = J\dot q$ 足以支撑速度控制与数值 IK；但进入计算力矩（CTC）、操作空间控制（OSC）或全身控制（WBC）后，控制器必须把任务空间期望加速度 $\dot V_d$ 约束到关节加速度 $\ddot q$。为此对速度方程再求一次时间导数，显式分离出连杆旋转引起的向心/科氏偏置加速度 $\dot J\dot q$。对 $V(t) = J(q(t))\dot q(t)$ 关于时间求导：
-
-$$
-\dot V = J(q)\ddot q + \dot J(q,\dot q)\dot q
-$$
-
-附加项 $\dot J\dot q$ 来自机器人运动时各连杆坐标系的旋转与伸缩。对平面 2R 的 $J_p(q)$ 逐元素求时间导数再乘以 $\dot q$，可得显式向心加速度项：
-
-$$
-\dot J_p(q, \dot q)\dot q =
-\begin{bmatrix}
+\begin{bmatrix}\dot q_1 \\ \dot q_2\end{bmatrix} \\
+&=\begin{bmatrix}
 -l_1 c_1 \dot q_1^2 - l_2 c_{12}(\dot q_1 + \dot q_2)^2 \\
 -l_1 s_1 \dot q_1^2 - l_2 s_{12}(\dot q_1 + \dot q_2)^2
-\end{bmatrix}
-$$
-
-即使关节加速度 $\ddot q = 0$，只要 $\dot q \neq 0$，末端加速度 $\dot V$ 通常仍不为零。在现代三维刚体库（如 Pinocchio）中，工程上通常**不显式构造三维矩阵 $\dot J$**，而是<span class="ekf-key">令 $\ddot q = 0$ 调用一次运动学前向递推即可直接拿到末端偏置加速度 $a_{\mathrm{bias}} = \dot J(q, \dot q)\dot q$</span>，在 CTC、OSC 和 WBC 中直接复用。
-
-### 2.4 虚功原理与静力矩对偶
-
-位置、速度、加速度三条运动传递链齐备后，把方向反过来——在足式虚拟模型控制（VMC）与机械臂笛卡尔阻抗控制中，核心问题是“末端要对环境输出期望广义力 $F$，各关节电机应出多大静力矩 $\tau$”。借助分析力学的**虚功原理**，无需重新建力学方程，直接复用同一个雅可比矩阵的转置即可建立力与力矩的对偶关系。考虑无摩擦理想机构，当末端向环境施加广义力 $F$ 并产生虚位移 $\delta x = J(q)\delta q$ 时，任务空间与关节空间虚功相等：
-
-$$
-\begin{aligned}
-F^T \delta x &= \tau^T \delta q && \text{（虚功守恒）} \\
-F^T J(q)\delta q &= \tau^T \delta q && \text{（代入 } \delta x = J\delta q \text{）} \\
-\bigl(\tau - J^T(q)F\bigr)^T \delta q &= 0 && \text{（移项并转置内积）}
+\end{bmatrix}.
 \end{aligned}
 $$
 
-由于各广义虚位移分量相互独立，括号内必为零，得到机器人力控制的核心对偶式：<span class="ekf-key">静力矩映射 $\tau = J^T(q) F$</span>。该式只映射静态末端外力（足式 VMC 与笛卡尔阻抗外环的直接接口），高速大惯量工况仍需叠加重力 $g(q)$、科氏力 $C(q,\dot q)\dot q$ 与惯性项 $M(q)\ddot q$。下图汇总了二阶加速度拆分与虚功静力矩的对偶关系：
+结果正是两根连杆各自的向心加速度之和（分别沿连杆指向肩关节与肘关节）。在复杂三维多自由度机器人中，工程代码通常不显式构造三维张量 $\partial J/\partial q$，而是在刚体运动学库（如 Pinocchio）中置 $\ddot q = 0$ 跑一趟正向运动学，直接取经典加速度（`getFrameClassicalAcceleration`）作为 $a_{\mathrm{bias}} = \dot J\dot q$，从而避免高速圆弧运动时出现系统性的离心外飘滞后。
 
-![末端加速度拆分与虚功静力矩对偶映射](../../assets/figures/jacobian_acc_and_virtual_work.svg)
+![关节匀速转动时末端仍有偏置加速度](../../assets/figures/jacobian_acc_and_virtual_work.svg)
 
-### 2.5 SVD 奇异谱、四个基本子空间、可操作度椭球与冗余零空间
+*图 3　当 $\ddot q = 0$ 但 $\dot q \ne 0$ 时，末端速度方向持续偏转，产生指向转心的偏置加速度 $\dot J\dot q$*
 
-运动链（$J$）与静力链（$J^T$）闭合后，还剩“诊断与调优”两个关键问题：如何定量刻画奇异构型下“哪个方向丧失运动能力、却能承受极大静力”，以及 7 轴冗余臂多出的自由度如何用于避限位、避障而不破坏末端主任务。对 $J \in \mathbb{R}^{m\times n}$ 做奇异值分解 $J = U\Sigma V^T$，即可将奇异谱、速度/静力椭球对偶与冗余零空间系统阐明。Moore-Penrose 伪逆与阻尼最小二乘（DLS）在奇异值谱上的作用为：
+### 3.4 虚功原理与静力对偶：$\tau = J^T F$
+
+无论是四足机器人的足端虚拟模型控制（VMC），还是机械臂的笛卡尔柔顺阻抗控制，都需要回答同一个逆向力映射问题：要让末端向环境输出期望广义力 $F$，各关节电机应输出多大力矩 $\tau$？利用**虚功原理**，我们不需要建立额外的力学方程即可证明答案就是 $J$ 的转置。
+
+考虑理想无摩擦刚体机构，给关节施加一组无穷小虚位移 $\delta q$，末端对应产生一阶虚位移 $\delta x = J(q)\delta q$。由于理想机构内部不储存或耗散能量，电机做的虚功必须严格等于末端对环境做的虚功：
 
 $$
 \begin{aligned}
-J^+ &= \sum_{i=1}^{r}\frac{1}{\sigma_i} v_i u_i^T \\
-J_{\mathrm{DLS}} &= \sum_{i=1}^{r}\frac{\sigma_i}{\sigma_i^2 + \lambda^2} v_i u_i^T
+\tau^T \delta q &= F^T \delta x \\
+&= F^T J(q)\delta q = \bigl(J^T(q)F\bigr)^T \delta q \\
+\implies \bigl(\tau - J^T(q)F\bigr)^T \delta q &= 0 .
 \end{aligned}
 $$
 
-结合第一章 [分块矩阵、伪逆与零空间投影](../../01_数学基础/1.线性代数与矩阵计算/分块矩阵伪逆与零空间投影.md) 的**四个基本子空间**，可以清晰把握奇异构型的双面性：
-
-- **可达速度空间 $\mathcal{R}(J)$ 与奇异受力空间 $\ker(J^T)$**：当 $\sigma_i \to 0$ 时，机械臂沿左奇异方向 $u_i$ 输出有限速度需要无穷大关节转速；相反，沿该方向施加外力落在 $\ker(J^T)$ 内（$J^T F = 0$），可由结构内力承受而不消耗电机力矩。
-- **速度椭球与静力椭球的互逆对偶**：在单位关节速度球 $\|\dot q\|_2^2 = 1$ 下，末端速度满足 $V^T (JJ^T)^{-1} V = 1$，椭球半轴长为 $\sigma_i$；在单位关节力矩球 $\|\tau\|_2^2 = 1$ 下，末端最大输出静力满足 $F^T (JJ^T) F = 1$，椭球半轴长为 $1/\sigma_i$。两者主轴完全重合但长短严格倒置——<span class="ekf-key">运动能力最强的方向，恰恰是静力输出能力最弱的方向</span>。
-
-工程上常用 Yoshikawa 可操作度 $w(q) = \sqrt{\det(JJ^T)} = \prod_{i=1}^m \sigma_i$（正比于速度椭球体积）衡量远离奇异点的程度，或用各向同性指标 $1/\kappa(J) = \sigma_{\min}/\sigma_{\max}$ 评估方向均匀性。下图对照了常规满秩构型与边界奇异构型下的可操作度椭圆退化形态：
-
-![常规满秩构型与边界奇异构型的可操作度椭圆对比](../../assets/figures/jacobian_manipulability_compare.svg)
-
-对于冗余机械臂（$n > m$）在满行秩条件下的运动学通解为：
+因为广义虚位移 $\delta q$ 的各分量相互独立且任意（可逐次取标准基向量 $e_i$），括号内向量必恒为零：
 
 $$
-\dot q = J^+ V_d + \bigl(I - J^+ J\bigr)\dot q_0
+\boxed{\tau = J^T(q) F.} \tag{5}
 $$
 
-第二项<span class="ekf-key">将辅助速度 $\dot q_0$（避限位、避障、姿态优化）投影到运动学零空间 $\ker(J)$，在不破坏主任务 $J\dot q = V_d$ 的前提下利用冗余自由度</span>。DLS 正则化推导与自适应阻尼策略详见 [逆运动学与奇异性](../1.刚体与串联运动学/逆运动学与奇异性.md)。
+式 (5) 与速度映射式 (1) 构成完美的线性代数对偶（见图 4），其标量功率形式为 $F^T V = \tau^T \dot q$。务必谨记两项使用边界：第一，式 (5) 仅描述**静态或准静态力平衡**，一旦进入高速高加速度运动，必须叠加惯性项 $M\ddot q$、科氏项 $C\dot q$ 与重力补偿 $G(q)$；第二，如 §2 所约定的，若输入的向量是环境作用于机器人的外力 $F_{\mathrm{ext}}$，则需按 $-J^T F_{\mathrm{ext}}$ 计算平衡电机力矩，或在动力学方程右端写为 $+J^T F_{\mathrm{ext}}$。
 
-!!! derivation "核心推导结论 · 微分运动学与静力学四组核心关系"
-    1. **一阶与二阶运动学**：$V = J(q)\dot q$、$\dot V = J(q)\ddot q + \dot J(q,\dot q)\dot q$，其中 $J_s = \operatorname{Ad}_{T_{sb}} J_b$。
-    2. **静力对偶与子空间**：虚功守恒导出 $\tau = J^T(q)F$；奇异处 $\ker(J^T)$ 承载结构反力而不耗电机力矩，冗余臂以 $(I - J^+ J)\dot q_0$ 在 $\ker(J)$ 内执行次级任务。
+![虚功对偶：速度正向乘 J，静力反向乘 J 的转置](../../assets/figures/jacobian_virtual_work_duality.svg)
 
-## 3. 核心关系速查
+*图 4　速度映射与静力映射的虚功对偶：矩阵互为转置，能量功率 $F^T V = \tau^T \dot q$ 严格守恒*
 
-将第 2 节推导的六组核心映射按物理含义与典型控制场景集中汇总，方便写控制器与代码核对时直接查阅：
+### 3.5 SVD 奇异谱、可操作度椭球与冗余零空间
 
-| 核心关系式 | 物理意义 | 典型应用场景 |
-|---|---|---|
-| $p = f(q)$ | 非线性几何位置映射 | 正运动学求解、碰撞包络计算 |
-| $V = J(q)\dot q$ | 局部线性速度映射 | 速度控制、雅可比迭代逆解、观测线性化 |
-| $\dot V = J\ddot q + \dot J\dot q$ | 二阶加速度映射 | CTC、OSC、WBC 任务空间加速度约束 |
-| $\tau = J^T(q)F$ | 虚功静力与力矩对偶映射 | VMC、笛卡尔阻抗控制、地面反力映射 |
-| $J_s = \operatorname{Ad}_{T_{sb}} J_b$ | 空间系与体坐标系旋量 Jacobian 转换 | PoE 现代机器人学、不同参考系间映射 |
-| $\dot q = J^+ V_d + (I-J^+J)\dot q_0$ | 最小范数逆解与零空间投影 | 冗余机械臂避限位、主次运动学任务 |
+对一般 $J \in \mathbb{R}^{m\times n}$ 作奇异值分解 $J = U\Sigma V^T$（非零奇异值 $\sigma_1 \ge \cdots \ge \sigma_r > 0$，$r=\operatorname{rank} J$），能同时揭示机器人构型的运动极限、静力承载极限与冗余自运动潜力。
 
-## 4. 完整数值算例
-
-已知平面 2R 参数 $l_1 = 0.3\;\mathrm{m}$、$l_2 = 0.2\;\mathrm{m}$（此处取独立简化尺寸以便与 `test_jacobian.py` 对应；后续动力学章节统一取 $L_1=0.5,\; L_2=0.4\;\mathrm{m}$），构型 $q = [0,\; \pi/2]^T\;\mathrm{rad}$，关节速度 $\dot q = [1,\; 2]^T\;\mathrm{rad/s}$，末端输出力 $F = [10,\; 20]^T\;\mathrm{N}$。
-
-**步骤 1：组装位置雅可比**。因 $q_1 = 0,\; q_1+q_2 = \pi/2$，有 $s_1=0,\; c_1=1,\; s_{12}=1,\; c_{12}=0$：
+**速度椭球与静力椭球的几何互逆性**：设 $J$ 满行秩（$r=m$），考虑单位关节速度超球 $\|\dot q\|_2 = 1$。作正交坐标变换 $\alpha = V^T\dot q$（同样满足 $\|\alpha\|_2 = 1$），则末端速度 $V_{\mathrm{task}} = U\Sigma\alpha$ 在各左奇异向量 $u_i$ 上的分量为 $\sigma_i \alpha_i$。换言之，单位关节速度映射到任务空间后，形成以 $u_i$ 为主轴、以奇异值 $\sigma_i$ 为半轴长的**速度可操作度椭球**：
 
 $$
-J_p =
-\begin{bmatrix}
+V_{\mathrm{task}}^T \bigl(J J^T\bigr)^{-1} V_{\mathrm{task}} = 1 .
+$$
+
+反过来，考察单位关节力矩约束 $\|\tau\|_2 \le 1$，经由式 (5) 代入得 $F^T (J J^T) F \le 1$——这是一个主轴完全重合于同一组 $u_i$、但**半轴长恰为倒数 $1/\sigma_i$ 的静力椭球**！
+
+这个几何互逆性给出了一条深刻的机械设计直觉：**机器人运动最灵活的方向（$\sigma_i$ 最大），恰恰是承受外力耗力矩最多、力放大比最小的方向；反之，当构型退化至奇异（$\sigma_i \to 0$），速度椭球沿 $u_i$ 压扁成零厚度，无法输出瞬时速度，但静力椭球却沿 $u_i$ 无限拉长——因为沿 $u_i$ 方向的外力完全落在了 $\ker(J^T)$ 之中（$J^T F = 0$），载荷全部由连杆机械结构内力硬扛，不消耗一丝电机力矩！**（例如人腿站直锁定膝盖时，地面竖直反力几乎不费大腿肌肉力气。）
+
+**Yoshikawa 可操作度**：为了用单个标量定量衡量构型远离奇异的程度，Yoshikawa 定义可操作度指标为速度椭球体积的归一化度量：
+
+$$
+\boxed{w(q) = \sqrt{\det\bigl(J(q)J(q)^T\bigr)} = \prod_{i=1}^{m}\sigma_i .} \tag{6}
+$$
+
+以及评估各向同性均匀度的条件数倒数 $1/\kappa(J) = \sigma_{\min}/\sigma_{\max}$。在计算六维任务雅可比的 $w(q)$ 或 $\kappa(J)$ 时，务必先引入特征长度（例如机械臂臂展）把线速度行与角速度行缩放到统一无量纲口径，否则改变长度单位（米换毫米）会人为扭曲奇异值排序。
+
+![可操作度椭圆：满秩构型与奇异构型](../../assets/figures/jacobian_manipulability_compare.svg)
+
+*图 5　平面 2R 可操作度椭圆对比（$l_1=0.3, l_2=0.2$）：左侧健康构型长短半轴为 $0.397, 0.150$；右侧全伸奇异时椭圆压扁为切向线段，径向成为纯结构承力方向*
+
+**冗余臂的零空间投影**：当自由度过剩（$n > m$ 且 $J$ 满行秩）时，利用右伪逆 $J^+ = J^T(JJ^T)^{-1}$（满足 $JJ^+ = I_m$），任意次级任务关节速度 $\dot q_0$（例如梯度下降避关节限位或避障）都可以通过正交投影矩阵 $(I_n - J^+ J)$ 注入，而不干扰主任务 $V_d$：
+
+$$
+\boxed{\dot q = J^+ V_d + \bigl(I_n - J^+ J\bigr)\dot q_0 .} \tag{7}
+$$
+
+验证只需左乘 $J$：$J(I_n - J^+ J) = J - (J J^+)J = 0$。需要留意的是，式 (7) 给出的是纯运动学欧氏度量下的零空间隔离；若进入加速力矩层控制，则需引入质量矩阵 $M(q)$ 加权升级为动力学一致零空间（详见 [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md)）；此外，若将 $J^+$ 替换为阻尼伪逆 $J_{\mathrm{DLS}}$，由于 $J J_{\mathrm{DLS}} \ne I_m$，零空间严格隔离性质也会随之打破。
+
+## 4. 完整数值算例与有限差分校验
+
+采用平面 2R 简化几何尺寸 $l_1 = 0.3\ \mathrm{m},\ l_2 = 0.2\ \mathrm{m}$（对应 `code/kinematics/test_jacobian.py`；后续第 4 节动力学统一采用 $L_1=0.5, L_2=0.4$，请注意区分）。设构型 $q = [0,\ \pi/2]^T\ \mathrm{rad}$，关节速度 $\dot q = [1,\ 2]^T\ \mathrm{rad/s}$，末端输出力 $F = [10,\ 20]^T\ \mathrm{N}$。
+
+**步骤 1｜组装位置雅可比与可操作度分析**：此时 $q_1=0,\, q_1+q_2=\pi/2$，故 $s_1=0, c_1=1, s_{12}=1, c_{12}=0$，末端位于 $p = [0.3, 0.2]^T\ \mathrm{m}$。代入 §3.1 矩阵得：
+
+$$
+J_p = \begin{bmatrix}
 -0.3(0) - 0.2(1) & -0.2(1) \\
-0.3(1) + 0.2(0) & 0.2(0)
+\phantom{-}0.3(1) + 0.2(0) & \phantom{-}0.2(0)
 \end{bmatrix}
-=
-\begin{bmatrix}
--0.2 & -0.2 \\
-0.3 & 0
-\end{bmatrix}
+= \begin{bmatrix}-0.2 & -0.2 \\ 0.3 & 0\end{bmatrix}\ \mathrm{m/rad}.
 $$
 
-**步骤 2：末端线速度与平衡力矩**。
+其奇异值为 $\sigma_1 \approx 0.381,\ \sigma_2 \approx 0.157$，条件数 $\kappa \approx 2.42$，Yoshikawa 可操作度 $w = 0.381\times 0.157 = 0.060 = |\det J_p| = l_1 l_2 \sin(\pi/2)$。
+
+**步骤 2｜末端速度与静力平衡力矩计算**：
 
 $$
 \begin{aligned}
-\dot p &= J_p\dot q =
-\begin{bmatrix} -0.2 & -0.2 \\ 0.3 & 0 \end{bmatrix}
-\begin{bmatrix} 1 \\ 2 \end{bmatrix}
-= \begin{bmatrix} -0.6 \\ 0.3 \end{bmatrix}\;\mathrm{m/s} \\[6pt]
-\tau &= J_p^T F =
-\begin{bmatrix} -0.2 & 0.3 \\ -0.2 & 0 \end{bmatrix}
-\begin{bmatrix} 10 \\ 20 \end{bmatrix}
-= \begin{bmatrix} 4 \\ -2 \end{bmatrix}\;\mathrm{N\cdot m}
+\dot p &= J_p \dot q = \begin{bmatrix}-0.2 & -0.2 \\ 0.3 & 0\end{bmatrix} \dot q \\
+&= \begin{bmatrix}-0.6 \\ 0.3\end{bmatrix}\ \mathrm{m/s}, \\
+\tau &= J_p^T F = \begin{bmatrix}-0.2 & 0.3 \\ -0.2 & 0\end{bmatrix} F \\
+&= \begin{bmatrix}4.0 \\ -2.0\end{bmatrix}\ \mathrm{N\cdot m}.
 \end{aligned}
 $$
 
-**步骤 3：瞬时功率核验**。$F^T\dot p = 10(-0.6)+20(0.3) = 0\;\mathrm{W}$，$\tau^T\dot q = 4(1)+(-2)(2) = 0\;\mathrm{W}$（该力恰好与速度正交）。为排除零值掩盖负号错误，另取非正交外力 $F' = [10,\; 0]^T\;\mathrm{N}$，得 $\tau' = J_p^T F' = [-2,\; -2]^T\;\mathrm{N\cdot m}$，两侧功率均为 $F'^T\dot p = \tau'^T\dot q = -6.0\;\mathrm{W}$。
+**步骤 3｜虚功功率守恒核验（含非正交力防零值盲区复核）**：计算末端输出功率与关节输入功率，$F^T \dot p = 10(-0.6) + 20(0.3) = 0\ \mathrm{W}$，$\tau^T \dot q = 4(1) + (-2)(2) = 0\ \mathrm{W}$。由于当前 $F$ 恰巧垂直于 $\dot p$，零功率点积容易掩盖全局负号错误！工程自检必须换用非正交外力复核：取 $F' = [10, 0]^T\ \mathrm{N}$，则 $\tau' = J_p^T F' = [-2, -2]^T\ \mathrm{N\cdot m}$，两端功率同为 $F'^T \dot p = -6.0\ \mathrm{W} = \tau'^T \dot q$（非零且严格相等），彻底排除符号反写隐患。
 
-**步骤 4：向心附加加速度（设 $\ddot q = 0$）**。代入 §2.3 得 $\dot J_p\dot q = [-0.3(1)(1^2),\; -0.2(1)(1+2)^2]^T = [-0.3,\; -1.8]^T\;\mathrm{m/s^2}$。
-
-![算例：直角构型速度、外力与虚功功率守恒](../../assets/figures/jacobian_2r_duality_example.svg)
-
-## 5. 算法流程与代码验证
-
-### 5.1 任务空间力控闭环数据流
-
-将第 2 节的运动映射 $V = J\dot q$ 与静力对偶 $\tau = J^T F$ 落地到机械臂笛卡尔阻抗或足式 VMC 控制器时，闭环按“**编码器实测 $(q,\dot q)$ → FK 与几何 $J(q)$ 计算当前位姿和速度 → 任务空间虚拟弹簧-阻尼算出期望末端力 $F$ → 经 $\tau = J(q)^T F + G(q)$ 映射并叠加重力补偿下发电机**”实时循环：
-
-![任务空间力控 / 笛卡尔阻抗闭环数据流](../../assets/figures/jacobian_force_control_loop.svg)
-
-### 5.2 有限差分校验与自动化测试
-
-手推任何复杂机械臂或并联腿的解析 Jacobian 后，都应使用中心有限差分逐列比对：
+**步骤 4｜匀速关节转动下的偏置加速度 $\dot J_p \dot q$**：令 $\ddot q = 0$，代入 §3.3 显式展开式：
 
 $$
-J_{:,i}(q) \approx \frac{f(q + \varepsilon e_i) - f(q - \varepsilon e_i)}{2\varepsilon}
+\dot J_p \dot q = \begin{bmatrix}
+-0.3(1)(1^2) - 0.2(0)(1+2)^2 \\
+-0.3(0)(1^2) - 0.2(1)(1+2)^2
+\end{bmatrix}
+= \begin{bmatrix}-0.3 \\ -1.8\end{bmatrix}\ \mathrm{m/s^2}.
 $$
 
-对应可运行校验脚本已收归仓库 `code/kinematics/test_jacobian.py`，测试覆盖项如下：
+可见第二杆角速度叠加上第一杆后达到 $3\ \mathrm{rad/s}$，向心加速度按平方放大 $9$ 倍，主导了 $y$ 方向的 $-1.8\ \mathrm{m/s^2}$ 偏置项；沿轨迹 $q(t)=q+\dot q t$ 对 $\dot p(t)$ 作中心差分同样给出 $[-0.300, -1.800]^T\ \mathrm{m/s^2}$。
 
-| 验证项目 | 验证方法 | 当前状态 |
-|---|---|---|
-| 2R 解析 Jacobian | 20 组随机构型中心有限差分（$\varepsilon=10^{-6}$，容差 $10^{-8}$） | 已通过 `pytest` |
-| 算例速度与力矩 | 手算 `[-0.6, 0.3]` 与 `[4.0, -2.0]` 比对 | 已通过 `pytest` |
-| 虚功功率守恒 | 随机输入检验 $F^T\dot p = \tau^T\dot q$ | 已通过 `pytest` |
-| 奇异构型检测 | $q_2 \in \{0,\pm\pi\}$ 时 $\det J = 0$ 且 $\sigma_{\min}=0$ | 已通过 `pytest` |
-| 6D 空间 Jacobian | Pinocchio `computeFrameJacobian` / MuJoCo `mj_jac` 对齐 | 见模块 08 工程对齐章节 |
+**步骤 5｜中心有限差分逐列校验**：采用步长 $\varepsilon = 10^{-6}\ \mathrm{rad}$ 计算 $J_{:,i}^{\mathrm{fd}} = [f(q+\varepsilon e_i)-f(q-\varepsilon e_i)]/(2\varepsilon)$，与步骤 1 解析 $J_p$ 的最大元素偏差仅为 $2.2\times 10^{-11}$。**对于手推的任何复杂连杆或闭链雅可比，有限差分逐列比对是不可或缺的上线前验收门禁。**
 
-## 6. 参考系选型与工程衔接
+![算例：直角构型的速度、外力与功率守恒](../../assets/figures/jacobian_2r_duality_example.svg)
 
-Pinocchio 和 MuJoCo 提供三种常见 Jacobian 参考系表达，调用 $\tau = J^T F$ 时<span class="ekf-key">$F$ 必须与 $J$ 处于同一参考点与轴向</span>：
+*图 6　平面 2R 直角算例（$q=[0^\circ, 90^\circ]$）：速度、力矩映射及非正交力非零功率交叉验证*
 
-| 参考系约定 | 参考点与轴向定义 | 适用控制场景 | 易错风险 |
+## 5. 闭环工程实现与参考系选型
+
+将式 (1) 与式 (5) 落地为足式 VMC 或机械臂笛卡尔阻抗控制器时，雅可比矩阵在单一控制周期内会被同时调用两次——先正向计算末端速度误差，再转置将虚拟弹簧-阻尼力映射回关节电机：
+
+![任务空间力控闭环：雅可比在环内出现两次](../../assets/figures/jacobian_force_control_loop.svg)
+
+*图 7　笛卡尔阻抗 / VMC 实时力控闭环：$J(q)$ 必须基于编码器实测关节角 $q$ 同步更新*
+
+与 Pinocchio、MuJoCo 等工业引擎对接时，必须根据物理场景严格选定以下三种参考系表达之一，确保作用力 $F$ 与雅可比 $J$ 处于同一参考点、同一轴向与同一线角排列顺序：
+
+| 参考系约定 | 参考点与坐标轴朝向 | 适用场景 | 常见工程陷阱 |
 |---|---|---|---|
-| `LOCAL`（随体局部系） | 原点在末端、轴随末端旋转 | 装配插孔柔顺控制、腕部力传感器反馈 | 不可直接与世界系重力/地面反力 $F_W$ 相乘 |
-| `LOCAL_WORLD_ALIGNED` | 原点在末端、轴与世界系平行 | 足式地面反力映射 $\tau = J_c^T F_c$、笛卡尔阻抗 | 线速度直接为 $\dot p_e$，是 WBC/MPC 最常用表达 |
-| `WORLD`（空间旋量系） | 原点在世界原点、轴与世界系平行 | 旋量指数积 PoE 推导、全局动量空间映射 | 线速度含 $p_e \times \omega$，勿直接当末端点速度 |
+| `LOCAL`（体坐标系） | 原点在末端，轴随末端转动 | 轴孔装配柔顺控制、对齐腕部六维力传感器 | 不能直接与世界系重力或地面反力相乘 |
+| `LOCAL_WORLD_ALIGNED` | 原点在末端，轴平行于世界系 | **足式地面反力映射、笛卡尔轨迹跟踪、WBC/MPC** | MuJoCo `mj_jac` 默认输出此类；日常工程首选 |
+| `WORLD`（空间旋量系） | 原点在世界原点，轴平行于世界系 | PoE 旋量表达、全局伴随变换 | 线量含 $p_e \times \omega$ 杠杆项（式 (3)），切勿当作 $\dot p_e$ |
 
-### 承上启下：从微分运动学直连动力学与 WBC
+`code/kinematics/test_jacobian.py` 已通过 `pytest` 对上述 20 组随机有限差分校验（容差 $10^{-8}$）、算例速度力矩值、随机功率守恒以及奇异构型特征值进行了全自动验证；6D 空间雅可比的跨引擎对齐测试见 [Pinocchio 与 MuJoCo 与 IsaacLab 跨引擎对齐](../../08_机器人工程与系统实现/4.仿真平台与跨引擎验证/Pinocchio与MuJoCo与IsaacLab跨引擎对齐.md)。
 
-本章导出的速度、加速度与静力对偶三组关系，是跨越进入后半章（第 4、5 节动力学）的三个直接接口：
+## 6. 工程红线与自测
 
-1. **质心雅可比 $\to$ [拉格朗日动力学](../4.刚体动力学与递归算法/拉格朗日动力学.md) 质量矩阵**：将每根连杆的质心线/角速度写成 $v_{ci}=J_{v,i}\dot q,\; \omega_i=J_{\omega,i}\dot q$ 并代入动能求和，直接得到对称正定质量阵 $M(q) = \sum_{i=1}^n (m_i J_{v,i}^T J_{v,i} + J_{\omega,i}^T R_i I_{ci}^B R_i^T J_{\omega,i})$。
-2. **虚功映射 $\tau = J^T F$ $\to$ [浮动基座全身动力学](../5.浮动基座与接触动力学/浮动基座全身动力学.md) 接触力注入**：当足端受地面反力 $F_c$ 时，虚功项直接并入全身方程右端，构成 $M\ddot q + h = S^T\tau + J_c^T F_c$。
-3. **二阶加速度与零空间 $\to$ WBC-QP 约束与动态一致解耦**：本章 $\dot V = J\ddot q + \dot J\dot q$ 对支撑足取零即得无滑移等式 $J_c\ddot q + \dot J_c\dot q = 0$；而本章欧氏零空间 $I - J^+ J$ 在引入质量矩阵 $M$ 加权后，即升级为浮动基座中互不干扰接触点的动态一致伪逆 $\bar J_c = M^{-1}J_c^T(J_c M^{-1}J_c^T)^{-1}$。
+!!! warning "微分运动学七条工程红线"
+    1. **作用力与反作用力符号反写**：式 (5) 的 $F$ 为机器人对外输出力；遇到环境作用力 $F_{\mathrm{ext}}$（如地面支持力）时，平衡驱动力矩为 $-J^T F_{\mathrm{ext}}$。
+    2. **跨章线角顺序混插**：本章及 Pinocchio 采用 $[v;\ \omega]$，Featherstone RNEA/ABA 章节采用 $[\omega;\ v_O]$，混接代码必先互换上下 3 维块。
+    3. **力与雅可比参考系错配**：`LOCAL` 雅可比配世界系力、或误把 `WORLD` 线速度当成末端点速度 $\dot p_e$，都会造成整体力臂偏差。
+    4. **用期望关节角 $q_d$ 计算实时雅可比**：物理交互时一旦受阻产生跟踪偏差，必须用编码器实测 $q$ 算 $J(q)$，否则输出力方向严重偏斜。
+    5. **拿解析雅可比 $J_a$ 直接做虚功力映射**：除在万向节锁处虚假发散外，其角量输出为 $\dot\Theta$ 而非物理角速度 $\omega$。
+    6. **高速轨道路漏掉偏置加速度 $\dot J\dot q$**：CTC/OSC/WBC 必须通过 $\ddot q=0$ 递归读取经典加速度以补偿离心/科氏效应。
+    7. **未做特征长度归一化直接对比 $w(q)$ 或 $\kappa(J)$**：对混量纲 $6\times n$ 矩阵直接求奇异值会使结果随米/毫米单位选取而剧变。
 
-## 7. 易混概念与工程红线
+### 自测题
 
-!!! warning "高频错误排查清单"
-    1. **作用力与反作用力符号弄反**：若 $F$ 定义为“地面给足端的支持力”而非“足端对地面施加的力”，$\tau = J^T F$ 整体缺少一个负号，上电后极易引发反向剧烈冲击。
-    2. **误用期望角计算雅可比**：在柔性驱动或存在碰撞阻挡时，<span class="ekf-key">必须用编码器实测关节角 $q$ 计算 $J(q)$</span>；误用 $J(q_d)^T F$ 会导致实际输出力方向偏斜。
-    3. **把欧拉角解析 Jacobian 当几何 Jacobian 用**：在俯仰角 $\pm 90^\circ$ 附近会引入虚假无穷大力矩。
-    4. **加速段漏掉 $\dot J\dot q$**：WBC 或 CTC 任务中漏算 $-\dot J\dot q$ 会造成高速圆弧轨迹明显跟踪滞后。
-    5. **未量纲归一化直接比条件数**：同时包含位置（米）与姿态（弧度）的 $6\times n$ 矩阵不可直接计算未加权的 $\sqrt{\det(JJ^T)}$ 或条件数。
+1. 为何几何雅可比与 ZYX 欧拉角解析雅可比的旋转半块不相等？哪个能直接用于 $\tau = J^T F$？
+2. 如何从功率守恒 $F^T V = \tau^T \dot q$ 三步推出 $\tau = J^T F$？若 $F$ 改定义为环境作用于末端的力，结论如何变化？
+3. 用奇异值分解与子空间语言解释：为何奇异方向上末端无法运动，却能在不耗电机力矩的情况下承受巨大外部静力？
+4. 为什么 $\ddot q = 0$ 而 $\dot q \ne 0$ 时末端仍存在偏置加速度 $\dot J\dot q$？在 §4 算例中该值是多少？
+5. 手推完一套多连杆解析雅可比后，最可靠的自动化验证手段是什么？速度椭球与静力椭球有何几何对偶关系？
 
-## 8. 自测题
+??? example "参考解析"
+    - **第 1 题**：欧拉角速率 $\dot\Theta$ 与空间物理角速度 $\omega$ 之间相差依赖姿态的变换阵 $E_W(\Theta)$，即 $J_{\mathrm{geom}}=\operatorname{diag}(I_3, E_W)J_a$。只有几何雅可比能直接用于虚功映射，因为虚功 $F^T V$ 对应物理旋量 $V$，且解析雅可比在 $\theta=\pm 90^\circ$ 引入万向节锁奇异。
+    - **第 2 题**：① $F^T V = \tau^T \dot q$；② 代入 $V = J\dot q$ 得 $F^T J \dot q = \tau^T \dot q$；③ 移项得 $(\tau - J^T F)^T \dot q = 0$，由 $\dot q$ 任意性得 $\tau = J^T F$。若 $F_{\mathrm{ext}} = -F$ 为环境反力，则平衡电机力矩为 $-J^T F_{\mathrm{ext}}$，外力广义力为 $+J^T F_{\mathrm{ext}}$。
+    - **第 3 题**：奇异方向对应的左奇异向量 $u_i$ 满足 $\sigma_i = 0$，速度椭球在该方向半轴压扁为零（$u_i \notin \mathcal{R}(J)$），无法产生运动；同时沿 $u_i$ 的外力位于左零空间 $\ker(J^T)$，满足 $J^T F = 0$，载荷完全由连杆机械内力承载，静力椭球半轴 $1/\sigma_i \to \infty$。
+    - **第 4 题**：旋转运动使 $J(q)$ 的列方向持续转动，从而产生 $\dot J\dot q \ne 0$（承载向心与科氏加速度）。§4 算例中 $\dot J_p \dot q = [-0.3, -1.8]^T\ \mathrm{m/s^2}$，可用速度中心差分独立校验一致。
+    - **第 5 题**：在多组随机构型下用中心有限差分 $J_{:,i}^{\mathrm{fd}}=[f(q+\varepsilon e_i)-f(q-\varepsilon e_i)]/(2\varepsilon)$ 逐列验证误差 $<10^{-8}$，并抽样检验功率守恒 $F^T V = \tau^T \dot q$。两椭球的主轴完全重合（均为 $U$ 的列），半轴长度严格互为倒数（$\sigma_i$ 对 $1/\sigma_i$）。
 
-1. 为什么几何 Jacobian 与基于 ZYX 欧拉角的解析 Jacobian 在旋转部分不相等？哪种可以直接用于 $\tau = J^T F$？
-2. 仅给定 $V = J(q)\dot q$ 和功率守恒 $F^T V = \tau^T \dot q$，如何三步推出 $\tau = J^T F$？
-3. 为什么在奇异构型 $\det(J) = 0$ 时，某个末端方向无法输出速度，却能承受很大的外部静力而不消耗电机力矩？
-4. 在 $\dot V = J\ddot q + \dot J\dot q$ 中，若 $\ddot q = 0$ 且 $\dot q \neq 0$，末端为什么仍有非零加速度？
-5. 如何用代码独立验证自己手推的复杂机械臂或并联腿解析 Jacobian 完全正确？
-6. 速度可操作度椭球与静力可操作度椭球的主轴和半轴长有什么关系？
+## 7. 参考资料
 
-??? info "自测参考解析（点击展开核对）"
-    - **第 1 题**：欧拉角时间导数 $\dot\Theta$ 与物理三维角速度 $\omega$ 之间相差一个依赖姿态的非线性矩阵 $E_W(\Theta)$。可直接用于虚功映射 $\tau = J^T F$ 的是**几何 Jacobian**。
-    - **第 2 题**：① 写出 $F^T V = \tau^T \dot q$；② 代入 $V = J\dot q$ 得 $F^T J\dot q = \tau^T \dot q$；③ 移项 $(\tau - J^T F)^T\dot q = 0$，由 $\dot q$ 各分量独立任意性得 $\tau = J^T F$。
-    - **第 3 题**：奇异处 $J$ 降秩，存在非零末端力 $F$ 落在左零空间 $\ker(J^T)$ 内（$J^T F = 0$），外力由机械结构轴承反力承受；同时该方向不在列空间 $\mathcal{R}(J)$ 内，无法输出速度。
-    - **第 4 题**：运动过程中各连杆坐标系随时间旋转与平移，Jacobian 本身导数 $\dot J(q,\dot q) \neq 0$，附加项 $\dot J\dot q$ 体现向心加速度与几何方向改变带来的末端加速度。
-    - **第 5 题**：在多组随机构型下逐列计算中心有限差分 $J_{:,i}^{\mathrm{fd}} = \frac{f(q+\varepsilon e_i)-f(q-\varepsilon e_i)}{2\varepsilon}$（如 $\varepsilon=10^{-6}$），断言 $\|J - J^{\mathrm{fd}}\|_\infty < 10^{-8}$，并抽样检验功率守恒 $F^T(J\dot q) = (J^T F)^T\dot q$。
-    - **第 6 题**：二者主轴方向完全重合（均由 $U$ 的列给出），但半轴长互为倒数（速度椭球为 $\sigma_i$，静力椭球为 $1/\sigma_i$），即末端运动能力最强的方向恰恰是最大静力输出能力最弱的方向。
+- Lynch, K. M., Park, F. C. *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press.（空间/体雅可比、伴随变换与静力对偶）
+- Craig, J. J. *Introduction to Robotics: Mechanics and Control*. Pearson.（几何雅可比组装与奇异性）
+- Yoshikawa, T. "Manipulability of Robotic Mechanisms." *The International Journal of Robotics Research*, 1985.（可操作度与式 (6) 出处）
+- Featherstone, R. *Rigid Body Dynamics Algorithms*. Springer.（角量在前的空间向量约定对照）

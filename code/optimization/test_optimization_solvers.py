@@ -186,3 +186,19 @@ def test_active_set_kkt() -> None:
     sol_lower = np.linalg.solve(np.array([[1.0, -1.0], [-1.0, 0.0]]), np.array([3.0, 0.0]))
     assert np.allclose(sol_lower, [0.0, -3.0], atol=1e-12)
     assert sol_lower[1] < 0.0
+
+
+def test_socp_vs_friction_pyramid() -> None:
+    mu = 0.6
+    fz = 100.0
+    r_cone = mu * fz
+    r_inscribed = r_cone / np.sqrt(2.0)
+    r_circumscribed_diag = np.sqrt(2.0) * r_cone
+
+    assert np.isclose(r_cone, 60.0, atol=1e-12)
+    assert np.isclose(r_inscribed, 42.42640687, atol=1e-6)
+    assert np.isclose(1.0 - r_inscribed / r_cone, 1.0 - 1.0 / np.sqrt(2.0), atol=1e-12)
+    assert np.isclose((2.0 * r_inscribed) ** 2 / (np.pi * r_cone**2), 2.0 / np.pi, atol=1e-12)
+    assert np.isclose(r_circumscribed_diag, 84.85281374, atol=1e-6)
+    assert np.isclose(r_circumscribed_diag / r_cone - 1.0, np.sqrt(2.0) - 1.0, atol=1e-12)
+

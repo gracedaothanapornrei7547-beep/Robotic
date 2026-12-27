@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="360" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">多速率时序：1 ms 抢占 10 ms，舵机 200 Hz 才是执行更新率</text>
+<line x1="150" y1="320" x2="690" y2="320" stroke="#333" stroke-width="1.5"/>
+<line x1="150" y1="315" x2="150" y2="325" stroke="#333" stroke-width="1.2"/>
+<text x="150" y="342" text-anchor="middle" font-size="11.5" fill="#333">0 ms</text>
+<line x1="285" y1="315" x2="285" y2="325" stroke="#333" stroke-width="1.2"/>
+<text x="285" y="342" text-anchor="middle" font-size="11.5" fill="#333">5 ms</text>
+<line x1="420" y1="315" x2="420" y2="325" stroke="#333" stroke-width="1.2"/>
+<text x="420" y="342" text-anchor="middle" font-size="11.5" fill="#333">10 ms</text>
+<line x1="555" y1="315" x2="555" y2="325" stroke="#333" stroke-width="1.2"/>
+<text x="555" y="342" text-anchor="middle" font-size="11.5" fill="#333">15 ms</text>
+<line x1="690" y1="315" x2="690" y2="325" stroke="#333" stroke-width="1.2"/>
+<text x="690" y="342" text-anchor="middle" font-size="11.5" fill="#333">20 ms</text>
+<text x="140" y="75" text-anchor="end" font-size="12" font-weight="bold" fill="#333">1 ms 内环</text>
+<rect x="150" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="177" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="204" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="231" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="258" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="285" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="312" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="339" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="366" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="393" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="420" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="447" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="474" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="501" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="528" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="555" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="582" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="609" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="636" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<rect x="663" y="58" width="22" height="24" rx="4" fill="#3366aa" opacity="0.75"/>
+<text x="140" y="135" text-anchor="end" font-size="12" font-weight="bold" fill="#333">5 ms 角度环</text>
+<rect x="150" y="118" width="26" height="24" rx="4" fill="#2e8b57" opacity="0.75"/>
+<rect x="285" y="118" width="26" height="24" rx="4" fill="#2e8b57" opacity="0.75"/>
+<rect x="420" y="118" width="26" height="24" rx="4" fill="#2e8b57" opacity="0.75"/>
+<rect x="555" y="118" width="26" height="24" rx="4" fill="#2e8b57" opacity="0.75"/>
+<text x="140" y="195" text-anchor="end" font-size="12" font-weight="bold" fill="#333">10 ms 外环/速度</text>
+<rect x="150" y="178" width="22" height="24" rx="4" fill="#b8860b" opacity="0.75"/>
+<rect x="420" y="178" width="22" height="24" rx="4" fill="#b8860b" opacity="0.75"/>
+<text x="140" y="255" text-anchor="end" font-size="12" font-weight="bold" fill="#333">舵机 PWM 200 Hz</text>
+<rect x="150" y="238" width="26" height="24" rx="4" fill="#7d3c98" opacity="0.75"/>
+<rect x="285" y="238" width="26" height="24" rx="4" fill="#7d3c98" opacity="0.75"/>
+<rect x="420" y="238" width="26" height="24" rx="4" fill="#7d3c98" opacity="0.75"/>
+<rect x="555" y="238" width="26" height="24" rx="4" fill="#7d3c98" opacity="0.75"/>
+<text x="390" y="52" text-anchor="middle" font-size="12" fill="#333">每格为一次触发（宽度示意，非实测耗时）</text>
+<text x="390" y="295" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7d3c98">内环每 1 ms 写舵角，但 PWM 周期 5 ms：有效执行更新 200 Hz</text>
+</svg>

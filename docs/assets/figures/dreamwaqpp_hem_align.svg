@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#334155"/></marker>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+<marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#059669"/></marker></defs>
+<rect width="720" height="370" fill="#ffffff"/>
+<text x="360.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">历史点云对齐：完整刚体变换把旧点搬回当前机身系</text>
+<text x="180" y="62" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="bold">过去帧点云（盲区当时可见）</text>
+<path d="M60,300 L300,300 M80,300 L80,90" fill="none" stroke="#94a3b8" stroke-width="1.8"  />
+<circle cx="120" cy="250" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="160" cy="225" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="205" cy="205" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="250" cy="180" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="145" cy="270" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="225" cy="240" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="180" y="328" text-anchor="middle" font-size="12" fill="#1e293b">历史点：台阶沿</text>
+<path d="M325,185 L390,185" fill="none" stroke="#334155" stroke-width="1.8"  marker-end="url(#a)"/>
+<text x="357" y="165" text-anchor="middle" font-size="12" fill="#1e293b">旋转加平移</text>
+<text x="357" y="208" text-anchor="middle" font-size="12" fill="#1e293b">完整刚体变换</text>
+<text x="550" y="62" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="bold">当前帧：脚底盲区被历史填补</text>
+<path d="M430,300 L690,300 M450,300 L450,90" fill="none" stroke="#94a3b8" stroke-width="1.8"  />
+<rect x="520" y="105" width="110" height="42" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="575.0" y="130.5" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="bold">机身</text>
+<path d="M545,147 L525,285 M605,147 L625,285" fill="none" stroke="#334155" stroke-width="1.8"  />
+<path d="M575,147 L500,300 L650,300 Z" fill="rgba(220,38,38,0.08)" stroke="#fef2f2" stroke-width="1.5" stroke-dasharray="5 4" />
+<text x="575" y="255" text-anchor="middle" font-size="12" fill="#dc2626">当前盲区</text>
+<circle cx="505" cy="275" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="545" cy="262" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="590" cy="270" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<circle cx="630" cy="258" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="550" y="328" text-anchor="middle" font-size="12" fill="#1e293b">对齐后的历史点拼入当前点云</text>
+<text x="360" y="352" text-anchor="middle" font-size="12.5" fill="#dc2626">静态环境假设：盲区内新闯入的动态障碍不在历史记忆中</text>
+</svg>

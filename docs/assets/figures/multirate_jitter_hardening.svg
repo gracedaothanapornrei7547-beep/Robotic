@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="486" viewBox="0 0 720 486" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="486" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">唤醒抖动：通用内核尖峰与实时加固后（示意，非实测）</text>
+<text x="20" y="64" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="bold">通用内核：偶发毫秒级尖峰</text>
+<line x1="90" y1="150" x2="660" y2="150" stroke="#475569" stroke-width="1.4"/>
+<rect x="90" y="132.0" width="24" height="18.0" fill="#dc2626"/>
+<rect x="120" y="124.0" width="24" height="26.0" fill="#dc2626"/>
+<rect x="150" y="136.0" width="24" height="14.0" fill="#dc2626"/>
+<rect x="180" y="120.0" width="24" height="30.0" fill="#dc2626"/>
+<rect x="210" y="130.0" width="24" height="20.0" fill="#dc2626"/>
+<rect x="240" y="62.0" width="24" height="88.0" fill="#dc2626"/>
+<rect x="270" y="134.0" width="24" height="16.0" fill="#dc2626"/>
+<rect x="300" y="126.0" width="24" height="24.0" fill="#dc2626"/>
+<rect x="330" y="132.0" width="24" height="18.0" fill="#dc2626"/>
+<rect x="360" y="122.0" width="24" height="28.0" fill="#dc2626"/>
+<rect x="390" y="135.0" width="24" height="15.0" fill="#dc2626"/>
+<rect x="420" y="128.0" width="24" height="22.0" fill="#dc2626"/>
+<rect x="450" y="80.0" width="24" height="70.0" fill="#dc2626"/>
+<rect x="480" y="132.0" width="24" height="18.0" fill="#dc2626"/>
+<rect x="510" y="124.0" width="24" height="26.0" fill="#dc2626"/>
+<rect x="540" y="136.0" width="24" height="14.0" fill="#dc2626"/>
+<rect x="570" y="130.0" width="24" height="20.0" fill="#dc2626"/>
+<rect x="600" y="120.0" width="24" height="30.0" fill="#dc2626"/>
+<rect x="630" y="134.0" width="24" height="16.0" fill="#dc2626"/>
+<text x="360" y="174" font-size="12.5" fill="#475569" text-anchor="middle">尖峰来自长临界区、跨核迁移与缺页，与应用代码无关</text>
+<text x="20" y="238" font-size="13.5" fill="#16a34a" text-anchor="start" font-weight="bold">实时加固后：抖动有界（目标小于 50–100 微秒）</text>
+<line x1="90" y1="324" x2="660" y2="324" stroke="#475569" stroke-width="1.4"/>
+<rect x="90" y="308.0" width="24" height="16.0" fill="#16a34a"/>
+<rect x="120" y="304.0" width="24" height="20.0" fill="#16a34a"/>
+<rect x="150" y="310.0" width="24" height="14.0" fill="#16a34a"/>
+<rect x="180" y="302.0" width="24" height="22.0" fill="#16a34a"/>
+<rect x="210" y="306.0" width="24" height="18.0" fill="#16a34a"/>
+<rect x="240" y="300.0" width="24" height="24.0" fill="#16a34a"/>
+<rect x="270" y="309.0" width="24" height="15.0" fill="#16a34a"/>
+<rect x="300" y="304.0" width="24" height="20.0" fill="#16a34a"/>
+<rect x="330" y="307.0" width="24" height="17.0" fill="#16a34a"/>
+<rect x="360" y="303.0" width="24" height="21.0" fill="#16a34a"/>
+<rect x="390" y="310.0" width="24" height="14.0" fill="#16a34a"/>
+<rect x="420" y="305.0" width="24" height="19.0" fill="#16a34a"/>
+<rect x="450" y="301.0" width="24" height="23.0" fill="#16a34a"/>
+<rect x="480" y="308.0" width="24" height="16.0" fill="#16a34a"/>
+<rect x="510" y="304.0" width="24" height="20.0" fill="#16a34a"/>
+<rect x="540" y="309.0" width="24" height="15.0" fill="#16a34a"/>
+<rect x="570" y="306.0" width="24" height="18.0" fill="#16a34a"/>
+<rect x="600" y="303.0" width="24" height="21.0" fill="#16a34a"/>
+<rect x="630" y="308.0" width="24" height="16.0" fill="#16a34a"/>
+<text x="360" y="348" font-size="12.5" fill="#475569" text-anchor="middle">须以满载实测的最大值验收，不看平均值</text>
+<line x1="90" y1="290" x2="660" y2="290" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="660" y="282" font-size="12" fill="#ea580c" text-anchor="end">验收上限带</text>
+<rect x="36" y="432" width="156" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="114" y="455" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">实时内核补丁</text>
+<rect x="204" y="432" width="156" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="282" y="455" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">核心隔离与绑核</text>
+<rect x="372" y="432" width="156" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="450" y="455" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">锁内存预分配</text>
+<rect x="540" y="432" width="156" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="618" y="455" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">满载压测验收</text>
+</svg>

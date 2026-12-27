@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="290" fill="#ffffff"/>
+  <rect x="1" y="1" width="718" height="288" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="28" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">在线控制闭环：离线算增益，在线只做一次乘法</text>
+
+  <!-- Forward 4-stage online loop -->
+  <rect x="24" y="56" width="132" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="90" y="83" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">状态估计</text>
+  <text x="90" y="105" font-size="11.5" fill="#334155" text-anchor="middle">IMU 与编码器</text>
+
+  <rect x="196" y="56" width="144" height="64" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="268" y="83" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">状态误差</text>
+  <text x="268" y="105" font-size="11.5" fill="#334155" text-anchor="middle">当前状态减平衡点</text>
+
+  <rect x="380" y="56" width="154" height="64" rx="8" fill="#fdf4ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="457" y="83" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">离散反馈</text>
+  <text x="457" y="105" font-size="11.5" fill="#334155" text-anchor="middle">修正量 = 负增益乘误差</text>
+
+  <rect x="574" y="56" width="122" height="64" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="635" y="83" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">电机与机器人</text>
+  <text x="635" y="105" font-size="11.5" fill="#334155" text-anchor="middle">限幅后下发</text>
+
+  <line x1="156" y1="88" x2="193" y2="88" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+  <line x1="340" y1="88" x2="377" y2="88" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+  <line x1="534" y1="88" x2="571" y2="88" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-s)"/>
+
+  <!-- Offline DARE gain card feeding into discrete feedback -->
+  <rect x="322" y="150" width="270" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="457" y="174" font-size="12.5" font-weight="700" fill="#5b21b6" text-anchor="middle">离线 DARE 求解常增益矩阵 K</text>
+  <text x="457" y="195" font-size="11.5" fill="#475569" text-anchor="middle">基于工作点 ZOH 模型与权重 (Q, R) 预计算</text>
+  <line x1="457" y1="150" x2="457" y2="123" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Left label inside loop -->
+  <rect x="132" y="154" width="166" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="215" y="176" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">在线耗时极低</text>
+  <text x="215" y="194" font-size="11.5" fill="#475569" text-anchor="middle">微秒级矩阵向量乘法</text>
+
+  <!-- Feedback closed loop -->
+  <path d="M635 120 V238 H90 V123" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arr-b)"/>
+  <rect x="272" y="226" width="176" height="24" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="360" y="242" font-size="11.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">每拍采样反馈（周期 Ts）</text>
+
+  <!-- Centered footer -->
+  <text x="360" y="274" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">增益须与工作点和采样周期匹配，离线求解后在线查表或常值乘加</text>
+</svg>

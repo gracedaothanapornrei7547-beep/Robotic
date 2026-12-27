@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="362" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">支撑足刚体运动学速度分解与摆动/支撑噪声膨胀契约</text>
+
+  <!-- 中央分隔线 -->
+  <line x1="360" y1="46" x2="360" y2="352" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- 左栏：刚体杆臂速度几何 -->
+  <text x="180" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">刚体运动学杆臂项 omega x p_i 不可省略</text>
+
+  <!-- 地面线 -->
+  <line x1="28" y1="258" x2="338" y2="258" stroke="#64748b" stroke-width="2"/>
+  <line x1="48" y1="258" x2="38" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="88" y1="258" x2="78" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="128" y1="258" x2="118" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="168" y1="258" x2="158" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="208" y1="258" x2="198" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="248" y1="258" x2="238" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="288" y1="258" x2="278" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="328" y1="258" x2="318" y2="268" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- 机身刚体 -->
+  <rect x="74" y="108" width="128" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="138" cy="124" r="4" fill="#2563eb"/>
+  <text x="196" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">机身中心 p_b^W</text>
+
+  <!-- 机身速度矢量 -->
+  <line x1="144" y1="124" x2="232" y2="124" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-t)"/>
+  <text x="238" y="128" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f766e">v_b = 0.60 m/s</text>
+
+  <!-- 俯仰角速度弧 -->
+  <path d="M 88 102 A 26 26 0 0 1 114 84" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-a)"/>
+  <text x="20" y="84" text-anchor="start" font-size="11.5" fill="#b45309">omega_y = 1 rad/s</text>
+
+  <!-- 腿连杆与向量 p_f^B -->
+  <line x1="182" y1="140" x2="218" y2="198" stroke="#334155" stroke-width="3"/>
+  <line x1="218" y1="198" x2="196" y2="254" stroke="#334155" stroke-width="3"/>
+  <circle cx="218" cy="198" r="4" fill="#475569"/>
+  <circle cx="196" cy="256" r="5.5" fill="#0d9488"/>
+
+  <!-- 相对矢量虚线 -->
+  <line x1="138" y1="124" x2="194" y2="252" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-b)"/>
+  <text x="22" y="182" text-anchor="start" font-size="11.5" fill="#1d4ed8">p_f^B = [0.20, 0.14, -0.25]</text>
+
+  <!-- 杆臂诱导速度 -->
+  <line x1="196" y1="256" x2="118" y2="220" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-r)"/>
+  <text x="22" y="226" text-anchor="start" font-size="11.5" font-weight="700" fill="#dc2626">omega x p_f^B</text>
+  <text x="22" y="244" text-anchor="start" font-size="11.5" fill="#b91c1c">[-0.25, 0, -0.20] m/s</text>
+
+  <!-- 底部算例对照 -->
+  <rect x="20" y="280" width="324" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="182" y="300" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">零滑移支撑约束: v_b^B = -(v_f^B + omega x p_f^B)</text>
+  <text x="182" y="319" text-anchor="middle" font-size="11.5" fill="#0f766e">含杆臂: v_est = [0.60, 0, 0] m/s（精确）</text>
+  <text x="182" y="338" text-anchor="middle" font-size="11.5" fill="#dc2626">漏杆臂: -v_f^B = [0.35, 0, -0.20] m/s（重度失真）</text>
+
+  <!-- 右栏：噪声膨胀对比 -->
+  <text x="540" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">18D KF 过程与量测噪声自适应膨胀</text>
+
+  <!-- 支撑腿卡片 -->
+  <rect x="378" y="76" width="322" height="106" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="539" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">支撑腿（tau_i = 1.0，锚定地面）</text>
+  <text x="392" y="120" text-anchor="start" font-size="11.5" fill="#334155">足端位置过程噪声 q_f = sigma_f^2 dt（极小，锁定足端）</text>
+  <text x="392" y="140" text-anchor="start" font-size="11.5" fill="#334155">相对位置量测方差 r_p = 0.005^2（信任正运动学）</text>
+  <text x="392" y="160" text-anchor="start" font-size="11.5" fill="#334155">速度/高度方差 r_v = 0.08^2, r_h = 0.005^2（强锚定）</text>
+
+  <!-- 摆动腿卡片 -->
+  <rect x="378" y="198" width="322" height="114" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="539" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">摆动腿（tau_i = 0.0，切断速度与高度锚定）</text>
+  <text x="392" y="242" text-anchor="start" font-size="11.5" fill="#334155">过程噪声 q_f 膨胀 101 倍（允许足端随运动学自由移动）</text>
+  <text x="392" y="262" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f766e">相对位置 r_p 不膨胀（始终由编码器正运动学决定）</text>
+  <text x="392" y="282" text-anchor="start" font-size="11.5" fill="#b91c1c">速度/高度方差 r_v, r_h 膨胀 10001 倍（屏蔽悬空假观测）</text>
+  <text x="392" y="302" text-anchor="start" font-size="11.5" fill="#475569">单步更新: 4 次 7x7 等价 28x28 批更新，计算量降 16 倍</text>
+
+  <!-- 右下红线 -->
+  <rect x="378" y="324" width="322" height="28" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="539" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">禁止膨胀 r_p：膨胀方向记反会导致足端状态漂移失控</text>
+</svg>

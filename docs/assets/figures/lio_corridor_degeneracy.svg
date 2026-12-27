@@ -1,52 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 245" width="720" height="245" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
-  <defs>
-    <marker id="arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arr-slip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-
-  <rect x="4" y="4" width="712" height="237" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">长直走廊几何退化机理：点数再多，沿前进轴 X 仍无梯度约束</text>
-
-  <!-- Left: Corridor geometry -->
-  <rect x="18" y="44" width="366" height="184" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="201" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">两侧平行直墙（俯视图）</text>
-
-  <!-- Top and bottom walls -->
-  <line x1="42" y1="86" x2="358" y2="86" stroke="#334155" stroke-width="3.5"/>
-  <line x1="42" y1="184" x2="358" y2="184" stroke="#334155" stroke-width="3.5"/>
-
-  <!-- Wall normals pointing inward (Y direction) -->
-  <line x1="100" y1="86" x2="100" y2="114" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-n)"/>
-  <line x1="200" y1="86" x2="200" y2="114" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-n)"/>
-  <line x1="300" y1="86" x2="300" y2="114" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-n)"/>
-
-  <line x1="100" y1="184" x2="100" y2="156" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-n)"/>
-  <line x1="200" y1="184" x2="200" y2="156" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-n)"/>
-  <line x1="300" y1="184" x2="300" y2="156" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-n)"/>
-  <text x="150" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">法向 n<tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> 全沿 ±Y</tspan></text>
-
-  <!-- Robot sliding along X -->
-  <rect x="176" y="123" width="48" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-  <text x="200" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">机器人</text>
-  <line x1="228" y1="135" x2="308" y2="135" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-slip)"/>
-  <text x="268" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">沿 X 自由滑移!</text>
-
-  <text x="201" y="212" text-anchor="middle" font-size="11.5" fill="#475569">沿 X 平移不改变点到左右墙面距离 r<tspan dy="3" font-size="9">i</tspan></text>
-
-  <!-- Right: Information matrix analysis -->
-  <rect x="398" y="44" width="304" height="184" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-  <text x="550" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">平移信息矩阵 H<tspan dy="3" font-size="9">tt</tspan><tspan dy="-3"> = Σ n</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> n</tspan><tspan dy="-4" font-size="9">T</tspan><tspan dy="7" font-size="9">i</tspan><tspan dy="-3"> 秩亏分析</tspan></text>
-
-  <rect x="422" y="80" width="256" height="44" rx="5" fill="#ffffff" stroke="#f87171" stroke-width="1.2"/>
-  <text x="550" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">所有 n<tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> 均满足 n</tspan><tspan dy="-4" font-size="9">T</tspan><tspan dy="7" font-size="9">i</tspan><tspan dy="-3"> e</tspan><tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> ≈ 0</tspan></text>
-  <text x="550" y="117" text-anchor="middle" font-size="11.5" fill="#b91c1c">⇒ λ<tspan dy="3" font-size="9">min</tspan><tspan dy="-3">(H</tspan><tspan dy="3" font-size="9">tt</tspan><tspan dy="-3">) → 0（X 轴零空间退化）</tspan></text>
-
-  <text x="550" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">关键工程结论：</text>
-  <text x="550" y="174" text-anchor="middle" font-size="11.5" fill="#334155">1. 点数堆到两万也救不了秩亏（物理不可观）</text>
-  <text x="550" y="196" text-anchor="middle" font-size="11.5" fill="#334155">2. 必须靠 IMU 先验 / 轮足里程计 / 视觉兜底</text>
-  <text x="550" y="216" text-anchor="middle" font-size="11.5" fill="#15803d">加入正交尽头墙面后 λ<tspan dy="3" font-size="9">min</tspan><tspan dy="-3"> 立刻恢复满秩</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#15803d"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker><marker id="k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker></defs>
+<rect x="4" y="4" width="712" height="248" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="360" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">长直走廊退化：法向不张满三维，点数再多也无前向约束</text>
+<rect x="18" y="46" width="360" height="196" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="198" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">两侧平行直墙（俯视图）</text>
+<line x1="44" y1="92" x2="352" y2="92" stroke="#334155" stroke-width="3.5"/><line x1="44" y1="188" x2="352" y2="188" stroke="#334155" stroke-width="3.5"/>
+<line x1="100" y1="92" x2="100" y2="120" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="100" y1="188" x2="100" y2="160" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="200" y1="92" x2="200" y2="120" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="200" y1="188" x2="200" y2="160" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="300" y1="92" x2="300" y2="120" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="300" y1="188" x2="300" y2="160" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="150" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">法向全沿横向</text>
+<rect x="174" y="128" width="52" height="24" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="200" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">机器人</text>
+<line x1="230" y1="140" x2="316" y2="140" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#r)"/>
+<text x="274" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">沿前进轴自由滑移</text>
+<text x="198" y="224" text-anchor="middle" font-size="11.5" font-weight="400" fill="#475569">沿前进轴平移不改变点到墙面距离</text>
+<rect x="394" y="46" width="308" height="196" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="548" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">平移信息矩阵的特征值（算例）</text>
+<rect x="414" y="82" width="268" height="62" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.3"/>
+<text x="548" y="104" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155">一万个点：特征值依次为</text>
+<text x="548" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">零、六千、四千</text>
+<text x="548" y="166" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b91c1c">前进方向特征值为零即秩亏</text>
+<text x="548" y="190" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">补二百个尽头墙点后最小值变为二百</text>
+<text x="548" y="214" text-anchor="middle" font-size="11.5" font-weight="400" fill="#334155">须靠惯性先验或轮足、视觉补前向约束</text>
 </svg>

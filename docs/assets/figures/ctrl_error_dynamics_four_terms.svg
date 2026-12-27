@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect x="0" y="0" width="720" height="310" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="719" height="309" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="360" y="28" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">非线性误差动力学四项：每一项的物理来源</text>
+  <text x="360" y="56" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">de<tspan dy="3" font-size="9.5">x</tspan><tspan dy="-3">/dt = [f₀(x</tspan><tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3">) − f₀(x)] + [g(x</tspan><tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3">) − g(x)]·u</tspan><tspan dy="3" font-size="9.5">ff</tspan><tspan dy="-3"> − g(x)·u</tspan><tspan dy="3" font-size="9.5">fb</tspan><tspan dy="-3"> − w(x, d)</tspan></text>
+  <rect x="24" y="84" width="150" height="118" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="99" y="112" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">① 自然动力学差</text>
+  <text x="99" y="138" font-size="11.5" fill="#0f172a" text-anchor="middle">f₀(x<tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3">) − f₀(x)</tspan></text>
+  <text x="99" y="166" font-size="11.5" fill="#475569" text-anchor="middle">偏离后重力/阻尼</text>
+  <text x="99" y="186" font-size="11.5" fill="#475569" text-anchor="middle">与目标处不同</text>
+  <rect x="198" y="84" width="150" height="118" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="1.5"/>
+  <text x="273" y="112" font-size="12.5" font-weight="700" fill="#d97706" text-anchor="middle">② 输入通道差</text>
+  <text x="273" y="138" font-size="11.5" fill="#0f172a" text-anchor="middle">[g(x<tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3">) − g(x)]·u</tspan><tspan dy="3" font-size="9.5">ff</tspan></text>
+  <text x="273" y="166" font-size="11.5" fill="#475569" text-anchor="middle">同一前馈在实际构型</text>
+  <text x="273" y="186" font-size="11.5" fill="#475569" text-anchor="middle">产生的效果打折</text>
+  <rect x="372" y="84" width="150" height="118" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="447" y="112" font-size="12.5" font-weight="700" fill="#16a34a" text-anchor="middle">③ 反馈镇定项</text>
+  <text x="447" y="138" font-size="11.5" fill="#0f172a" text-anchor="middle">− g(x)·u<tspan dy="3" font-size="9.5">fb</tspan></text>
+  <text x="447" y="166" font-size="11.5" fill="#475569" text-anchor="middle">唯一能主动把误差</text>
+  <text x="447" y="186" font-size="11.5" fill="#475569" text-anchor="middle">拉回零的一项</text>
+  <rect x="546" y="84" width="150" height="118" rx="8" fill="#f8fafc" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="621" y="112" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">④ 外部扰动</text>
+  <text x="621" y="138" font-size="11.5" fill="#0f172a" text-anchor="middle">− w(x, d)</text>
+  <text x="621" y="166" font-size="11.5" fill="#475569" text-anchor="middle">推力、负载变化等</text>
+  <text x="621" y="186" font-size="11.5" fill="#475569" text-anchor="middle">未知外扰</text>
+  <rect x="90" y="226" width="540" height="58" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="360" y="250" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">当 x = x<tspan dy="3" font-size="9.5">d</tspan><tspan dy="-3"> 时 ①② 严格为零 —— 前馈精确也只保证“不错”，不保证“纠错”</tspan></text>
+  <text x="360" y="272" font-size="12" fill="#78350f" text-anchor="middle">开环不稳定系统只要有微小初值误差，① 就会把误差放大，必须靠 ③ 镇定</text>
+</svg>

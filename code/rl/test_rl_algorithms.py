@@ -291,3 +291,62 @@ def test_amp_lsgan_reward_blend_and_exp_tracking_snr() -> None:
     r_far_b = math.exp(-(1.1**2) / sigma_v)
     assert (r_close_a - r_close_b) > 0.35
     assert abs(r_far_a - r_far_b) < 1e-8
+
+
+# ---------------------------------------------------------------------------
+# 8. 行为克隆 MSE 多峰均值坍缩 vs DDPM 反向去噪分叉与 ACT 时间集成
+# ---------------------------------------------------------------------------
+def test_multimodal_mse_averaging_vs_ddpm_denoising_and_act_ensemble() -> None:
+    rng = np.random.default_rng(2026)
+
+    # 双峰专家动作分布: 50% 左绕行 a=-1.0 + eps, 50% 右绕行 a=+1.0 + eps
+    n_samples = 4000
+    modes = rng.choice([-1.0, 1.0], size=n_samples)
+    actions = modes + rng.normal(0.0, 0.1, size=n_samples)
+
+    # MSE 最优恒定预测 = 条件期望 E[a|o] ≈ 0.0，恰好落入中央碰撞区 [-0.35, 0.35]
+    a_mse = float(np.mean(actions))
+    assert abs(a_mse) < 0.05
+    assert abs(a_mse) < 0.35  # 落入障碍碰撞禁区
+
+    # 验证 DDPM 前向加噪方差守恒: Var(a_k) = abar_k * Var(a_0) + (1 - abar_k)
+    K_steps = 40
+    betas = np.linspace(0.015, 0.16, K_steps)
+    alphas = 1.0 - betas
+    abar = np.cumprod(alphas)
+    a0_bimodal = rng.choice([-1.0, 1.0], size=2000)
+    k_mid = 15
+    noise = rng.normal(0.0, 1.0, size=2000)
+    ak = math.sqrt(abar[k_mid]) * a0_bimodal + math.sqrt(1.0 - abar[k_mid]) * noise
+    # Var(a0) = 1.0 -> Var(ak) 理论上恒等于 abar[k] * 1 + (1 - abar[k]) = 1.0
+    assert math.isclose(float(np.var(ak)), 1.0, abs_tol=0.12)
+
+    # 使用双峰专家精确后验得分函数 (E[a0|a_k] = tanh(a_k * sqrt(abar) / (1 - abar))) 执行 DDIM 反向去噪
+    def ddim_denoise(a_init: float) -> float:
+        a = a_init
+        for idx in range(K_steps - 1, -1, -1):
+            ab_t = float(abar[idx])
+            ab_prev = float(abar[idx - 1]) if idx > 0 else 1.0
+            m = math.sqrt(ab_t)
+            v = max(1.0 - ab_t, 1e-6)
+            x0_hat = math.tanh((a * m) / v)
+            eps_hat = (a - m * x0_hat) / math.sqrt(v)
+            a = math.sqrt(ab_prev) * x0_hat + math.sqrt(max(1.0 - ab_prev, 1e-8)) * eps_hat
+        return a
+
+    # 从对称初始噪声采样去噪，均收敛至 +1 或 -1 合法模态，避开 [-0.35, 0.35] 无效中区
+    inits = [-1.5, -0.7, -0.2, 0.2, 0.7, 1.5]
+    finals = [ddim_denoise(v0) for v0 in inits]
+    assert all(abs(abs(vf) - 1.0) < 0.02 for vf in finals)
+    assert finals[2] < -0.98 and finals[3] > 0.98
+
+    # ACT 指数时间集成权重归一化与抖动方差衰减
+    m_decay = 0.01
+    k_hist = 4
+    raw_w = np.array([math.exp(-m_decay * i) for i in range(k_hist)])
+    w = raw_w / np.sum(raw_w)
+    assert math.isclose(float(np.sum(w)), 1.0, abs_tol=1e-12)
+    # 独立预测方差 sigma^2 经时间集成后方差严格缩小为 sum(w_i^2) * sigma^2 < 0.3 * sigma^2
+    var_ratio = float(np.sum(w**2))
+    assert var_ratio < 0.30
+

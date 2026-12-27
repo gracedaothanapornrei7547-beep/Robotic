@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+<rect width="720" height="330" fill="#ffffff"/>
+<text x="360.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">三种离散化：状态是被积分消去，还是保留为变量</text>
+<rect x="20" y="58" width="130" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="85.0" y="95.0" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold">单次射击</text>
+<line x1="185" y1="90" x2="500" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="205" cy="90" r="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="273" cy="90" r="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="341" cy="90" r="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="409" cy="90" r="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="477" cy="90" r="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="610" y="82" text-anchor="middle" font-size="12.5" fill="#0f172a">只有控制序列</text>
+<text x="610" y="104" text-anchor="middle" font-size="12" fill="#0f172a">前向积分得到全部状态</text>
+<text x="610" y="120" text-anchor="middle" font-size="11.5" fill="#475569">长程敏感度累积</text>
+<rect x="20" y="144" width="130" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="85.0" y="181.0" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold">多重射击</text>
+<line x1="185" y1="176" x2="500" y2="176" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="205" cy="176" r="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="239" y="162" text-anchor="middle" font-size="11.5" fill="#2563eb">缺陷</text>
+<circle cx="273" cy="176" r="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="307" y="162" text-anchor="middle" font-size="11.5" fill="#2563eb">缺陷</text>
+<circle cx="341" cy="176" r="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="375" y="162" text-anchor="middle" font-size="11.5" fill="#2563eb">缺陷</text>
+<circle cx="409" cy="176" r="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="443" y="162" text-anchor="middle" font-size="11.5" fill="#2563eb">缺陷</text>
+<circle cx="477" cy="176" r="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="610" y="168" text-anchor="middle" font-size="12.5" fill="#0f172a">状态与控制</text>
+<text x="610" y="190" text-anchor="middle" font-size="12" fill="#0f172a">相邻段缺陷为零</text>
+<text x="610" y="206" text-anchor="middle" font-size="11.5" fill="#475569">块带状稀疏，可热启动</text>
+<rect x="20" y="230" width="130" height="64" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="85.0" y="267.0" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold">直接配点</text>
+<line x1="185" y1="262" x2="500" y2="262" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="205" cy="262" r="8" fill="#2563eb" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="239" cy="262" r="4" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="273" cy="262" r="8" fill="#2563eb" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="307" cy="262" r="4" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="341" cy="262" r="8" fill="#2563eb" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="375" cy="262" r="4" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="409" cy="262" r="8" fill="#2563eb" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="443" cy="262" r="4" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="477" cy="262" r="8" fill="#2563eb" stroke="#15803d" stroke-width="1.4"/>
+<text x="610" y="254" text-anchor="middle" font-size="12.5" fill="#0f172a">节点状态与控制</text>
+<text x="610" y="276" text-anchor="middle" font-size="12" fill="#0f172a">节点多项式缺陷为零</text>
+<text x="610" y="292" text-anchor="middle" font-size="11.5" fill="#475569">最稀疏，适合离线规划</text>
+<text x="360" y="318" text-anchor="middle" font-size="12" fill="#475569">蓝点为决策变量；单次射击的后续状态由积分决定，多重射击与配点把节点状态交给优化器</text>
+</svg>

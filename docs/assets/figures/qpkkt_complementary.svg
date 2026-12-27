@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="296" viewBox="0 0 720 296" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="720" height="296" fill="#ffffff"/>
+<text x="180" y="28" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">未激活：解在可行域内部</text>
+<text x="540" y="28" font-size="14" fill="#15803d" text-anchor="middle" font-weight="bold">激活：解紧贴边界</text>
+<rect x="45" y="55" width="270" height="190" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<rect x="45" y="55" width="205" height="190" fill="#eff6ff" opacity="0.65"/>
+<line x1="250" y1="55" x2="250" y2="245" stroke="#dc2626" stroke-width="2.6"/>
+<text x="262" y="80" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="normal">边界</text>
+<text x="110" y="80" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">可行侧</text>
+<circle cx="150" cy="150" r="6" fill="#15803d"/>
+<text x="150" y="178" font-size="13" fill="#15803d" text-anchor="middle" font-weight="bold">最优点</text>
+<text x="180" y="218" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">间隙大于零，乘子为零</text>
+<rect x="405" y="55" width="270" height="190" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<rect x="405" y="55" width="205" height="190" fill="#eff6ff" opacity="0.65"/>
+<line x1="610" y1="55" x2="610" y2="245" stroke="#dc2626" stroke-width="2.6"/>
+<text x="622" y="80" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="normal">边界</text>
+<text x="470" y="80" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">可行侧</text>
+<circle cx="610" cy="150" r="6" fill="#15803d"/>
+<text x="580" y="178" font-size="13" fill="#15803d" text-anchor="middle" font-weight="bold">最优点</text>
+<line x1="610" y1="150" x2="558" y2="150" stroke="#7c3aed" stroke-width="2.6"/><polygon points="558,150 566.2,146.3 566.2,153.7" fill="#7c3aed"/>
+<text x="550" y="132" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="normal">约束推力向内</text>
+<line x1="610" y1="150" x2="658" y2="182" stroke="#dc2626" stroke-width="2.4"/><polygon points="658,182 649.1,180.5 653.2,174.4" fill="#dc2626"/>
+<text x="652" y="205" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="normal">梯度向外</text>
+<text x="540" y="228" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">间隙为零，乘子非负</text>
+<text x="360" y="278" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="bold">互补松弛：间隙与乘子至少一个为零</text>
+</svg>

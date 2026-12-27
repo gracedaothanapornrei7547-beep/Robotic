@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 252" width="720" height="252" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="250" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="360" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">边界双开关三步逆推对照（折扣 0.9，平滑 0.8）</text>
+<rect x="30" y="50" width="320" height="130" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="190" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">真失败终止</text>
+<text x="190" y="104" text-anchor="middle" font-size="12.5" font-weight="400" fill="#0f172a">续接关 · 递推关</text>
+<text x="190" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">末步残差 −10.0</text>
+<text x="190" y="156" text-anchor="middle" font-size="12" font-weight="400" fill="#0f172a">优势 −3.71 / −6.40 / −10.00</text>
+<rect x="380" y="50" width="320" height="130" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="540" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">超时截断</text>
+<text x="540" y="104" text-anchor="middle" font-size="12.5" font-weight="400" fill="#0f172a">续接开 · 递推关</text>
+<text x="540" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">末步残差 +8.0</text>
+<text x="540" y="156" text-anchor="middle" font-size="12" font-weight="400" fill="#0f172a">优势 +5.62 / +6.56 / +8.00</text>
+<text x="360" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">误把超时当终止：末步虚假偏差 −18.0，首步优势由 +5.62 扭曲为 −3.71</text>
+<text x="360" y="232" text-anchor="middle" font-size="12.5" font-weight="400" fill="#334155">续接开关管下拍价值，递推开关管跨回合优势，两者不可合并</text>
+</svg>

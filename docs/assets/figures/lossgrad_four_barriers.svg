@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="720" height="330" fill="#ffffff"/>
+<text x="360" y="28" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">四处停梯度：屏障画在真正被切断的那条边上</text>
+<rect x="18" y="48" width="332" height="118" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="184" y="72" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">1 采样阶段</text>
+<rect x="32" y="86" width="104" height="40" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="84" y="111" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">环境交互</text>
+<rect x="232" y="86" width="104" height="40" rx="8" fill="#e0e7ff" stroke="#334155" stroke-width="1.5"/>
+<text x="284" y="111" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">无梯度采集</text>
+<line x1="136" y1="106" x2="232" y2="106" stroke="#334155" stroke-width="2"/><polygon points="232,106 223,101 223,111" fill="#334155"/>
+<text x="184" y="92" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold">整段无图</text>
+<line x1="168" y1="96" x2="200" y2="116" stroke="#dc2626" stroke-width="3"/>
+<line x1="200" y1="96" x2="168" y2="116" stroke="#dc2626" stroke-width="3"/>
+<text x="184" y="144" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">不建计算图；训练时</text>
+<text x="184" y="160" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">重新前向建图</text>
+<rect x="370" y="48" width="332" height="118" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="72" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">2 学生潜特征入 Actor</text>
+<rect x="384" y="86" width="104" height="40" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="436" y="111" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">学生编码器</text>
+<rect x="584" y="86" width="104" height="40" rx="8" fill="#e0e7ff" stroke="#334155" stroke-width="1.5"/>
+<text x="636" y="111" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">共享 Actor</text>
+<line x1="488" y1="106" x2="584" y2="106" stroke="#334155" stroke-width="2"/><polygon points="584,106 575,101 575,111" fill="#334155"/>
+<line x1="532" y1="93" x2="532" y2="119" stroke="#dc2626" stroke-width="3.5"/><line x1="540" y1="93" x2="540" y2="119" stroke="#dc2626" stroke-width="3.5"/><text x="536" y="86" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold">停梯度</text>
+<text x="536" y="144" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">只断 PPO 支路；对齐</text>
+<text x="536" y="160" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">损失仍训练学生</text>
+<rect x="18" y="180" width="332" height="118" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="184" y="204" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">3 教师潜特征作靶心</text>
+<rect x="32" y="218" width="104" height="40" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="84" y="243" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">教师编码器</text>
+<rect x="232" y="218" width="104" height="40" rx="8" fill="#e0e7ff" stroke="#334155" stroke-width="1.5"/>
+<text x="284" y="243" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">对齐损失目标</text>
+<line x1="136" y1="238" x2="232" y2="238" stroke="#334155" stroke-width="2"/><polygon points="232,238 223,233 223,243" fill="#334155"/>
+<line x1="180" y1="225" x2="180" y2="251" stroke="#dc2626" stroke-width="3.5"/><line x1="188" y1="225" x2="188" y2="251" stroke="#dc2626" stroke-width="3.5"/><text x="184" y="218" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold">停梯度</text>
+<text x="184" y="276" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">教师只被教师组 PPO</text>
+<text x="184" y="292" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">训练，不被学生拉偏</text>
+<rect x="370" y="180" width="332" height="118" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="204" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">4 潜特征入 Critic</text>
+<rect x="384" y="218" width="104" height="40" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="436" y="243" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">两侧编码器</text>
+<rect x="584" y="218" width="104" height="40" rx="8" fill="#e0e7ff" stroke="#334155" stroke-width="1.5"/>
+<text x="636" y="243" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="normal">价值网络</text>
+<line x1="488" y1="238" x2="584" y2="238" stroke="#334155" stroke-width="2"/><polygon points="584,238 575,233 575,243" fill="#334155"/>
+<line x1="532" y1="225" x2="532" y2="251" stroke="#dc2626" stroke-width="3.5"/><line x1="540" y1="225" x2="540" y2="251" stroke="#dc2626" stroke-width="3.5"/><text x="536" y="218" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold">停梯度</text>
+<text x="536" y="276" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">价值误差不扰动表征；</text>
+<text x="536" y="292" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="normal">Critic 照常读数值</text>
+</svg>

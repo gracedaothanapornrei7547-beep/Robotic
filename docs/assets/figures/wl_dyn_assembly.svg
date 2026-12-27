@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+<text x="360" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1a1a2e">消耦与填装：二阶方程三行交叉嵌入六状态偶数行</text>
+<rect x="40" y="74" width="230" height="50" rx="8" fill="#fff4e0" stroke="#5b7fa6" stroke-width="1.5"/>
+<text x="155" y="105" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">腿倾角加速度行</text>
+<line x1="274" y1="99" x2="330" y2="99" stroke="#5b7fa6" stroke-width="2.2"/>
+<line x1="330" y1="99" x2="321.6812785923078" y2="102.43494892847099" stroke="#5b7fa6" stroke-width="2.2"/>
+<line x1="330" y1="99" x2="321.6812785923078" y2="95.56505107152901" stroke="#5b7fa6" stroke-width="2.2"/>
+<rect x="334" y="74" width="180" height="50" rx="8" fill="#fafafa" stroke="#999" stroke-width="1.5"/>
+<text x="424" y="105" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">→ 状态第 2 行</text>
+<rect x="40" y="140" width="230" height="50" rx="8" fill="#e8f0fe" stroke="#5b7fa6" stroke-width="1.5"/>
+<text x="155" y="171" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">轮轴加速度行</text>
+<line x1="274" y1="165" x2="330" y2="165" stroke="#5b7fa6" stroke-width="2.2"/>
+<line x1="330" y1="165" x2="321.6812785923078" y2="168.434948928471" stroke="#5b7fa6" stroke-width="2.2"/>
+<line x1="330" y1="165" x2="321.6812785923078" y2="161.565051071529" stroke="#5b7fa6" stroke-width="2.2"/>
+<rect x="334" y="140" width="180" height="50" rx="8" fill="#fafafa" stroke="#999" stroke-width="1.5"/>
+<text x="424" y="171" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">→ 状态第 4 行</text>
+<rect x="40" y="206" width="230" height="50" rx="8" fill="#e6f4ea" stroke="#5b7fa6" stroke-width="1.5"/>
+<text x="155" y="237" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">机身俯仰加速度行</text>
+<line x1="274" y1="231" x2="330" y2="231" stroke="#5b7fa6" stroke-width="2.2"/>
+<line x1="330" y1="231" x2="321.6812785923078" y2="234.434948928471" stroke="#5b7fa6" stroke-width="2.2"/>
+<line x1="330" y1="231" x2="321.6812785923078" y2="227.565051071529" stroke="#5b7fa6" stroke-width="2.2"/>
+<rect x="334" y="206" width="180" height="50" rx="8" fill="#fafafa" stroke="#999" stroke-width="1.5"/>
+<text x="424" y="237" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">→ 状态第 6 行</text>
+<rect x="540" y="74" width="150" height="182" rx="8" fill="#fdf0f0" stroke="#c0504d" stroke-width="1.5"/>
+<text x="615" y="104" font-size="13.5" text-anchor="middle" fill="#a33" font-weight="bold">奇数行</text>
+<text x="615" y="134" font-size="12.5" text-anchor="middle" fill="#222">位置导数</text>
+<text x="615" y="160" font-size="12.5" text-anchor="middle" fill="#222">等于速度</text>
+<text x="615" y="196" font-size="12.5" text-anchor="middle" fill="#a33" font-weight="bold">运动学恒等式</text>
+<text x="615" y="222" font-size="12.5" text-anchor="middle" fill="#222">与参数无关</text>
+<line x1="518" y1="165" x2="536" y2="165" stroke="#c0504d" stroke-width="2"/>
+<line x1="536" y1="165" x2="527.6812785923079" y2="168.434948928471" stroke="#c0504d" stroke-width="2"/>
+<line x1="536" y1="165" x2="527.6812785923079" y2="161.565051071529" stroke="#c0504d" stroke-width="2"/>
+<text x="360" y="292" font-size="12.5" text-anchor="middle" fill="#a33" font-weight="bold">广义坐标顺序（s，θ，φ）与状态顺序（θ，s，φ）前两维相反，填装必须换行</text>
+<text x="360" y="318" font-size="12" text-anchor="middle" fill="#555">先解线性方程组消去质量阵耦合，再填装；不可把广义力映射直接当输入阵</text>
+<text x="360" y="342" font-size="11.5" text-anchor="middle" fill="#666">数值锚点见正文表 4</text>
+</svg>

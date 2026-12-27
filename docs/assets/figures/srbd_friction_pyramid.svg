@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" width="720" height="408" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="408" fill="#ffffff"/>
+<text x="360" y="30" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="700">摩擦金字塔俯视图：正方形内接于摩擦圆（μ = 0.8，法向力 100 N）</text>
+<circle cx="290" cy="222" r="114" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<rect x="210" y="142" width="161" height="161" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+<line x1="156.4" y1="222" x2="423.6" y2="222" stroke="#94a3b8"/>
+<line x1="290" y1="355.6" x2="290" y2="88.4" stroke="#94a3b8"/>
+<text x="429.6" y="226" font-size="12.5" fill="#475569" text-anchor="start">切向力 x</text>
+<text x="298" y="80.4" font-size="12.5" fill="#475569" text-anchor="start">切向力 y</text>
+<circle cx="370" cy="142" r="5" fill="#059669"/>
+<line x1="290" y1="222" x2="366.32939999999996" y2="145.6706" stroke="#059669" stroke-width="2"/><polygon points="366.32939999999996,145.6706 363.1,154.1 357.9,148.9" fill="#059669"/>
+<text x="545" y="130" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">绿色正方形：金字塔约束</text>
+<text x="545" y="164" font-size="12.5" fill="#334155" text-anchor="start">每边上限 56.6 N</text>
+<text x="545" y="198" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">红色圆：真实摩擦锥截面</text>
+<text x="545" y="232" font-size="12.5" fill="#334155" text-anchor="start">半径 80 N</text>
+<text x="545" y="266" font-size="12.5" fill="#334155" text-anchor="start">角点合力恰为 80 N</text>
+<text x="545" y="300" font-size="12.5" fill="#334155" text-anchor="start">方外圆内区域被保守舍弃</text>
+<text x="360" y="388" font-size="12.5" fill="#475569" text-anchor="middle">正方形四角落在圆上，所以满足金字塔约束必然满足真实摩擦锥</text>
+</svg>

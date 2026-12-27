@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="720" height="332" fill="#ffffff"/>
+<text x="360.0" y="32" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">全身方程上下分块：上 6 行是约束，下 12 行反解力矩</text>
+<rect x="40" y="64" width="300" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="190" y="94" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">上 6 行：欠驱动基座</text>
+<text x="190" y="122" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">无电机直驱</text>
+<text x="190" y="146" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">只能靠足端接触力推动</text>
+<rect x="40" y="184" width="300" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="190" y="214" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">下 12 行：驱动关节</text>
+<text x="190" y="242" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">电机力矩系数为单位阵</text>
+<text x="190" y="266" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">给定加速度与足力即可反解</text>
+<line x1="340" y1="112" x2="421" y2="112" stroke="#2563eb" stroke-width="1.9"/><path d="M 430 112 l -9 -5 l 0 10 z" fill="#2563eb"/>
+<line x1="340" y1="232" x2="421" y2="232" stroke="#15803d" stroke-width="1.9"/><path d="M 430 232 l -9 -5 l 0 10 z" fill="#15803d"/>
+<rect x="430" y="64" width="250" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="555" y="94" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">QP 等式约束</text>
+<text x="555" y="122" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">必须严格满足</text>
+<text x="555" y="146" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">不满足即物理上不可能</text>
+<rect x="430" y="184" width="250" height="96" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="555" y="214" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">力矩消元</text>
+<text x="555" y="242" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">力矩不再是优化变量</text>
+<text x="555" y="266" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">只保留上下限约束</text>
+<text x="360" y="312" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">优化变量只剩广义加速度与接触力</text>
+</svg>

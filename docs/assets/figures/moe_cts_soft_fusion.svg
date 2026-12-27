@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="328" viewBox="0 0 720 328" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="328" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#374151"/></marker></defs>
+<text x="360" y="28" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">软融合架构：同一历史、多个视角、一个潜变量</text>
+<rect x="20" y="120" width="110" height="64" rx="8" fill="#dbeafe" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="75" y="148" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">本体历史</text>
+<text x="75" y="170" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">10步×45维</text>
+<rect x="170" y="60" width="130" height="56" rx="8" fill="#dbeafe" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="235" y="84" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">共享特征主干</text>
+<text x="235" y="104" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">一套主干</text>
+<rect x="170" y="196" width="130" height="56" rx="8" fill="#ede9fe" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="235" y="220" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">独立门控网络</text>
+<text x="235" y="240" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">输出8个打分</text>
+<rect x="340" y="44" width="110" height="32" rx="8" fill="#eff6ff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="395" y="65" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">专家头 1</text>
+<line x1="300" y1="88" x2="340" y2="60" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="340" y="84" width="110" height="32" rx="8" fill="#eff6ff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="395" y="105" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">专家头 2</text>
+<line x1="300" y1="88" x2="340" y2="100" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="340" y="124" width="110" height="32" rx="8" fill="#eff6ff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="395" y="145" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">专家头 3</text>
+<line x1="300" y1="88" x2="340" y2="140" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="340" y="164" width="110" height="32" rx="8" fill="#eff6ff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="395" y="185" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">专家头 8</text>
+<line x1="300" y1="88" x2="340" y2="180" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="395" y="222" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">其余专家头</text>
+<rect x="340" y="248" width="110" height="40" rx="8" fill="#ede9fe" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="395" y="273" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">Softmax 权重</text>
+<line x1="300" y1="224" x2="340" y2="268" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="130" y1="140" x2="170" y2="96" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="130" y1="168" x2="170" y2="216" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="490" y="104" width="100" height="64" rx="8" fill="#fef3c7" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="540" y="130" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">加权融合</text>
+<text x="540" y="152" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">再做归一化</text>
+<line x1="450" y1="60" x2="490" y2="128" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="450" y1="100" x2="490" y2="128" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="450" y1="140" x2="490" y2="128" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="450" y1="180" x2="490" y2="128" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="450" y1="268" x2="505" y2="168" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="490" y="196" width="100" height="48" rx="8" fill="#dcfce7" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="540" y="216" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">学生潜变量</text>
+<text x="540" y="234" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">32维</text>
+<line x1="540" y1="168" x2="540" y2="196" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="620" y="104" width="88" height="64" rx="8" fill="#dcfce7" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="664" y="130" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">共享</text>
+<text x="664" y="152" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">Actor</text>
+<line x1="590" y1="220" x2="640" y2="168" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="620" y="196" width="88" height="48" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="664" y="216" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">教师潜变量</text>
+<text x="664" y="234" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">蒸馏对齐</text>
+<line x1="620" y1="220" x2="592" y2="220" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#ah)"/>
+<text x="360" y="308" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="normal">专家输出的是特征而非关节动作；权重 0.60 不代表某条腿拿走 60% 力矩</text>
+</svg>

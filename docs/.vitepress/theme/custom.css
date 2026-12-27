@@ -291,7 +291,15 @@
 .vp-doc th {
   font-weight: 650;
   color: var(--vp-c-text-1);
-  white-space: nowrap;
+  white-space: normal;
+}
+
+@media (max-width: 768px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .vp-doc tbody tr:nth-child(2n) {
@@ -300,6 +308,24 @@
 
 .vp-doc tbody tr:hover {
   background-color: var(--vp-c-brand-soft);
+}
+
+/* 物理直觉与工程洞察引用块 */
+.vp-doc blockquote {
+  margin: 1.15rem 0;
+  padding: 0.65rem 1rem;
+  border-left: 3px solid var(--vp-c-brand-2);
+  background-color: var(--vp-c-brand-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc blockquote > p:first-child {
+  margin-top: 0;
+}
+
+.vp-doc blockquote > p:last-child {
+  margin-bottom: 0;
 }
 
 /* 6. Obsidian / Nolebase 风格左侧强调条 Callout 卡片 */
@@ -543,32 +569,21 @@ mjx-container[jax="SVG"] use[data-c] {
   stroke-width: 3;
 }
 
-/* 8. MathJax 行间公式浅底推导卡（区分正文与中间计算过程） */
+/* 8. MathJax 行间公式（教材级留白排版，去除逐公式灰底边框噪声） */
 .vp-doc mjx-container[display='true'] {
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
-  margin: 1.15rem 0;
-  padding: 0.72rem 1rem;
-  background-color: #f8fafc;
-  border-left: 3px solid rgba(59, 91, 219, 0.35);
-  border-radius: 0 8px 8px 0;
+  margin: 1.1rem 0;
+  padding: 0.35rem 0.25rem;
 }
 
-.dark .vp-doc mjx-container[display='true'] {
-  background-color: rgba(30, 41, 59, 0.55);
-  border-left-color: rgba(116, 143, 252, 0.45);
-}
-
-.vp-doc .custom-block mjx-container[display='true'] {
-  background-color: rgba(255, 255, 255, 0.78);
-  border-left-color: rgba(13, 148, 136, 0.38);
-}
-
+.dark .vp-doc mjx-container[display='true'],
+.vp-doc .custom-block mjx-container[display='true'],
 .dark .vp-doc .custom-block mjx-container[display='true'] {
-  background-color: rgba(15, 23, 42, 0.42);
-  border-left-color: rgba(45, 212, 191, 0.42);
+  background-color: transparent;
+  border-left: none;
 }
 
 .vp-doc mjx-container svg {
@@ -598,13 +613,19 @@ mjx-container[jax="SVG"] use[data-c] {
   transition: box-shadow 0.16s ease;
 }
 
+.dark .vp-doc .kb-figure img {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px;
+}
+
 .vp-doc .kb-figure img:hover,
 .vp-doc p > img:hover {
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
 }
 
 .vp-doc .kb-figcaption {
-  margin-top: 0.5rem;
+  max-width: 92%;
+  margin: 0.55rem auto 0;
   font-size: 0.88rem;
   color: var(--vp-c-text-2);
   line-height: 1.5;

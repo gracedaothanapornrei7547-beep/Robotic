@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="318" viewBox="0 0 720 318" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="720" height="318" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">算例 A：等高圆与约束直线相切于 (1, 1)</text>
+<line x1="60" y1="230" x2="640" y2="230" stroke="#475569" stroke-width="1.8"/><polygon points="640,230 631.8,233.7 631.8,226.3" fill="#475569"/>
+<line x1="300" y1="285" x2="300" y2="45" stroke="#475569" stroke-width="1.8"/><polygon points="300,45 303.7,53.2 296.3,53.2" fill="#475569"/>
+<text x="650" y="235" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">x</text>
+<text x="314" y="52" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">y</text>
+<circle cx="300" cy="230" r="41" fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.75"/>
+<circle cx="300" cy="230" r="82" fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.75"/>
+<text x="182" y="152" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">目标等高圆</text>
+<line x1="300" y1="114" x2="451" y2="265" stroke="#dc2626" stroke-width="2.6"/>
+<text x="468" y="282" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal">约束直线 x + y = 2</text>
+<circle cx="358" cy="172" r="6" fill="#15803d"/>
+<text x="374" y="162" font-size="13.5" fill="#15803d" text-anchor="start" font-weight="bold">(1, 1)</text>
+<line x1="358" y1="172" x2="410" y2="120" stroke="#dc2626" stroke-width="2.6"/><polygon points="410,120 406.8,128.4 401.6,123.2" fill="#dc2626"/>
+<text x="420" y="124" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal">梯度 (2, 2)</text>
+<line x1="358" y1="172" x2="306" y2="224" stroke="#7c3aed" stroke-width="2.6"/><polygon points="306,224 309.2,215.6 314.4,220.8" fill="#7c3aed"/>
+<text x="298" y="244" font-size="13" fill="#7c3aed" text-anchor="end" font-weight="normal">法向力 (−2, −2)</text>
+<text x="250" y="306" font-size="13" fill="#15803d" text-anchor="middle" font-weight="normal">切方向 (1, −1) 上方向导数为零</text>
+</svg>

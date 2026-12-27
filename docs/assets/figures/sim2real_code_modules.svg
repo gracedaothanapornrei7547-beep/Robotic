@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 295" width="720" height="295" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="295" fill="#ffffff"/><text x="360" y="28" font-size="15" fill="#0f172a" font-weight="bold" text-anchor="middle">8 大模块：沿数据流读代码，而不是按文件名读</text>
+<rect x="25" y="65" width="160" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="105" y="89" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">环境</text>
+<text x="105" y="109" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">观测·奖励·重置</text>
+<rect x="195" y="65" width="160" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="275" y="89" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">编码器</text>
+<text x="275" y="109" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">历史→隐特征</text>
+<rect x="365" y="65" width="160" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="445" y="89" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">演员—评论家</text>
+<text x="445" y="109" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">策略与价值</text>
+<rect x="535" y="65" width="160" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="615" y="89" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">经验缓存</text>
+<text x="615" y="109" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">GAE 与切片</text>
+<rect x="25" y="170" width="160" height="58" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.3"/>
+<text x="105" y="194" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">判别器（选配）</text>
+<text x="105" y="214" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">风格损失</text>
+<rect x="195" y="170" width="160" height="58" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.3"/>
+<text x="275" y="194" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">算法</text>
+<text x="275" y="214" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">损失与优化器</text>
+<rect x="365" y="170" width="160" height="58" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="445" y="194" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">运行器</text>
+<text x="445" y="214" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">采样·日志·存档</text>
+<rect x="535" y="170" width="160" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="615" y="194" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">导出与部署</text>
+<text x="615" y="214" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">纯推理上真机</text>
+<line x1="187" y1="94" x2="193" y2="94" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="357" y1="94" x2="363" y2="94" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="527" y1="94" x2="533" y2="94" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="615,123 615,148 275,148 275,168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="187" y1="199" x2="193" y2="199" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="445" y="142" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">缓存供算法更新</text>
+<polyline points="445,228 445,252 615,252 615,232" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="360" y="278" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">五问：输入从哪来 · 输出去哪里 · 损失对谁算 · 梯度谁接收 · 部署留什么</text>
+</svg>

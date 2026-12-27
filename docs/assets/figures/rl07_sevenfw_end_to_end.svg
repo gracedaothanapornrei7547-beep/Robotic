@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="345" viewBox="0 0 720 345" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="345" fill="#ffffff"/>
+<text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">图 5  全链路：部署前向闭环与训练后台</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#555555"/></marker></defs>
+<rect x="14" y="62" width="130" height="70" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="79.0" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">指令与观测</text>
+<text x="79.0" y="110" text-anchor="middle" font-size="12" fill="#1a1a1a">历史窗口整理</text>
+<line x1="144" y1="97" x2="156" y2="97" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="156" y="62" width="130" height="70" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="221.0" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">可部署编码器</text>
+<text x="221.0" y="110" text-anchor="middle" font-size="12" fill="#1a1a1a">速度与隐表征</text>
+<line x1="286" y1="97" x2="298" y2="97" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="298" y="62" width="130" height="70" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="363.0" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">Actor</text>
+<text x="363.0" y="110" text-anchor="middle" font-size="12" fill="#1a1a1a">关节目标偏移</text>
+<line x1="428" y1="97" x2="440" y2="97" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="440" y="62" width="130" height="70" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="505.0" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">底层 PD</text>
+<text x="505.0" y="110" text-anchor="middle" font-size="12" fill="#1a1a1a">电机扭矩</text>
+<line x1="570" y1="97" x2="582" y2="97" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="582" y="62" width="130" height="70" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+<text x="647.0" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">身体与环境</text>
+<text x="647.0" y="110" text-anchor="middle" font-size="12" fill="#1a1a1a">接触与地形</text>
+<path d="M 657 132 L 657 168 L 79 168 L 79 134" fill="none" stroke="#9334e6" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="368" y="160" text-anchor="middle" font-size="12" fill="#9334e6">新观测回流（闭环）</text>
+<rect x="30" y="192" width="660" height="104" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="360.0" y="231" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">训练后台：五层奖励（可叠 AMP）→ 特权 Critic → 双开关 GAE → PPO 裁剪更新</text>
+<text x="360.0" y="248" text-anchor="middle" font-size="12.5" fill="#1a1a1a">各框架辅助损失按各自计算图与优化器归属更新，互不僭越</text>
+<text x="360.0" y="266" text-anchor="middle" font-size="12.5" fill="#1a1a1a">部署剥离：教师、解码器、Critic、GAE、判别器全部留在后台</text>
+<text x="360" y="326" text-anchor="middle" font-size="12.5" fill="#555555">贯通判读：前向链决定机器人做什么，训练链决定参数怎样改，两条链不要混画。</text>
+
+</svg>

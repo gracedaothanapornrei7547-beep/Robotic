@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#334155"/></marker>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+<marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#059669"/></marker></defs>
+<rect width="720" height="360" fill="#ffffff"/>
+<text x="360.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">置信衰减与标准差裁剪：两个不同的 σ</text>
+<text x="200" y="58" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="bold">特征波动越大，置信权重越低</text>
+<path d="M75,290 L335,290 M75,290 L75,80" fill="none" stroke="#94a3b8" stroke-width="1.8"  />
+<path d="M75.0,90.0 L79.2,100.0 L83.3,109.9 L87.5,119.8 L91.7,129.5 L95.8,139.0 L100.0,148.3 L104.2,157.3 L108.3,166.0 L112.5,174.4 L116.7,182.4 L120.8,190.1 L125.0,197.4 L129.2,204.3 L133.3,210.9 L137.5,217.0 L141.7,222.8 L145.8,228.2 L150.0,233.3 L154.2,238.0 L158.3,242.3 L162.5,246.4 L166.7,250.1 L170.8,253.6 L175.0,256.7 L179.2,259.7 L183.3,262.3 L187.5,264.8 L191.7,267.1 L195.8,269.1 L200.0,271.0 L204.2,272.8 L208.3,274.3 L212.5,275.8 L216.7,277.1 L220.8,278.3 L225.0,279.4 L229.2,280.3 L233.3,281.2 L237.5,282.1 L241.7,282.8 L245.8,283.5 L250.0,284.1 L254.2,284.6 L258.3,285.1 L262.5,285.6 L266.7,286.0 L270.8,286.4 L275.0,286.7 L279.2,287.0 L283.3,287.3 L287.5,287.6 L291.7,287.8 L295.8,288.0 L300.0,288.2 L304.2,288.4 L308.3,288.5 L312.5,288.7 L316.7,288.8 L320.8,288.9 L325.0,289.0" fill="none" stroke="#7c3aed" stroke-width="2.4"  />
+<circle cx="75.0" cy="90" r="4.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="75.0" y="79" text-anchor="middle" font-size="11.5" fill="#1e293b">1.000</text>
+<circle cx="116.66666666666666" cy="182.39999999999998" r="4.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="116.66666666666666" y="171.39999999999998" text-anchor="middle" font-size="11.5" fill="#1e293b">0.538</text>
+<circle cx="158.33333333333331" cy="242.4" r="4.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="158.33333333333331" y="231.4" text-anchor="middle" font-size="11.5" fill="#1e293b">0.238</text>
+<circle cx="241.66666666666666" cy="282.8" r="4.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="241.66666666666666" y="271.8" text-anchor="middle" font-size="11.5" fill="#1e293b">0.036</text>
+<text x="75.0" y="312" text-anchor="middle" font-size="11.5" fill="#1e293b">0</text>
+<text x="158.33333333333331" y="312" text-anchor="middle" font-size="11.5" fill="#1e293b">1</text>
+<text x="241.66666666666666" y="312" text-anchor="middle" font-size="11.5" fill="#1e293b">2</text>
+<text x="325.0" y="312" text-anchor="middle" font-size="11.5" fill="#1e293b">3</text>
+<text x="200" y="336" text-anchor="middle" font-size="12" fill="#1e293b">点云特征统计标准差</text>
+<text x="540" y="58" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="bold">参数裁剪不改变采样支集</text>
+<rect x="405" y="85" width="270" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="540.0" y="110.5" text-anchor="middle" font-size="12" fill="#1e293b" font-weight="bold">标准差头被夹在上下界之间</text>
+<text x="540.0" y="130.5" text-anchor="middle" font-size="12" fill="#1e293b">下界 ≤ 标准差 ≤ 上界</text>
+<rect x="405" y="175" width="270" height="62" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="540.0" y="200.5" text-anchor="middle" font-size="12" fill="#1e293b" font-weight="bold">噪声仍取遍整条实数轴</text>
+<text x="540.0" y="220.5" text-anchor="middle" font-size="12" fill="#1e293b">潜变量仍是完整高斯采样</text>
+<rect x="405" y="265" width="270" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="540.0" y="285.5" text-anchor="middle" font-size="12" fill="#1e293b" font-weight="bold">不是截断高斯</text>
+<text x="540.0" y="305.5" text-anchor="middle" font-size="12" fill="#1e293b">没有支集截断与重新归一化</text>
+<line x1="540" y1="147" x2="540" y2="172" stroke="#334155" stroke-width="1.7"  marker-end="url(#a)"/>
+<line x1="540" y1="237" x2="540" y2="262" stroke="#334155" stroke-width="1.7"  marker-end="url(#a)"/>
+</svg>

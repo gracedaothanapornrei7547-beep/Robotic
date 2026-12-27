@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="340" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">单写者邮箱：CPU1 只投递，CPU0 在 10 ms 拍头原子消费</text>
+<rect x="40" y="80" width="190" height="110" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="135.0" y="110.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">CPU1（人机）</text>
+<text x="135.0" y="130.0" text-anchor="middle" font-size="13" fill="#1a1a1a">按键消抖 25 ms</text>
+<text x="135.0" y="150.0" text-anchor="middle" font-size="13" fill="#1a1a1a">调参槽 8 通道</text>
+<text x="135.0" y="170.0" text-anchor="middle" font-size="13" fill="#1a1a1a">只写邮箱字段</text>
+<rect x="265" y="80" width="190" height="110" rx="8" fill="#fff7e6" stroke="#b8860b" stroke-width="1.5"/>
+<text x="360.0" y="110.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">普通 DSPR 邮箱</text>
+<text x="360.0" y="130.0" text-anchor="middle" font-size="13" fill="#1a1a1a">≤32 位易失标量</text>
+<text x="360.0" y="150.0" text-anchor="middle" font-size="13" fill="#1a1a1a">每字段单写者</text>
+<text x="360.0" y="170.0" text-anchor="middle" font-size="13" fill="#1a1a1a">发布/消费加屏障</text>
+<rect x="490" y="80" width="190" height="110" rx="8" fill="#eef4ff" stroke="#3366aa" stroke-width="1.5"/>
+<text x="585.0" y="110.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">CPU0（控制）</text>
+<text x="585.0" y="130.0" text-anchor="middle" font-size="13" fill="#1a1a1a">10 ms 拍头消费</text>
+<text x="585.0" y="150.0" text-anchor="middle" font-size="13" fill="#1a1a1a">短临界区写参数</text>
+<text x="585.0" y="170.0" text-anchor="middle" font-size="13" fill="#1a1a1a">最后置使能标志</text>
+<defs><marker id="a57206" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3366aa"/></marker></defs>
+<line x1="230" y1="135" x2="265" y2="135" stroke="#3366aa" stroke-width="1.8" marker-end="url(#a57206)"/>
+<defs><marker id="a89583" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3366aa"/></marker></defs>
+<line x1="455" y1="135" x2="490" y2="135" stroke="#3366aa" stroke-width="1.8" marker-end="url(#a89583)"/>
+<rect x="140" y="230" width="440" height="62" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+<text x="360.0" y="256.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">按键最坏延迟 ≈ 消抖 25 ms + 等待消费 ≤10 ms ≈ 35 ms</text>
+<text x="360.0" y="276.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">（不含扫描相位；平衡内环不等待邮箱）</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 295" width="720" height="295" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="295" fill="#ffffff"/><text x="360" y="28" font-size="15" fill="#0f172a" font-weight="bold" text-anchor="middle">训练全栈 → 真机部署：只留能读到、算得起的推理链</text>
+<rect x="25" y="60" width="320" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="185" y="86" font-size="13" fill="#1d4ed8" font-weight="bold" text-anchor="middle">仿真训练（保留全部）</text>
+<text x="185" y="116" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="middle">本体观测 + 历史缓存</text>
+<text x="185" y="142" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="middle">可部署编码器 + Actor</text>
+<text x="185" y="168" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="middle">特权信息 / 教师网络</text>
+<text x="185" y="194" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="middle">重建解码器 / 判别器</text>
+<text x="185" y="220" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="middle">Critic · GAE · 优化器</text>
+<line x1="350" y1="155" x2="385" y2="155" stroke="#dc2626" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="367" y="140" font-size="12" fill="#b91c1c" font-weight="bold" text-anchor="middle">裁剪</text>
+<rect x="390" y="60" width="305" height="190" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="542" y="86" font-size="13" fill="#047857" font-weight="bold" text-anchor="middle">真机部署（只留推理）</text>
+<text x="542" y="116" font-size="12.5" fill="#065f46" font-weight="normal" text-anchor="middle">✓ 本体观测 + 历史缓存</text>
+<text x="542" y="142" font-size="12.5" fill="#065f46" font-weight="normal" text-anchor="middle">✓ 可部署编码器 + Actor</text>
+<text x="542" y="168" font-size="12.5" fill="#065f46" font-weight="normal" text-anchor="middle">✓ 确定性均值动作</text>
+<text x="542" y="194" font-size="12.5" fill="#065f46" font-weight="normal" text-anchor="middle">✓ PD 环 + 力矩限幅</text>
+<text x="542" y="220" font-size="12.5" fill="#065f46" font-weight="normal" text-anchor="middle">✓ 安全兜底与急停</text>
+<text x="360" y="278" font-size="12.5" fill="#334155" font-weight="normal" text-anchor="middle">判据：真机读不到（特权真值）或推理用不上（损失与梯度）的模块一律剥离</text>
+</svg>

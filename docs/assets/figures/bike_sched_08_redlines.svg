@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="340" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">工程红线速查：四类错误各有唯一正确写法</text>
+<rect x="25" y="70" width="330" height="92" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-width="1.5"/>
+<text x="190.0" y="101.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">中断宏第 2 参数</text>
+<text x="190.0" y="121.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">恒为 0</text>
+<text x="190.0" y="141.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">核路由看服务核配置</text>
+<rect x="375" y="70" width="330" height="92" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-width="1.5"/>
+<text x="540.0" y="101.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">跨核变量</text>
+<text x="540.0" y="121.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">普通 DSPR 单写者</text>
+<text x="540.0" y="141.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">不加共享段</text>
+<rect x="25" y="185" width="330" height="92" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-width="1.5"/>
+<text x="190.0" y="216.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">计时</text>
+<text x="190.0" y="236.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">单调毫秒时基</text>
+<text x="190.0" y="256.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">不用 42.95 s 回绕源</text>
+<rect x="375" y="185" width="330" height="92" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-width="1.5"/>
+<text x="540.0" y="216.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">串口路由</text>
+<text x="540.0" y="236.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">UART0/2/3 归 CPU1</text>
+<text x="540.0" y="256.0" text-anchor="middle" font-size="12.5" fill="#1a1a1a">WIFI_SPI 不关中断</text>
+<text x="360" y="322" text-anchor="middle" font-size="12.5" fill="#333">另：GPS 改 UART1 避电调冲突；.gitignore 锚定 /Debug/（见正文表）</text>
+</svg>

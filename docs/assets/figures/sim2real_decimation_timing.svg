@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 335" width="720" height="335" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="335" fill="#ffffff"/><text x="360" y="28" font-size="15" fill="#0f172a" font-weight="bold" text-anchor="middle">双频时序：目标角锁存 20 ms，力矩每 5 ms 刷新</text>
+<line x1="70" y1="250" x2="675" y2="250" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="80.0" y1="245" x2="80.0" y2="255" stroke="#64748b"/>
+<text x="80.0" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">0</text>
+<line x1="152.5" y1="245" x2="152.5" y2="255" stroke="#64748b"/>
+<text x="152.5" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">5</text>
+<line x1="225.0" y1="245" x2="225.0" y2="255" stroke="#64748b"/>
+<text x="225.0" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">10</text>
+<line x1="297.5" y1="245" x2="297.5" y2="255" stroke="#64748b"/>
+<text x="297.5" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">15</text>
+<line x1="370.0" y1="245" x2="370.0" y2="255" stroke="#64748b"/>
+<text x="370.0" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">20</text>
+<line x1="442.5" y1="245" x2="442.5" y2="255" stroke="#64748b"/>
+<text x="442.5" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">25</text>
+<line x1="515.0" y1="245" x2="515.0" y2="255" stroke="#64748b"/>
+<text x="515.0" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">30</text>
+<line x1="587.5" y1="245" x2="587.5" y2="255" stroke="#64748b"/>
+<text x="587.5" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">35</text>
+<line x1="660.0" y1="245" x2="660.0" y2="255" stroke="#64748b"/>
+<text x="660.0" y="270" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">40</text>
+<text x="660" y="292" font-size="11.5" fill="#475569" font-weight="normal" text-anchor="middle">时间（ms）</text>
+<text x="38" y="92" font-size="12.5" fill="#2563eb" font-weight="bold" text-anchor="middle">策略</text>
+<text x="38" y="112" font-size="11.5" fill="#2563eb" font-weight="normal" text-anchor="middle">50 Hz</text>
+<polyline points="80.0,80 370.0,80 370.0,105 660.0,105" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="225.0" y="70" font-size="12" fill="#2563eb" font-weight="normal" text-anchor="middle">目标角甲（锁存）</text>
+<text x="515.0" y="95" font-size="12" fill="#2563eb" font-weight="normal" text-anchor="middle">目标角乙</text>
+<text x="38" y="165" font-size="12.5" fill="#059669" font-weight="bold" text-anchor="middle">PD 力矩</text>
+<text x="38" y="185" font-size="11.5" fill="#059669" font-weight="normal" text-anchor="middle">200 Hz</text>
+<line x1="80.0" y1="190" x2="152.5" y2="190" stroke="#059669" stroke-width="2.5"/>
+<circle cx="80.0" cy="190" r="3.5" fill="#059669"/>
+<line x1="152.5" y1="175" x2="225.0" y2="175" stroke="#059669" stroke-width="2.5"/>
+<line x1="152.5" y1="190" x2="152.5" y2="175" stroke="#059669" stroke-width="1.5"/>
+<circle cx="152.5" cy="175" r="3.5" fill="#059669"/>
+<line x1="225.0" y1="182" x2="297.5" y2="182" stroke="#059669" stroke-width="2.5"/>
+<line x1="225.0" y1="175" x2="225.0" y2="182" stroke="#059669" stroke-width="1.5"/>
+<circle cx="225.0" cy="182" r="3.5" fill="#059669"/>
+<line x1="297.5" y1="168" x2="370.0" y2="168" stroke="#059669" stroke-width="2.5"/>
+<line x1="297.5" y1="182" x2="297.5" y2="168" stroke="#059669" stroke-width="1.5"/>
+<circle cx="297.5" cy="168" r="3.5" fill="#059669"/>
+<line x1="370.0" y1="200" x2="442.5" y2="200" stroke="#059669" stroke-width="2.5"/>
+<line x1="370.0" y1="168" x2="370.0" y2="200" stroke="#059669" stroke-width="1.5"/>
+<circle cx="370.0" cy="200" r="3.5" fill="#059669"/>
+<line x1="442.5" y1="185" x2="515.0" y2="185" stroke="#059669" stroke-width="2.5"/>
+<line x1="442.5" y1="200" x2="442.5" y2="185" stroke="#059669" stroke-width="1.5"/>
+<circle cx="442.5" cy="185" r="3.5" fill="#059669"/>
+<line x1="515.0" y1="192" x2="587.5" y2="192" stroke="#059669" stroke-width="2.5"/>
+<line x1="515.0" y1="185" x2="515.0" y2="192" stroke="#059669" stroke-width="1.5"/>
+<circle cx="515.0" cy="192" r="3.5" fill="#059669"/>
+<line x1="587.5" y1="178" x2="660.0" y2="178" stroke="#059669" stroke-width="2.5"/>
+<line x1="587.5" y1="192" x2="587.5" y2="178" stroke="#059669" stroke-width="1.5"/>
+<circle cx="587.5" cy="178" r="3.5" fill="#059669"/>
+<text x="360" y="150" font-size="12" fill="#334155" font-weight="normal" text-anchor="middle">每个物理步重读实测关节状态，力矩随误差变化（示意，非实测）</text>
+<text x="360" y="318" font-size="12.5" fill="#0f172a" font-weight="bold" text-anchor="middle">一个 20 ms 窗口 = 4 个 5 ms 物理步（decimation = 4）</text>
+</svg>

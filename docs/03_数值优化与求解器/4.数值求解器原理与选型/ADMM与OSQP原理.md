@@ -1,305 +1,319 @@
 # ADMM 变量分裂与 OSQP 求解器原理
 
 !!! abstract "本章定位"
-    - **本课唯一核心主旨**：围绕**“OSQP 如何通过 ADMM 变量分裂把带硬区间约束的凸 QP 拆解为一次稀疏分解与廉价交替迭代，并借助四项工业机制在 500 Hz 实时节拍下高速收敛”**展开，全篇所有小节均服务于这一求解主线。
-    - **知识递进链路**：从纯二次罚函数的病态困境走向 ALM 与 ADMM（§1）→ 缩放增广拉格朗日、三步闭式迭代、准定稀疏 KKT 与双残差判停（§2）→ 过松弛、自适应 $\rho$、Ruiz 平衡化与 Farkas 不可行证书（§3）→ 标量六轮手算对比与 500 Hz 调参红线（§4–§6）。
-    - **范围、前置与验算**：聚焦一阶算子分裂求解器 ADMM / OSQP 的代数推导、稀疏分解与加速机制（二阶内点法 HPIPM 与主动集法 qpOASES 见下一专题）；前置 [标准 QP 与 KKT 条件](../2.凸优化与二次规划/标准QP与KKT条件.md) 与 [NLP 与 SQP 序列二次规划](../3.非线性规划与轨迹优化/NLP与SQP序列二次规划.md)；下游支撑 [Convex MPC](../../05_控制理论与算法/7.模型预测控制/Convex_MPC.md)；双精度验算脚本 `code/optimization/test_optimization_solvers.py`（`test_admm_scalar_qp`）。
+    - **核心问题**：如何在 500 Hz 四足 Convex MPC 或 SQP 内层求解中，避免每次迭代都随激活约束重新分解 KKT 矩阵，实现“一次稀疏分解 + 极低成本交替迭代 + 可信双残差停机”？
+    - **前置基础**：[标准 QP 与 KKT 条件](../2.凸优化与二次规划/标准QP与KKT条件.md)、[NLP 与 SQP 序列二次规划](../3.非线性规划与轨迹优化/NLP与SQP序列二次规划.md)。
+    - **下游去向**：当一阶分裂的尾速无法满足长时域病态或高精度需求时，衔接二阶路线 [内点法 IPM 与主动集法对比](内点法IPM与主动集法对比.md)；控制端直接服务于 [Convex MPC](../../05_控制理论与算法/7.模型预测控制/Convex_MPC.md)。
+    - **验证脚本**：`code/optimization/test_optimization_solvers.py`（`test_admm_scalar_qp`）。
 
-## 1. 从二次罚函数到增广拉格朗日（ALM）与 ADMM
+在四足机器人的 500 Hz Convex MPC 中，每 2 ms 必须解完一个包含百余个变量、耦合了线性动力学等式与摩擦锥区间约束的凸 QP。若采用传统的二阶内点法，每次迭代都会因为松弛变量的变化而改变海森对角权阵，迫使求解器反复重做稀疏矩阵分解——在嵌入式算力下，这种重分解的耗时往往直接吃掉大半个控制周期。
 
-前两篇已经把机器人控制建模为标准凸 QP（第 2 篇）与序列局部 QP（第 3 篇 SQP）。本篇正式进入内层求解器内部，聚焦核心工程问题：**四足 $500\,\mathrm{Hz}$ Convex MPC 每 $2\,\mathrm{ms}$ 需解一次带摩擦锥与力矩限幅的凸 QP，OSQP 为何能达到如此高的求解速度？**
+开源求解器 **OSQP** 之所以迅速统治了中等精度、定常结构凸 MPC 市场，核心在于它采用的<span class="ekf-key">交替方向乘子法（ADMM）</span>算子分裂机制：==把耦合在一起的“二次型线性系统”与“非光滑区间硬约束”拆给两个独立变量分担，使得稀疏矩阵在固定罚参数下只需分解一次，循环体内每轮只剩极廉价的三角回代与逐分量截断==。下文从纯罚函数的病态困境出发，完整推导 OSQP 的数学内核与工业加速套件。
 
-二阶内点法每轮迭代都必须随松弛变量的变化重新分解矩阵；相比之下，OSQP 所采用的==交替方向乘子法（ADMM）将耦合二次目标最小化与区间硬约束彻底拆解，使稀疏矩阵分解在固定参数下仅需执行一次==，后续每轮迭代只剩廉价的三角回代与逐分量区间截断。
+## 1. 为什么不用纯罚函数：从二次罚到增广拉格朗日（ALM）
 
-要理解 ADMM 的构造逻辑，必须先看清为什么不能直接用最简单的“平方罚函数”处理约束。考察等式约束问题 $\min_U f(U)\text{ s.t. } c(U)=0$，对比两代方法的驻点方程：
-
-- **纯二次罚函数（Quadratic Penalty）**：构造 $P_\rho(U) = f(U) + \frac{\rho}{2}\|c(U)\|_2^2$。令梯度为零得 $\nabla f(U) + \rho J_c^T c(U) = 0$。在最优解附近（$\nabla f(U) \approx \nabla f(U^*)$）对照 KKT 条件 $\nabla f(U^*) + J_c^T \lambda^* = 0$ 可知，只要最优乘子 $\lambda^* \neq 0$，有限罚系数 $\rho$ 下必然残留约束违背 $c(U) \approx \lambda^*/\rho \neq 0$。若强行令 $\rho \to \infty$ 消除违背，海森矩阵 $H + \rho J_c^T J_c$ 的条件数将同步恶化至严重病态。
-- **增广拉格朗日法（ALM / 乘子法）**：同时保留显式线性乘子项与二次罚项：
+直接构造一个无约束替代函数去逼近等式约束 $\min_U f(U)\ \text{s.t.}\ c(U)=0$（$U\in\mathbb{R}^n$，$c\in\mathbb{R}^m$），最朴素的做法是纯二次罚函数：
 
 $$
-\mathcal{L}_\rho(U, \lambda) = f(U) + \lambda^T c(U) + \frac{\rho}{2}\|c(U)\|_2^2
+P_\rho(U)=f(U)+\frac{\rho}{2}\|c(U)\|_2^2,\qquad \rho>0.
 $$
 
-此时驻点条件为 $\nabla f(U) + J_c^T(\lambda + \rho c(U)) = 0$。当乘子 $\lambda$ 经对偶上升 $\lambda^{j+1} = \lambda^j + \rho c(U^{j+1})$ 逐步逼近真值 $\lambda^*$ 时，==无需令 $\rho \to \infty$，在中等有限 $\rho$ 下即可同时实现零约束违背与良态条件数==。对照下图可以清晰看到：纯二次罚函数在有限 $\rho$ 下总会被原目标拉偏一段残余误差，而 ALM 借助显式乘子将谷底精准拉回约束面：
+其驻点条件为 $\nabla f(U)+\rho J_c^\top c(U)=0$。将其与真解的 KKT 条件 $\nabla f(U^*)+J_c^\top\lambda^*=0$ 对照：若在解邻域近似认为 $\nabla f(U)\approx\nabla f(U^*)$，立即得出 $J_c^\top(\rho\, c(U)-\lambda^*)\approx 0$，即残留的约束违背量约为 $c(U)\approx\lambda^*/\rho$。只要最优乘子 $\lambda^*\ne0$，有限罚系数 $\rho$ 下就**永远无法消除约束违背**；若强行令 $\rho\to\infty$ 硬压违背，目标海森 $H+\rho J_c^\top J_c$ 的条件数又会同步爆炸至数值病态。
 
-![纯二次罚函数残余误差与增广拉格朗日有限 rho 精确收敛对比示意图](../../assets/figures/alm_vs_penalty_mechanism.svg)
-
-ADMM 进一步将 ALM 与“变量分裂 + 高斯–赛德尔（Gauss-Seidel）交替极小化”结合，专门针对“光滑二次目标 + 非光滑硬区间约束”的混合结构实现高效解耦。
-
-| 符号 | 维度 | 物理意义 | 说明 |
-|---|---|---|---|
-| $U \in \mathbb{R}^n$ | $n\times 1$ | 原始决策变量 | 负责最小化二次目标 |
-| $z_a \in \mathbb{R}^m$ | $m\times 1$ | 辅助副本变量 | 承接区间限制 $z_a \in [l, r]$ |
-| $A_s$ | $m\times n$ | 统一区间约束阵 | 合并等式（$l_i=r_i$）与上下界不等式 |
-| $\lambda_a \in \mathbb{R}^m$ | $m\times 1$ | 一致性等式乘子 | 惩罚 $A_s U - z_a \neq 0$（区别于 LM 阻尼 $\lambda$） |
-| $\rho > 0$ | 标量或对角阵 | 增广拉格朗日罚系数 | 平衡原始与对偶残差收敛速度 |
-| $y = \lambda_a / \rho$ | $m\times 1$ | 缩放对偶变量 | 将线性与二次罚项合并为完全平方 |
-| $\alpha \in (1, 2)$ | 标量 | 过松弛（Over-relaxation）系数 | OSQP 默认取 $1.6$（区别于线搜索步长 $\alpha\in(0,1]$） |
-
-明确“以 ALM 兼得零违背与良态、以 ADMM 换取一次分解”的总体路线后，第 2 节正式构建求解器内核：将盒式约束 QP 拆解为三步闭式迭代（2.1–2.2），用准定稀疏 KKT 替换正规方程（2.3），并给出严格的双残差停机准则（2.4）。
-
-## 2. ADMM 变量分裂、准定 KKT 与双残差判停
-
-本节完整推导 OSQP 的核心数学引擎，打通从盒式凸 QP 分裂、闭式迭代、稀疏分解到 KKT 双残差判停的每一环。
-
-### 2.1 缩放增广拉格朗日与区间变量分裂
-
-考虑盒式约束凸 QP：$\min_U \frac{1}{2}U^T H U + g^T U\text{ s.t. } l \le A_s U \le r$（其中 $H \succeq 0$；当 $l_i = r_i$ 时即退化为等式约束）。直接求解的难点在于：光滑耦合的二次目标与非光滑区间边界同时作用在同一变量 $U$ 上，无法写出闭式步长。
-
-**变量分裂**的核心思想是将两项职责彻底分离：==$U$ 专责最小化光滑二次目标，$z_a$ 专责满足硬区间截断，两者通过一致性等式 $A_s U - z_a = 0$ 耦合==。具体做法是引入辅助副本 $z_a = A_s U$，并用**指示函数** $\mathbb{I}_{\mathcal{C}}(z_a)$（在 $\mathcal{C}=[l,r]$ 内取 $0$、外部取 $+\infty$）将硬不等式吸收进目标函数：
+**增广拉格朗日法（ALM）** 通过在二次罚项上重新引入显式乘子项，同时兼得了良态条件数与零违背：
 
 $$
-\begin{aligned}
-\min_{U,\, z_a} \;\; & \frac{1}{2}U^T H U + g^T U + \mathbb{I}_{\mathcal{C}}(z_a) \\
-\text{s.t.} \;\; & A_s U - z_a = 0
-\end{aligned}
+\mathcal{L}_\rho(U,\lambda)=f(U)+\lambda^\top c(U)+\frac{\rho}{2}\|c(U)\|_2^2.
 $$
 
-记一致性误差 $e = A_s U - z_a$。为将增广拉格朗日中的线性乘子项与二次罚项合并为便于求导的完全平方，引入**缩放对偶变量** $y = \lambda_a / \rho$ 进行配方整理：
+驻点方程变为 $\nabla f(U)+J_c^\top(\lambda+\rho\, c(U))=0$。随着外层乘子经对偶上升 $\lambda^{j+1}=\lambda^j+\rho\, c(U^{j+1})$ 逼近 $\lambda^*$，即使罚参数 $\rho$ 保持在温和的有限值，约束违背 $c(U)$ 也能收束至零！**前提必须记牢：“有限 $\rho$ 下精确可行”依赖于乘子 $\lambda$ 已经收敛到 $\lambda^*$**——在乘子尚未收敛的中间轮次，约束违背依然存在。图 1 用标量问题 $\min_x\frac12(x-3)^2\ \text{s.t.}\ x=2$（真值 $x^*=2,\lambda^*=1$）直观对比了两种方法。
+
+![纯二次罚函数与增广拉格朗日对比](../../assets/figures/admm_osqp_penalty_alm.svg)
+
+*图 1　$\min_x\frac12(x-3)^2\ \text{s.t.}\ x=2$（$\rho=1$）：左图纯罚函数最低点偏离至 $x=2.5$（违背 $0.5$）；右图 ALM 在乘子取真值 $\lambda^*=1$ 时精确落回约束面 $x=2$。*
+
+ALM 解决了等式惩罚的病态矛盾，但面对“光滑二次目标 + 非光滑不等式盒约束”的混合 QP 时，联合极小化依然没有闭式解。ADMM 的突破正是在 ALM 之上进一步分裂变量。先统一本文符号：
+
+| 符号 | 维度 | 物理与代数含义 |
+|---|---|---|
+| $U$ | $n\times1$ | 原始决策变量，负责优化光滑二次目标 |
+| $z_a$ | $m\times1$ | 辅助副本变量，专门承接区间约束 $l\le z_a\le r$ |
+| $A_s$ | $m\times n$ | 统一区间约束矩阵（等式行对应 $l_i=r_i$） |
+| $H,\ g$ | $n\times n\ (\succeq0),\ n\times1$ | 二次目标 $\frac12U^\top HU+g^\top U$ 的海森与线性项 |
+| $\lambda_a$ | $m\times1$ | 一致性等式 $A_sU-z_a=0$ 的拉格朗日乘子 |
+| $\rho>0$ | 标量（OSQP 可逐行设定） | 增广拉格朗日罚系数 |
+| $y=\lambda_a/\rho$ | $m\times1$ | 缩放对偶变量，简化配方计算 |
+| $\alpha\in(1,2)$ | 标量 | 过松弛系数，OSQP 默认取 $1.6$ |
+| $\sigma>0$ | 标量 | 近端正则系数，OSQP 默认取 $10^{-6}$ |
+| $j$ | 整数 | ADMM 迭代轮次上标 |
+
+## 2. ADMM 变量分裂、准定 KKT 与双残差判停 {: .derivation-heading }
+
+### 2.1 缩放增广拉格朗日与职责分离
+
+考察 OSQP 采用的标准盒式约束凸 QP：
 
 $$
 \begin{aligned}
-\lambda_a^T e + \frac{\rho}{2} e^T e
-&= \rho y^T e + \frac{\rho}{2} e^T e \\
-&= \frac{\rho}{2}\left(e^T e + 2y^T e + y^T y\right) - \frac{\rho}{2}y^T y \\
-&= \frac{\rho}{2}\|A_s U - z_a + y\|_2^2 - \frac{\rho}{2}\|y\|_2^2
+\min_U\quad &\frac12U^\top HU+g^\top U\\
+\text{s.t.}\quad &l\le A_sU\le r,\qquad H\succeq0.
 \end{aligned}
 $$
 
-由此得到紧凑的**缩放增广拉格朗日函数**：
+引入副本向量 $z_a\in\mathbb{R}^m$ 和区间指示函数 $\mathbb{I}_{\mathcal C}(z_a)$（当 $z_a\in\mathcal C=[l,r]$ 时为 $0$，否则取 $+\infty$），把硬边界彻底从 $U$ 身上剥离，双方仅通过一致性等式 $A_sU-z_a=0$ 耦合：
 
 $$
-\mathcal{L}_\rho(U, z_a, y) = \frac{1}{2}U^T H U + g^T U + \mathbb{I}_{\mathcal{C}}(z_a) + \frac{\rho}{2}\|A_s U - z_a + y\|_2^2 - \frac{\rho}{2}\|y\|_2^2
+\begin{aligned}
+\min_{U,\,z_a}\quad &\frac12U^\top HU+g^\top U+\mathbb{I}_{\mathcal C}(z_a)\\
+\text{s.t.}\quad &A_sU-z_a=0.
+\end{aligned}
+\tag{1}
 $$
 
-配方将线性与二次罚项压缩为单一欧氏范数平方后，下一步即可分别对 $U$ 与 $z_a$ 直接写出闭式极小解。
-
-### 2.2 交替极小化的三步闭式迭代
-
-在第 $j$ 轮迭代中依次固定其余两组变量，对当前变量直接写出闭式极小解：
-
-**第 1 步：更新 $U^{j+1}$（无约束凸二次极小化）**
-
-固定 $(z_a^j, y^j)$，令 $\nabla_U \mathcal{L}_\rho = HU + g + \rho A_s^T(A_s U - z_a^j + y^j) = 0$，整理得线性正规方程：
+记一致性偏差 $e=A_sU-z_a$，引入缩放对偶变量 $y=\lambda_a/\rho$ 对增广拉格朗日项配方：
 
 $$
-(H + \rho A_s^T A_s) U^{j+1} = -g + \rho A_s^T(z_a^j - y^j)
+\begin{aligned}
+\lambda_a^\top e+\frac{\rho}{2}e^\top e
+&=\rho\, y^\top e+\frac{\rho}{2}e^\top e\\
+&=\frac{\rho}{2}\big(e^\top e+2y^\top e+y^\top y\big)-\frac{\rho}{2}y^\top y\\
+&=\frac{\rho}{2}\|A_sU-z_a+y\|_2^2-\frac{\rho}{2}\|y\|_2^2.
+\end{aligned}
 $$
 
-==系数矩阵 $H + \rho A_s^T A_s$ 在固定 $\rho$ 时全程恒定，只需在主循环外分解一次，循环内每步仅需廉价三角回代==。
-
-**第 2 步：更新 $z_a^{j+1}$（逐分量盒式截断投影）**
-
-固定 $(U^{j+1}, y^j)$ 并记 $v = A_s U^{j+1} + y^j$。此时目标关于 $z_a$ 各分量完全解耦，极小化 $\frac{1}{2}(z_{a,i} - v_i)^2$（$l_i \le z_{a,i} \le r_i$）的闭式解即为一维截断投影：
+于是得到<span class="ekf-key">缩放增广拉格朗日函数</span>：
 
 $$
-z_a^{j+1} = \operatorname{clip}\!\left(A_s U^{j+1} + y^j,\; l,\; r\right)
+\mathcal{L}_\rho(U,z_a,y)=\frac12U^\top HU+g^\top U+\mathbb{I}_{\mathcal C}(z_a)+\frac{\rho}{2}\|A_sU-z_a+y\|_2^2-\frac{\rho}{2}\|y\|_2^2.
+\tag{2}
 $$
 
-**第 3 步：更新 $y^{j+1}$（对偶上升）**
+### 2.2 三步交替闭式迭代
 
-将原始对偶更新 $\lambda_a^{j+1} = \lambda_a^j + \rho(A_s U^{j+1} - z_a^{j+1})$ 两边同除 $\rho$，得缩放对偶变量更新：
+第 $j$ 轮迭代按固定顺序依次更新三个变量（图 2），切记每一步使用的变量版本：$U^{j+1}$ 使用上一轮的 $(z_a^j,y^j)$，$z_a^{j+1}$ 立即取用刚算出的 $U^{j+1}$ 与 $y^j$，最后 $y^{j+1}$ 累积本轮的分裂缝隙。
 
-$$
-y^{j+1} = y^j + A_s U^{j+1} - z_a^{j+1}
-$$
+![ADMM 三步交替迭代闭环](../../assets/figures/admm_osqp_splitting_loop.svg)
 
-上述三步交替迭代已经构成完整的教科书版 ADMM，但在大规模稀疏 QP 中直接装配第 1 步的正规阵 $H + \rho A_s^T A_s$ 会引发稀疏填充与奇异风险，2.3 节随即给出 OSQP 的工业级稀疏重构方案。
+*图 2　ADMM 三步交替闭环：原变量步求解一次分解后的线性系统，副本步做逐分量裁剪，对偶步反馈一致性误差。*
 
-### 2.3 工业稀疏加速：准定 KKT 系统替代正规方程
-
-工业级 OSQP 并未直接构造正规阵 $H + \rho A_s^T A_s$，原因有二：其一，只要 $A_s$ 包含少量稠密约束行，乘积 $A_s^T A_s$ 就会产生严重的非零元填充（fill-in），破坏稀疏分解效率；其二，若 $H$ 仅半正定且 $A_s$ 列秩亏，$H + \rho A_s^T A_s$ 可能直接奇异。
-
-为此，OSQP 为原始步加入极小近端正则项 $\frac{\sigma}{2}\|U - U^j\|_2^2$（默认 $\sigma = 10^{-6}$），并引入辅助对偶变量 $\nu^{j+1} = \lambda_a^j + \rho(A_s \tilde{U}^{j+1} - z_a^j)$，将第 1 步等价改写为**准定（Quasi-Definite）对称稀疏 KKT 系统**：
+**步骤 1｜原变量更新 $U^{j+1}$**：固定 $(z_a^j,y^j)$，式 (2) 对 $U$ 是一道纯无约束凸二次规划。令梯度为零：
 
 $$
-\begin{bmatrix}
-H + \sigma I & A_s^T \\
-A_s & -\rho^{-1} I
-\end{bmatrix}
-\begin{bmatrix}
-\tilde{U}^{j+1} \\
-\nu^{j+1}
-\end{bmatrix}
+\begin{aligned}
+\nabla_U\mathcal{L}_\rho &= HU+g+\rho A_s^\top\big(A_sU-z_a^j+y^j\big)=0\\
+\Longrightarrow\ \big(H+\rho A_s^\top A_s\big)U^{j+1} &= -g+\rho A_s^\top\big(z_a^j-y^j\big).
+\end{aligned}
+\tag{3}
+$$
+
+请注意式 (3) 左端矩阵 $H+\rho A_s^\top A_s$ **与迭代轮次 $j$ 无关**！只要 $\rho$ 不变，矩阵因子只需在初始化阶段分解一次，主循环内每步仅执行计算量低一个数量级的三角前后回代。
+
+**步骤 2｜副本变量更新 $z_a^{j+1}$**：固定 $(U^{j+1},y^j)$，记 $v=A_sU^{j+1}+y^j$。式 (2) 中涉及 $z_a$ 的部分为 $\mathbb{I}_{\mathcal C}(z_a)+\frac{\rho}{2}\|v-z_a\|_2^2$，在各分量之间完全解耦——每个分量就是在闭区间 $[l_i,r_i]$ 上找离 $v_i$ 最近的点，即极廉价的一维截断投影：
+
+$$
+z_a^{j+1}=\operatorname{clip}\big(A_sU^{j+1}+y^j,\ l,\ r\big).
+\tag{4}
+$$
+
+**步骤 3｜缩放对偶上升 $y^{j+1}$**：将原始乘子更新 $\lambda_a^{j+1}=\lambda_a^j+\rho\big(A_sU^{j+1}-z_a^{j+1}\big)$ 两边同除 $\rho$：
+
+$$
+y^{j+1}=y^j+A_sU^{j+1}-z_a^{j+1}.
+\tag{5}
+$$
+
+在目标与指示函数为闭真凸、原 QP 存在鞍点且 $\rho>0$ 时，式 (3)–(5) 保证残差趋零且目标趋近最优值。但作为一阶分裂方法，其一般收敛阶仅为遍历意义下的 $O(1/j)$（线性收敛需强凸或误差界条件），因此高精度尾速较慢。
+
+### 2.3 工业稀疏重构：准定 KKT 系统如何消除填充
+
+尽管式 (3) 只需分解一次，但直接组装正规矩阵 $H+\rho A_s^\top A_s$ 会引发两项灾难：只要约束矩阵 $A_s$ 中包含少量全局耦合稠密行（例如质心总动量或总力平衡行），乘积 $A_s^\top A_s$ 就会在原本稀疏的矩阵中产生大片非零元填充（Fill-in），拖垮回代速度；而且当 $H$ 仅半正定、$A_s$ 列秩亏时正规阵可能奇异。
+
+OSQP 巧妙地绕开了正规阵：为 $U$ 步增加微小近端正则项 $\frac{\sigma}{2}\|U-U^j\|_2^2$（默认 $\sigma=10^{-6}$），并引入辅助乘子变量 $\nu^{j+1}=\lambda_a^j+\rho\big(A_s\tilde U^{j+1}-z_a^j\big)$（注意这里使用的是上一轮副本 $z_a^j$）。将驻点方程与 $\nu^{j+1}$ 定义式联立，写为<span class="ekf-key">准定（Quasi-definite）对称稀疏 KKT 系统</span>：
+
+$$
+\begin{bmatrix}H+\sigma I & A_s^\top\\ A_s & -\rho^{-1}I\end{bmatrix}
+\begin{bmatrix}\tilde U^{j+1}\\ \nu^{j+1}\end{bmatrix}
 =
-\begin{bmatrix}
-\sigma U^j - g \\
-z_a^j - \rho^{-1}\lambda_a^j
-\end{bmatrix}
+\begin{bmatrix}\sigma U^j-g\\ z_a^j-\rho^{-1}\lambda_a^j\end{bmatrix}.
+\tag{6}
 $$
 
-==该分块矩阵左上块严格正定、右下块严格负定，对任意半正定 $H$ 与任意 $A_s$ 均保证存在无行主元交换的稀疏 $LDL^T$ 分解（QDLDL）==，彻底避免了显式形成 $A_s^T A_s$。解出中间线性步 $(\tilde{U}^{j+1}, \nu^{j+1})$ 后（标准 ADMM 中直接取 $U^{j+1} = \tilde{U}^{j+1}$，第 3.1 节引入过松弛后再与上一轮 $U^j$ 外推合并），将定义式 $\nu^{j+1} = \lambda_a^j + \rho(A_s \tilde{U}^{j+1} - z_a^j)$ 反解即可直接由 $\tilde{z}^{j+1} = z_a^j + \rho^{-1}(\nu^{j+1} - \lambda_a^j)$ 还原 $A_s \tilde{U}^{j+1}$。下图完整呈现了 OSQP “循环外一次 QDLDL 分解、循环内三步轻量回代与截断”的核心加速架构：
+式 (6) 看似把矩阵维度从 $n$ 扩大到了 $n+m$，实则速度不降反升：矩阵原样保留了 $H$ 与 $A_s$ 的稀疏图结构而彻底消除了 $A_s^\top A_s$ 填充；同时左上块 $H+\sigma I\succ0$ 严格正定、右下块 $-\rho^{-1}I\prec0$ 严格负定，**数学上保证对任意半正定 $H$ 与任意 $A_s$ 均存在无需行主元交换的稀疏 $LDL^\top$ 分解**（由自带的 QDLDL 分解器实现）。解出 $(\tilde U^{j+1},\nu^{j+1})$ 后，中间量 $\tilde z^{j+1}:=A_s\tilde U^{j+1}$ 可直接反解为 $z_a^j+\rho^{-1}(\nu^{j+1}-\lambda_a^j)$，甚至省去了一次矩阵向量乘 $A_s\tilde U^{j+1}$！图 3 直观对比了正规阵填充与准定 KKT 稀疏块的巨大结构差异。
 
-![OSQP 准定 KKT 一次稀疏分解与 ADMM 三步交替架构示意图](../../assets/figures/admm_splitting_qdldl.svg)
+![正规方程填充与准定 KKT 稀疏结构对比](../../assets/figures/admm_osqp_kkt_factor.svg)
 
-有了高效的稀疏回代内核，循环迭代还需要严格的数学停机准则来认证当前解是否真正逼近原 QP 的 KKT 最优解——2.4 节据此导出原始与对偶双残差判据。
+*图 3　左：正规阵 $H+\rho A_s^\top A_s$ 因少量稠密约束行诱发成片非零元填充；右：准定 KKT 式 (6) 原样保持 $H$、$A_s$ 稀疏性且严格可分解。*
 
-### 2.4 原始残差与对偶残差双停机判据
+### 2.4 双残差停机认证：为何只看原始可行性必误停
 
-由于原问题被拆分为 $U$ 与 $z_a$ 两套变量，判定迭代收敛必须同时核查两项条件：一是分裂出的副本是否重新闭合（**原始可行性**），二是闭合点是否满足原目标的梯度平衡（**对偶驻点性**）。首先定义**原始残差**衡量一致性偏差：
+ADMM 分裂出了两套变量 $U$ 和 $z_a$，判停必须同时检定“副本是否重新闭合（原始可行）”以及“闭合点是否梯度平衡（对偶驻点）”。定义**原始残差**：
 
 $$
-r_{\mathrm{pri}} = A_s U^{j+1} - z_a^{j+1}
+r_{\mathrm{pri}}=A_sU^{j+1}-z_a^{j+1}.
+\tag{7}
 $$
 
-将第 3 步改写为 $A_s U^{j+1} + y^j = y^{j+1} + z_a^{j+1}$ 并代回第 1 步驻点方程，合并 $\lambda_a^{j+1} = \rho y^{j+1}$：
+对偶残差则隐藏在步间变化里。考察标准情形（$\sigma=0$、无过松弛）：由第 3 步式 (5) 得 $A_sU^{j+1}+y^j=y^{j+1}+z_a^{j+1}$，将其代回第 1 步驻点条件 $HU^{j+1}+g+\rho A_s^\top(A_sU^{j+1}-z_a^j+y^j)=0$，并利用 $\lambda_a^{j+1}=\rho y^{j+1}$ 合并：
 
 $$
 \begin{aligned}
-H U^{j+1} + g + \rho A_s^T\left(y^{j+1} + z_a^{j+1} - z_a^j\right) &= 0 \\
-\implies H U^{j+1} + g + A_s^T \lambda_a^{j+1} &= -\rho A_s^T\left(z_a^{j+1} - z_a^j\right)
+HU^{j+1}+g+\rho A_s^\top\big(y^{j+1}+z_a^{j+1}-z_a^j\big)&=0\\
+\Longrightarrow\ HU^{j+1}+g+A_s^\top\lambda_a^{j+1}&=-\rho A_s^\top\big(z_a^{j+1}-z_a^j\big).
 \end{aligned}
 $$
 
-右端项精确度量了当前解偏离 KKT 驻点平衡的误差，据此定义**对偶残差** $r_{\mathrm{dual}} = \rho A_s^T(z_a^{j+1} - z_a^j)$（工业版 OSQP 同步计入近端项 $\sigma(U^{j+1}-U^j)$）。==只有原始残差与对偶残差同时落入绝对/相对容差，才能在数学上认证迭代已收敛至真实 KKT 最优解==：
+左端正是原凸 QP 的 KKT 驻点残差，右端负号项便定义了**对偶残差**：
 
 $$
-\|r_{\mathrm{pri}}\|_\infty \le \varepsilon_{\mathrm{abs}} + \varepsilon_{\mathrm{rel}} \max\!\left(\|A_s U\|_\infty,\; \|z_a\|_\infty\right)
+r_{\mathrm{dual}}=\rho A_s^\top\big(z_a^{j+1}-z_a^j\big)
+\tag{8}
 $$
 
-$$
-\|r_{\mathrm{dual}}\|_\infty \le \varepsilon_{\mathrm{abs}} + \varepsilon_{\mathrm{rel}} \max\!\left(\|H U\|_\infty,\; \|A_s^T \lambda_a\|_\infty,\; \|g\|_\infty\right)
-$$
-
-!!! derivation "核心推导结论 1 · ADMM 分裂求解的代数闭环"
-    1. **一次分解、多次回代**：准定 KKT 矩阵在固定 $(\sigma, \rho)$ 下恒定，QDLDL 仅在初始化时执行一次，每轮迭代耗时缩减为稀疏前后代与向量 `clip`。
-    2. **双残差缺一不可**：仅 $r_{\mathrm{pri}}=0$ 只能说明副本暂时重合，不能排除尚未触碰真实激活边界或对偶乘子尚未平衡；必须与 $r_{\mathrm{dual}}$ 联合判停。
-
-至此，一台数学上可正确收敛的 ADMM 求解器内核已经建成。但将其直接部署到多物理量纲、$500\,\mathrm{Hz}$ 的机器人 MPC 时，会立即暴露两类工程瓶颈：一是标准一阶法在固定参数下往往需要上千次迭代，远超 $2\,\mathrm{ms}$ 预算；二是若碰撞或限幅冲突导致问题不可行，双残差永不归零，求解器会空耗 `max_iter` 触发超时。
-
-## 3. OSQP 工业级加速与健壮性机制
-
-针对上述两大瓶颈，本节依次拆解 OSQP 将上千步迭代压低至 $20\text{--}50$ 步的三项加速机制（3.1–3.3），以及在早期直接拦截不可行问题的 Farkas 证书检测（3.4）。
-
-### 3.1 过松弛加速（Over-relaxation）
-
-标准 ADMM 在光滑二次谷底与区间边界之间往复推进时步幅偏保守。为在不破坏凸收敛性的前提下加快迭代触碰真实激活边界的速度，**过松弛加速**在 $z_a$-更新与 $y$-更新中不再直接使用 $A_s U^{j+1}$，而是改用当前解与上一轮投影的线性外推 $\hat{z}_a^{j+1}$：
+（计入近端正则项 $\sigma$ 后，驻点方程增加一项 $\sigma(U^{j+1}-U^j)$，对偶残差相应补上该项）。==只有当原始残差与对偶残差同时落入相对/绝对容差门槛时，才可严格认证当前解逼近原 QP 的 KKT 最优解==：
 
 $$
-\hat{z}_a^{j+1} = \alpha A_s U^{j+1} + (1 - \alpha) z_a^j, \qquad \alpha \in (1, 2)
+\begin{aligned}
+\|r_{\mathrm{pri}}\|_\infty &\le \varepsilon_{\mathrm{abs}}+\varepsilon_{\mathrm{rel}}\max\big(\|A_sU\|_\infty,\|z_a\|_\infty\big),\\
+\|r_{\mathrm{dual}}\|_\infty &\le \varepsilon_{\mathrm{abs}}+\varepsilon_{\mathrm{rel}}\max\big(\|HU\|_\infty,\|A_s^\top\lambda_a\|_\infty,\|g\|_\infty\big).
+\end{aligned}
+\tag{9}
 $$
 
-随后依次计算 $z_a^{j+1} = \operatorname{clip}(\hat{z}_a^{j+1} + y^j,\; l,\; r)$ 与 $y^{j+1} = y^j + \hat{z}_a^{j+1} - z_a^{j+1}$。==理论上 $\alpha \in (0, 2)$ 均严格保证凸收敛，OSQP 默认取 $\alpha = 1.6$ 通常可将迭代步数削减一半以上==。但即使开启过松弛，若固定罚参数 $\rho$ 取值不当，原始残差与对偶残差仍会严重失衡——这正是 3.2 节自适应 $\rho$ 机制要解决的问题。
+如图 4 所示，在 §4 标量算例第 1 轮迭代中，$U^1$ 尚未触及边界，因此 $A_sU^1$ 与截断副本 $z_a^1$ 恰好相等（$r_{\mathrm{pri}}=0$），但对偶残差却高达 $1.5$（梯度远未平衡）。如果工程代码偷懒只检查原始残差，求解器会在第 1 轮就虚假“收敛”停机！
 
-### 3.2 自适应罚参数更新（Adaptive rho）
+![双残差判停两道门](../../assets/figures/admm_osqp_dual_residual.svg)
 
-罚系数 $\rho$ 控制一致性约束 $A_s U = z_a$ 的惩罚权重：$\rho$ 过大时对偶残差 $r_{\mathrm{dual}} = \rho A_s^T(z_a^{j+1}-z_a^j)$ 占主导，原始步幅过于保守；$\rho$ 过小时原始残差 $r_{\mathrm{pri}}$ 收敛迟缓。OSQP 定期比较归一化后的原始与对偶残差，按几何平均律动态均衡两者收敛速率：
+*图 4　双残差停机两道门：原始残差管约束闭合，对偶残差管梯度平衡；数值取自 §4 算例标准 ADMM 第 1 轮。*
+
+## 3. OSQP 工业级加速与健壮性套件
+
+基础 ADMM 在面对实际机器人控制的多量纲病态与偶发无解工况时仍显脆弱。OSQP 通过四项机制将其打磨为工业级求解器：前两项加速收敛，第三项消除量纲病态，第四项早期截断不可行。
+
+### 3.1 过松弛外推（Over-relaxation）
+
+在副本更新与对偶更新中，不用原始线性解 $A_sU^{j+1}$，而是采用它与上一轮副本的线性外推值：
 
 $$
-\rho_{\mathrm{new}} = \rho \sqrt{\frac{\|r_{\mathrm{pri}}\|_\infty / \max\!\left(\|A_s U\|_\infty,\; \|z_a\|_\infty\right)}{\|r_{\mathrm{dual}}\|_\infty / \max\!\left(\|H U\|_\infty,\; \|A_s^T \lambda_a\|_\infty,\; \|g\|_\infty\right)}}
+\hat z_a^{j+1}=\alpha A_sU^{j+1}+(1-\alpha)z_a^j,\qquad \alpha\in(1,2),
+\tag{10}
 $$
 
-为避免频繁触发稀疏 $LDL^T$ 重分解，==OSQP 仅在 $\rho_{\mathrm{new}} / \rho > 5$ 或 $< 1/5$ 时才执行重分解；且等式约束行（$l_i = r_i$）的 $\rho_i$ 通常放大 $10^3$ 倍以加速收紧==。在 $500\,\mathrm{Hz}$ 硬实时闭环中，可适当放宽触发阈值或关闭在线重分解，以确保确定的最坏执行时间（WCET）。不过，$\rho$ 仅能平衡原对偶两类残差，无法消除矩阵本身因多物理量纲引起的病态条件数——3.3 节引入 Ruiz 矩阵平衡化从预处理源头解决病态问题。
+接着计算 $z_a^{j+1}=\operatorname{clip}\big(\hat z_a^{j+1}+y^j,l,r\big)$ 与 $y^{j+1}=y^j+\hat z_a^{j+1}-z_a^{j+1}$。在凸性与鞍点存在前提下，$\alpha\in(0,2)$ 严格保持收敛（等价于 Douglas–Rachford 算子分裂的松弛形式）；OSQP 默认取 $\alpha=1.6$，在实践中有助于加快触界与乘子积累（判停式 (9) 仍必须用真实量 $A_sU^{j+1}-z_a^{j+1}$ 计算原始残差）。
+
+### 3.2 自适应罚参数更新（Adaptive $\rho$）
+
+$\rho$ 决定了原始收敛速度与对偶收敛速度之间的拔河：$\rho$ 过大时对偶残差被放大、原变量步幅受限；$\rho$ 过小时原始残差收敛极慢。OSQP 周期性对比归一化后的两类残差，按几何比例调整 $\rho$：
+
+$$
+\rho_{\mathrm{new}}=\rho\sqrt{\frac{\|r_{\mathrm{pri}}\|_\infty/\max\big(\|A_sU\|_\infty,\|z_a\|_\infty\big)}{\|r_{\mathrm{dual}}\|_\infty/\max\big(\|HU\|_\infty,\|A_s^\top\lambda_a\|_\infty,\|g\|_\infty\big)}}.
+\tag{11}
+$$
+
+工程部署有三条铁律：仅当 $\rho_{\mathrm{new}}/\rho>5$ 或 $<1/5$ 时才真正触发更新与稀疏重分解（避免频繁破坏一次分解优势）；等式约束行（$l_i=r_i$）的 $\rho_i$ 通常额外放大 $10^3$ 倍加速收紧；每次更新 $\rho$ 后必须同步缩放 $y=\lambda_a/\rho$ 以维持物理乘子 $\lambda_a$ 不变。在 500 Hz 硬实时控制中，为了锁死最坏执行时间（WCET），工程师常调大触发阈值甚至关闭在线自适应重分解。
 
 ### 3.3 Ruiz 矩阵平衡化（Equilibration）
 
-ADMM 属于一阶分裂法，对条件数高度敏感：当决策变量或约束跨越多个数量级（如关节力矩 $\sim 100\,\mathrm{N\cdot m}$ 与关节角度 $\sim 0.1\,\mathrm{rad}$）时，等高线极度狭长，收敛速率急剧恶化。为此，OSQP 在进入主循环前对增广 KKT 矩阵执行**迭代式对角缩放（Modified Ruiz Equilibration）**：每轮统计矩阵各行/列的 $\infty$-范数，以其平方根倒数构造对角缩放阵 $S = \operatorname{diag}(1/\sqrt{\|K_{i,:}\|_\infty})$ 执行对称变换 $K \leftarrow S K S$，直至各行范数均接近 $1$。
+一阶分裂法对矩阵条件数极为敏感。当决策变量同时混合关节角度（$\sim 0.1\ \mathrm{rad}$）与关节力矩（$\sim 100\ \mathrm{N\cdot m}$）时，等高线被拉成极窄山谷。OSQP 在初始化阶段对 KKT 矩阵执行迭代对角缩放（Modified Ruiz Equilibration）：每轮取行/列 $\infty$-范数的平方根倒数构造对角阵 $S$ 做对称变换 $K\leftarrow SKS$，同时按规则缩放梯度与边界向量 $g,l,r$（漏掉边界同步缩放是手写实现最常犯的错误），求解后再逆变换还原。
 
-例如对条件数 $\kappa(H) = 10^6$ 的病态对角阵 $H = \operatorname{diag}(10^4,\; 10^{-2})$，仅执行 **1 轮** Ruiz 缩放：
+对角阵算例一眼看清威力：取 $H=\operatorname{diag}(10^4,10^{-2})$，初始条件数 $\kappa(H)=10^6$。经过一轮对角缩放：
 
 $$
 \begin{aligned}
-S &= \operatorname{diag}\!\left(\frac{1}{\sqrt{10^4}},\; \frac{1}{\sqrt{10^{-2}}}\right) = \operatorname{diag}(0.01,\; 10), \\
-S H S &= \operatorname{diag}(1,\; 1)
+S&=\operatorname{diag}\Big(\frac{1}{\sqrt{10^4}},\frac{1}{\sqrt{10^{-2}}}\Big)=\operatorname{diag}(0.01,\,10),\\
+SHS&=\operatorname{diag}\big(0.01^2\cdot10^4,\ 10^2\cdot10^{-2}\big)=\operatorname{diag}(1,1).
 \end{aligned}
 $$
 
-==仅 1 轮对称缩放即可将条件数从 $10^6$ 压低至 $1.00$==，大幅提升一阶迭代在缩放空间中的收敛速率。从下图可以直观看到，Ruiz 预处理把原本极度狭长的多量纲病态山谷重塑为各向同性的正圆等高线，让一阶迭代步步直指谷底：
+条件数瞬间从 $10^6$ 降至 $1$（图 5）。一般耦合稠密/稀疏矩阵虽不能一轮归一，但默认值 $10$ 轮以内即可大幅压缩行范数跨度。
 
-![Ruiz 矩阵平衡化预处理将病态狭谷缩放为各向同性正圆示意图](../../assets/figures/osqp_ruiz_equilibration.svg)
+![Ruiz 平衡化几何示意](../../assets/figures/admm_osqp_ruiz.svg)
 
-以上三项机制确保了“有解的问题能极速收敛”；但机器人现场难免因外部碰撞或限幅冲突出现“根本无可行解”的异常拍，3.4 节通过 Farkas 证书在早期直接拦截不可行问题，防止求解器空耗迭代预算。
+*图 5　Ruiz 平衡化效果（对角算例 $\kappa:10^6\to1$；左图椭圆仅示意狭长程度，未按 $1000:1$ 真实轴比绘制）。*
 
-### 3.4 Farkas 不可行性证书（Primal / Dual Infeasibility）
+### 3.4 Farkas 不可行性证书
 
-当极端扰动导致摩擦锥与位置限幅无交集（原始不可行），或权重矩阵误设导致目标无下界（对偶不可行）时，双残差永远无法归零。**Farkas 不可行性证书**的作用在于：==利用发散阶段的相邻步差向量 $\delta y$ 与 $\delta U$ 提前在数学上认证不可行并立即中止迭代，避免空耗 `max_iter` 触发控制超时==：
+当步态碰撞或安全限位使可行集为空（或问题无下界）时，双残差永远无法归零。OSQP 借助迭代发散阶段相邻步的差向量 $\delta y,\delta U$ 构造 Farkas 不可行证书提前拦截：
 
-- **原始不可行证书**：若存在 $\delta y \neq 0$ 满足 $A_s^T \delta y \approx 0$ 且 $r^T [\delta y]_+ + l^T [\delta y]_- < 0$（其中 $[v]_+ = \max(v, 0),\; [v]_- = \min(v, 0)$），由 Farkas 引理严格判定可行集 $\{U \mid l \le A_s U \le r\}$ 为空。
-- **对偶不可行（无下界）证书**：若存在 $\delta U \neq 0$ 满足 $H \delta U \approx 0$、$g^T \delta U < 0$，且沿所有有限上下界均为可行衰退方向，则目标函数沿 $\delta U$ 无下界。
+- **原始不可行证书**：检测到非零方向 $\delta y$ 满足 $A_s^\top\delta y\approx0$ 且 $r^\top[\delta y]_++l^\top[\delta y]_-<0$，由 Farkas 引理可严格证明 $\{U\mid l\le A_sU\le r\}=\varnothing$。
+- **对偶不可行证书**：检测到非零方向 $\delta U$ 满足 $H\delta U\approx0$、$g^\top\delta U<0$ 且沿各有限上下界均不越界（衰退方向），严格证明目标无下界。
 
-上层状态机据此可在早期即获知不可行状态并切入安全松弛或保护模式。
+一旦证书触发，求解器立即提前退出并报警，让上层状态机切入松弛或安全急停，避免死耗完 `max_iter` 预算引起实时掉帧。
 
-至此，OSQP 的全部理论与工业机制已完整落地。第 4 节在同一道标量 QP 上展开前 6 轮手算对比，直观验证“单查原始残差会提前误停”以及“$\alpha=1.6$ 过松弛将第 6 轮残差压低近 100 倍”两个核心现象。
+## 4. 数值手算对比：标量 QP 六轮迭代与过松弛加速
 
-## 4. 数值手算验证：标量 QP 迭代对比与过松弛加速
+沿用上一篇的标量算例 $\min_x\frac12(x-3)^2\ \text{s.t.}\ x\le2$（真值 $x^*=2,\lambda^*=1$），对应 $H=1,g=-3,A_s=1,l=-\infty,r=2$。设 $\rho=1$（故 $y=\lambda_a$）、$z_a^0=y^0=0$、$\sigma=0$。标准 ADMM（$\alpha=1$）由式 (3)–(5) 化简为（对应 `code/optimization/test_optimization_solvers.py` 的 `test_admm_scalar_qp`）：
 
-沿用标量算例 $\min_x \frac{1}{2}(x-3)^2\text{ s.t. } x \le 2$（真值 $x^*=2,\; \lambda^*=1$），对应 $H=1,\; g=-3,\; A_s=1,\; l=-\infty,\; r=2$。取 $\rho=1$（故 $y = \lambda_a/\rho = \lambda_a$）、$z_a^0 = y^0 = 0$，标准 ADMM（$\alpha=1.0$）的更新式为 $x^{j+1} = (3 + z_a^j - y^j)/2$，$z_a^{j+1} = \min(x^{j+1}+y^j, 2)$，$y^{j+1} = y^j + x^{j+1} - z_a^{j+1}$。
+$$
+\begin{aligned}
+x^{j+1}&=\frac{3+z_a^j-y^j}{2},\\
+z_a^{j+1}&=\min\big(x^{j+1}+y^j,2\big),\\
+y^{j+1}&=y^j+x^{j+1}-z_a^{j+1}.
+\end{aligned}
+$$
 
-!!! example "手算步骤：标准 ADMM 前 5 轮交替迭代与残差非单调性"
-    - **轮 1**：$x^1 = (3+0-0)/2 = 1.5$，$z_a^1 = \min(1.5, 2) = 1.5$，$y^1 = 0$（未触碰边界，$r_{\mathrm{pri}} = 0$ 但 $|z_a^1 - z_a^0| = 1.5$）。
-    - **轮 2**：$x^2 = (3+1.5-0)/2 = 2.25$（越界），$z_a^2 = \min(2.25, 2) = 2.0$（截断），$y^2 = 0 + 2.25 - 2.0 = 0.25$（积累对偶乘子）。
-    - **轮 3**：$x^3 = (3+2.0-0.25)/2 = 2.375$，$z_a^3 = 2.0$，$y^3 = 0.25 + 2.375 - 2.0 = 0.625$（注意 $r_{\mathrm{pri}}$ 由 $0.25$ 反向升至 $0.375$）。
-    - **轮 4**：$x^4 = (3+2.0-0.625)/2 = 2.1875$，$z_a^4 = 2.0$，$y^4 = 0.8125$。
-    - **轮 5**：$x^5 = (3+2.0-0.8125)/2 = 2.09375$，$z_a^5 = 2.0$，$y^5 = 0.90625$；继续迭代渐近收敛至 $(2, 2, 1)$。
+- **轮 1**：$x^1=(3+0-0)/2=1.5$，$z_a^1=\min(1.5,2)=1.5$，$y^1=0$。此时 $r_{\mathrm{pri}}=0$，而 $r_{\mathrm{dual}}=z_a^1-z_a^0=1.5$；交叉核对驻点残差 $x^1-3+\lambda_a^1=-1.5=-r_{\mathrm{dual}}$。
+- **轮 2**：$x^2=(3+1.5-0)/2=2.25$（注意**原变量中间解越出了硬边界 $2$**），截断 $z_a^2=2.0$，$y^2=0.25$，$r_{\mathrm{pri}}=0.25$，$r_{\mathrm{dual}}=0.5$。
+- **轮 3**：$x^3=(3+2.0-0.25)/2=2.375$，$z_a^3=2.0$，$y^3=0.625$。注意 $r_{\mathrm{pri}}$ 由 $0.25$ **反升至 $0.375$**（ADMM 残差不保证单调下降！），而此时 $r_{\mathrm{dual}}=z_a^3-z_a^2=0$——两个残差轮流归零而不同时为零。
 
-若仅将过松弛系数调至 OSQP 默认值 $\alpha = 1.6$，其余初值与 $\rho = 1.0$ 保持不变：
+现仅将过松弛系数调整为 OSQP 默认值 $\alpha=1.6$（式 (10)）：轮 1 算得 $x^1=1.5$ 后，外推量 $\hat z_a^1=1.6\times1.5-0.6\times0=2.4$ 立即撞穿边界 $2$，截断后 $z_a^1=2.0$、$y^1=0.4$（真实原始残差 $x^1-z_a^1=-0.5$），成功提前唤醒了乘子累积。下表完整列出前 6 轮对比：
 
-!!! example "手算步骤：过松弛 ADMM（alpha = 1.6）前 2 轮外推"
-    - **轮 1**：先算得 $x^1 = 1.5$，外推量 $\hat{z}_a^1 = 1.6\times 1.5 - 0.6\times 0 = 2.4$ 立即触界并截断为 $z_a^1 = 2.0$，对偶变量提前积累至 $y^1 = 0 + 2.4 - 2.0 = 0.4$（首轮原始残差 $x^1 - z_a^1 = -0.5$）。
-    - **轮 2**：$x^2 = (3+2.0-0.4)/2 = 2.3$，$\hat{z}_a^2 = 1.6\times 2.3 - 0.6\times 2.0 = 2.48$，$z_a^2 = 2.0$，$y^2 = 0.4 + 2.48 - 2.0 = 0.88$。
+| 轮 $j$ | 标准 $x^j$ | 标准 $y^j$ | 标准 $r_{\mathrm{pri}}$ | 过松弛 $x^j$ | 过松弛 $y^j$ | 过松弛 $r_{\mathrm{pri}}$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.50000 | 0.00000 | 0.00000 | 1.50000 | 0.40000 | −0.50000 |
+| 2 | 2.25000 | 0.25000 | 0.25000 | 2.30000 | 0.88000 | 0.30000 |
+| 3 | 2.37500 | 0.62500 | 0.37500 | 2.06000 | 0.97600 | 0.06000 |
+| 4 | 2.18750 | 0.81250 | 0.18750 | 2.01200 | 0.99520 | 0.01200 |
+| 5 | 2.09375 | 0.90625 | 0.09375 | 2.00240 | 0.99904 | 0.00240 |
+| 6 | 2.04688 | 0.95313 | 0.04688 | 2.00048 | 0.99981 | 0.00048 |
 
-将两组方案的前 6 轮完整收敛历程对照排列如下：
+第 6 轮时，过松弛原始残差降至 $0.00048$，比标准版缩小约 $98$ 倍！图 6 绘出了两组迭代轨迹与对数残差衰减曲线，清晰展现了过松弛首轮触界带来的几何加速，以及标准版第 1 轮 $r_{\mathrm{pri}}=0$ 后反弹的非单调行为。
 
-| 迭代 $j$ | 标准 $x^j$（$\alpha=1.0$） | 标准 $r_{\mathrm{pri}}$ | 过松弛 $x^j$（$\alpha=1.6$） | 过松弛 $y^j$（$\alpha=1.6$） | 过松弛 $r_{\mathrm{pri}}$ |
-|---:|---:|---:|---:|---:|---:|
-| 1 | $1.50000$ | $0.00000$ | $1.50000$ | $0.40000$ | $-0.50000$ |
-| 2 | $2.25000$ | $0.25000$ | $2.30000$ | $0.88000$ | $0.30000$ |
-| 3 | $2.37500$ | $0.37500$ | $2.06000$ | $0.97600$ | $0.06000$ |
-| 4 | $2.18750$ | $0.18750$ | $2.01200$ | $0.99520$ | $0.01200$ |
-| 5 | $2.09375$ | $0.09375$ | $2.00240$ | $0.99904$ | $0.00240$ |
-| 6 | $2.04688$ | $0.04688$ | $2.00048$ | $0.99981$ | $0.00048$ |
+![标量 QP 标准与过松弛迭代对比](../../assets/figures/admm_osqp_scalar_compare.svg)
 
-开启 $\alpha=1.6$ 过松弛后，==第 6 轮原始残差由 `0.04688` 骤降至 `0.00048`（缩小近 100 倍）==，对偶乘子 $y^6 = 0.99981$ 已高度逼近真值 $1.0$。对照下图中的轨迹与残差曲线，可以直观看到过松弛如何提前触界积累乘子、把衰减速度拉开近两个数量级：
+*图 6　标量算例前 6 轮对照：左为决策变量 $x^j$ 逼近边界 $x=2$ 的过程，右为对数刻度下的真实原始残差绝对值。*
 
-![标量 QP 上标准 ADMM 与 OSQP 过松弛前 6 轮轨迹及残差对比](../../assets/figures/admm_overrelaxation_compare.svg)
+## 5. 执行流与 500 Hz 实时调参指南
 
-## 5. 算法流程与 500 Hz 实时调参速查
+将预处理、准定 KKT 分解、内循环五步操作与出口判据串联，便构成了图 7 的 OSQP 完整执行流水线。只要相邻周期不改变 $H$ 与 $A_s$ 的稀疏结构和数值（仅向量 $g,l,r$ 变化），调用更新接口即可复用分解因子，跳过循环外高耗时的预处理与 QDLDL 分解。若步态发生触地/离地切换改变了支撑约束矩阵 $A_s$，则必须显式触发矩阵更新与重分解。
 
-将预处理、三步交替迭代与双残差/不可行检测整合为完整执行流，并列出高频实时调参最常用的五项核心配置（可运行验算脚本见 `code/optimization/test_optimization_solvers.py`）：
+![OSQP 执行流](../../assets/figures/admm_osqp_flow.svg)
 
-```mermaid
-flowchart TD
-    A["预处理: Ruiz 矩阵平衡化 + 准定 KKT 稀疏 LDL^T 分解"] --> B["1. 回代求解线性系统得 U^(j+1)"]
-    B --> C["2. 过松弛外推 + 逐元素投影 z_a^(j+1) = clip(alpha As U + (1-alpha) z_a + y, l, r)"]
-    C --> D["3. 对偶更新 y^(j+1) = y^(j) + z_hat - z_a"]
-    D --> E["计算双残差并周期性检验 Farkas 不可行证书"]
-    E --> F{"双残差同时满足绝对/相对容差?"}
-    F -- "否" --> G["必要时自适应调整 rho 并重分解"]
-    G --> B
-    F -- "是" --> H["可选 Polish 精修，输出 U* 与乘子 rho y*"]
-```
+*图 7　OSQP 完整执行流：Ruiz 缩放与 QDLDL 分解在主循环之外，内部围绕三角回代、裁剪、对偶上升、双残差与不可行检查闭环。*
 
-| 参数名 | 默认值 / 推荐范围 | 数学作用 | 高频实时调优建议 |
+| 参数 | 默认 / 推荐值 | 数学作用 | 500 Hz 硬实时部署建议 |
 |---|---|---|---|
-| `rho`（`adaptive_rho`） | 默认 $0.1$，自适应 | 平衡原始与对偶残差 | $500\,\mathrm{Hz}$ 下限制重分解频率以稳定耗时 |
-| `alpha`（过松弛） | $(1, 2)$，默认 $1.6$ | 用 $\alpha A_s U^{j+1} + (1-\alpha)z_a^j$ 加速 | 保持 $1.5\text{--}1.7$ 即可 |
-| `scaling`（Ruiz 次数） | 默认 $10$ 轮 | 平衡矩阵行/列范数、降条件数 | 多物理量纲混合的 MPC 务必保持开启 |
-| `eps_abs` / `eps_rel` | 离线 $10^{-5}$，实时 $10^{-3}$ | 双残差停机精度门槛 | MPC 放宽至 $10^{-3}$ 可将迭代压至 $20\text{--}40$ 步 |
-| `polish` | 默认关闭 | 收敛后解一次激活等式 KKT | 硬实时关闭防耗时尖峰，离线轨迹可开 |
+| `rho` / `adaptive_rho` | $0.1$，自适应开启 | 平衡原始与对偶残差，式 (11) | 增大重分解阈值或限频，避免耗时尖峰 |
+| `alpha` | $(1,2)$，默认 $1.6$ | 过松弛外推加速触界，式 (10) | 保持 $1.5$–$1.7$ |
+| `scaling` | 默认至多 $10$ 轮 | Ruiz 平衡化改善条件数 | 多量纲混合 MPC 务必开启 |
+| `eps_abs` / `eps_rel` | 默认 $10^{-3}$ | 双残差停机容差，式 (9) | 在线 MPC 维持 $10^{-3}$ 换取确定步数 |
+| `polish` | 默认关闭 | 停机后按激活集解一次等式 KKT 精修 | 高频实时闭环务必关闭，离线规划可开 |
 
-若某拍步态切换改变了 $H$ 或 $A_s$ 的非零稀疏模式或数值，必须显式调用 `update` 触发重新分解，不能直接复用上一拍的矩阵因子。
+## 6. 工程红线
 
-## 6. 易混概念与工程红线
-
-将 OSQP 部署到高频实机控制时，需严守以下四条工程红线：
-
-!!! warning "OSQP 实时部署四项工程红线"
-    - **仅查原始残差会提前误停**：算例第 1 轮未触碰边界时 $r_{\mathrm{pri}} = 0$ 但远非最优；ADMM 残差亦非单调下降（第 3 轮 $r_{\mathrm{pri}}$ 反升至 $0.375$），必须同步监控原始与对偶双残差。
-    - **未收敛中间量可能轻微越界**：算例第 2–5 轮均出现 $x^j > 2$，提前硬截断迭代次数并直接下发执行器可能违背摩擦锥或力矩限幅。
-    - **Warm Start 并非跳过求解**：热启动是将上一拍解 $(U^*, z_a^*, \lambda_a^*)$ 作为本拍迭代起点以减少迭代步数，==绝非不重新求解而直接下发旧控制量==。
-    - **高条件数高精度场景须切换二阶求解器**：ADMM 属于一阶法，在病态长时域或要求 $10^{-9}$ 高精度 KKT 时尾速较慢，此时应切换至 HPIPM 或 qpOASES。
-
-最后一条红线直接引出第三章的终篇：面对**长时域紧耦合 NMPC**（需要二阶精度与 $O(N)$ 链式结构加速）或**中小规模 $1\,\mathrm{kHz}$ WBC**（需要机器精度与参数同伦热启动）时，一阶 ADMM 已不再是最优解。下一篇 [内点法 IPM 与主动集法对比](内点法IPM与主动集法对比.md) 将剖析 HPIPM 与 qpOASES 的核心机理，并给出全章统一选型矩阵。
+!!! warning "OSQP 高频部署的四项硬性红线"
+    - **禁止单查原始残差停机**：算例轮 1 证明 $r_{\mathrm{pri}}=0$ 时 $r_{\mathrm{dual}}$ 仍可高达 $1.5$，且轮 3 残差会短暂反弹；必须同时校验式 (9) 两道门槛。
+    - **严防未收敛中间量直接下发执行器**：ADMM 允许中间步 $U^j$ 越界（如轮 2–5 均 $>2$）。若达 `max_iter` 仍未收敛却直接输出 $U$，可能瞬间违背摩擦锥或力矩限幅；必须对紧急截断解作安全投影或退回保护策略。
+    - **热启动不等于跳过迭代**：将上一拍 $(U^*,z_a^*,\lambda_a^*)$ 传入热启动仅能提供更近的起点以减少步数，当状态突变时仍需完整跑完收敛检验。
+    - **高病态、$10^{-8}$ 高精度场景换二阶求解器**：OSQP 属于一阶分裂法，遇到强耦合长时域 NMPC 或需要极高精度 KKT 解时尾速极慢，应切换至下一篇探讨的 HPIPM 或 qpOASES。
 
 ## 7. 自测题
 
-1. 为什么纯二次罚函数在最优乘子 $\lambda^* \neq 0$ 时必须令 $\rho \to \infty$ 才能消除约束违背，而增广拉格朗日（ALM）只需有限 $\rho$？
-2. 工业级 OSQP 为何宁可求解维度更大的准定 KKT 稀疏系统，也不直接构造正规方程 $H + \rho A_s^T A_s$？
-3. 从第一步的 $U$ 驻点条件出发，推导出对偶残差 $r_{\mathrm{dual}} = \rho A_s^T(z_a^{j+1} - z_a^j)$。
-4. 若某拍 MPC 因碰撞与限幅冲突导致原始不可行，OSQP 的迭代序列会发生什么现象？它依据什么数学条件提前报错？
+1. 为什么纯二次罚函数在 $\lambda^*\ne0$ 时必须令 $\rho\to\infty$ 才能消除约束违背，而增广拉格朗日法在有限 $\rho$ 下即可实现零违背？后者的成立前提是什么？
+2. OSQP 为何宁愿求解维度更大的 $(n+m)\times(n+m)$ 准定 KKT 系统，也不直接组装正规方程 $H+\rho A_s^\top A_s$？
+3. 从原变量步驻点方程出发推导对偶残差式 (8)，并说明当加入近端正则项 $\sigma$ 后表达式有何变化？
+4. §4 算例标准 ADMM 第 1 轮与第 3 轮分别出现了哪个残差归零？这如何证明“残差单调下降”与“单残差判停”均不可靠？
+5. 当机器人足端目标与安全限幅冲突导致问题原始不可行时，OSQP 依靠什么数学工具提前中断迭代而非空耗全部 `max_iter`？
 
-??? info "自测参考解析（点击展开核对）"
-    - **第 1 题**：二次罚函数驻点满足 $\nabla f(U) + \rho J_c^T c(U) = 0$，故必有 $c(U) \approx \lambda^*/\rho$，有限 $\rho$ 无法归零；ALM 引入显式乘子 $\lambda$ 后，驻点为 $\nabla f(U) + J_c^T(\lambda + \rho c(U)) = 0$，只要 $\lambda \to \lambda^*$ 即可在有限 $\rho$ 下实现 $c(U) \to 0$。
-    - **第 2 题**：显式计算 $A_s^T A_s$ 会把少量稠密约束行扩散成大面积非零元填充，破坏稀疏分解效率；且当 $H$ 仅半正定时正规阵可能奇异。引入 $\sigma I$ 后的准定 KKT 矩阵对任意半正定 $H$ 均可做无主元稀疏 $LDL^T$ 分解且保持稀疏性。
-    - **第 3 题**：由 $HU^{j+1}+g+\rho A_s^T(A_s U^{j+1}-z_a^j+y^j)=0$，代入 $A_s U^{j+1}+y^j = y^{j+1}+z_a^{j+1}$ 即得 $HU^{j+1}+g+A_s^T\lambda_a^{j+1} = -\rho A_s^T(z_a^{j+1}-z_a^j)$。
-    - **第 4 题**：原始变量与乘子不会收敛，但对偶差向量 $\delta y = \lambda_a^{j+1}-\lambda_a^j$ 会收敛到满足 $A_s^T \delta y \approx 0$ 且 $r^T[\delta y]_+ + l^T[\delta y]_- < 0$ 的 Farkas 不可行证书方向，OSQP 据此直接返回 `PRIMAL_INFEASIBLE` 而无需空耗全部迭代。
+??? info "参考解析（点击展开核对）"
+    - **第 1 题**：纯罚函数驻点给出违背量 $c\approx\lambda^*/\rho$，有限 $\rho$ 无法归零；ALM 保留了乘子线性项，当乘子通过外层对偶上升收敛至 $\lambda^*$ 时，有限 $\rho$ 即可保证 $c\to0$ 与良态条件数。其成立前提是乘子必须收敛到真值。
+    - **第 2 题**：直接构造 $A_s^\top A_s$ 会把少量稠密全局行扩散为大片非零元填充，且在 $H$ 半正定、$A_s$ 秩亏时导致正规阵奇异；准定 KKT 式 (6) 原样保留原矩阵稀疏性，左上正定、右下负定，数学上无条件保证无需主元交换的 $LDL^\top$ 分解。
+    - **第 3 题**：将 $A_sU^{j+1}+y^j=y^{j+1}+z_a^{j+1}$ 代入驻点方程得 $HU^{j+1}+g+A_s^\top\lambda_a^{j+1}=-\rho A_s^\top(z_a^{j+1}-z_a^j)$；计入近端正则项后，对偶残差多出 $\sigma(U^{j+1}-U^j)$ 一项。
+    - **第 4 题**：第 1 轮 $r_{\mathrm{pri}}=0$ 而 $r_{\mathrm{dual}}=1.5$；第 3 轮 $r_{\mathrm{dual}}=0$ 而 $r_{\mathrm{pri}}$ 反弹升至 $0.375$。这证明 ADMM 残差非单调且两类残差轮流归零，必须按式 (9) 双查认证。
+    - **第 5 题**：OSQP 检测差分向量 $\delta y$ 是否构成满足 $A_s^\top\delta y\approx0$ 与 $r^\top[\delta y]_++l^\top[\delta y]_-<0$ 的 Farkas 原始不可行证书，一旦触发立即报错退出。
+
+## 8. 参考资料
+
+- Boyd, S., Parikh, N., Chu, E., Peleato, B. & Eckstein, J. "Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers." *Foundations and Trends in Machine Learning*, 2011.
+- Stellato, B., Banjac, G., Goulart, P., Bemporad, A. & Boyd, S. "OSQP: An Operator Splitting Solver for Quadratic Programs." *Mathematical Programming Computation*, 2020.
+- Ruiz, D. *A Scaling Algorithm to Equilibrate Both Rows and Columns Norms in Matrices*. RAL-TR-2001-034, 2001.
+- OSQP 官方文档：https://osqp.org/docs/（默认参数与不可行检测说明）。

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" style="font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d28d9"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="2" y="2" width="716" height="386" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="12" y="40" width="340" height="310" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <rect x="368" y="40" width="340" height="310" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <line x1="360" y1="16" x2="360" y2="352" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4,4"/>
+  <text x="182" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. 离散栅格 A* 锯齿路径与切角擦障隐患</text>
+  <text x="538" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. Hybrid A* 连续状态 + 曲率约束 + 解析射向</text>
+  <line x1="42.0" y1="62.0" x2="306.0" y2="62.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="62.0" x2="42.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="106.0" x2="306.0" y2="106.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="86.0" y1="62.0" x2="86.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="150.0" x2="306.0" y2="150.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="130.0" y1="62.0" x2="130.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="194.0" x2="306.0" y2="194.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="174.0" y1="62.0" x2="174.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="238.0" x2="306.0" y2="238.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="218.0" y1="62.0" x2="218.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="282.0" x2="306.0" y2="282.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="262.0" y1="62.0" x2="262.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="42.0" y1="326.0" x2="306.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="306.0" y1="62.0" x2="306.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="131.0" y="195.0" width="42.0" height="42.0" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="131.0" y="151.0" width="42.0" height="42.0" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="175.0" y="195.0" width="42.0" height="42.0" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <polyline points="64.0,304.0 108.0,304.0 108.0,260.0 108.0,216.0 108.0,172.0 108.0,128.0 152.0,128.0 196.0,128.0 240.0,84.0 284.0,84.0" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="108.0" y1="216.0" x2="152.0" y2="260.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <circle cx="130.0" cy="238.0" r="4.5" fill="#dc2626"/>
+  <circle cx="64.0" cy="304.0" r="6" fill="#0d9488"/>
+  <circle cx="284.0" cy="84.0" r="6" fill="#6d28d9"/>
+  <text x="74.0" y="308.0" font-size="11.5" font-weight="700" fill="#0f766e">起点</text>
+  <text x="274.0" y="88.0" text-anchor="end" font-size="11.5" font-weight="700" fill="#6d28d9">终点</text>
+  <text x="182" y="344" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dc2626">红虚线擦碰栅格角点；蓝折线曲率无穷大</text>
+  <line x1="398.0" y1="62.0" x2="662.0" y2="62.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="62.0" x2="398.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="106.0" x2="662.0" y2="106.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="442.0" y1="62.0" x2="442.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="150.0" x2="662.0" y2="150.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="486.0" y1="62.0" x2="486.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="194.0" x2="662.0" y2="194.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="530.0" y1="62.0" x2="530.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="238.0" x2="662.0" y2="238.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="574.0" y1="62.0" x2="574.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="282.0" x2="662.0" y2="282.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="618.0" y1="62.0" x2="618.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="398.0" y1="326.0" x2="662.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="662.0" y1="62.0" x2="662.0" y2="326.0" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="487.0" y="195.0" width="42.0" height="42.0" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="487.0" y="151.0" width="42.0" height="42.0" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="531.0" y="195.0" width="42.0" height="42.0" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <polyline points="420.0,304.0 422.2,303.6 424.3,303.1 426.4,302.5 428.5,301.8 430.6,301.0 432.6,300.1 434.6,299.2 436.5,298.2 438.4,297.1 440.3,295.9 442.1,294.6 443.8,293.3 445.5,291.9 447.1,290.4 448.7,288.8 450.2,287.2 451.6,285.6 453.0,283.8 454.3,282.0 455.5,280.2 456.6,278.3 457.7,276.4 458.6,274.4 459.5,272.4 460.3,270.3 461.0,268.2 461.6,266.1 462.2,264.0 462.7,261.9 463.2,259.7 463.8,257.6 464.3,255.5 464.8,253.3 465.4,251.2 465.9,249.1 466.4,246.9 467.0,244.8 467.5,242.7 468.0,240.5 468.6,238.4 469.1,236.3 469.6,234.1 470.2,232.0 470.7,229.9 471.2,227.7 471.8,225.6 472.3,223.5 472.8,221.3 473.4,219.2 473.9,217.0 474.4,214.9 475.0,212.8 475.5,210.6 476.0,208.5" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+  <polyline points="476.0,208.5 476.6,206.4 477.2,204.3 477.9,202.2 478.6,200.1 479.4,198.0 480.2,196.0 481.1,194.0 482.0,192.0 482.9,190.0 483.9,188.0 484.9,186.1 486.0,184.1 487.1,182.2 488.3,180.4 489.4,178.5 490.7,176.7 492.0,174.9 493.3,173.1 494.6,171.4 496.0,169.7 497.4,168.0 498.9,166.4 500.4,164.8 502.0,163.2 503.5,161.7 505.1,160.2 506.8,158.7 508.4,157.3 510.1,155.9 511.9,154.5 513.6,153.2 515.4,151.9 517.2,150.7 519.1,149.5 520.9,148.3 522.8,147.2 524.7,146.1 526.7,145.1 528.6,144.1 530.6,143.1 532.6,142.2 534.7,141.4 536.7,140.5 538.8,139.8 540.8,139.0 542.9,138.4 545.0,137.7 547.2,137.1 549.3,136.6 551.4,136.1 553.6,135.7 555.8,135.3 557.9,134.9 560.1,134.6 562.3,134.4" fill="none" stroke="#6d28d9" stroke-width="2.8" stroke-dasharray="6,3"/>
+  <circle cx="420.0" cy="304.0" r="4.2" fill="#0d9488"/>
+  <circle cx="447.1" cy="290.4" r="4.2" fill="#0d9488"/>
+  <circle cx="462.2" cy="264.0" r="4.2" fill="#0d9488"/>
+  <circle cx="469.6" cy="234.1" r="4.2" fill="#0d9488"/>
+  <circle cx="476.0" cy="208.5" r="4.2" fill="#6d28d9"/>
+  <circle cx="562.3" cy="134.4" r="6" fill="#6d28d9"/>
+  <polyline points="447.1,290.4 448.8,289.0 450.6,287.7 452.4,286.4 454.3,285.2 456.2,284.2 458.1,283.2 460.1,282.3 462.2,281.5 464.3,280.7 466.4,280.1 468.5,279.6 470.7,279.1 472.8,278.8 475.0,278.6 477.2,278.4 479.4,278.4 481.6,278.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <text x="489.6" y="290.5" font-size="11.5" font-weight="600" fill="#b45309">碰撞剪枝</text>
+  <text x="538" y="344" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6d28d9">紫虚线：Dubins / Reeds-Shepp 解析直连终点</text>
+  <rect x="12" y="358" width="696" height="22" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="360" y="373" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">栅格 A* 忽略航向连续性与转弯半径；Hybrid A* 在栅格内保留连续 (x, y, theta) 并用解析曲线直连终点</text>
+</svg>

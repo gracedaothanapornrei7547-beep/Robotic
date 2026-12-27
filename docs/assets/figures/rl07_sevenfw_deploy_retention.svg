@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="410" fill="#ffffff"/>
+<text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">图 3  七框架训练期与部署期留存对照</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#555555"/></marker></defs>
+<text x="200" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#9334e6">训练期（可留后台）</text>
+<text x="520" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#137333">部署期（真机留存）</text>
+<rect x="18" y="72" width="128" height="40" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">PPO</text>
+<rect x="158" y="72" width="220" height="40" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="268.0" y="96" text-anchor="middle" font-size="11.5" fill="#1a1a1a">Critic、GAE、旧策略</text>
+<line x1="378" y1="92" x2="402" y2="92" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="402" y="72" width="300" height="40" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="552.0" y="96" text-anchor="middle" font-size="11.5" fill="#1a1a1a">Actor + PD</text>
+<rect x="18" y="122" width="128" height="40" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">HiMLoco</text>
+<rect x="158" y="122" width="220" height="40" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="268.0" y="146" text-anchor="middle" font-size="11.5" fill="#1a1a1a">Target、Sinkhorn 分配</text>
+<line x1="378" y1="142" x2="402" y2="142" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="402" y="122" width="300" height="40" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="552.0" y="146" text-anchor="middle" font-size="11.5" fill="#1a1a1a">Source 编码器 + Actor</text>
+<rect x="18" y="172" width="128" height="40" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">CTS / MoE-CTS</text>
+<rect x="158" y="172" width="220" height="40" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="268.0" y="196" text-anchor="middle" font-size="11.5" fill="#1a1a1a">Teacher 编码器</text>
+<line x1="378" y1="192" x2="402" y2="192" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="402" y="172" width="300" height="40" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="552.0" y="196" text-anchor="middle" font-size="11.5" fill="#1a1a1a">学生编码器 + 共享 Actor</text>
+<rect x="18" y="222" width="128" height="40" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">DreamWaQ</text>
+<rect x="158" y="222" width="220" height="40" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="268.0" y="246" text-anchor="middle" font-size="11.5" fill="#1a1a1a">重建解码器</text>
+<line x1="378" y1="242" x2="402" y2="242" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="402" y="222" width="300" height="40" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="552.0" y="246" text-anchor="middle" font-size="11.5" fill="#1a1a1a">CENet 推理分支 + Actor</text>
+<rect x="18" y="272" width="128" height="40" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="296" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">DreamWaQ++</text>
+<rect x="158" y="272" width="220" height="40" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="268.0" y="296" text-anchor="middle" font-size="11.5" fill="#1a1a1a">高度锚、对比与互信息项</text>
+<line x1="378" y1="292" x2="402" y2="292" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="402" y="272" width="300" height="40" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="552.0" y="296" text-anchor="middle" font-size="11.5" fill="#1a1a1a">历史记忆 + 融合 + Actor</text>
+<rect x="18" y="322" width="128" height="40" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+<text x="82.0" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">AMP</text>
+<rect x="158" y="322" width="220" height="40" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="268.0" y="346" text-anchor="middle" font-size="11.5" fill="#1a1a1a">判别器、示范库</text>
+<line x1="378" y1="342" x2="402" y2="342" stroke="#555555" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="402" y="322" width="300" height="40" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1.5"/>
+<text x="552.0" y="346" text-anchor="middle" font-size="11.5" fill="#1a1a1a">基策略主干（剥离判别器）</text>
+<text x="360" y="392" text-anchor="middle" font-size="12.5" fill="#555555">判读：左列能用特权与未来信息，右列只能用部署时真实可得的输入。</text>
+
+</svg>

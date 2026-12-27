@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="326" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">看门狗与安全回退：陈旧策略绝不硬撑</text>
+<rect x="40" y="84" width="190" height="84" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="135" y="118" font-size="14" fill="#16a34a" text-anchor="middle" font-weight="bold">正常运行</text>
+<text x="135" y="144" font-size="12.5" fill="#475569" text-anchor="middle">策略新鲜、估计连续</text>
+<rect x="265" y="84" width="190" height="84" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="360" y="118" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold">安全回退</text>
+<text x="360" y="144" font-size="12.5" fill="#475569" text-anchor="middle">低刚度重力补偿 + 高阻尼</text>
+<rect x="490" y="84" width="190" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="585" y="118" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">恢复确认</text>
+<text x="585" y="144" font-size="12.5" fill="#475569" text-anchor="middle">数据连续新鲜若干拍</text>
+<line x1="232" y1="112" x2="261" y2="112" stroke="#dc2626" stroke-width="1.8"/><polygon points="261,112 252.8,115.7 252.8,108.3" fill="#dc2626"/>
+<text x="246" y="76" font-size="11.5" fill="#dc2626" text-anchor="middle">老化/丢帧</text>
+<line x1="457" y1="112" x2="486" y2="112" stroke="#2563eb" stroke-width="1.8"/><polygon points="486,112 477.8,115.7 477.8,108.3" fill="#2563eb"/>
+<text x="471" y="76" font-size="11.5" fill="#2563eb" text-anchor="middle">数据恢复</text>
+<polyline points="585,170 585,216 135,216 135,172" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<polygon points="135,168 129,180 141,180" fill="#16a34a"/>
+<text x="360" y="240" font-size="12.5" fill="#16a34a" text-anchor="middle">无扰切换：用当前实际输出反算积分初值，再回到正常运行</text>
+<rect x="150" y="262" width="420" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="360" y="290" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold">× 维持陈旧非零动态力矩：把已失效的决策继续执行</text>
+</svg>

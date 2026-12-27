@@ -140,7 +140,7 @@ export function mkdocsCompatPlugin(md: MarkdownIt): void {
     return self.renderToken(tokens, idx, options)
   }
 
-  // 4. 独立插图段落自动套 <figure> 与居中图注
+  // 4. 独立插图段落自动套 <figure> 与居中图注（兼容紧随其后的 *图 N ...* 段落，避免重复图注）
   md.core.ruler.after('inline', 'kb_figure_caption', (state) => {
     const tokens = state.tokens
     for (let i = 0; i < tokens.length - 2; i++) {
@@ -154,6 +154,55 @@ export function mkdocsCompatPlugin(md: MarkdownIt): void {
       ) {
         const imgToken = tokens[i + 1].children![0]
         const alt = imgToken.content?.trim() || ''
+
+        let mergedCaptionTokens: typeof tokens[number]['children'] | null = null
+        if (
+          i + 5 < tokens.length &&
+          tokens[i + 3].type === 'paragraph_open' &&
+          tokens[i + 4].type === 'inline' &&
+          tokens[i + 5].type === 'paragraph_close' &&
+          tokens[i].level === tokens[i + 3].level &&
+          tokens[i + 4].children &&
+          tokens[i + 4].children!.length >= 3
+        ) {
+          const capChildren = tokens[i + 4].children!
+          if (
+            capChildren[0].type === 'em_open' &&
+            capChildren[capChildren.length - 1].type === 'em_close'
+          ) {
+            let emDepth = 0
+            let cleanOuterWrap = true
+            for (let k = 0; k < capChildren.length; k++) {
+              if (capChildren[k].type === 'em_open') emDepth++
+              else if (capChildren[k].type === 'em_close') emDepth--
+              if (k < capChildren.length - 1 && emDepth <= 0) {
+                cleanOuterWrap = false
+                break
+              }
+            }
+            const leadingText = tokens[i + 4].content.replace(/^[*_]+/, '').trim()
+            if (cleanOuterWrap && emDepth === 0 && /^图\s*\d+/.test(leadingText)) {
+              mergedCaptionTokens = capChildren.slice(1, -1)
+            }
+          }
+        }
+
+        if (mergedCaptionTokens) {
+          tokens[i].tag = 'figure'
+          tokens[i].attrJoin('class', 'kb-figure')
+          tokens[i + 2].tag = 'figure'
+
+          const capOpen = new state.Token('html_inline', '', 0)
+          capOpen.content = '<figcaption class="kb-figcaption">'
+          const capClose = new state.Token('html_inline', '', 0)
+          capClose.content = '</figcaption>'
+
+          tokens[i + 1].children!.push(capOpen, ...mergedCaptionTokens, capClose)
+          tokens.splice(i + 3, 3)
+          i += 2
+          continue
+        }
+
         if (!alt) continue
 
         tokens[i].tag = 'figure'
@@ -163,6 +212,7 @@ export function mkdocsCompatPlugin(md: MarkdownIt): void {
         const capToken = new state.Token('html_inline', '', 0)
         capToken.content = `<figcaption class="kb-figcaption">图：${escapeHtml(alt)}</figcaption>`
         tokens[i + 1].children!.push(capToken)
+        i += 2
       }
     }
   })

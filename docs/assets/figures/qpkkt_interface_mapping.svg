@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" viewBox="0 0 720 312" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="720" height="312" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">物理任务如何组装成标准 QP 接口</text>
+<rect x="25" y="55" width="190" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="120" y="76" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">跟踪误差</text>
+<text x="120" y="95" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">任务矩阵与期望值</text>
+<line x1="218" y1="79" x2="272" y2="150" stroke="#475569" stroke-width="1.8"/><polygon points="272,150 264.1,145.7 269.9,141.2" fill="#475569"/>
+<rect x="25" y="117" width="190" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="120" y="138" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">正则项</text>
+<text x="120" y="157" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">抑制过大控制量</text>
+<line x1="218" y1="141" x2="272" y2="150" stroke="#475569" stroke-width="1.8"/><polygon points="272,150 263.3,152.3 264.5,145.0" fill="#475569"/>
+<rect x="25" y="179" width="190" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="120" y="200" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">动力学等式</text>
+<text x="120" y="219" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">浮动基座方程</text>
+<line x1="218" y1="203" x2="272" y2="235" stroke="#475569" stroke-width="1.8"/><polygon points="272,235 263.1,234.0 266.8,227.7" fill="#475569"/>
+<rect x="25" y="241" width="190" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="120" y="262" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">摩擦与限幅</text>
+<text x="120" y="281" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">单边不等式</text>
+<line x1="218" y1="265" x2="272" y2="235" stroke="#475569" stroke-width="1.8"/><polygon points="272,235 266.6,242.2 263.0,235.8" fill="#475569"/>
+<rect x="275" y="92" width="180" height="105" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="365" y="120" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">展开加权平方</text>
+<text x="365" y="144" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">海森矩阵 H</text>
+<text x="365" y="166" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">线性项 g</text>
+<text x="365" y="188" font-size="12" fill="#475569" text-anchor="middle" font-weight="normal">丢弃常数项</text>
+<rect x="275" y="215" width="180" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="365" y="241" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">约束矩阵组装</text>
+<text x="365" y="263" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">等式与不等式分开</text>
+<line x1="458" y1="145" x2="512" y2="145" stroke="#475569" stroke-width="1.8"/><polygon points="512,145 503.8,148.7 503.8,141.3" fill="#475569"/>
+<line x1="458" y1="246" x2="512" y2="246" stroke="#475569" stroke-width="1.8"/><polygon points="512,246 503.8,249.7 503.8,242.3" fill="#475569"/>
+<rect x="515" y="80" width="185" height="210" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="607" y="112" font-size="15" fill="#15803d" text-anchor="middle" font-weight="bold">标准 QP</text>
+<text x="607" y="150" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">目标：二次型加线性项</text>
+<text x="607" y="184" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">等式约束</text>
+<text x="607" y="218" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">不等式约束</text>
+<text x="607" y="252" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">交给通用求解器</text>
+</svg>

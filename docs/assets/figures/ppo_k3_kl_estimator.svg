@@ -1,42 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" width="720" height="265" style="font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'Segoe UI', sans-serif;">
-  <defs>
-    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
-  </defs>
-  <rect x="1" y="1" width="718" height="263" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Schulman k<tspan dy="3" font-size="9.5">3</tspan><tspan dy="-3">&#8203;</tspan> 非负近似 KL 估计器与自适应学习率触发阈值</text>
-  <text x="360" y="45" text-anchor="middle" font-size="11.5" fill="#475569">单样本 (ρ − 1) − log ρ ≥ 0 恒非负且期望无偏；直接用 −log ρ 在 ρ &gt; 1 时为负且高方差</text>
-
-  <line x1="62" y1="157.5" x2="446" y2="157.5" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)"/>
-  <line x1="62" y1="212" x2="62" y2="54" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-gray)"/>
-  <line x1="62" y1="143.8" x2="434" y2="143.8" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,4"/>
-  <text x="68" y="138.8" font-size="11.5" font-weight="700" fill="#b91c1c">2 × desired_kl = 0.02</text>
-
-  <text x="56" y="161.5" text-anchor="end" font-size="11.5" fill="#64748b">0</text>
-  <text x="56" y="93.3" text-anchor="end" font-size="11.5" fill="#64748b">0.10</text>
-  <text x="80.6" y="173.5" text-anchor="middle" font-size="11.5" fill="#64748b">0.6</text>
-  <text x="229.4" y="173.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">1.0</text>
-  <text x="303.8" y="173.5" text-anchor="middle" font-size="11.5" fill="#64748b">1.2</text>
-  <text x="378.2" y="173.5" text-anchor="middle" font-size="11.5" fill="#64748b">1.4</text>
-  <text x="448" y="173.5" text-anchor="end" font-size="11.5" fill="#475569">ρ<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3">&#8203;</tspan></text>
-
-  <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" points="182.9,66.4 196.9,95.0 210.8,122.5 229.4,157.5 243.4,182.6 257.3,206.8"/>
-  <polyline fill="none" stroke="#2563eb" stroke-width="2.6" points="62.0,56.7 80.6,81.9 99.2,102.4 117.8,118.8 136.4,131.8 155.0,141.7 173.6,148.9 192.2,153.8 210.8,156.6 229.4,157.5 248.0,156.6 266.6,154.3 285.2,150.5 303.8,145.4 322.4,139.1 341.0,131.8 359.6,123.4 378.2,114.1 396.8,104.0 415.4,93.0 434.0,81.3"/>
-
-  <circle cx="303.7" cy="145.4" r="4.8" fill="#0d9488"/>
-  <circle cx="347.1" cy="129.1" r="5.2" fill="#dc2626"/>
-  <text x="339.1" y="119.1" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">步 2: 0.0415</text>
-  <text x="150" y="96" font-size="11.5" font-weight="700" fill="#2563eb">k<tspan dy="3" font-size="9.5">3</tspan><tspan dy="-3">&#8203;</tspan>: (ρ−1)−log ρ ≥ 0</text>
-  <text x="275" y="198" font-size="11.5" fill="#64748b">−log ρ（ρ&gt;1 为负）</text>
-
-  <rect x="464" y="60" width="236" height="170" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
-  <text x="582" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">对应 §4.1 数值步序核验</text>
-  <text x="478" y="106" font-size="11.5" font-weight="700" fill="#0f766e">更新步 1（μ<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> = 0.275）</text>
-  <text x="478" y="125" font-size="11.5" fill="#334155">ρ = 1.1998，k<tspan dy="3" font-size="9.5">3</tspan><tspan dy="-3">&#8203;</tspan> = 0.01765</text>
-  <text x="478" y="143" font-size="11.5" fill="#0f766e">&lt; 0.02（维持当前学习率）</text>
-  <line x1="478" y1="156" x2="686" y2="156" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="478" y="176" font-size="11.5" font-weight="700" fill="#b91c1c">更新步 2（μ<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">&#8203;</tspan> = 0.50）</text>
-  <text x="478" y="195" font-size="11.5" fill="#334155">ρ = 1.3165，k<tspan dy="3" font-size="9.5">3</tspan><tspan dy="-3">&#8203;</tspan> = 0.04153</text>
-  <text x="478" y="213" font-size="11.5" fill="#b91c1c">&gt; 0.02（rsl_rl 将 LR ÷ 1.5）</text>
-
-  <text x="360" y="252" text-anchor="middle" font-size="11.5" fill="#334155">当 k<tspan dy="3" font-size="9.5">3</tspan><tspan dy="-3">&#8203;</tspan> &gt; 2·desired_kl 时降学习率，当 k<tspan dy="3" font-size="9.5">3</tspan><tspan dy="-3">&#8203;</tspan> &lt; 0.5·desired_kl 时升学习率（夹紧于 [1e-5, 1e-2]）</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="455" viewBox="0 0 720 455" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="455" fill="#ffffff"/>
+<text x="360" y="30" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">k3 估计量恒非负，单样本负对数比却可为负</text>
+<line x1="90" y1="265" x2="650" y2="265" stroke="#888" stroke-width="1.4"/>
+<line x1="90" y1="265" x2="90" y2="60" stroke="#888" stroke-width="1.4"/>
+<text x="90.0" y="417" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">0.2</text>
+<text x="198.0" y="417" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">0.6</text>
+<text x="306.0" y="417" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">1.0</text>
+<text x="414.0" y="417" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">1.4</text>
+<text x="522.0" y="417" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">1.8</text>
+<text x="630.0" y="417" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">2.2</text>
+<text x="640" y="437" font-size="12.5" fill="#555" text-anchor="middle" font-weight="normal">密度比</text>
+<text x="58" y="72" font-size="12.5" fill="#555" text-anchor="middle" font-weight="normal">估计值</text>
+<polyline points="90.0,74.8 95.4,92.5 100.8,108.2 106.2,122.3 111.6,135.1 117.0,146.6 122.4,157.0 127.8,166.6 133.2,175.3 138.6,183.3 144.0,190.7 149.4,197.4 154.8,203.7 160.2,209.4 165.6,214.7 171.0,219.6 176.4,224.1 181.8,228.3 187.2,232.1 192.6,235.7 198.0,239.0 203.4,242.0 208.8,244.7 214.2,247.3 219.6,249.6 225.0,251.7 230.4,253.6 235.8,255.3 241.2,256.9 246.6,258.3 252.0,259.6 257.4,260.7 262.8,261.6 268.2,262.5 273.6,263.2 279.0,263.7 284.4,264.2 289.8,264.6 295.2,264.8 300.6,265.0 306.0,265.0 311.4,265.0 316.8,264.8 322.2,264.6 327.6,264.3 333.0,263.9 338.4,263.4 343.8,262.9 349.2,262.3 354.6,261.6 360.0,260.8 365.4,260.0 370.8,259.2 376.2,258.2 381.6,257.2 387.0,256.2 392.4,255.0 397.8,253.9 403.2,252.7 408.6,251.4 414.0,250.1 419.4,248.7 424.8,247.3 430.2,245.8 435.6,244.3 441.0,242.8 446.4,241.2 451.8,239.6 457.2,237.9 462.6,236.2 468.0,234.5 473.4,232.7 478.8,230.9 484.2,229.0 489.6,227.1 495.0,225.2 500.4,223.2 505.8,221.3 511.2,219.2 516.6,217.2 522.0,215.1 527.4,213.0 532.8,210.9 538.2,208.7 543.6,206.5 549.0,204.3 554.4,202.1 559.8,199.8 565.2,197.5 570.6,195.2 576.0,192.9 581.4,190.5 586.8,188.1 592.2,185.7 597.6,183.3 603.0,180.9 608.4,178.4 613.8,175.9 619.2,173.4 624.6,170.8 630.0,168.3" fill="none" stroke="#2e7d43" stroke-width="2.6"/>
+<polyline points="138.6,37.6 144.0,49.7 149.4,61.1 154.8,72.1 160.2,82.5 165.6,92.5 171.0,102.1 176.4,111.3 181.8,120.2 187.2,128.7 192.6,137.0 198.0,145.0 203.4,152.7 208.8,160.1 214.2,167.4 219.6,174.4 225.0,181.2 230.4,187.8 235.8,194.2 241.2,200.5 246.6,206.6 252.0,212.6 257.4,218.4 262.8,224.0 268.2,229.6 273.6,235.0 279.0,240.2 284.4,245.4 289.8,250.5 295.2,255.4 300.6,260.3 306.0,265.0 311.4,269.7 316.8,274.2 322.2,278.7 327.6,283.1 333.0,287.4 338.4,291.6 343.8,295.8 349.2,299.9 354.6,303.9 360.0,307.8 365.4,311.7 370.8,315.6 376.2,319.3 381.6,323.0 387.0,326.7 392.4,330.2 397.8,333.8 403.2,337.3 408.6,340.7 414.0,344.1 419.4,347.4 424.8,350.7 430.2,353.9 435.6,357.1 441.0,360.3 446.4,363.4 451.8,366.5 457.2,369.5 462.6,372.5 468.0,375.5 473.4,378.4 478.8,381.3 484.2,384.1 489.6,386.9 495.0,389.7 500.4,392.4 505.8,395.2 511.2,397.8 516.6,400.5 522.0,403.1 527.4,405.7 532.8,408.3 538.2,410.8 543.6,413.3 549.0,415.8 554.4,418.3 559.8,420.7 565.2,423.1 570.6,425.5 576.0,427.9 581.4,430.2 586.8,432.5 592.2,434.8 597.6,437.1 603.0,439.4 608.4,441.6 613.8,443.8 619.2,446.0 624.6,448.1 630.0,450.3" fill="none" stroke="#b03a3a" stroke-width="2.2" stroke-dasharray="6,4"/>
+<line x1="90" y1="265" x2="650" y2="265" stroke="#888" stroke-width="1.4"/>
+<circle cx="360.0" cy="260.8" r="4.5" fill="#2e7d43"/>
+<text x="360.0" y="232.84556584657935" font-size="12.5" fill="#2e7d43" text-anchor="middle" font-weight="normal">密度比 1.2 时 k3 为 0.0177</text>
+<circle cx="468.0" cy="375.5" r="4.5" fill="#b03a3a"/>
+<text x="468.00000000000006" y="401.4508528727479" font-size="12.5" fill="#b03a3a" text-anchor="middle" font-weight="normal">负对数比为 −0.470</text>
+<text x="157.5" y="119.30000000000001" font-size="12.5" fill="#2e7d43" text-anchor="middle" font-weight="normal">k3 曲线（绿）</text>
+<text x="192.59999999999997" y="46.44999999999999" font-size="12.5" fill="#b03a3a" text-anchor="middle" font-weight="normal">负对数比（红虚线）</text>
 </svg>

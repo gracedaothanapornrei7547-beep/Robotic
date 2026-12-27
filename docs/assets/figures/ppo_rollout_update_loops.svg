@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="300" fill="#ffffff"/>
+<text x="360" y="30" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">采样闭环与更新闭环隔离：无梯度采集，更新时重前向</text>
+<rect x="24" y="52" width="320" height="196" rx="8" fill="#dcecfb" stroke="#5b8cc0" stroke-width="1.4"/>
+<text x="184" y="76" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">采样闭环（无梯度）</text>
+<rect x="44" y="92" width="280" height="30" rx="6" fill="#ffffff" stroke="#9db9d6" stroke-width="1.4"/>
+<text x="184" y="112" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">策略输入 → 动作分布</text>
+<rect x="44" y="130" width="280" height="30" rx="6" fill="#ffffff" stroke="#9db9d6" stroke-width="1.4"/>
+<text x="184" y="150" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">采样动作 → 关节目标与力矩</text>
+<rect x="44" y="168" width="280" height="30" rx="6" fill="#ffffff" stroke="#9db9d6" stroke-width="1.4"/>
+<text x="184" y="188" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">物理环境交互 → 奖励与下一观测</text>
+<rect x="44" y="206" width="280" height="30" rx="6" fill="#ffffff" stroke="#9db9d6" stroke-width="1.4"/>
+<text x="184" y="226" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">缓存：动作、旧对数概率、旧价值</text>
+<rect x="376" y="52" width="320" height="196" rx="8" fill="#dff2e2" stroke="#5da46b" stroke-width="1.4"/>
+<text x="536" y="76" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">更新闭环（建计算图）</text>
+<rect x="396" y="92" width="280" height="30" rx="6" fill="#ffffff" stroke="#9fc7a8" stroke-width="1.4"/>
+<text x="536" y="112" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">小批数据用最新参数重前向</text>
+<rect x="396" y="130" width="280" height="30" rx="6" fill="#ffffff" stroke="#9fc7a8" stroke-width="1.4"/>
+<text x="536" y="150" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">算密度比、裁剪目标与价值损失</text>
+<rect x="396" y="168" width="280" height="30" rx="6" fill="#ffffff" stroke="#9fc7a8" stroke-width="1.4"/>
+<text x="536" y="188" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">反向传播，只更新网络参数</text>
+<rect x="396" y="206" width="280" height="30" rx="6" fill="#ffffff" stroke="#9fc7a8" stroke-width="1.4"/>
+<text x="536" y="226" font-size="12.5" fill="#222" text-anchor="middle" font-weight="normal">多轮复用后丢弃整批缓存</text>
+<line x1="344" y1="150" x2="376" y2="150" stroke="#444" stroke-width="1.8"/><polygon points="376,150 367.8,153.7 367.8,146.3" fill="#444"/>
+<path d="M536 248 L536 278 L184 278 L184 252" fill="none" stroke="#7a5fb0" stroke-width="1.8"/>
+<line x1="184" y1="262" x2="184" y2="250" stroke="#7a5fb0" stroke-width="1.8"/><polygon points="184,250 187.7,258.2 180.3,258.2" fill="#7a5fb0"/>
+<text x="360" y="270" font-size="12.5" fill="#7a5fb0" text-anchor="middle" font-weight="normal">更新后的策略成为下一轮采样策略</text>
+</svg>

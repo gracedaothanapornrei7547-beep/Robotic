@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="720" height="340" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">四阶段调参：每阶段有放行门槛，不过不进下一阶段</text>
+<rect x="25" y="80" width="155" height="110" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="102.5" y="120.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">阶段一</text>
+<text x="102.5" y="140.0" text-anchor="middle" font-size="13" fill="#1a1a1a">仅 KEY1</text>
+<text x="102.5" y="160.0" text-anchor="middle" font-size="13" fill="#1a1a1a">内环+零点</text>
+<text x="102" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e8b57">放行：倾倒侧偏转</text>
+<defs><marker id="a80910" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2e8b57"/></marker></defs>
+<line x1="180" y1="135" x2="200" y2="135" stroke="#2e8b57" stroke-width="1.8" marker-end="url(#a80910)"/>
+<rect x="200" y="80" width="155" height="110" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="277.5" y="120.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">阶段二</text>
+<text x="277.5" y="140.0" text-anchor="middle" font-size="13" fill="#1a1a1a">+ KEY2</text>
+<text x="277.5" y="160.0" text-anchor="middle" font-size="13" fill="#1a1a1a">速度环</text>
+<text x="277" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e8b57">放行：车速为正</text>
+<defs><marker id="a69274" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2e8b57"/></marker></defs>
+<line x1="355" y1="135" x2="375" y2="135" stroke="#2e8b57" stroke-width="1.8" marker-end="url(#a69274)"/>
+<rect x="375" y="80" width="155" height="110" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="452.5" y="120.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">阶段三</text>
+<text x="452.5" y="140.0" text-anchor="middle" font-size="13" fill="#1a1a1a">科一低速</text>
+<text x="452.5" y="160.0" text-anchor="middle" font-size="13" fill="#1a1a1a">直道极性</text>
+<text x="452" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e8b57">放行：放偏能回归</text>
+<defs><marker id="a32698" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2e8b57"/></marker></defs>
+<line x1="530" y1="135" x2="550" y2="135" stroke="#2e8b57" stroke-width="1.8" marker-end="url(#a32698)"/>
+<rect x="550" y="80" width="155" height="110" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="627.5" y="120.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">阶段四</text>
+<text x="627.5" y="140.0" text-anchor="middle" font-size="13" fill="#1a1a1a">KEY3 切科</text>
+<text x="627.5" y="160.0" text-anchor="middle" font-size="13" fill="#1a1a1a">三科目验收</text>
+<text x="627" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e8b57">放行：逐科串联</text>
+<rect x="90" y="250" width="540" height="52" rx="8" fill="#fdeeee" stroke="#c0392b" stroke-width="1.5"/>
+<text x="360.0" y="281.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">每次只改一个变量 · 异常先回退基线（§2）· 未过门槛严禁提速叠外环</text>
+</svg>

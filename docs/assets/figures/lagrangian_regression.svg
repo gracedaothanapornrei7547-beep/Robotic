@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#15803d"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#7c3aed"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#475569"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="298" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="360" y="30" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700">线性回归形式：对运动非线性，对参数线性</text>
+<rect x="28" y="72" width="200" height="92" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="128.0" y="98.0" font-size="12.5" fill="#1e293b" text-anchor="middle">轨迹数据</text>
+<text x="128.0" y="118.0" font-size="12.5" fill="#1e293b" text-anchor="middle">位置、速度</text>
+<text x="128.0" y="138.0" font-size="12.5" fill="#1e293b" text-anchor="middle">加速度、力矩</text>
+<rect x="260" y="72" width="200" height="92" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="360.0" y="98.0" font-size="12.5" fill="#1e293b" text-anchor="middle">回归矩阵</text>
+<text x="360.0" y="118.0" font-size="12.5" fill="#1e293b" text-anchor="middle">由轨迹算出</text>
+<text x="360.0" y="138.0" font-size="12.5" fill="#1e293b" text-anchor="middle">已知数值</text>
+<rect x="492" y="72" width="200" height="92" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="592.0" y="98.0" font-size="12.5" fill="#1e293b" text-anchor="middle">惯性参数</text>
+<text x="592.0" y="118.0" font-size="12.5" fill="#1e293b" text-anchor="middle">质量与惯量组合</text>
+<text x="592.0" y="138.0" font-size="12.5" fill="#1e293b" text-anchor="middle">待辨识</text>
+<line x1="228" y1="118" x2="260" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
+<line x1="460" y1="118" x2="492" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
+<text x="244" y="104" font-size="12" fill="#475569" text-anchor="middle">算</text>
+<text x="476" y="104" font-size="12" fill="#475569" text-anchor="middle">乘</text>
+<rect x="150" y="196" width="420" height="58" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="360.0" y="225.0" font-size="13" fill="#1e293b" text-anchor="middle">多帧堆叠后用最小二乘求参数</text>
+<line x1="360" y1="164" x2="360" y2="196" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ap)"/>
+<text x="360" y="282" font-size="12.5" fill="#dc2626" text-anchor="middle">轨迹须足够激励，否则只能辨识参数的组合</text>
+</svg>

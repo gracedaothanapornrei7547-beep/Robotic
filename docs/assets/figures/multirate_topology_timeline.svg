@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="424" viewBox="0 0 720 424" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="720" height="424" fill="#ffffff"/>
+<text x="360" y="28" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">两种多速率拓扑的时间轴（0–20 毫秒）</text>
+<text x="20" y="62" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">范式 A：单片机定时分频（同一中断内分频）</text>
+<text x="112" y="92" font-size="12.5" fill="#1e293b" text-anchor="end">1 毫秒快采</text>
+<line x1="115.0" y1="79" x2="115.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="142.5" y1="79" x2="142.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="170.0" y1="79" x2="170.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="197.5" y1="79" x2="197.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="225.0" y1="79" x2="225.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="252.5" y1="79" x2="252.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="280.0" y1="79" x2="280.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="307.5" y1="79" x2="307.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="335.0" y1="79" x2="335.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="362.5" y1="79" x2="362.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="390.0" y1="79" x2="390.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="417.5" y1="79" x2="417.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="445.0" y1="79" x2="445.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="472.5" y1="79" x2="472.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="500.0" y1="79" x2="500.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="527.5" y1="79" x2="527.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="555.0" y1="79" x2="555.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="582.5" y1="79" x2="582.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="610.0" y1="79" x2="610.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="637.5" y1="79" x2="637.5" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="665.0" y1="79" x2="665.0" y2="97" stroke="#2563eb" stroke-width="2.4"/>
+<text x="112" y="122" font-size="12.5" fill="#1e293b" text-anchor="end">5 毫秒中环</text>
+<line x1="115.0" y1="109" x2="115.0" y2="127" stroke="#0d9488" stroke-width="2.4"/>
+<line x1="252.5" y1="109" x2="252.5" y2="127" stroke="#0d9488" stroke-width="2.4"/>
+<line x1="390.0" y1="109" x2="390.0" y2="127" stroke="#0d9488" stroke-width="2.4"/>
+<line x1="527.5" y1="109" x2="527.5" y2="127" stroke="#0d9488" stroke-width="2.4"/>
+<line x1="665.0" y1="109" x2="665.0" y2="127" stroke="#0d9488" stroke-width="2.4"/>
+<text x="112" y="152" font-size="12.5" fill="#1e293b" text-anchor="end">10 毫秒外环</text>
+<line x1="115.0" y1="139" x2="115.0" y2="157" stroke="#ea580c" stroke-width="2.4"/>
+<line x1="390.0" y1="139" x2="390.0" y2="157" stroke="#ea580c" stroke-width="2.4"/>
+<line x1="665.0" y1="139" x2="665.0" y2="157" stroke="#ea580c" stroke-width="2.4"/>
+<line x1="115" y1="178" x2="665.0" y2="178" stroke="#475569" stroke-width="1.4"/>
+<line x1="115.0" y1="174" x2="115.0" y2="182" stroke="#475569" stroke-width="1.2"/>
+<text x="115.0" y="198" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+<line x1="252.5" y1="174" x2="252.5" y2="182" stroke="#475569" stroke-width="1.2"/>
+<text x="252.5" y="198" font-size="11.5" fill="#475569" text-anchor="middle">5</text>
+<line x1="390.0" y1="174" x2="390.0" y2="182" stroke="#475569" stroke-width="1.2"/>
+<text x="390.0" y="198" font-size="11.5" fill="#475569" text-anchor="middle">10</text>
+<line x1="527.5" y1="174" x2="527.5" y2="182" stroke="#475569" stroke-width="1.2"/>
+<text x="527.5" y="198" font-size="11.5" fill="#475569" text-anchor="middle">15</text>
+<line x1="665.0" y1="174" x2="665.0" y2="182" stroke="#475569" stroke-width="1.2"/>
+<text x="665.0" y="198" font-size="11.5" fill="#475569" text-anchor="middle">20</text>
+<text x="673.0" y="198" font-size="11.5" fill="#475569" text-anchor="start">毫秒</text>
+<text x="360" y="222" font-size="12.5" fill="#dc2626" text-anchor="middle">重合拍（0、10、20 毫秒）三环同 tick 执行，总耗时须小于 1 毫秒</text>
+<text x="20" y="256" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="bold">范式 B：工控机异步多线程（示例：规划求解 8 毫秒、全身控制 2 毫秒一拍）</text>
+<text x="112" y="288" font-size="12.5" fill="#1e293b" text-anchor="end">规划线程</text>
+<rect x="115.0" y="272" width="217.0" height="26" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="225.0" y="289" font-size="12" fill="#7c3aed" text-anchor="middle">求解策略甲</text>
+<rect x="335.0" y="272" width="217.0" height="26" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="445.0" y="289" font-size="12" fill="#7c3aed" text-anchor="middle">求解策略乙</text>
+<rect x="555.0" y="272" width="107.0" height="26" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="610.0" y="289" font-size="12" fill="#7c3aed" text-anchor="middle">求解策略丙</text>
+<text x="112" y="330" font-size="12.5" fill="#1e293b" text-anchor="end">力矩环</text>
+<rect x="115.0" y="314" width="52" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+<text x="141.0" y="331" font-size="11.5" fill="#475569" text-anchor="middle">读旧策略</text>
+<rect x="170.0" y="314" width="52" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+<text x="196.0" y="331" font-size="11.5" fill="#475569" text-anchor="middle">读旧策略</text>
+<rect x="225.0" y="314" width="52" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+<text x="251.0" y="331" font-size="11.5" fill="#475569" text-anchor="middle">读旧策略</text>
+<rect x="280.0" y="314" width="52" height="26" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+<text x="306.0" y="331" font-size="11.5" fill="#475569" text-anchor="middle">读旧策略</text>
+<rect x="335.0" y="314" width="52" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="361.0" y="331" font-size="11.5" fill="#2563eb" text-anchor="middle">读甲</text>
+<rect x="390.0" y="314" width="52" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="416.0" y="331" font-size="11.5" fill="#2563eb" text-anchor="middle">读甲</text>
+<rect x="445.0" y="314" width="52" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="471.0" y="331" font-size="11.5" fill="#2563eb" text-anchor="middle">读甲</text>
+<rect x="500.0" y="314" width="52" height="26" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="526.0" y="331" font-size="11.5" fill="#2563eb" text-anchor="middle">读甲</text>
+<rect x="555.0" y="314" width="52" height="26" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="581.0" y="331" font-size="11.5" fill="#16a34a" text-anchor="middle">读乙</text>
+<rect x="610.0" y="314" width="52" height="26" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="636.0" y="331" font-size="11.5" fill="#16a34a" text-anchor="middle">读乙</text>
+<line x1="335.0" y1="300" x2="335.0" y2="312" stroke="#7c3aed" stroke-width="1.8"/><polygon points="335.0,312 331.3,303.8 338.7,303.8" fill="#7c3aed"/>
+<text x="341.0" y="308" font-size="11.5" fill="#7c3aed" text-anchor="start">发布甲</text>
+<line x1="115" y1="362" x2="665.0" y2="362" stroke="#475569" stroke-width="1.4"/>
+<line x1="115.0" y1="358" x2="115.0" y2="366" stroke="#475569" stroke-width="1.2"/>
+<text x="115.0" y="382" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+<line x1="252.5" y1="358" x2="252.5" y2="366" stroke="#475569" stroke-width="1.2"/>
+<text x="252.5" y="382" font-size="11.5" fill="#475569" text-anchor="middle">5</text>
+<line x1="390.0" y1="358" x2="390.0" y2="366" stroke="#475569" stroke-width="1.2"/>
+<text x="390.0" y="382" font-size="11.5" fill="#475569" text-anchor="middle">10</text>
+<line x1="527.5" y1="358" x2="527.5" y2="366" stroke="#475569" stroke-width="1.2"/>
+<text x="527.5" y="382" font-size="11.5" fill="#475569" text-anchor="middle">15</text>
+<line x1="665.0" y1="358" x2="665.0" y2="366" stroke="#475569" stroke-width="1.2"/>
+<text x="665.0" y="382" font-size="11.5" fill="#475569" text-anchor="middle">20</text>
+<text x="673.0" y="382" font-size="11.5" fill="#475569" text-anchor="start">毫秒</text>
+<text x="360" y="406" font-size="12.5" fill="#16a34a" text-anchor="middle">求解期间力矩环读上一份完整策略，发布后下一拍切换，永不等待</text>
+</svg>

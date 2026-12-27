@@ -1,140 +1,139 @@
 # 单刚体动力学 SRBD
 
 !!! abstract "本章定位"
-    - **解决什么问题**：面向四足机器人 50–500 Hz 实时 Convex MPC，忽略轻腿相对动量，沿着“**世界系惯量旋转与非线性 SRBD → ZYX 欧拉角逆映射 → 三步线性化与 13 维齐次状态空间 → Van Loan ZOH 精确离散与多步凸 QP**”构建可直接送入 OSQP/qpOASES 求解的线性预测模型。
-    - **范围与前置**：前置 [SO3 与 SE3 李代数扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md) 与 [状态空间与 ZOH 离散化](../../01_数学基础/4.微分方程与动态系统/状态空间与ZOH离散化.md)；正文聚焦单刚体近似模型（完整 18 维与 6 维动量模型见 [浮动基座全身动力学](浮动基座全身动力学.md) 与 [质心动力学与 CMM](质心动力学与CMM.md)），算例均在 `code/dynamics/test_rigid_body_dynamics.py` 通过双精度核验。
-    - **下游衔接**：本章 Convex MPC 实时解出的最优足力 $F_c^{\mathrm{MPC}}$ 直接送入 [浮动基座全身动力学](浮动基座全身动力学.md) 的 1 kHz WBC-QP 反解 12 路电机力矩。
+    - **核心问题与动机**：为什么不能把 18 自由度全身质量阵直接塞进 50–500 Hz 实时优化？如何把轻腿四足机器人压缩成一块刚体（SRBD），并在清晰量化每步近似代价的前提下，经由幂零矩阵指数精确离散与摩擦金字塔线性化得到全局唯一解的凸 QP？
+    - **前置依赖**：[CRBA 与 ABA 正动力学](../4.刚体动力学与递归算法/CRBA与ABA正动力学.md)（根节点复合刚体惯量）、[SO(3)、SE(3) 与李代数局部扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)、[状态空间与 ZOH 离散化](../../01_数学基础/4.微分方程与动态系统/状态空间与ZOH离散化.md)。
+    - **下游衔接**：SRBD Convex MPC 解出的最优足端反力 $F_i$ 将直接作为 [浮动基座全身动力学](浮动基座全身动力学.md) 1 kHz WBC-QP 的期望接触力输入；当遇到重腿或高空剧烈摆腿工况时，则需升级至 [质心动力学与 CMM](质心动力学与CMM.md)。
+    - **配套验证**：`code/dynamics/test_rigid_body_dynamics.py`（$90^\circ$ 偏航惯量旋转与双足俯仰力矩分配数值测试）。
 
-## 1. 全章主线与符号约定
+## 1. 为什么在实时 MPC 中要主动丢弃腿部动力学
 
-在 50–500 Hz 下规划足端反力时，直接携带 18 自由度全身质量阵 $M(q)$ 会变成高度非凸规划。鉴于轻腿四足绝大部分质量集中在机身，**单刚体动力学（SRBD）**忽略腿部相对动量（等价于在 [质心动力学与 CMM](质心动力学与CMM.md) 中令 $A_j\dot q_j \to 0$），将 18 维问题压缩为可实时求全局最优的 13 维凸 QP。全章围绕这一目标分四步推进：
+上一章的 CRBA 和 ABA 可以将 18 自由度浮动基座机器人的瞬时动力学算到双精度零误差，但如果直接把高度耦合的非线性质量阵 $M(q)$ 放进未来 0.3–0.5 秒的多步预测时域里，优化问题立刻沦为**非凸非线性规划（NLP）**——不仅容易陷入局部极小，更无法保证在 50–500 Hz 控制周期内稳定收敛。
 
-- **§2.1 世界系惯量旋转与非线性 SRBD**：导出 $I_W = R I_B R^T$、$\dot I_W$ 与完整的单刚体平动/转动方程。
-- **§2.2 ZYX 欧拉角导数与角速度逆映射**：建立 $\dot\Theta$ 与 $\omega^W$ 的精确换算 $E_W^{-1}(\Theta)$，看清大俯仰角下 $1/\cos\theta$ 放大与万向节锁边界。
-- **§2.3 三步线性化与 13 维齐次状态空间**：通过小角度近似、舍去陀螺项、沿名义轨冻结系数并增广重力 $g_z$，得到无常数偏移的齐次 LTV 系统 $\dot x = A_c x + B_c u$。
-- **§2.4 Van Loan ZOH 离散化与多步 QP**：利用 $A_c^3 \equiv 0$ 零截断误差离散并展开多步凸 QP，最后在 **§3** 用 12 kg 四足参数量化验证 ZOH 与前向欧拉的精度差异。
+对于电机集中布置在髋部、大小腿惯量占总质量比例极小的轻腿四足机器人而言，整机动态特性几乎完全由躯干这一块刚体主宰。**单刚体动力学（Single Rigid Body Dynamics, SRBD）** 做了一次极其果断的工程降维：忽略腿部相对躯干的惯量与动量变化，将整机压缩为一整块固定惯量的刚体，使足端地面反力 $F_1,\dots,F_4$ 成为唯一的控制输入。
+
+但这绝非毫无代价的免费午餐。全篇构建 Convex MPC 所依赖的核心物理假设与对应失效边界必须先行锚定：
+
+| 物理假设 | 所在推导环节 | 失效场景与表现 |
+|---|---|---|
+| 腿部质量与相对动量可忽略 | §2 单刚体近似 | 重腿机器人、轮腿或腾空大幅甩腿时机身姿态预测严重失真 |
+| 足端为理想点接触（无纯力偶） | §2 力矩项仅为 $\sum r_i\times F_i$ | 大平足人形脚掌踩地或机械爪抓握时须补入足底力矩 |
+| 机身横滚/俯仰角较小 | §4.1 线性化第一步 | 大坡度爬坡时姿态角速率预测偏慢（见 §3 放大曲线） |
+| 机身角速度较低 | §4.1 舍去陀螺力矩 | 高速急转、空中翻腾时横滚/俯仰/偏航出现强烈耦合串扰 |
+| 名义轨迹与步态相位预先给定 | §4.1 冻结系数与支撑约束 | 实际状态偏离参考轨较远时预测模型失配，依赖滚动重规划纠偏 |
+
+全篇符号统一如下（重力向量明确写为 $\mathbf{g} = [0, 0, g_z]^T,\ g_z = -9.81\ \mathrm{m/s^2}$，避免与标量混用）：
 
 | 符号 | 维度 | 物理意义 | 单位 |
 |---|---|---|---|
 | $m$ | 标量 | 整机总质量 | $\mathrm{kg}$ |
-| $p, v$ | $3\times 1$ | 世界系下质心位置与线速度 | $\mathrm{m},\;\mathrm{m/s}$ |
-| $\Theta = [\phi, \theta, \psi]^T$ | $3\times 1$ | ZYX 欧拉角（roll, pitch, yaw） | $\mathrm{rad}$ |
-| $\omega^W$ | $3\times 1$ | 世界系下机身角速度 | $\mathrm{rad/s}$ |
-| $I_B, I_W$ | $3\times 3$ | 机体系（常量）与世界系下的质心惯量张量 | $\mathrm{kg\cdot m^2}$ |
-| $F_i$ | $3\times 1$ | 世界系下地面对第 $i$ 支撑足的作用反力 | $\mathrm{N}$ |
-| $r_i = p_{f_i} - p$ | $3\times 1$ | 质心指向第 $i$ 足端的力臂向量 | $\mathrm{m}$ |
+| $p,\ v$ | $3\times 1$ | 世界系下质心位置与线速度 | $\mathrm{m},\ \mathrm{m/s}$ |
+| $\Theta = [\phi, \theta, \psi]^T$ | $3\times 1$ | ZYX 欧拉角（横滚、俯仰、偏航） | $\mathrm{rad}$ |
+| $\omega^W,\ \omega^B$ | $3\times 1$ | 世界系与机体系下的机身角速度 | $\mathrm{rad/s}$ |
+| $R = {}^W R_B$ | $3\times 3$ | 机体系到世界系的旋转矩阵 | 无量纲 |
+| $I_B,\ I_W$ | $3\times 3$ | 机体系（常阵）与世界系（随姿变化）绕质心惯量张量 | $\mathrm{kg\cdot m^2}$ |
+| $F_i,\ r_i = p_{f_i} - p$ | $3\times 1$ | 地面对第 $i$ 足反作用力、质心指向第 $i$ 足端的力臂 | $\mathrm{N},\ \mathrm{m}$ |
 | $\mu$ | 标量 | 足地静摩擦系数 | 无量纲 |
 
-## 2. 核心数学推导
+## 2. 写对物理：世界系旋转惯量与非线性 SRBD
 
-全节各小节之间的输入输出与推导依赖如下：
+在谈任何线性化近似之前，必须先把单刚体在世界系中的精确牛顿–欧拉方程写对。难点在于：从 CAD 读取的惯量张量 $I_B$ 只有在机体系 $\{B\}$ 下才是常数；一旦搬到世界系，随着机身转向 $R(t)$，惯量矩阵的表达也随之实时旋转。
 
-![SRBD 到 Convex MPC 凸 QP 建模流水线](../../assets/figures/srbd_convex_mpc_pipeline.svg)
-
-### 2.1 世界系惯量变换与非线性 SRBD 方程
-
-对于轻腿四足机器人，若忽略腿部相对运动带来的附加动量并将整机近似为一块**单刚体（SRBD）**，就能彻底摆脱全身关节角度耦合，换取实时 Convex MPC 所需的极简预测模型（后文 [质心动力学与 CMM](质心动力学与CMM.md) 会从完整 6 维质心动量视角严格给出这一近似的退化边界）。构建 SRBD 的第一步，是把机体系常惯量 $I_B$ 旋转到世界系并求其时间导数，从而导出完整的非线性平动与转动方程。设旋转矩阵 $R = {}^W R_B \in SO(3)$，则机体系角速度为 $\omega^B = R^T\omega^W$。转动动能标量与坐标系无关：
+利用转动动能标量不变性 $K_{\mathrm{rot}} = \frac{1}{2}(\omega^B)^T I_B \omega^B = \frac{1}{2}(\omega^W)^T (R I_B R^T)\omega^W$，读出世界系惯量 $I_W = R I_B R^T$。对之求时间导数，利用泊松公式 $\dot R = [\omega^W]_\times R$ 与 $\dot R^T = -R^T [\omega^W]_\times$（注意到 $\dot I_B = 0$）：
 
 $$
-K_{\mathrm{rot}} = \frac{1}{2}(R^T\omega^W)^T I_B (R^T\omega^W) = \frac{1}{2}(\omega^W)^T(R I_B R^T)\omega^W
-\implies I_W = R I_B R^T
+\dot I_W = \dot R I_B R^T + R I_B \dot R^T = [\omega^W]_\times I_W - I_W [\omega^W]_\times .
 $$
 
-机体系惯量 $I_B$ 为常量（$\dot I_B = 0$），但<span class="ekf-key">世界系惯量 $I_W = R I_B R^T$ 随姿态实时变化</span>。由空间角速度泊松方程 $\dot R = [\omega^W]_\times R$，对其转置并利用反对称性质 $[\omega^W]_\times^T = -[\omega^W]_\times$ 得 $\dot R^T = R^T[\omega^W]_\times^T = -R^T[\omega^W]_\times$。据此逐项对 $I_W = R I_B R^T$ 求时间导数：
+再对世界系总角动量 $L = I_W \omega^W$ 求导并代入上式（利用 $\omega^W \times \omega^W = 0$）：
 
 $$
+\dot L = I_W \dot\omega^W + \dot I_W \omega^W = I_W \dot\omega^W + [\omega^W]_\times (I_W \omega^W) = I_W \dot\omega^W + \omega^W \times (I_W \omega^W).
+$$
+
+多出来的 $\omega^W \times (I_W \omega^W)$ 正是**陀螺力矩**——它不是凭空加上的修正，而是刚体在世界系中转动惯量椭球随动旋转产生的必然导数项。联立质心平动牛顿定律与绕质心转动欧拉定律，得到精确的**非线性 SRBD 方程**：
+
+$$
+\boxed{
 \begin{aligned}
-\dot I_W
-&= \dot R I_B R^T + R \underbrace{\dot I_B}_{=0} R^T + R I_B \dot R^T \\
-&= [\omega^W]_\times (R I_B R^T) - (R I_B R^T)[\omega^W]_\times \\
-&= [\omega^W]_\times I_W - I_W [\omega^W]_\times
+m\dot v &= \sum_{i=1}^{4} F_i + m\mathbf{g}, \\
+I_W \dot\omega^W + \omega^W \times (I_W \omega^W) &= \sum_{i=1}^{4} r_i \times F_i .
 \end{aligned}
+}\tag{1}
 $$
 
-再对世界系总角动量 $L = I_W\omega^W$ 求时间导数，并代入上式展开：
+式 (1) 为四足平衡控制提供了一种优雅的解耦手段：==总竖直推力与绕质心力矩可以独立调节==。即便四足合力恰好等于体重 $mg$ 使质心悬浮不动，只要把前后足的竖直反力按一增一减做微调，就能在不扰动质心高度的前提下独立制造俯仰或横滚力矩（如图 1 所示）。
+
+![侧视图：合力不变而力分配差产生俯仰力矩](../../assets/figures/srbd_torque_balance.svg)
+
+*图 1　质心合力与俯仰力矩的独立调节（数值对应 §5 步骤 2）：前足 $55\ \mathrm{N}$ 与后足 $45\ \mathrm{N}$ 合力恰好平衡 $100\ \mathrm{N}$ 重力，力分配差制造 $-2\ \mathrm{N\cdot m}$ 低头力矩*
+
+## 3. 姿态运动学：欧拉角速率逆映射与放大边界
+
+式 (1) 给出了角加速度，但 MPC 预测状态中必须追踪机身姿态角 $\Theta$。切记不可把世界系角速度 $\omega^W$ 直接当成欧拉角时间导数 $\dot\Theta$，因为三根欧拉角转轴并不正交在同一固定系下！
+
+在 ZYX 约定 $R = R_z(\psi)R_y(\theta)R_x(\phi)$ 下，对 $R(t)$ 按乘积法则求导并右乘 $R^T$，借助相似恒等式 $Q[a]_\times Q^T = [Qa]_\times$，可将三轴各自贡献的瞬时旋转轴叠加到世界系：
 
 $$
-\begin{aligned}
-\dot L
-&= I_W\dot\omega^W + \dot I_W \omega^W \\
-&= I_W\dot\omega^W + \bigl([\omega^W]_\times I_W - I_W[\omega^W]_\times\bigr)\omega^W \\
-&= I_W\dot\omega^W + [\omega^W]_\times(I_W\omega^W) - I_W\underbrace{(\omega^W \times \omega^W)}_{=0} \\
-&= I_W\dot\omega^W + \omega^W \times (I_W\omega^W)
-\end{aligned}
+\omega^W = \dot\psi\,e_z + \dot\theta\,(R_z(\psi)e_y) + \dot\phi\,(R_z(\psi)R_y(\theta)e_x) = E_W(\Theta)\dot\Theta,
 $$
 
-结合线动量定理与绕质心角动量定理（点接触无纯力偶、均匀重力过总质心），得完整非线性 SRBD 方程：
+其中变换矩阵为：
 
 $$
-\begin{aligned}
-m\dot v &= \sum_{i=1}^4 F_i + m g \\
-I_W \dot\omega^W + \omega^W \times (I_W \omega^W) &= \sum_{i=1}^4 r_i \times F_i
-\end{aligned}
-$$
-
-即使总竖直合力 $\sum F_{iz} = mg$（质心高度不变），<span class="ekf-key">微调前后足力分配差值即可在不改变总合力的情况下独立产生俯仰/横滚力矩修正姿态</span>。
-
-![浮动基座 SRBD 力矩平衡示意](../../assets/figures/srbd_torque_balance.svg)
-
-### 2.2 ZYX 欧拉角导数与世界角速度映射
-
-上一节的非线性 SRBD 给出了世界系角加速度 $\dot\omega^W$，但 Convex MPC 还需要把机身姿态角 $\Theta = [\phi, \theta, \psi]^T$ 纳入状态向量。由于三维角速度并不是欧拉角的直接时间导数（$\omega^W \neq \dot\Theta$），必须先推导两者的精确映射矩阵 $E_W(\Theta)$ 及其逆映射，才能把姿态运动学写进状态空间方程。对 $R = R_z(\psi)R_y(\theta)R_x(\phi)$ 用乘积法则求导，并利用单轴旋转导数 $\dot R_z = \dot\psi[e_z]_\times R_z$、$\dot R_y = \dot\theta[e_y]_\times R_y$、$\dot R_x = \dot\phi[e_x]_\times R_x$（其中 $e_x, e_y, e_z$ 为标准基向量）：
-
-$$
-\dot R = \dot\psi[e_z]_\times R + \dot\theta R_z[e_y]_\times R_y R_x + \dot\phi R_z R_y[e_x]_\times R_x
-$$
-
-右乘 $R^T = R_x^T R_y^T R_z^T$ 消去右侧因子，并对中间两项反复应用正交相似恒等式 $Q[a]_\times Q^T = [Qa]_\times$：
-
-$$
-[\omega^W]_\times = \dot R R^T = \bigl[\dot\psi\, e_z + \dot\theta\, (R_z e_y) + \dot\phi\, (R_z R_y e_x)\bigr]_\times
-$$
-
-依次算出三个投影轴列向量：$e_z = [0, 0, 1]^T$、$R_z(\psi)e_y = [-\sin\psi,\; \cos\psi,\; 0]^T$、$R_z(\psi)R_y(\theta)e_x = [\cos\psi\cos\theta,\; \sin\psi\cos\theta,\; -\sin\theta]^T$，按 $[\dot\phi, \dot\theta, \dot\psi]^T$ 顺序写成矩阵即得：
-
-$$
-\omega^W = E_W(\Theta)\dot\Theta =
-\begin{bmatrix}
+E_W(\Theta) = \begin{bmatrix}
 \cos\psi\cos\theta & -\sin\psi & 0 \\
 \sin\psi\cos\theta & \cos\psi & 0 \\
 -\sin\theta & 0 & 1
-\end{bmatrix}
-\begin{bmatrix} \dot\phi \\ \dot\theta \\ \dot\psi \end{bmatrix}
+\end{bmatrix}.
 $$
 
-两边左乘 $R_z(\psi)^T$ 消去偏航耦合（因为 $\cos^2\psi + \sin^2\psi = 1$）：
+左乘 $R_z(\psi)^T$ 消去偏航角 $\psi$ 耦合，立即呈下三角矩阵可直接求逆（要求 $\cos\theta \ne 0$），得到状态方程所需的精确<span class="ekf-key">欧拉角逆映射</span>：
 
 $$
-R_z(\psi)^T \omega^W =
-\begin{bmatrix}
-\cos\theta & 0 & 0 \\
-0 & 1 & 0 \\
--\sin\theta & 0 & 1
-\end{bmatrix}
-\begin{bmatrix} \dot\phi \\ \dot\theta \\ \dot\psi \end{bmatrix}
-$$
-
-第一行直接除以 $\cos\theta$、第二行直接读出 $\dot\theta$、第三行移项回代，得非万向节锁区域（$\cos\theta \neq 0$，即 $\theta \neq \pm 90^\circ$）的精确逆映射：
-
-$$
+\boxed{
 \begin{aligned}
-\dot\phi &= \frac{(R_z^T\omega^W)_x}{\cos\theta}, \\
-\dot\theta &= (R_z^T\omega^W)_y, \\
-\dot\psi &= (R_z^T\omega^W)_z + \sin\theta\,\dot\phi
+\dot\Theta &= E_W^{-1}(\Theta)\,\omega^W, \\
+E_W^{-1}(\Theta) &= \begin{bmatrix}
+\dfrac{\cos\psi}{\cos\theta} & \dfrac{\sin\psi}{\cos\theta} & 0 \\[6pt]
+-\sin\psi & \cos\psi & 0 \\[4pt]
+\cos\psi\tan\theta & \sin\psi\tan\theta & 1
+\end{bmatrix}
 \end{aligned}
+}\tag{2}
 $$
 
-当 $\theta = \pm 90^\circ$ 时，矩阵行列式 $\det(E_W) = \cos\theta = 0$，横滚轴与偏航轴重合发生万向节锁，此时须<span class="ekf-key">切换为四元数或 $SO(3)$ 李代数误差状态</span>（见 [浮动基座全身动力学](浮动基座全身动力学.md) 第 1.1 节）。
+式 (2) 直接暴露了欧拉角参数化的几何隐患：$\det E_W = \cos\theta$。当俯仰角 $\theta \to \pm 90^\circ$ 时，横滚轴与偏航轴重合引发**万向节锁**，$1/\cos\theta \to \infty$；即便远未达到 $90^\circ$，$1/\cos\theta$ 也会随着坡度增大迅速放大横滚角速率耦合，为后续小角度线性化划定了明确的舒适区边界（图 2）。
 
-### 2.3 Convex MPC 三步线性化与显式 13 维状态空间
+![俯仰角与横滚速率逆映射放大倍数](../../assets/figures/srbd_euler_inverse_amplification.svg)
 
-动力学与姿态运动学虽已齐备，但包含姿态依赖的 $I_W$、二次陀螺项 $\omega^W\times(I_W\omega^W)$ 以及重力常数偏移，直接优化属于非凸 NLP，难以在 50–100 Hz 下实时求全局最优。为了将其化简为标准线性时变（LTV）齐次系统并送入凸 QP 求解器（如 MIT Cheetah 3 Convex MPC），<span class="ekf-key">在每个预测步实施“小角度近似 + 舍去陀螺项 + 沿名义轨冻结系数”三项线性化</span>：
+*图 2　逆映射放大系数 $1/\cos\theta$ 随俯仰角增长的非线性畸变：$15^\circ$ 内仅放大 $3.5\%$（舒适区），$30^\circ$ 时放大至 $1.155$ 倍，$60^\circ$ 翻倍并向 $90^\circ$ 发散*
 
-1. **小俯仰/横滚近似**：取 $\dot\Theta \approx R_z(\psi)^T\omega^W$ 与 $I_W \approx R_z(\psi) I_B R_z(\psi)^T$。
-2. **忽略陀螺耦合项**：低角速度下舍去 $\omega^W \times (I_W\omega^W)$，令 $\dot\omega^W \approx I_W^{-1}\sum_i [r_i]_\times F_i$。
-3. **预设参考轨道冻结系数**：沿名义轨提前冻结每个预测步的 $(\psi_k, I_{W,k}, r_{i,k})$，使 $(A_k, B_k)$ 与决策变量 $F_i$ 解耦。
+## 4. 从非线性 SRBD 到实时凸 QP 的五步演化 {: .derivation-heading }
 
-<span class="ekf-key">将重力 $g_z = -9.81\;\mathrm{m/s^2}$ 增广为第 13 维状态</span>（$\dot g_z = 0$），取 $x = [\Theta^T,\; p^T,\; (\omega^W)^T,\; v^T,\; g_z]^T \in \mathbb{R}^{13}$、$u = [F_1^T, F_2^T, F_3^T, F_4^T]^T \in \mathbb{R}^{12}$，得到无常数偏移项的齐次 LTV 系统 $\dot x = A_c(\psi)x + B_c(\psi, r_{1..4})u$，其中系统矩阵与输入矩阵分别为：
+精确物理方程式 (1) 与式 (2) 合在一起仍是非线性的：惯量 $I_W$ 依赖姿态、陀螺项是角速度二次项、重力是常数偏置项。图 3 概括了 Convex MPC 如何从精确模型出发，仅在第三步一次性付出可控的线性化代价，随后零截断误差地离散并组装成严格凸 QP。
+
+![全文中心链：从非线性单刚体到凸 QP](../../assets/figures/srbd_convex_mpc_pipeline.svg)
+
+*图 3　Convex MPC 推导路径：前两步精确建立物理方程，第三步完成三项线性化与重力增广，后两步实现幂零精确离散与凸 QP 组装*
+
+### 4.1 三步线性化与 13 维齐次增广状态
+
+为了让预测模型对足力序列呈纯线性关系，我们执行以下三步近似：
+
+| 线性化步骤 | 数学简化操作 | 放弃的物理项 | 适用边界与警惕条件 |
+|---|---|---|---|
+| **① 小横滚/俯仰近似** | $E_W^{-1}(\Theta) \approx R_z(\psi)^T$，$I_W \approx R_z(\psi)I_B R_z(\psi)^T$ | $1/\cos\theta$ 与 $\tan\theta$ 耦合、横滚/俯仰对惯量旋转 | **仅要求横滚/俯仰小，偏航角 $\psi$ 可任意大**；大坡度爬坡时失真 |
+| **② 舍去陀螺项** | $\dot\omega^W \approx I_W^{-1}\sum_i [r_i]_\times F_i$ | $\omega^W \times (I_W \omega^W)$ | 高速急转、空中翻腾（$\|\omega^W\|\ge 2\ \mathrm{rad/s}$）时不可忽略 |
+| **③ 沿名义轨冻结** | 每步提前给定参考 $(\psi_k, I_{W,k}, r_{i,k})$ | 系统矩阵对决策足力 $F_i$ 的隐式依赖 | 实际轨迹大幅偏离参考轨时需靠高频 MPC 滚动重规划纠偏 |
+
+同时，为了消去重力加速度矢量 $\mathbf{g} = [0, 0, g_z]^T$ 带来的仿射常数偏置，巧妙地把标量 $g_z$ 增广为第 13 维状态（满足 $\dot g_z = 0$）。选取状态向量 $x = [\Theta^T,\ p^T,\ (\omega^W)^T,\ v^T,\ g_z]^T \in \mathbb{R}^{13}$ 与控制输入 $u = [F_1^T, F_2^T, F_3^T, F_4^T]^T \in \mathbb{R}^{12}$，将线性化动力学写成齐次线性时变（LTV）系统：
+
+$$
+\boxed{\dot x = A_c(\psi)\, x + B_c(\psi, r_{1..4})\, u .} \tag{3}
+$$
+
+其中两个系统矩阵具有极其工整的分块稀疏积分链结构：
 
 $$
 \begin{aligned}
@@ -144,137 +143,126 @@ A_c(\psi) &= \begin{bmatrix}
 0_3 & 0_3 & 0_3 & 0_3 & 0_{3\times 1} \\
 0_3 & 0_3 & 0_3 & 0_3 & e_z \\
 0_{1\times 3} & 0_{1\times 3} & 0_{1\times 3} & 0_{1\times 3} & 0
-\end{bmatrix} \in \mathbb{R}^{13\times 13} \\[8pt]
+\end{bmatrix} \in \mathbb{R}^{13\times 13}, \\
 B_c(\psi, r_{1..4}) &= \begin{bmatrix}
 0_3 & \cdots & 0_3 \\
 0_3 & \cdots & 0_3 \\
 I_W^{-1}[r_1]_\times & \cdots & I_W^{-1}[r_4]_\times \\
-\frac{1}{m}I_3 & \cdots & \frac{1}{m}I_3 \\
+\frac{1}{m} I_3 & \cdots & \frac{1}{m} I_3 \\
 0_{1\times 3} & \cdots & 0_{1\times 3}
-\end{bmatrix} \in \mathbb{R}^{13\times 12}
+\end{bmatrix} \in \mathbb{R}^{13\times 12}.
 \end{aligned}
 $$
 
-其中 $e_z = [0, 0, 1]^T$（对应状态行 11，即 $v_z$ 的导数 $\dot v_z = g_z$）。
+![13 维状态的耦合结构](../../assets/figures/srbd_13state_ltv_structure.svg)
 
-![Convex MPC 13 维齐次状态空间结构](../../assets/figures/srbd_13state_ltv_structure.svg)
+*图 4　13 维 LTV 系统的双链积分结构：足力仅直接作用于速度层，经一次积分方才改变位置与姿态*
 
-### 2.4 ZOH 精确离散化与多步 QP 预测展开
+### 4.2 幂零结构与零阶保持（ZOH）精确离散化
 
-连续时间 13 维齐次状态方程 $\dot x = A_c x + B_c u$ 已经成型，但数字 MPC 只能在固定步长 $\Delta t$ 的离散采样点上优化足力序列 $[u_0, \dots, u_{N-1}]$。本节的任务是将连续模型无截断误差地离散化为 $x_{k+1} = A_d x_k + B_d u_k$，并沿预测时域展开为可直接送入 OSQP/qpOASES 的稠密凸 QP。衔接模块 01 第 4 章 [状态空间与 ZOH 离散化](../../01_数学基础/4.微分方程与动态系统/状态空间与ZOH离散化.md)，对增广矩阵做 Van Loan 矩阵指数运算即可同时得到零阶保持（ZOH）精确离散矩阵 $(A_d, B_d)$：
+在时间步长 $\Delta t$ 内保持足力常值（ZOH），连续模型式 (3) 精确离散为 $x_{k+1} = A_{d,k} x_k + B_{d,k} u_k$，其中 $A_d = e^{A_c \Delta t}$、$B_d = \bigl(\int_0^{\Delta t} e^{A_c s}ds\bigr)B_c$。令人欣喜的是，观察图 4 的两级积分链：每左乘一次 $A_c$ 仅能将信息从速度向上推进一层；因此 $A_c^2$ 仅剩 $g_z \to v_z \to p_z$ 这一条存活链路，而乘第三次时必彻底断链——==**系统矩阵满足双幂零特性：$A_c^3 \equiv 0$ 且 $A_c^2 B_c \equiv 0$**==！（注意这是两个相互独立的矩阵零化事实，前者截断 $A_d$，后者截断 $B_d$。）
+
+于是无穷矩阵指数级数在二阶项处**精确终止**，完全等价于 Van Loan 增广指数而计算量近乎为零：
+
+$$
+\boxed{
+\begin{aligned}
+A_d &= I_{13} + A_c \Delta t + \frac{1}{2}A_c^2 \Delta t^2, \\
+B_d &= B_c \Delta t + \frac{1}{2}A_c B_c \Delta t^2 .
+\end{aligned}
+}\tag{4}
+$$
+
+相比之下，若图省事采用一阶前向欧拉 $A_e = I_{13} + A_c\Delta t,\ B_e = B_c\Delta t$，恰好丢掉了二次项 $\frac{1}{2}A_c^2\Delta t^2$ 与 $\frac{1}{2}A_c B_c\Delta t^2$（步长内匀加速积分出的位姿增量），§5 步骤 5 将演示这一省事在 10 步内如何造成 $10\%$ 的俯仰角预测滞后。同时需明确：式 (4) 的“精确”是针对冻结线性系统式 (3) 而言的，并不消除 §4.1 的非线性线性化偏差。
+
+### 4.3 多步预测展开与内接摩擦金字塔凸 QP
+
+沿预测时域 $N$ 步递推，定义状态转移连乘 $\Phi(k, j) = A_{d,k-1}\cdots A_{d,j}\ (\Phi(k,k)=I)$，将未来状态 $X = [x_1^T,\dots,x_N^T]^T \in \mathbb{R}^{13N}$ 与控制序列 $U = [u_0^T,\dots,u_{N-1}^T]^T \in \mathbb{R}^{12N}$ 组装成稠密预测式 $X = A_{\mathrm{qp}}x_0 + B_{\mathrm{qp}}U$。代入半正定状态跟踪权阵 $L \succeq 0$ 与正定控制正则阵 $K \succ 0$，得严格凸二次代价（Hessian $H = B_{\mathrm{qp}}^T L B_{\mathrm{qp}} + K \succ 0$）：
 
 $$
 \begin{aligned}
-\exp\!\left(\begin{bmatrix} A_c & B_c \\ 0 & 0 \end{bmatrix}\Delta t\right) &= \begin{bmatrix} A_d & B_d \\ 0 & I_{12} \end{bmatrix}, \\
-x_{k+1} &= A_{d,k} x_k + B_{d,k} u_k
+J &= \frac{1}{2} U^T H U + c^T U + \text{常数}, \\
+c^T &= (A_{\mathrm{qp}}x_0 - X_{\mathrm{ref}})^T L B_{\mathrm{qp}}.
 \end{aligned}
 $$
 
-由于该 13 维双积分链矩阵满足<span class="ekf-key">三阶幂零性 $A_c^3 \equiv 0$</span>，Van Loan 泰勒级数在二次项后**精确终止，零截断误差**：
+最后处理足地接触约束。真实的库仑摩擦锥 $\sqrt{F_{i,x}^2 + F_{i,y}^2} \le \mu F_{i,z}$ 为二阶锥（SOCP 约束），无法直接塞入高速 QP 求解器；Convex MPC 将其内接线性化为**四棱摩擦金字塔**：
 
 $$
 \begin{aligned}
-A_d &= I_{13} + A_c\Delta t + \frac{1}{2}A_c^2\Delta t^2 \\
-B_d &= B_c\Delta t + \frac{1}{2}A_c B_c\Delta t^2
+|F_{i,x}| &\le \mu_{\mathrm{in}} F_{i,z}, \\
+|F_{i,y}| &\le \mu_{\mathrm{in}} F_{i,z}, \\
+\mu_{\mathrm{in}} &= \frac{\mu}{\sqrt{2}} .
 \end{aligned}
 $$
 
-相比之下，一阶前向欧拉 $A_e = I_{13} + A_c\Delta t,\; B_e = B_c\Delta t$ 恰好丢失了这两个二次积分项；在典型 $\Delta t = 0.025\;\mathrm{s}$ 预测步长下，前向欧拉仅需 10 步就会在俯仰角预测上产生约 $10\%$ 的滞后误差。
-
-在预测时域 $N$ 内从 $x_0$ 逐级递推：
+当 $F_{i,z} \ge 0$ 时，金字塔角点合力恰好满足 $\sqrt{F_{i,x}^2 + F_{i,y}^2} = \sqrt{2}\,\mu_{\mathrm{in}} F_{i,z} = \mu F_{i,z}$——正方形严格内接于摩擦圆内部（图 5），以牺牲四块月牙形切向余量（沿坐标轴保守约 $29\%$）为代价换取绝不打滑的线性不等式约束。汇总为完整的 Convex MPC 标准凸 QP：
 
 $$
+\boxed{
 \begin{aligned}
-x_1 &= A_d x_0 + B_d u_0 \\
-x_2 &= A_d x_1 + B_d u_1 = A_d^2 x_0 + A_d B_d u_0 + B_d u_1 \\
-&\;\;\vdots \\
-x_N &= A_d^N x_0 + \sum_{j=0}^{N-1} A_d^{N-1-j} B_d u_j
+\min_{U}\ &\frac{1}{2}U^T H U + c^T U \\
+\text{s.t.}\ &|F_{i,x}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)}, \\
+&|F_{i,y}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)}, \\
+&F_{\min} \le F_{i,z}^{(k)} \le F_{\max}, \\
+&F_i^{(k)} = 0 \ (\text{足 } i \text{ 于第 } k \text{ 步处于摆动相}).
 \end{aligned}
+}\tag{5}
 $$
 
-堆叠未来状态 $X = [x_1^T, \dots, x_N^T]^T \in \mathbb{R}^{13N}$ 与控制序列 $U = [u_0^T, \dots, u_{N-1}^T]^T \in \mathbb{R}^{12N}$，得到下三角块稠密预测方程（时变 LTV 情形将 $A_d^k$ 替换为连乘 $\prod A_{d,i}$）：
+![摩擦金字塔俯视图：正方形内接于摩擦圆](../../assets/figures/srbd_friction_pyramid.svg)
 
-$$
-X =
-\underbrace{\begin{bmatrix} A_d \\ A_d^2 \\ \vdots \\ A_d^N \end{bmatrix}}_{A_{\mathrm{qp}}} x_0
-+
-\underbrace{\begin{bmatrix}
-B_d & 0 & \cdots & 0 \\
-A_d B_d & B_d & \cdots & 0 \\
-\vdots & \vdots & \ddots & \vdots \\
-A_d^{N-1} B_d & A_d^{N-2} B_d & \cdots & B_d
-\end{bmatrix}}_{B_{\mathrm{qp}}} U
-$$
+*图 5　摩擦金字塔截面的保守内接几何（$\mu=0.8, F_z=100\ \mathrm{N}$）：正方形角点合力 $80\ \mathrm{N}$ 刚好贴紧真实摩擦圆边界，单轴上限缩水至 $56.6\ \mathrm{N}$*
 
-结合状态跟踪权重 $L \succeq 0$ 与足力正则权重 $K \succ 0$，即化为模块 03 讨论的标准凸 QP：
+## 5. 五步全量数值算例
 
-$$
-\begin{aligned}
-\min_{U} \;\; & \frac{1}{2}(X - X_{\mathrm{ref}})^T L (X - X_{\mathrm{ref}}) + \frac{1}{2} U^T K U \\
-\text{s.t.} \;\; & |F_{i,x}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)},\;\; |F_{i,y}^{(k)}| \le \mu_{\mathrm{in}} F_{i,z}^{(k)} \\
-& F_{\min} \le F_{i,z}^{(k)} \le F_{\max} \\
-& F_i^{(k)} = 0 \;\; (\text{若足 } i \text{ 在第 } k \text{ 步处于摆动相})
-\end{aligned}
-$$
+以下步骤对应 `code/dynamics/test_rigid_body_dynamics.py` 与前文各配图数值，可逐行手算复核：
 
-其中三组约束依次为内接摩擦金字塔（$\mu_{\mathrm{in}}=\mu/\sqrt{2}$）、单边接触法向力边界与步态调度硬约束。
+1. **偏航 $90^\circ$ 世界系惯量旋转**：设机体系惯量 $I_B = \operatorname{diag}(1, 2, 3)\ \mathrm{kg\cdot m^2}$，机身偏航 $\psi = 90^\circ$，则 $I_W = R_z(90^\circ)I_B R_z(90^\circ)^T = \operatorname{diag}(2, 1, 3)\ \mathrm{kg\cdot m^2}$——世界系 $X/Y$ 轴惯量互换，若直接拿 $I_B$ 除世界力矩，角加速度预测立刻错一倍。
+2. **双足独立调节俯仰力矩（图 1）**：设 $m=10\ \mathrm{kg},\ I_{W,yy}=0.5\ \mathrm{kg\cdot m^2},\ g_z=-10\ \mathrm{m/s^2}$，前后足力臂 $r_1=[0.2, 0, -0.3]^T,\ r_2=[-0.2, 0, -0.3]^T\ \mathrm{m}$。若 $F_1=[0,0,55]^T\ \mathrm{N},\ F_2=[0,0,45]^T\ \mathrm{N}$，则总竖直合力平衡重力；绕质心净力矩为 $r_1\times F_1 + r_2\times F_2 = [0,-11,0]^T + [0,9,0]^T = [0,-2,0]^T\ \mathrm{N\cdot m}$，产生 $\dot\omega_y = -2/0.5 = -4\ \mathrm{rad/s^2}$ 的低头角加速度。
+3. **小角度近似与舍陀螺项的误差量级**：俯仰 $\theta=30^\circ$ 时 $1/\cos 30^\circ = 1.1547$，小角度近似给出的横滚速率比真值低 $13.4\%$（等价于真值比近似高 $15.47\%$）。取步骤 1 的 $I_W=\operatorname{diag}(2,1,3)$ 与 $\omega^W=[1,2,0]^T\ \mathrm{rad/s}$，陀螺力矩 $\omega^W\times(I_W\omega^W) = [0,0,-2]^T\ \mathrm{N\cdot m}$，量级已与控制调节力矩相当。
+4. **摩擦金字塔数值余量（图 5）**：$\mu = 0.8$ 时 $\mu_{\mathrm{in}} = 0.8/\sqrt{2} \approx 0.5657$。当 $F_{i,z}=100\ \mathrm{N}$ 时单轴上限 $56.6\ \mathrm{N}$，角点合力 $\sqrt{56.6^2+56.6^2}=80.0\ \mathrm{N}=\mu F_{i,z}$。沿坐标轴方向比圆边界保守约 $29\%$。
+5. **10 步 ZOH 精确离散 vs 前向欧拉对比（图 6）**：取 $12\ \mathrm{kg}$ 四足（Go2 量级，$I_{W,yy}=0.26\ \mathrm{kg\cdot m^2}$，足端前后力臂 $\pm 0.19\ \mathrm{m}$，步长 $\Delta t=0.025\ \mathrm{s}$）。在悬停平衡基础上前双足各 $+5\ \mathrm{N}$、后双足各 $-5\ \mathrm{N}$ 持续 10 步，产生俯仰力矩增量 $\Delta\tau_y = -3.8\ \mathrm{N\cdot m}$、角加速度 $\alpha = -14.62\ \mathrm{rad/s^2}$。$t = 0.25\ \mathrm{s}$ 时两者角速度同为 $-3.65\ \mathrm{rad/s}$，但精确 ZOH 离散（式 (4)）给出的俯仰角变化量为 $\frac{1}{2}\alpha t^2 = -26.17^\circ$，而前向欧拉滞后为 $\alpha\Delta t^2(0+1+\cdots+9) = -23.55^\circ$——整整丢掉 $2.62^\circ$（$10\%$ 面积）。（注：此处 $-26^\circ$ 旨在对比冻结线性系统内的离散截断误差，真实大俯仰已超出小角度近似舒适区。）
 
-!!! derivation "核心推导结论 · 13 维 SRBD Convex MPC 闭环骨架"
-    1. **三步线性化 + 重力增广**：小俯仰/横滚近似、舍去陀螺项、沿参考轨冻结系数并增广 $g_z$，得到无仿射偏置的 13 维齐次 LTV 系统 $\dot x = A_c x + B_c u$。
-    2. **精确离散与凸约束**：由 $A_c^3 \equiv 0$ 导出精确二次 ZOH 离散 $(A_d, B_d)$，结合内接摩擦金字塔 $|F_{i,x}|, |F_{i,y}| \le (\mu/\sqrt{2})F_{i,z}$ 与摆动足 $F_i=0$ 即可送入标准凸 QP 求解器。
+![俯仰角预测：ZOH 精确离散与前向欧拉对比](../../assets/figures/srbd_zoh_vs_euler_pitch.svg)
 
-## 3. 完整数值算例
+*图 6　10 步连续预测下 ZOH 精确离散（绿）与一阶前向欧拉（红）的俯仰角轨迹对比：丢掉二次项造成 $10\%$ 的系统性积分滞后*
 
-**步骤 1：惯量变换（$\psi = 90^\circ$）**。设 $I_B = \operatorname{diag}(1, 2, 3)\;\mathrm{kg\cdot m^2}$，代入 $R_z(90^\circ)$：
+## 6. 工况边界、升级路线与工程红线
 
-$$
-\begin{aligned}
-I_W &= R_z(90^\circ) I_B R_z(90^\circ)^T \\[4pt]
-&= \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}
-\begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}
-\begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix} \\[4pt]
-&= \operatorname{diag}(2, 1, 3)\;\mathrm{kg\cdot m^2}
-\end{aligned}
-$$
-
-世界系 $X/Y$ 轴等效惯量直接互换，不可沿用 $I_B$。
-
-**步骤 2：双足俯仰力矩**。取 $m=10\;\mathrm{kg}$、$I_{W,yy}=0.5\;\mathrm{kg\cdot m^2}$、$g=10\;\mathrm{m/s^2}$，前后足 $r_1=[0.2,0,-0.3]^T,\; F_1=[0,0,55]^T$ 与 $r_2=[-0.2,0,-0.3]^T,\; F_2=[0,0,45]^T$。竖直合力 $\sum F + mg = 0$（高度保持）；俯仰力矩 $r_1\times F_1 + r_2\times F_2 = [0, -11, 0]^T + [0, 9, 0]^T = [0, -2, 0]^T\;\mathrm{N\cdot m}$，故 $\dot\omega_y = -2/0.5 = -4\;\mathrm{rad/s^2}$。
-
-**步骤 3：大姿态与陀螺项误差量级**。俯仰 $\theta = 30^\circ$（$\cos 30^\circ = 0.8660$）时忽略 $1/\cos\theta$ 会令横滚速率预测值仅为真值的 $86.6\%$（偏低 $13.4\%$，即真值比近似值高出 $15.47\%$）；在 $I_W = \operatorname{diag}(2,1,3)$、$\omega^W=[1,2,0]^T$ 下，陀螺项 $\omega^W \times (I_W\omega^W) = [0,0,-2]^T\;\mathrm{N\cdot m}$，高速工况下已与普通足端调节力矩同量级。
-
-**步骤 4：12 kg 四足（Go2 量级）ZOH vs 前向欧拉对比**。取 $I_B = \operatorname{diag}(0.07, 0.26, 0.24)\;\mathrm{kg\cdot m^2}$、足端力臂 $[\pm 0.19, \pm 0.14, -0.30]^T\;\mathrm{m}$、步长 $\Delta t = 0.025\;\mathrm{s}$。悬停平衡时 $|x_1 - x_0| = 2.78\times 10^{-17}$；前双足各 $+5\;\mathrm{N}$、后双足各 $-5\;\mathrm{N}$ 持续 10 步（$0.25\;\mathrm{s}$）后，角速度均为 $\omega_y = -3.6538\;\mathrm{rad/s}$，但 ZOH 俯仰角为 $-26.17^\circ$、前向欧拉仅 $-23.55^\circ$（滞后误差 $2.62^\circ$）。下图定量对比了两种离散化方法在 10 步预测内的俯仰角响应曲线：
-
-![12 kg 四足（dt = 0.025 s，10 步）：ZOH 精确离散化 vs 一阶前向欧拉俯仰角](../../assets/figures/srbd_zoh_vs_euler_pitch.svg)
-
-## 4. 验证覆盖与适用边界
-
-仓库脚本 `code/dynamics/test_rigid_body_dynamics.py` 已核验 $90^\circ$ 偏航惯量旋转、双足俯仰算例以及 13 维 Van Loan ZOH 离散化悬停平衡与俯仰步进精度。不同工况下的 SRBD 适用边界与升级路线如下：
-
-| 工况条件 | SRBD 线性化表现 | 误差主因 | 模型升级路线 |
+| 实际运行工况 | SRBD 线性化表现 | 核心瓶颈 | 推荐升级路线 |
 |---|---|---|---|
-| **平地小跑/慢走（$|\phi|,|\theta|<15^\circ$）** | 精度高，500 Hz 稳定 | 腿部惯量可忽略 | 标准 13 维 Convex MPC |
-| **中大坡度爬坡（$|\theta|\ge 25^\circ$）** | 姿态预测偏慢 | $1/\cos\theta$ 偏离 $1$ | 用完整 $R(\Theta)$ 更新 $I_W$ 与 $E_W^{-1}$ |
-| **急转/高速空翻（$\|\omega^W\|>2\;\mathrm{rad/s}$）** | 偏航/横滚串扰 | 忽略陀螺耦合项 | 非线性 MPC（SQP/DDP） |
-| **重腿/轮腿/腾空甩腿** | 姿态反冲预测失真 | 忽略内部动量交换 | 升级至 [质心动力学与 CMM](质心动力学与CMM.md) |
+| 平地小跑/行走（$\|\phi\|,\|\theta\| < 15^\circ$） | 极佳，可跑 500 Hz | 轻腿惯量可忽略 | 标准 13 维 Convex MPC |
+| 中大坡度爬坡（$\|\theta\| \ge 25^\circ$） | 姿态响应预测偏慢 | $1/\cos\theta$ 放大与惯量偏转 | 用实时 $R(\Theta)$ 更新 $I_W$ 与 $E_W^{-1}$ |
+| 急转/空中特技（$\|\omega^W\| > 2\ \mathrm{rad/s}$） | 横滚/偏航严重耦合串扰 | 陀螺力矩 $\omega\times(I_W\omega)$ 不可舍 | 升级至迭代 SQP/DDP 非线性 MPC |
+| 重腿/轮腿/腾空大力摆腿 | 机身姿态反冲预测失真 | 忽略腿部相对角动量交换 | 升级至 [质心动力学与 CMM](质心动力学与CMM.md) |
 
-## 5. 易混概念与工程红线
+!!! warning "SRBD 工程落地六条红线"
+    1. **力臂方向写反**：$r_i = p_{f_i} - p$ 必须从质心指向足端；写反会使全部力矩负号翻转，MPC 正反馈瞬间翻车。
+    2. **混用机体系与世界系量**：$r_i, F_i, \omega^W, I_W$ 必须统一在世界系（或水平偏航对齐系），禁止拿机体系足端坐标叉乘世界系足力。
+    3. **直接把 $\omega^W$ 当欧拉角导数**：必须左乘 $R_z(\psi)^T$ 或完整的 $E_W^{-1}(\Theta)$（式 (2)）。
+    4. **混淆“精确离散”与“精确物理模型”**：式 (4) 仅对冻结系数的线性 LTV 系统无离散截断误差，并不消除小角度与舍陀螺的物理线性化误差。
+    5. **摩擦金字塔系数叠乘双倍保险**：$\mu_{\mathrm{in}} = \mu/\sqrt{2}$ 已将单轴摩擦保守缩减 $29\%$，切勿再额外盲目打折把可用摩擦切空。
+    6. **百分比分母混淆**：步骤 3 中近似偏低 $13.4\%$ 与真值偏高 $15.47\%$ 是同一比例互换分母的表述，报告误差务必写明基准。
 
-!!! warning "高频错误排查清单"
-    1. **力臂定义方向弄反**：<span class="ekf-key">$r_i = p_{f_i} - p_{\mathrm{com}}$ 必须从质心指向足端</span>；反写成 $p_{\mathrm{com}} - p_{f_i}$ 会令全部力矩符号反转。
-    2. **混用参考坐标系**：$r_i, F_i, \omega^W, I_W$ 必须统一在世界系（或水平航向对齐系），错把机体系足端坐标叉乘世界系足力会产生致命偏差。
-    3. **直接把 $\omega^W$ 当欧拉角导数 $\dot\Theta$**：即便水平小角度也需左乘 $R_z(\psi)^T$ 旋转偏航角；大俯仰爬坡必须用完整 $E_W^{-1}(\Theta)$。
-    4. **摩擦锥写成二次锥导致 QP 失效**：二阶锥 $\sqrt{F_x^2 + F_y^2} \le \mu F_z$ 是 SOCP 约束而非线性约束；在 Convex MPC 中需采用内接摩擦金字塔 $|F_x| \le \mu_{\mathrm{in}} F_z,\; |F_y| \le \mu_{\mathrm{in}} F_z$（取 $\mu_{\mathrm{in}} = \mu/\sqrt{2}$ 保守内接）。
+### 自测题
 
-## 6. 自测题
+1. 偏航角旋转 $90^\circ$ 后，为何不能直接用机体系惯量 $I_B$ 计算世界系角加速度？
+2. Convex MPC 将非线性 SRBD 化为线性凸 QP 时付出了哪三项近似代价？各自何时崩溃？
+3. 为何要把重力 $g_z$ 增广为第 13 维状态，而不是保留仿射常数项 $x_{k+1}=A_dx_k+B_du_k+d$？
+4. 式 (4) 的 $B_d$ 级数为何在二阶项终止？仅凭 $A_c^3 \equiv 0$ 能推出它吗？
+5. 当 $\mu=0.8,\ F_{i,z}=100\ \mathrm{N}$ 时，金字塔约束允许的最大斜向切向合力与沿 $x$ 轴最大分力各是多少？
 
-1. 为什么在 $90^\circ$ 偏航后不能直接拿机体系惯量 $I_B$ 对世界角加速度做除法？
-2. Convex MPC 为了将非线性 SRBD 写成线性 QP，做了哪三项关键近似？
-3. 为什么 Convex MPC 常把重力 $g_z$ 增广为第 13 维状态，而不是写成仿射项 $x_{k+1} = Ax_k + Bu_k + d$？
-4. 在 $\Delta t = 0.025\;\mathrm{s}$ 时，为什么建议用 Van Loan 矩阵指数 ZOH 离散化而不是一阶前向欧拉？
+??? example "参考解析"
+    - **第 1 题**：世界系惯量张量遵循相似旋转律 $I_W = R I_B R^T$。偏航 $90^\circ$ 时 $I_{W,xx}$ 与 $I_{W,yy}$ 互换，直接用 $I_B$ 会使横滚和俯仰角加速度预测错差一倍（步骤 1）。
+    - **第 2 题**：① 小横滚/俯仰近似（大坡度崩溃）；② 舍陀螺项（高角速度急转/翻腾崩溃）；③ 沿名义轨迹冻结系数（实机大幅偏离参考轨时失配，靠滚动重规划纠偏）。
+    - **第 3 题**：增广后状态方程化为纯齐次线性形式 $\dot x = A_c x + B_c u$，可直接复用幂零矩阵指数闭式解与标准稠密预测展开，免去额外追踪逐拍偏置项 $d_k$。
+    - **第 4 题**：$B_d = B_c\Delta t + \frac{1}{2}A_c B_c\Delta t^2 + \frac{1}{6}A_c^2 B_c\Delta t^3 + \cdots$ 的截断依赖独立条件 $A_c^2 B_c \equiv 0$（因为 $B_c$ 只进速度行，$A_c B_c$ 落在位置/姿态行，再乘 $A_c$ 归零），仅靠 $A_c^3 \equiv 0$ 无法保证 $B_d$ 在二阶终止。
+    - **第 5 题**：沿 $45^\circ$ 角点合力最大，恰好等于摩擦圆半径 $\sqrt{56.6^2+56.6^2}=80.0\ \mathrm{N}$；沿 $x$ 轴或 $y$ 轴单向仅允许 $\mu_{\mathrm{in}} F_z = 56.6\ \mathrm{N}$，比真实摩擦圆保守约 $29\%$。
 
-??? info "自测参考解析（点击展开核对）"
-    - **第 1 题**：惯量按 $I_W = R I_B R^T$ 变换。偏航 $90^\circ$ 时 $I_{W,xx}$ 与 $I_{W,yy}$ 互换，直接用 $I_B$ 会使横滚/俯仰角加速度预测严重失真。
-    - **第 2 题**：① 小俯仰/横滚角近似（$\dot\Theta \approx R_z^T\omega^W$、$I_W \approx R_z I_B R_z^T$）；② 忽略陀螺项 $\omega^W\times(I_W\omega^W)$；③ 沿参考轨冻结 $(\psi_k, I_{W,k}, r_{i,k})$。
-    - **第 3 题**：增广 $g_z$（$\dot g_z = 0$）后系统变为纯粹齐次线性形式 $\dot x = A_c x + B_c u$，可以直接套用标准 Van Loan 矩阵指数与 $X = A_{\mathrm{qp}} x_0 + B_{\mathrm{qp}} U$ 展开公式，省去每步追踪常数偏置向量 $d_k$ 的麻烦。
-    - **第 4 题**：前向欧拉忽略了 $\frac{1}{2}A_c B_c\Delta t^2$ 二阶位置/姿态积分项，10 步内就会产生约 $10\%$ 的角度滞后；ZOH 对分段常值足力输入是精确解。
+## 7. 参考资料
+
+- Di Carlo, J., et al. "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control." *IEEE/RSJ IROS*, 2018.
+- Winkler, A. W., et al. "Gait and Trajectory Optimization for Legged Systems Through Phase-Based End-Effector Parameterization." *IEEE RA-L*, 2018.
+- Featherstone, R. *Rigid Body Dynamics Algorithms*. Springer, 2008.
+- Murray, R. M., Li, Z., Sastry, S. S. *A Mathematical Introduction to Robotic Manipulation*. CRC Press, 1994.
