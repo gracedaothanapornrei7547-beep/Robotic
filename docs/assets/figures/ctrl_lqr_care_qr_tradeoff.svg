@@ -63,9 +63,9 @@
   </g>
 
   <!-- Labels on s-plane -->
-  <text x="466" y="65" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">q/r=100 (-2.24±2.24j)</text>
+  <text x="472" y="61" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">q/r=100 (-2.24±2.24j)</text>
   <text x="530" y="102" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end">q/r=1 (-0.71±0.71j)</text>
-  <text x="580" y="185" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#059669" text-anchor="end">q/r=0.04 (-0.32±0.32j)</text>
+  <text x="644" y="205" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#059669" text-anchor="end">q/r=0.04 (-0.32±0.32j)</text>
   <text x="415" y="126" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#15803d">恒定阻尼比 ζ = 0.707</text>
 
   <!-- Bottom takeaway -->

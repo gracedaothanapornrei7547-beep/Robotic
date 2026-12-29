@@ -11,7 +11,7 @@
 <line x1="300" y1="114" x2="451" y2="265" stroke="#dc2626" stroke-width="2.6"/>
 <text x="468" y="282" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal">约束直线 x + y = 2</text>
 <circle cx="358" cy="172" r="6" fill="#15803d"/>
-<text x="374" y="162" font-size="13.5" fill="#15803d" text-anchor="start" font-weight="bold">(1, 1)</text>
+<text x="384" y="176" font-size="13.5" fill="#15803d" text-anchor="start" font-weight="bold">(1, 1)</text>
 <line x1="358" y1="172" x2="410" y2="120" stroke="#dc2626" stroke-width="2.6"/><polygon points="410,120 406.8,128.4 401.6,123.2" fill="#dc2626"/>
 <text x="420" y="124" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal">梯度 (2, 2)</text>
 <line x1="358" y1="172" x2="306" y2="224" stroke="#7c3aed" stroke-width="2.6"/><polygon points="306,224 309.2,215.6 314.4,220.8" fill="#7c3aed"/>

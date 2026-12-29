@@ -95,7 +95,7 @@ z_{\mathrm{bell6}}(\tau) &= 64 H\,\tau^3(1-\tau)^3, \\
 \tag{5}
 $$
 
-代入 $\tau=0,1$ 易验证位置、速度与加速度全部精确为零，代价是中段爬升速度峰值（$\approx 3.70 H/T_{\mathrm{sw}}$）高于 $\sin^2$ 曲线的 $\pi H/T_{\mathrm{sw}}\approx 3.14 H/T_{\mathrm{sw}}$。
+代入 $\tau=0,1$ 易验证位置、速度与加速度全部精确为零，代价是中段爬升速度峰值（$\approx 3.70 H/T_{\mathrm{sw}}$）高于 $\sin^2$ 曲线的 $\pi H/T_{\mathrm{sw}}\approx 3.14 H/T_{\mathrm{sw}}$（两种曲线与三类周期步态时序见图 1）。
 
 ![步态相位调度与多型摆动轨迹对比](../../assets/figures/gait_raibert_phase_and_swing.svg)
 
@@ -138,7 +138,10 @@ $$
 定义特征时间常数的倒数 $\omega_0 = \sqrt{g/z_0}$（即倒立摆自然频率，单位 $\mathrm{s^{-1}}$）。若定义<span class="ekf-key">捕获点（Capture Point / DCM，发散分量）</span> $\xi = x_{\mathrm{com}} + \dot x_{\mathrm{com}}/\omega_0$，对其求时间导数并代入式 (7)：
 
 $$
-\dot\xi = \dot x_{\mathrm{com}} + \frac{\ddot x_{\mathrm{com}}}{\omega_0} = \dot x_{\mathrm{com}} + \omega_0(x_{\mathrm{com}} - p_{\mathrm{foot},x}) = \omega_0(\xi - p_{\mathrm{foot},x})
+\begin{aligned}
+\dot\xi &= \dot x_{\mathrm{com}} + \frac{\ddot x_{\mathrm{com}}}{\omega_0} \\
+&= \dot x_{\mathrm{com}} + \omega_0(x_{\mathrm{com}} - p_{\mathrm{foot},x}) = \omega_0(\xi - p_{\mathrm{foot},x})
+\end{aligned}
 \tag{8}
 $$
 
@@ -158,11 +161,14 @@ $$
 为此，感知层（参见 [Odometry、TF 与高程图排障](../../04_感知与状态估计/4.传感器与LIO_VIO工程/Odometry_TF_高程图与排障.md)）维护一个随机器人局部滚动的二维高程图（Grid Map / Elevation Map），并为每个网格单元预计算局部坡度、高度阶跃、粗糙度及障碍边缘距离，合成为无量纲落足风险代价 $R(p)\in[0,1]$（不可通行坑洞或高台立面标记为禁区 $\mathcal{U}$）。落足点安全投影在名义落足点邻域 $\mathcal{N}(p_{\mathrm{nom}})$（通常半径 $0.10\text{–}0.20\,\mathrm{m}$）内求解如下离散搜索问题：
 
 $$
-p_{\mathrm{safe}} = \arg\min_{p\in\mathcal{N}(p_{\mathrm{nom}})\setminus\mathcal{U}} \Big(\|p - p_{\mathrm{nom}}\|_2^2 + w_{\mathrm{risk}}\,R(p) + w_{\mathrm{prev}}\|p - p_{\mathrm{safe,prev}}\|_2^2\Big)
+\begin{aligned}
+p_{\mathrm{safe}} = \arg\min_{p\in\mathcal{N}(p_{\mathrm{nom}})\setminus\mathcal{U}} \Big(& \|p - p_{\mathrm{nom}}\|_2^2 + w_{\mathrm{risk}}\,R(p) \\
+& + w_{\mathrm{prev}}\|p - p_{\mathrm{safe,prev}}\|_2^2\Big)
+\end{aligned}
 \tag{10}
 $$
 
-其中第一项保护 Raibert 动力学稳定性（尽量少偏离名义落点），第二项惩罚紧贴台阶边缘的边缘高风险格（$w_{\mathrm{risk}}$ 足够大以确保宁可绕开 $4\text{–}8\,\mathrm{cm}$ 也绝不擦边），第三项引入时间滞回防止传感器噪点引起目标格在两个等价安全格之间来回闪烁；同时摆动轨迹插值仅在抬脚初期或摆动前半段更新 $p_{\mathrm{safe}}$，末段着地前（如 $s_{\mathrm{sw}}>0.75$）必须锁存落点，避免临着地瞬间横扫造成刮地摔倒。
+其中第一项保护 Raibert 动力学稳定性（尽量少偏离名义落点），第二项惩罚紧贴台阶边缘的边缘高风险格（$w_{\mathrm{risk}}$ 足够大以确保宁可绕开 $4\text{–}8\,\mathrm{cm}$ 也绝不擦边），第三项引入时间滞回防止传感器噪点引起目标格在两个等价安全格之间来回闪烁；同时摆动轨迹插值仅在抬脚初期或摆动前半段更新 $p_{\mathrm{safe}}$，末段着地前（如 $s_{\mathrm{sw}}>0.75$）必须锁存落点，避免临着地瞬间横扫造成刮地摔倒（见图 2）。
 
 ![Raibert+LIPM 落足点物理机制与高程图安全投影](../../assets/figures/gait_raibert_lipm_and_map.svg)
 
@@ -182,8 +188,10 @@ $$
 
 $$
 \begin{aligned}
-p_{\mathrm{foot},x} &= 0.20 + \frac{0.24}{2}\times 0.80 + 0.17487\times(0.80 - 0.50) = 0.20 + 0.096 + 0.05246 = 0.34846\,\mathrm{m}, \\
-p_{\mathrm{foot},y} &= 0.15 + \frac{0.24}{2}\times 0.10 + 0.17487\times(0.10 - 0.00) = 0.15 + 0.012 + 0.01749 = 0.17949\,\mathrm{m}
+p_{\mathrm{foot},x} &= 0.20 + \frac{0.24}{2}\times 0.80 + 0.17487\times(0.80 - 0.50) \\
+&= 0.20 + 0.096 + 0.05246 = 0.34846\,\mathrm{m}, \\
+p_{\mathrm{foot},y} &= 0.15 + \frac{0.24}{2}\times 0.10 + 0.17487\times(0.10 - 0.00) \\
+&= 0.15 + 0.012 + 0.01749 = 0.17949\,\mathrm{m}
 \end{aligned}
 $$
 

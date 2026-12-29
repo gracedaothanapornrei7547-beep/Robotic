@@ -26,9 +26,9 @@
   <text x="50" y="280.0" text-anchor="end" font-size="11.5" fill="#475569">0</text>
   <text x="50" y="86" text-anchor="end" font-size="11.5" fill="#475569">1.0</text>
   <text x="64" y="102" font-size="11.5" font-weight="700" fill="#dc2626">无滤镜轨迹越界</text>
-  <text x="64" y="122" font-size="11.5" font-weight="700" fill="#0f766e">ψ₁≥0 安全不变集</text>
-  <text x="64" y="216" font-size="11.5" font-weight="700" fill="#1e40af">ECBF-QP 制动收敛</text>
-  <text x="188.0" y="256.0" text-anchor="end" font-size="11.5" fill="#6d28d9">算例点 (0.24, 0.20)</text>
+  <text x="62" y="232" font-size="11.5" font-weight="700" fill="#0f766e">ψ₁≥0 安全不变集</text>
+  <text x="248" y="182" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e40af">ECBF-QP 制动收敛</text>
+  <text x="188.0" y="258.0" text-anchor="end" font-size="11.5" fill="#6d28d9">算例点 (0.24, 0.20)</text>
   <text x="196" y="374" text-anchor="middle" font-size="11.5" fill="#475569">绿区满足 ψ₁≥0，轨迹严格停在 θ_max 之内</text>
   <text x="556" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">控制力矩：名义 RL 指令 vs CBF-QP 滤波输出</text>
   <rect x="416" y="76" width="280" height="240" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

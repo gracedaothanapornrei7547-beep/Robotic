@@ -11,13 +11,13 @@
 <text x="156.66666666666666" y="93" text-anchor="middle" font-size="11.5" fill="#1e293b">1.000</text>
 <text x="156.66666666666666" y="308" text-anchor="middle" font-size="11.5" fill="#1e293b">100 ms</text>
 <circle cx="200.0" cy="218.76" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
-<text x="200.0" y="206.76" text-anchor="middle" font-size="11.5" fill="#1e293b">0.368</text>
+<text x="208.0" y="212.0" text-anchor="start" font-size="11.5" fill="#1e293b">0.368</text>
 <text x="200.0" y="308" text-anchor="middle" font-size="11.5" fill="#1e293b">150 ms</text>
 <circle cx="243.33333333333331" cy="260.7" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
-<text x="243.33333333333331" y="248.7" text-anchor="middle" font-size="11.5" fill="#1e293b">0.135</text>
+<text x="251.0" y="254.0" text-anchor="start" font-size="11.5" fill="#1e293b">0.135</text>
 <text x="243.33333333333331" y="308" text-anchor="middle" font-size="11.5" fill="#1e293b">200 ms</text>
 <circle cx="286.6666666666667" cy="276.0" r="4.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
-<text x="286.6666666666667" y="264.0" text-anchor="middle" font-size="11.5" fill="#1e293b">0.050</text>
+<text x="295.0" y="270.0" text-anchor="start" font-size="11.5" fill="#1e293b">0.050</text>
 <text x="286.6666666666667" y="308" text-anchor="middle" font-size="11.5" fill="#1e293b">250 ms</text>
 <text x="190" y="336" text-anchor="middle" font-size="12" fill="#1e293b">过期时长</text>
 <text x="545" y="58" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="bold">俯仰偏 2°：假台阶随距离放大</text>

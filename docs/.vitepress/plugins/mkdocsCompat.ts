@@ -256,4 +256,21 @@ export function mkdocsCompatPlugin(md: MarkdownIt): void {
     state.pos = found + 2
     return true
   })
+
+  // 6. 为所有 Markdown 表格外层包一层 .kb-table-wrap，避免宽表在桌面端或窄屏撑破正文容器
+  const defaultTableOpen = md.renderer.rules.table_open
+  md.renderer.rules.table_open = (tokens, idx, options, env, self) => {
+    const rendered = defaultTableOpen
+      ? defaultTableOpen(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options)
+    return `<div class="kb-table-wrap">${rendered}`
+  }
+
+  const defaultTableClose = md.renderer.rules.table_close
+  md.renderer.rules.table_close = (tokens, idx, options, env, self) => {
+    const rendered = defaultTableClose
+      ? defaultTableClose(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options)
+    return `${rendered}</div>\n`
+  }
 }

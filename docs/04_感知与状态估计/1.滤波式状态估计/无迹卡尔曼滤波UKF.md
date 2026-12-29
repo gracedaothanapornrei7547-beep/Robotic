@@ -106,7 +106,7 @@ $$
 
 ## 3. 二维雷达极坐标更新完整算例
 
-对照 `test_ukf_full_five_step_update`，取位置先验 $\hat x^- = [3.0, 4.0]^{\mathrm T}\,\mathrm{m}$、$P^- = \operatorname{diag}(0.25, 0.25)$，极坐标观测模型 $h(p_x, p_y) = [\sqrt{p_x^2 + p_y^2},\; \operatorname{atan2}(p_y, p_x)]^{\mathrm T}$、实测 $z = [5.20\,\mathrm{m},\; 0.90\,\mathrm{rad}]^{\mathrm T}$、量测方差 $R = \operatorname{diag}(0.04, 0.0001)$。选 $\alpha = 0.5,\; \beta = 2,\; \kappa = 0$（得 $\sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107,\; W_0^{(m)} = -3,\; W_0^{(c)} = -0.25,\; W_{1..4} = 1$）。
+对照 `test_ukf_full_five_step_update`，取位置先验 $\hat x^- = [3.0, 4.0]^{\mathrm T}\,\mathrm{m}$、$P^- = \operatorname{diag}(0.25, 0.25)$，极坐标观测模型 $h(p_x, p_y) = [\sqrt{p_x^2 + p_y^2},\; \operatorname{atan2}(p_y, p_x)]^{\mathrm T}$、实测 $z = [5.20\,\mathrm{m},\; 0.90\,\mathrm{rad}]^{\mathrm T}$、量测方差 $R = \operatorname{diag}(0.04, 0.0001)$。选 $\alpha = 0.5,\; \beta = 2,\; \kappa = 0$（得 $\sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107$、$W_0^{(m)} = -3$、$W_0^{(c)} = -0.25$、$W_{1..4} = 1$）。
 
 | 序号 | 状态 Sigma 点 $[p_x, p_y]^{\mathrm T}$ | 观测传播点 $[r, \theta]^{\mathrm T}$ | $W_i^{(m)}$ | $W_i^{(c)}$ |
 |---|---|---|---|---|

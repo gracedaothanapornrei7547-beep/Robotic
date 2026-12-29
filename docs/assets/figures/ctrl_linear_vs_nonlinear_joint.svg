@@ -42,8 +42,9 @@
 
   <!-- Operating point -->
   <circle cx="236.7" cy="97.0" r="4.5" fill="#0f172a"/>
-  <text x="247" y="85" font-size="11.5" font-weight="600" fill="#0f172a">工作点</text>
-  <text x="247" y="100" font-size="11.5" fill="#0f172a">(π/6, 8.66)</text>
+  <line x1="241" y1="95" x2="281" y2="85" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="284" y="72" font-size="11.5" font-weight="600" fill="#0f172a">工作点</text>
+  <text x="284" y="89" font-size="11.5" fill="#0f172a">(π/6, 8.66)</text>
 
   <!-- Large-angle mismatch bracket at q = 1.2 -->
   <line x1="387.9" y1="147.0" x2="387.9" y2="171.4" stroke="#dc2626" stroke-width="1.6"/>

@@ -33,7 +33,8 @@ $$
 
 $$
 \begin{aligned}
-Q_k(\delta x, \delta u) &\triangleq \ell(\bar x_k + \delta x, \bar u_k + \delta u) - \ell(\bar x_k, \bar u_k) + V_{k+1}\big(f(\bar x_k + \delta x, \bar u_k + \delta u)\big) - V_{k+1}(\bar x_{k+1}) \\
+Q_k(\delta x, \delta u) &\triangleq \ell(\bar x_k + \delta x, \bar u_k + \delta u) - \ell(\bar x_k, \bar u_k) \\
+&\quad + V_{k+1}\big(f(\bar x_k + \delta x, \bar u_k + \delta u)\big) - V_{k+1}(\bar x_{k+1}) \\
 &\approx \frac{1}{2} \begin{bmatrix} 1 \\ \delta x \\ \delta u \end{bmatrix}^T
 \begin{bmatrix}
 0 & Q_{x}^T & Q_{u}^T \\
@@ -154,7 +155,7 @@ $$
 
 即接受新轨迹 $(\hat X, \hat U)$ 并按策略减小阻尼 $\mu$；若所有候选 $\alpha$ 均未通过检验，则增大 $\mu$（缩小可信域）重做后向传播。
 
-下图完整展示了反向传播、LM 正则化与 Armijo 前向推演的双向闭环结构：
+图 1 完整展示了反向传播、LM 正则化与 Armijo 前向推演的双向闭环结构：
 
 ![iLQR / DDP 双向迭代架构：Bellman 后向传播与 Armijo 线搜索前向推演](../../assets/figures/ilqr_backward_forward_pass.svg)
 
@@ -186,7 +187,7 @@ $$
 
 将上述完全相同的 iLQR 流水线推广到二维非线性倒立摆摆起问题（$m = 1\ \mathrm{kg},\; l = 1\ \mathrm{m},\; g = 9.81\ \mathrm{m/s^2}$，采样步长 $\Delta t = 0.05\ \mathrm{s}$，时域 $N = 50$ 共 $2.5\ \mathrm{s}$）：从自然下垂静止状态 $x_0 = [0, 0]^T$ 出发，目标稳定在竖直倒立顶点 $x_{\mathrm{goal}} = [\pi, 0]^T$，代价权重 $Q = \operatorname{diag}(2.0, 0.2),\; Q_f = \operatorname{diag}(80.0, 8.0),\; R = 0.05$，正则阻尼 $\mu = 10^{-4}$。
 
-下图展示了摆角轨迹从初始零输入静止线逐步演变为平滑摆起曲线、以及总代价沿 Armijo 线搜索单调下降的过程（对应 `test_ilqr_ddp_2step_and_pendulum`）：
+图 2 展示了摆角轨迹从初始零输入静止线逐步演变为平滑摆起曲线、以及总代价沿 Armijo 线搜索单调下降的过程（对应 `test_ilqr_ddp_2step_and_pendulum`）：
 
 ![非线性单摆摆起 iLQR 数值实验：摆角轨迹演化与总代价单调下降](../../assets/figures/ilqr_pendulum_swingup_convergence.svg)
 

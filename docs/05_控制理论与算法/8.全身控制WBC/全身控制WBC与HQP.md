@@ -132,9 +132,13 @@ $$
 - **紧/越界约束（$w_{j,i}^* > 0$）**：其对偶乘子必为正，表明已顶死最优边界，在所有后续低层级中**冻结为硬等式 $C_{j,i}\xi = d_{j,i} + w_{j,i}^*$**，绝不允许低层任务把上级结果顶退一步；
 - **松边界约束（$w_{j,i}^* = 0$）**：保留为不等式继续下传，留出自由空间供低优先级任务寻优。
 
+![HoQp 紧松边界传递律与 Pinocchio 零堆分配实时装配流水线](../../assets/figures/ctrl_wbc_hoqp_realtime_pipeline.svg)
+
+*图 3　`HoQp` 紧松边界传递律（左）与 Pinocchio 零堆分配实时装配流水线（右）*
+
 ## 5. 500–1000 Hz 实时装配流水线与工程防护
 
-要让 42 维 WBC 稳稳跑进 `1–2 ms` 硬实时线程（图 3 右栏），必须把三类退化防护与零堆分配（Zero-Heap Allocation）流水线固化成规范：
+要让 42 维 WBC 稳稳跑进 `1–2 ms` 硬实时线程（见图 3 右栏），必须把三类退化防护与零堆分配（Zero-Heap Allocation）流水线固化成规范：
 1. **触地权重斜坡（Weight Ramping）**：足端着地与离地瞬间严禁在 $0 \leftrightarrow 1$ 间硬阶跃切换权重，须叠加 $15\text{–}25\ \mathrm{ms}$ 的平滑斜坡因子 $\alpha(t) \in [0, 1]$ 防止力矩爆震；
 2. **奇异构型自适应阻尼伪逆（DLS）**：腿接近伸直 $\sigma_{\min} < \epsilon$ 时注入平滑阻尼 $\lambda_d^2 = \lambda_{\max}^2(1 - (\sigma_{\min}/\epsilon)^2)$ 防止伪逆指令发散；
 3. **量纲归一化与 Pinocchio 四步免分配装配**：构建任务矩阵前先用 $1/(mg)$ 对足力归一化并加微正则 $\varepsilon I$；每拍严格按以下固定顺序就地覆盖预分配矩阵缓冲：
@@ -142,10 +146,6 @@ $$
    - 在 `LOCAL_WORLD_ALIGNED` 下读取雅可比 $J_f$ 与 $\ddot q = 0$ 时的经典空间加速度直接获得 $\dot J_f \dot q$（省去昂贵的三阶雅可比张量）；
    - 原地填充预分配的 $(H, g, A_s, l, r)$；
    - 接触模式未变时调用 `qpOASES::hotstart()` 复用上一帧主动集（`2–5` 步即收敛，耗时 `< 200 μs`）；若求解报错则瞬间切入低刚度高阻尼安全降级态。
-
-![HoQp 紧松边界传递律与 Pinocchio 零堆分配实时装配流水线](../../assets/figures/ctrl_wbc_hoqp_realtime_pipeline.svg)
-
-*图 3　`HoQp` 紧松边界传递律（左）与 Pinocchio 零堆分配实时装配流水线（右）*
 
 ## 6. 易混概念与工程红线
 

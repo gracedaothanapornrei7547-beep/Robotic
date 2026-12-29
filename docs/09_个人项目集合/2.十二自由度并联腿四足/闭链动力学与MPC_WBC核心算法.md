@@ -13,15 +13,26 @@
 
 ## 1. 五连杆闭链运动学、一二阶隐函数映射与镜像法则
 
+将 8 个被动关节精确消元并映射到机身系，需要从平面五杆双圆求交与斜轴升维出发，依次导出多支路解析逆解、一二阶约束雅可比及镜像腿伪向量法则。
+
 ### 1.1 双圆求交 FK 与 60° 斜轴 Rodrigues 升维
 
-在单腿局部 $x-z$ 平面内（主动杆 $l_1=0.130\ \mathrm{m}$，从动杆 $l_2=0.160\ \mathrm{m}$，延长段 $l_3=0.055\ \mathrm{m}$，杠杆比 $k=(l_2+l_3)/l_2=1.34375$），主动杆末端为 $A=l_1[\cos\theta_1,\sin\theta_1]^T$、$C=l_1[\cos\theta_2,\sin\theta_2]^T$（图 1）。被动铰链 $B$ 为 $\odot(A,l_2)\cap\odot(C,l_2)$ 的交点：记 $d=\operatorname{clip}(\|C-A\|, 10^{-4}, 2l_2-10^{-4})$、中点 $m=(A+C)/2$、方向角 $\phi=\operatorname{atan2}(z_C-z_A, x_C-x_A)$、单位法向 $n=[-\sin\phi,\cos\phi]^T$、半弦高 $h=\sqrt{\max(0, l_2^2-(d/2)^2)}$。锁定装配支路 $\mathrm{branch}=-1$ 得：
+在单腿局部 $x-z$ 平面内（主动杆 $l_1=0.130\ \mathrm{m}$，从动杆 $l_2=0.160\ \mathrm{m}$，延长段 $l_3=0.055\ \mathrm{m}$，杠杆比 $k=(l_2+l_3)/l_2=1.34375$），主动杆末端为 $A=l_1[\cos\theta_1,\sin\theta_1]^T$、$C=l_1[\cos\theta_2,\sin\theta_2]^T$（图 1 左）。被动铰链 $B$ 为 $\odot(A,l_2)\cap\odot(C,l_2)$ 的交点：记 $d=\operatorname{clip}(\|C-A\|, 10^{-4}, 2l_2-10^{-4})$、中点 $m=(A+C)/2$、方向角 $\phi=\operatorname{atan2}(z_C-z_A, x_C-x_A)$、单位法向 $n=[-\sin\phi,\cos\phi]^T$、半弦高 $h=\sqrt{\max(0, l_2^2-(d/2)^2)}$。锁定装配支路 $\mathrm{branch}=-1$ 得平面足端坐标 $L_{\mathrm{2D}}=[x_L, z_L]^T$：
 
 $$
-B = m + \mathrm{branch}\cdot h\,n, \qquad L_{\mathrm{2D}} = (1 - k)A + k B
+\begin{aligned}
+B &= m + \mathrm{branch}\cdot h\,n \\
+L_{\mathrm{2D}} &= \begin{bmatrix} x_L \\ z_L \end{bmatrix} = (1 - k)A + k B
+\end{aligned}
 $$
 
-侧摆电机 $\theta_3$ 驱动五杆平面绕固定斜轴单位向量 $u=[\sin\gamma, 0, \cos\gamma]^T=[k_x,0,k_z]^T$（$\gamma=60^\circ$）作 Rodrigues 旋转（$c=\cos\theta_3,\; s=\sin\theta_3,\; v=1-c$）：
+随后令 $p_{\mathrm{2D}}=[x_L, 0, z_L]^T$，由侧摆电机 $\theta_3$ 驱动五杆平面绕固定 $60^\circ$ 斜轴单位向量 $u=[\sin\gamma, 0, \cos\gamma]^T=[k_x,0,k_z]^T$（$\gamma=60^\circ$）作 Rodrigues 旋转 $p^L = R_u(\theta_3)p_{\mathrm{2D}}$ 完成三维升维（图 1 右）。
+
+![五杆闭链双圆交点与斜轴升维](../../assets/figures/closed_mpc_wbc_2_fivebar.svg)
+
+*图 1　平面五杆双圆交点 FK（左）与 $60^\circ$ 斜轴升维及镜像反射流程（右）。*
+
+展开旋转矩阵 $R_u(\theta_3)$ 与斜轴列偏导（$c=\cos\theta_3,\; s=\sin\theta_3,\; v=1-c$）：
 
 $$
 \begin{aligned}
@@ -36,13 +47,18 @@ $$
 
 由于 $p_{\mathrm{2D}}=[x_L,0,z_L]^T$ 第二分量为零，FK 仅需计算第 1、3 列共 6 个有效矩阵元。
 
-![五杆闭链双圆交点与斜轴升维](../../assets/figures/closed_mpc_wbc_2_fivebar.svg)
-
-*图 1　平面五杆双圆交点 FK（左）与 $60^\circ$ 斜轴升维及镜像反射示意（右）。*
-
 ### 1.2 多支路解析 IK 与 `th2` 软监督保护
 
-给定裁剪后的目标 $p_d$（$|y|\le 0.20,\; z\ge 0.16,\; r_{xz}\in[0.10,0.33]\ \mathrm{m}$），由 $q=R_u(-\theta_3)p_d$ 的第二分量 $q_y=0$ 得两组互补候选 $\theta_3^{(1,2)} = \operatorname{atan2}(\pm y_d, \pm(k_z x_d - k_x z_d))$；再经两次双圆求交（$\odot(O,l_1)\cap\odot(L,l_2+l_3)$ 得至多 2 个 $A$、内插 $B=A+\frac{l_2}{l_2+l_3}(L-A)$、$\odot(O,l_1)\cap\odot(B,l_2)$ 得至多 2 个 $C$），在至多 $2\times2\times2=8$ 条候选支路中按工程加权代价择优（权重 10 与 1000 确保越界候选落选）：
+给定裁剪后的局部目标 $p_d = [x_d, y_d, z_d]^T$（$|y_d|\le 0.20,\; z_d\ge 0.16,\; r_{xz}\in[0.10,0.33]\ \mathrm{m}$），由 $q=R_u(-\theta_3)p_d$ 的第二分量 $q_y=0$ 得两组互补配对候选（对应同向与反向斜轴装配，与 `code/kinematics/test_five_bar.py` 一致）：
+
+$$
+\begin{aligned}
+\theta_3^{(1)} &= \operatorname{atan2}(y_d,\; k_z x_d - k_x z_d) \\
+\theta_3^{(2)} &= \operatorname{atan2}(-y_d,\; -(k_z x_d - k_x z_d))
+\end{aligned}
+$$
+
+再经两次双圆求交（$\odot(O,l_1)\cap\odot(L,l_2+l_3)$ 得至多 2 个 $A$、内插 $B=A+\frac{l_2}{l_2+l_3}(L-A)$、$\odot(O,l_1)\cap\odot(B,l_2)$ 得至多 2 个 $C$），在至多 $2\times2\times2=8$ 条候选支路中按工程加权代价择优（权重 10 与 1000 确保越界候选落选）：
 
 $$
 C = e_{\mathrm{FK}} + 10|q_y| + 1000\big(\mathrm{oob}(\theta_1) + \mathrm{oob}(\theta_2) + \mathrm{oob}(\theta_3)\big)
@@ -103,7 +119,7 @@ a_{\mathrm{plane}}^B &= \begin{bmatrix} 0 \\ -s_x s_z \\ 0 \end{bmatrix}
 \end{aligned}
 $$
 
-FL 腿默认站立目标 $(0, +0.05, -0.23)\ \mathrm{m}$ 的双精度验算结果（与 `wbc_verify` 3/9 一致）：$(\theta_3,\theta_1,\theta_2)=(14.091^\circ, 25.972^\circ, 137.474^\circ)$、$\det M=-0.025477$、$J_{pa}=[[-0.8086, +0.8086],[+0.8086, -0.8086]]$；在 $(\omega_3,\omega_1,\omega_2)=(0.5, 1.5, -1.0)\ \mathrm{rad/s}$ 下 $b_p = (-0.876883, +0.876883)\ \mathrm{rad/s^2}$，证明高速摆腿时闭链二阶偏置不可忽略。
+FL 腿默认站立目标 $(0, +0.05, -0.23)\ \mathrm{m}$ 为**相对髋部的机身 FLU 坐标**（即相对髋心 $(+0.201, +0.102, 0)\ \mathrm{m}$ 横向外扩 $+0.05\ \mathrm{m}$、下探 $-0.23\ \mathrm{m}$），经 $S_{\mathrm{FL}}=\operatorname{diag}(+1,-1,-1)$ 映射至局部腿系 $p_d = (0, -0.05, +0.23)\ \mathrm{m}$ 后代入 §1.2 IK，双精度验算得（与 `wbc_verify` 3/9 一致）：$(\theta_3,\theta_1,\theta_2)=(14.091^\circ, 25.972^\circ, 137.474^\circ)$、$\det M=-0.025477$、$J_{pa}=[[-0.8086, +0.8086],[+0.8086, -0.8086]]$；在 $(\omega_3,\omega_1,\omega_2)=(0.5, 1.5, -1.0)\ \mathrm{rad/s}$ 下 $b_p = (-0.876883, +0.876883)\ \mathrm{rad/s^2}$，证明高速摆腿时闭链二阶偏置不可忽略。
 
 ---
 

@@ -16,12 +16,12 @@
 
   <line x1="88" y1="218" x2="262" y2="174" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="4.5,3" marker-end="url(#arr-slate)"/>
   <circle cx="268" cy="171" r="3.8" fill="#64748b"/>
-  <text x="206" y="206" font-size="11.5" fill="#64748b">其他可行解 x（更长）</text>
+  <text x="280" y="212" text-anchor="end" font-size="11.5" fill="#64748b">其他可行解 x（更长）</text>
 
   <line x1="88" y1="218" x2="152" y2="111" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr-blue)"/>
   <circle cx="156.4" cy="104.0" r="4.5" fill="#2563eb"/>
-  <text x="170" y="96" font-size="12" font-weight="700" fill="#2563eb">x* = Jᵀ(JJᵀ)⁻¹b</text>
-  <text x="170" y="114" font-size="11.5" fill="#2563eb">垂直于可行解集</text>
+  <text x="188" y="92" font-size="12" font-weight="700" fill="#2563eb">x* = Jᵀ(JJᵀ)⁻¹b</text>
+  <text x="188" y="110" font-size="11.5" fill="#2563eb">垂直于可行解集</text>
   <polyline points="166,110 160,120 150,114" fill="none" stroke="#334155" stroke-width="1.2"/>
 
   <rect x="394" y="34" width="308" height="206" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>

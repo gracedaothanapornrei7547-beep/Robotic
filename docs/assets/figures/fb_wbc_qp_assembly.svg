@@ -19,8 +19,7 @@
 <rect x="214" y="232" width="292" height="64" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
 <text x="360" y="258" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="middle">机器人与状态估计</text>
 <text x="360" y="282" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">回传位形、速度与接触状态</text>
-<path d="M 621 162 V 264 H 506" fill="none" stroke="#7c3aed" stroke-width="1.9"/><path d="M 498 264 l 9 -5 l 0 10 z" fill="#7c3aed"/>
+<path d="M 621 162 V 264 H 515" fill="none" stroke="#7c3aed" stroke-width="1.9"/><path d="M 506 264 l 9 -5 l 0 10 z" fill="#7c3aed"/>
 <path d="M 214 264 H 99 V 170" fill="none" stroke="#7c3aed" stroke-width="1.9"/><path d="M 99 162 l -5 9 l 10 0 z" fill="#7c3aed"/>
-<circle cx="621" cy="264" r="4" fill="#7c3aed"/>
 <text x="360" y="322" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">紫色为反馈回路：接触状态一变，约束集合必须同步增删</text>
 </svg>

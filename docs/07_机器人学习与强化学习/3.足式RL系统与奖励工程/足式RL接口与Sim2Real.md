@@ -17,7 +17,10 @@ PPO 的数学抽象只写到“Actor 输出动作 $a_t$，环境返回下一观�
 以 `go2_rl_robotlab` 核对版本为例（具体维度与窗长是仓库配置实例，非所有四足 RL 的通用硬标准），单帧观测 $o_t\in\mathbb R^{45}$ 由 6 组信号按严格顺序拼接：
 
 $$
-o_t=\big[\,\omega_t\;(3),\ g_t\;(3),\ v_t^{\mathrm{cmd}}\;(3),\ q_t-q_{\mathrm{default}}\;(12),\ \dot q_t\;(12),\ a_{t-1}\;(12)\,\big]\in\mathbb R^{45} \tag{1}
+\begin{aligned}
+o_t = \big[\,&\omega_t\;(3),\ g_t\;(3),\ v_t^{\mathrm{cmd}}\;(3), \\
+& q_t-q_{\mathrm{default}}\;(12),\ \dot q_t\;(12),\ a_{t-1}\;(12)\,\big]\in\mathbb R^{45}
+\end{aligned} \tag{1}
 $$
 
 其中 $\omega_t$ 为机身三轴角速度（$\mathrm{rad/s}$），$g_t$ 为重力方向在机身系的单位投影，$q_t-q_{\mathrm{default}}$ 为相对名义站姿的关节角偏差（$\mathrm{rad}$），$\dot q_t$ 为关节角速度（$\mathrm{rad/s}$），$a_{t-1}$ 为上一控制周期动作（帮助隐式估计系统延迟）。喂入网络前每组均乘各自缩放系数（如角速度常乘 $0.05$ 压到 $\mathcal O(1)$ 量级）。
@@ -32,7 +35,9 @@ H_t &= \big[o_{t-K+1},\dots,o_{t-1},o_t\big]\in\mathbb R^{K\times 45}, \\
 \tag{2}
 $$
 
-50 Hz 下首末帧覆盖 $(10-1)\times 20 = 180\ \mathrm{ms}$ 的“指令—响应”因果窗。![观测历史](../../assets/figures/sim2real_obs_history.svg)
+50 Hz 下首末帧覆盖 $(10-1)\times 20 = 180\ \mathrm{ms}$ 的“指令—响应”因果窗（图 1）。
+
+![观测历史](../../assets/figures/sim2real_obs_history.svg)
 
 *图 1　单帧 45 维的六组构成（上，宽度正比于维度）与 10 步历史排布（下，旧 $\to$ 新）。部署端的拼接顺序、历史方向与 Reset 填充方式必须与训练端逐项一致。*
 
@@ -54,7 +59,7 @@ $$
 K_p\odot(q_{\mathrm{des}}-q)=\tau_g\ \Longrightarrow\ q_{\mathrm{des}}-q=\tau_g/K_p \tag{5}
 $$
 
-例如重力等效力矩 $\tau_g=2\ \mathrm{N\cdot m}$、$K_p=20\ \mathrm{N\cdot m/rad}$ 时会静态下垂 $0.10\ \mathrm{rad}$。策略训练学到的正是包含这一刚度下垂在内的闭环动力学。
+例如重力等效力矩 $\tau_g=2\ \mathrm{N\cdot m}$、$K_p=20\ \mathrm{N\cdot m/rad}$ 时会静态下垂 $0.10\ \mathrm{rad}$。策略训练学到的正是包含这一刚度下垂在内的闭环动力学（接线见图 2）。
 
 ![残差 PD](../../assets/figures/sim2real_residual_pd.svg)
 
@@ -104,7 +109,7 @@ $$
 
 ## 3. 训练全栈与真机部署裁剪边界
 
-训练期引入特权教师、重建解码器、判别器与 Critic，目的是用廉价仿真信号拉高探索上限；部署上真机时只遵循两条极简判据：**真机读不到的剥离，推理用不上的剥离**。
+训练期引入特权教师、重建解码器、判别器与 Critic，目的是用廉价仿真信号拉高探索上限；部署上真机时只遵循两条极简判据（图 5）：**真机读不到的剥离，推理用不上的剥离**。
 
 ![训练部署裁剪](../../assets/figures/sim2real_train_deploy_pruning.svg)
 
@@ -126,7 +131,7 @@ $$
 \max_\theta\ \mathbb E_{\xi\sim p(\xi)}\big[J(\theta;\xi)\big] \tag{7}
 $$
 
-==式 (7) 生效的前提是观测与动作的拓扑语义不变==。一旦发生结构性约定错配，真机样本根本不在 $p(\xi)$ 的支撑集内：例如关节角速度在训练时乘了 $0.05$ 缩放系数、部署端却漏乘，同一物理角速度喂入网络的数值直接放大 $1/0.05 = 20$ 倍，对策略而言这绝不是“关节转得稍快”，而是彻头彻尾的乱码。
+==式 (7) 生效的前提是观测与动作的拓扑语义不变==。一旦发生结构性约定错配，真机样本根本不在 $p(\xi)$ 的支撑集内：例如关节角速度在训练时乘了 $0.05$ 缩放系数、部署端却漏乘，同一物理角速度喂入网络的数值直接放大 $1/0.05 = 20$ 倍，对策略而言这绝不是“关节转得稍快”，而是彻头彻尾的乱码（见图 6）。
 
 ![随机化与错配](../../assets/figures/sim2real_dr_vs_mismatch.svg)
 

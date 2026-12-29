@@ -84,7 +84,11 @@ $$
 于是得到<span class="ekf-key">缩放增广拉格朗日函数</span>：
 
 $$
-\mathcal{L}_\rho(U,z_a,y)=\frac12U^\top HU+g^\top U+\mathbb{I}_{\mathcal C}(z_a)+\frac{\rho}{2}\|A_sU-z_a+y\|_2^2-\frac{\rho}{2}\|y\|_2^2.
+\begin{aligned}
+\mathcal{L}_\rho(U,z_a,y)
+&=\frac12U^\top HU+g^\top U+\mathbb{I}_{\mathcal C}(z_a)\\
+&\quad+\frac{\rho}{2}\|A_sU-z_a+y\|_2^2-\frac{\rho}{2}\|y\|_2^2.
+\end{aligned}
 \tag{2}
 $$
 

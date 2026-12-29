@@ -53,7 +53,8 @@ $$
 \begin{aligned}
 K_d &= \left(R_d+B_d^{\mathrm T}P_dB_d\right)^{-1}B_d^{\mathrm T}P_dA_d \\
 \delta u_k &= -K_d e_k \\
-P_d &= A_d^{\mathrm T}P_dA_d - A_d^{\mathrm T}P_dB_d\left(R_d+B_d^{\mathrm T}P_dB_d\right)^{-1}B_d^{\mathrm T}P_dA_d + Q_d
+P_d &= A_d^{\mathrm T}P_dA_d + Q_d \\
+    &\quad - A_d^{\mathrm T}P_dB_d\left(R_d+B_d^{\mathrm T}P_dB_d\right)^{-1}B_d^{\mathrm T}P_dA_d
 \end{aligned} \tag{4}
 $$
 
@@ -69,10 +70,13 @@ $$
 代入第 1 篇教学参数（$T_s=1\ \mathrm{ms},\; x_d=0, u_d=0$）经式 (3) 精确离散得 $A_d(1,1)\approx 1.00011310$、$A_d(2,1)\approx 0.22620705$、$B_d(2,1)\approx -0.019719700$，解式 (4) 得（DARE 残差 $6.7\times 10^{-13}$）：
 
 $$
-K_d\approx\begin{bmatrix}
--50.325723&-8.142296&-11.780815&-14.059375&-18.242661&-4.649377\\
-13.813084&1.906854&1.073186&0.741066&-35.942516&-8.089034
-\end{bmatrix} \tag{5}
+\begin{aligned}
+K_d &\approx \begin{bmatrix} k_w^{\mathrm T} \\ k_p^{\mathrm T} \end{bmatrix} \\
+k_w &= \big[\,-50.325723,\; -8.142296,\; -11.780815, \\
+    &\qquad\ -14.059375,\; -18.242661,\; -4.649377\,\big]^{\mathrm T} \\
+k_p &= \big[\,13.813084,\; 1.906854,\; 1.073186, \\
+    &\qquad\ 0.741066,\; -35.942516,\; -8.089034\,\big]^{\mathrm T}
+\end{aligned} \tag{5}
 $$
 
 给定状态误差 $e_k=[0.01,0.10,0.02,0.03,-0.01,-0.04]^{\mathrm T}$，逐项计算得 $u_k = -K_d e_k \approx [1.606483,\; -1.055498]^{\mathrm T}\ \mathrm{N\cdot m}$（有偏置时必须加回 $u_d$）。闭环极点为 $0.873792$、$0.985517$、$0.995539$、$0.995829$、$0.998752\pm 0.001049i$（图 3）——注意 1 ms 下极点天然贴近单位圆，最大模 $0.998752$ 对应时间常数 $-T_s/\ln 0.998752 \approx 0.80\ \mathrm{s}$（慢位移模态），判断快慢必须换算时间常数。
@@ -95,7 +99,7 @@ $$
 | 0.15 | 226.199 | -50.326 | -35.943 | 0.998752 | 0.998752 | 0 |
 | 0.25 | 182.825 | -58.482 | -37.401 | 0.998641 | 0.997869 | +3.17% |
 
-在此区间内固定增益虽不失稳，但 $L=0.25\ \mathrm{m}$ 时首拍轮力矩仅 $1.606\ \mathrm{N\cdot m}$（相对调度真值 $1.972\ \mathrm{N\cdot m}$ 明显欠增益），==因此变腿长调度的核心收益是全工作空间性能与力矩响应一致性==。工程上离线网格求解后，在线对 $K_d$ 全部 12 个元素按实时腿长 $L(t)$ 多项式插值（节点外严格钳位至端点，禁止多项式外推）；且必须谨记：**冻结腿长极点全稳不蕴含快速起蹲时变稳定**（反例与共同 Lyapunov 验证路线见[研究问题集 `RQ-005`](../研究问题集.md#6-rq-005-六状态轮腿变腿长增益调度与-lqr-vmc-仲裁)）。
+在此区间内固定增益虽不失稳，但 $L=0.25\ \mathrm{m}$ 时首拍轮力矩仅 $1.606\ \mathrm{N\cdot m}$（相对调度真值 $1.972\ \mathrm{N\cdot m}$ 明显欠增益），==因此变腿长调度的核心收益是全工作空间性能与力矩响应一致性==。工程上离线网格求解后，在线对 $K_d$ 全部 12 个元素按实时腿长 $L(t)$ 多项式插值（节点外严格钳位至端点，禁止多项式外推）；且必须谨记：**冻结腿长极点全稳不蕴含快速起蹲时变稳定**（反例与共同 Lyapunov 验证路线见[研究问题集 `RQ-005`](../研究问题集.md#_6-rq-005-六状态轮腿变腿长增益调度与-lqr-vmc-仲裁)）。
 
 ![轮力矩对腿角增益随等效腿长调度曲线](../../assets/figures/wheel_leg_lqr3_schedule.svg)
 
@@ -148,5 +152,5 @@ $$
 
 - 双精度核验：`code/projects/test_projects_and_eng.py`（`test_wheel_leg_equilibrium_compatibility_and_lsq_residual`、`test_wheel_leg_full_model_zoh_dare_and_eigenvalues`）。
 - 通用理论：[状态空间与 ZOH 离散化](../../01_数学基础/4.微分方程与动态系统/状态空间与ZOH离散化.md)、[连续 LQR 与 CARE](../../05_控制理论与算法/6.最优控制理论/连续LQR与CARE.md)、[离散 LQR 与 DARE](../../05_控制理论与算法/6.最优控制理论/离散LQR与DARE.md)。
-- 后续研究：[个人研究问题集（RQ-005）](../研究问题集.md#6-rq-005-六状态轮腿变腿长增益调度与-lqr-vmc-仲裁)、[研究前沿与跨范式融合专题](../研究前沿与跨范式融合专题.md)。
+- 后续研究：[个人研究问题集（RQ-005）](../研究问题集.md#_6-rq-005-六状态轮腿变腿长增益调度与-lqr-vmc-仲裁)、[研究前沿与跨范式融合专题](../研究前沿与跨范式融合专题.md)。
 - Russ Tedrake, *Underactuated Robotics — Linear Quadratic Regulators*；Lynch & Park, *Modern Robotics*。

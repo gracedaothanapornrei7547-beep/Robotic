@@ -28,7 +28,7 @@ $$
 
 在进入损失与梯度之前，必须先核清**原论文 v2** 与**社区复现**的两处关键接线差异——否则极易对“重建梯度到底流没流向速度头”得出截然相反的结论：
 
-| 结构对照点 | 原论文 v2（图 2 与正文式 7） | 社区复现（`cenet.py` 静态核对） |
+| 结构对照点 | 原论文 v2（Fig. 2 与正文式 7） | 社区复现（`cenet.py` 静态核对） |
 |---|---|---|
 | **观测重建目标** | 预测下一帧本体观测 $o_{t+1}$ | 重建当前帧本体观测 $o_t$ |
 | **解码器输入接线** | 联合输入 `decoder([v_hat, z])` | 单分支输入 `decoder(z)` |
@@ -55,7 +55,7 @@ $$
 
 ### 2.2 证据下界（ELBO）与对角高斯 KL 闭式
 
-CENet 的三项辅助损失组合为：
+CENet 的三项辅助损失组合如式 (3) 与图 2 所示：
 
 $$
 \begin{aligned}
@@ -84,9 +84,11 @@ $$
 当解码似然取固定方差高斯 $p(o\mid z)=\mathcal N(\hat o(z),\sigma_o^2 I)$ 时，最大化 ELBO 等价于最小化 $\operatorname{MSE}(\hat o,o)+\beta L_{\mathrm{KL}}$（$\beta$ 吸收了 $2\sigma_o^2$ 尺度）。由于后验取各维独立对角高斯，利用 $\mathbb E_q[(z-\mu)^2]=\sigma^2$ 与 $\mathbb E_q[z^2]=\mu^2+\sigma^2$ 对标准正态先验积分，即得 KL 闭式：
 
 $$
+\begin{aligned}
 D_{\mathrm{KL}}\big(\mathcal N(\mu,\sigma^2)\,\|\,\mathcal N(0,1)\big)
-= \mathbb E_q\!\left[-\tfrac{1}{2}\log\sigma^2 - \frac{(z-\mu)^2}{2\sigma^2} + \frac{z^2}{2}\right]
-= \frac{1}{2}\sum_{j=1}^{d_z}\big(\mu_j^2 + \sigma_j^2 - \log\sigma_j^2 - 1\big)
+&= \mathbb E_q\!\left[-\tfrac{1}{2}\log\sigma^2 - \frac{(z-\mu)^2}{2\sigma^2} + \frac{z^2}{2}\right] \\
+&= \frac{1}{2}\sum_{j=1}^{d_z}\big(\mu_j^2 + \sigma_j^2 - \log\sigma_j^2 - 1\big)
+\end{aligned}
 $$
 
 ### 2.3 后验坍缩：$L_{\mathrm{KL}} \to 0$ 的假收敛陷阱
@@ -112,11 +114,11 @@ $$
 \tag{4}
 $$
 
-!!! example "标量全链路手算验算（对应 `test_rl_algorithms.py`）"
+!!! example "标量全链路手算验算（对应 test_rl_algorithms.py）"
     设 $\mu=1.0,\ \sigma=0.5,\ \varepsilon=0.2$，线性解码 $\hat y=wz$（$w=2.0$），标签 $y=3.0$，损失 $L=(\hat y-y)^2$：
     - **前向**：$z=1.0+0.5\times 0.2=1.1$，$\hat y=2.2$，$L=(2.2-3.0)^2=0.64$。
     - **反向**：$\partial L/\partial\hat y=2(2.2-3.0)=-1.6$，$\partial L/\partial w=-1.6\times 1.1=-1.76$，$g_z=-1.6\times 2.0=-3.2$。
-    - **重参数化反传**：$\partial L/\partial\mu=-3.2$，$\partial L/\partial\sigma=-3.2\times 0.2=-0.64$，$\partial L/\partial\ell=\tfrac{1}{2}(-3.2)(0.5)(0.2)=-0.16$；按学习率 $\eta=0.01$ 更新后 $w_{\mathrm{new}}=2.0-0.01(-1.76)=2.0176$（全部与有限差分及单元测试吻合）。注意若某步抽到 $\varepsilon=0$，单步 $\partial L/\partial\ell=0$ 属正常现象，$\sigma$ 靠多步 $\varepsilon$ 正负分布平均完成更新。
+    - **重参数化反传**：$\partial L/\partial\mu=-3.2$，$\partial L/\partial\sigma=-3.2\times 0.2=-0.64$，$\partial L/\partial\ell=\tfrac{1}{2}(-3.2)(0.5)(0.2)=-0.16$；按学习率 $\eta=0.01$ 更新后 $w_{\mathrm{new}}=2.0-0.01(-1.76)=2.0176$（全部与有限差分及单元测试吻合）。注意若某步抽到 $\varepsilon=0$，单步 $\partial L/\partial\ell=0$ 属正常现象，$\sigma$ 靠多步 $\varepsilon$ 正负分布平均完成更新（全局梯度通路见图 4）。
 
 ![梯度可达性总览](../../assets/figures/rl07_dreamwaq_gradient_paths.svg)
 
@@ -135,7 +137,7 @@ $$
 
 训练初期 CENet 尚未收敛，直接喂入误差极大的 $\hat v_t$ 会让策略连站立都学不稳；全程喂仿真真值 $v_t$ 又会在部署瞬间崩溃。DreamWaQ 用特权 Critic（仅降优势方差、部署裁掉）配合 **AdaBoot** 实现速度来源的平滑过渡。
 
-原论文利用多环境回合总奖励 $\mathbf R$ 的变异系数 $\operatorname{CV}(\mathbf R)=\sigma(\mathbf R)/\mu(\mathbf R)$ 度量策略成熟度：
+原论文利用多环境回合总奖励 $\mathbf R$ 的变异系数 $\operatorname{CV}(\mathbf R)=\sigma(\mathbf R)/\mu(\mathbf R)$ 度量策略成熟度，特权 Critic 与 AdaBoot 调度如图 5、图 6 所示：
 
 $$
 \begin{aligned}

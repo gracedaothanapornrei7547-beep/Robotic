@@ -52,7 +52,10 @@ $$
 将 $e_{k+1} = A_d e_k + B_d \Delta u_k$ 代入并利用 $P_d^T = P_d$ 合并交叉项：
 
 $$
-J_k(\Delta u_k) = e_k^T \big(Q_d + A_d^T P_d A_d\big) e_k + 2 \Delta u_k^T B_d^T P_d A_d e_k + \Delta u_k^T \big(R_d + B_d^T P_d B_d\big) \Delta u_k
+\begin{aligned}
+J_k(\Delta u_k) &= e_k^T \big(Q_d + A_d^T P_d A_d\big) e_k + 2 \Delta u_k^T B_d^T P_d A_d e_k \\
+&\quad + \Delta u_k^T \big(R_d + B_d^T P_d B_d\big) \Delta u_k
+\end{aligned}
 $$
 
 由于 $R_d \succ 0$ 且 $P_d \succeq 0$，二次项系数矩阵 $(R_d + B_d^T P_d B_d)$ 严格对称正定且无条件可逆。对 $\Delta u_k$ 求导置零，直接解出离散最优反馈增益：
@@ -70,7 +73,10 @@ $$
 
 $$
 \boxed{
-P_d = A_d^T P_d A_d + Q_d - A_d^T P_d B_d \big(R_d + B_d^T P_d B_d\big)^{-1} B_d^T P_d A_d
+\begin{aligned}
+P_d &= A_d^T P_d A_d + Q_d \\
+&\quad - A_d^T P_d B_d \big(R_d + B_d^T P_d B_d\big)^{-1} B_d^T P_d A_d
+\end{aligned}
 } \tag{4}
 $$
 
@@ -129,14 +135,18 @@ B_d \approx
 }
 $$
 
-取权阵 $Q_c = \operatorname{diag}(300, 20, 80, 10, 400, 20),\; R_c = \operatorname{diag}(0.5, 0.5)$ 及 $Q_d = T_s Q_c,\; R_d = T_s R_c$，求解 DARE（Schur 法与反向递推约 15000 步偏差 $< 10^{-6}$）得增益矩阵：
+取权阵 $Q_c = \operatorname{diag}(300, 20, 80, 10, 400, 20),\; R_c = \operatorname{diag}(0.5, 0.5)$ 及 $Q_d = T_s Q_c,\; R_d = T_s R_c$，求解 DARE（Schur 法与反向递推约 15000 步偏差 $< 10^{-6}$）得增益矩阵（下式按转置 $K_d^T \in \mathbb{R}^{6\times 2}$ 排版，两列分别对应轮毂与髋关节力矩通道）：
 
 $$
 \boxed{
-K_d \approx
+K_d^T \approx
 \begin{bmatrix}
--50.325723 & -8.142296 & -11.780815 & -14.059375 & -18.242661 & -4.649377 \\
-13.813084 & 1.906854 & 1.073186 & 0.741066 & -35.942516 & -8.089034
+-50.325723 & 13.813084 \\
+-8.142296 & 1.906854 \\
+-11.780815 & 1.073186 \\
+-14.059375 & 0.741066 \\
+-18.242661 & -35.942516 \\
+-4.649377 & -8.089034
 \end{bmatrix}
 }
 $$

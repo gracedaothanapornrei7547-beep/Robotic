@@ -14,7 +14,7 @@
 <text x="100.0" y="269.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="normal">10^-3</text>
 <polyline points="110.0,81.9 225.0,81.9 340.0,93.4 455.0,164.4 570.0,281.1" fill="none" stroke="#2563eb" stroke-width="2.4"/>
 <circle cx="110.0" cy="81.9" r="6" fill="#dc2626"/>
-<text x="110.0" y="63.9" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="normal">1.379</text>
+<text x="132.0" y="66.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="normal">1.379</text>
 <text x="110.0" y="324.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">试探 1</text>
 <text x="110.0" y="344.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal">阻尼 0.01 拒绝</text>
 <circle cx="225.0" cy="81.9" r="6" fill="#dc2626"/>
@@ -30,7 +30,7 @@
 <text x="455.0" y="324.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">试探 4</text>
 <text x="455.0" y="344.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="normal">阻尼 0.075 接受</text>
 <circle cx="570.0" cy="281.1" r="6" fill="#0d9488"/>
-<text x="570.0" y="263.1" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="normal">0.0005293</text>
+<text x="582.0" y="285.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="normal">0.0005293</text>
 <text x="570.0" y="324.0" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="normal">试探 5</text>
 <text x="570.0" y="344.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="normal">阻尼 0.0225 接受</text>
 <text x="360.0" y="368.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal">纵轴为试探后残差范数（对数刻度）；拒绝时状态不变、残差不变</text>

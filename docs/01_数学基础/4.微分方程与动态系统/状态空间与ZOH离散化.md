@@ -111,12 +111,14 @@ $$
 由分块乘法归纳可得对一切 $k \ge 1$ 均有 $M^k = \begin{bmatrix}A_c^k & A_c^{k-1}B_c \\ 0 & 0\end{bmatrix}$（约定 $A_c^0 = I_n$）。代入矩阵指数幂级数，利用 $\frac{T_s^k}{k!} = \int_0^{T_s} \frac{s^{k-1}}{(k-1)!}\,ds$ 将右上块级数在积分号内重新收拢为 $e^{A_c s}$：
 
 $$
-\exp(M T_s) =
-\begin{bmatrix}
-I_n + \sum_{k=1}^\infty \dfrac{A_c^k T_s^k}{k!} & \left(\int_0^{T_s} \sum_{k=1}^\infty \dfrac{A_c^{k-1} s^{k-1}}{(k-1)!}\,ds\right)B_c \\[8pt]
+\begin{aligned}
+\exp(M T_s)
+&= \begin{bmatrix}
+I_n + \sum_{k=1}^\infty \frac{A_c^k T_s^k}{k!} & \left(\int_0^{T_s} \sum_{k=1}^\infty \frac{A_c^{k-1} s^{k-1}}{(k-1)!}\,ds\right)B_c \\[6pt]
 0_{m\times n} & I_m
-\end{bmatrix}
-= \boxed{\begin{bmatrix}A_d & B_d \\ 0_{m\times n} & I_m\end{bmatrix}}
+\end{bmatrix} \\
+&= \boxed{\begin{bmatrix}A_d & B_d \\ 0_{m\times n} & I_m\end{bmatrix}}
+\end{aligned}
 \tag{4}
 $$
 
@@ -134,7 +136,11 @@ $$
 - **前向欧拉有限稳定圆盘**：$A_d^{\mathrm{eul}} = I_n + A_c T_s$ 的特征值为 $\lambda_d^{\mathrm{eul}} = 1 + \lambda_c T_s$，满足 Schur 稳定 $|\lambda_d^{\mathrm{eul}}| < 1$ 要求：
 
 $$
-|1 + \lambda_c T_s|^2 = 1 + 2\operatorname{Re}(\lambda_c)T_s + |\lambda_c|^2 T_s^2 < 1 \iff T_s < \frac{-2\operatorname{Re}(\lambda_c)}{|\lambda_c|^2}
+\begin{aligned}
+|1 + \lambda_c T_s|^2
+&= 1 + 2\operatorname{Re}(\lambda_c)T_s + |\lambda_c|^2 T_s^2 < 1 \\
+&\iff T_s < \frac{-2\operatorname{Re}(\lambda_c)}{|\lambda_c|^2}
+\end{aligned}
 \tag{5}
 $$
 
@@ -163,8 +169,10 @@ $$
 $$
 \boxed{
 \begin{aligned}
-A_c \text{ 渐近稳定（Hurwitz）} &\iff \forall Q \succ 0,\; \exists!\, P \succ 0:\ A_c^T P + P A_c = -Q \\
-A_d \text{ Schur 稳定（}|\lambda_d|<1\text{）} &\iff \forall Q \succ 0,\; \exists!\, P \succ 0:\ A_d^T P A_d - P = -Q
+&A_c \text{ 渐近稳定（Hurwitz）} \\
+&\quad \iff \forall Q \succ 0,\; \exists!\, P \succ 0:\ A_c^T P + P A_c = -Q \\
+&A_d \text{ Schur 稳定（}|\lambda_d|<1\text{）} \\
+&\quad \iff \forall Q \succ 0,\; \exists!\, P \succ 0:\ A_d^T P A_d - P = -Q
 \end{aligned}
 }
 \tag{6}

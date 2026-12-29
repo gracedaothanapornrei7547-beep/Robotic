@@ -29,6 +29,8 @@ z_S &= \frac{\tilde z}{\lVert\tilde z\rVert_2 + \varepsilon}
 \tag{1}
 $$
 
+整个软融合与共享主干结构如图 1 所示：
+
 ![MoE-CTS 软融合架构](../../assets/figures/moe_cts_soft_fusion.svg)
 
 *图 1　MoE-CTS 软融合架构（仅示意画出专家头 1、2、3、8）：专家输出在特征空间加权并 L2 归一化对齐教师潜空间，共享 Actor 依然统一输出整机 12 维动作。*
@@ -51,7 +53,7 @@ s_j &:= g_{\tilde z}^{\mathrm T} e_j, \\
 \tag{2}
 $$
 
-式 (2) 揭示了致命的正反馈环路：训练极早期只要某个专家 $m$ 因随机初始化略微更贴合教师（$-s_m > -\bar s$），梯度下降就会推高 $u_m$ 从而增大 $\omega_m$；而专家自身的更新幅值 $\lVert\Delta e_m\rVert \propto \omega_m$ 同步放大，冷门专家仅分得 $\omega_k \to 0$ 的微弱梯度几乎陷入冻结。强者越训越准、弱者停在原地，最终锁死为 $\omega_m\to 1$ 的独裁态。
+式 (2) 揭示了致命的正反馈环路：训练极早期只要某个专家 $m$ 因随机初始化略微更贴合教师（$-s_m > -\bar s$），梯度下降就会推高 $u_m$ 从而增大 $\omega_m$；而专家自身的更新幅值 $\lVert\Delta e_m\rVert \propto \omega_m$ 同步放大，冷门专家仅分得 $\omega_k \to 0$ 的微弱梯度几乎陷入冻结（图 2）。强者越训越准、弱者停在原地，最终锁死为 $\omega_m\to 1$ 的独裁态。
 
 ![赢者通吃梯度份额](../../assets/figures/moe_cts_collapse_feedback.svg)
 
@@ -75,8 +77,11 @@ $$
 论文与注释中常见另一类写法 $L_B = K\sum_{k=1}^K \bar\omega_k^2$（**乙式**，核对仓库仅存于注释未启用）。利用概率单纯形约束 $\sum_{k=1}^K \bar\omega_k = 1$ 展开甲式：
 
 $$
-L_A = \frac{1}{K}\sum_{k=1}^K \bar\omega_k^2 - \frac{2}{K^2}\underbrace{\sum_{k=1}^K \bar\omega_k}_{=1} + \frac{1}{K^2} = \frac{1}{K}\sum_{k=1}^K \bar\omega_k^2 - \frac{1}{K^2}
+\begin{aligned}
+L_A &= \frac{1}{K}\sum_{k=1}^K \bar\omega_k^2 - \frac{2}{K^2}\underbrace{\sum_{k=1}^K \bar\omega_k}_{=1} + \frac{1}{K^2} \\
+&= \frac{1}{K}\sum_{k=1}^K \bar\omega_k^2 - \frac{1}{K^2}
 \implies \boxed{L_B = K^2 L_A + 1}
+\end{aligned}
 \tag{4}
 $$
 
@@ -89,15 +94,15 @@ $$
 $$
 乙式原始梯度比甲式的 $K^2$ 倍多出一个沿单纯形法向的常数向量 $(2,\dots,2)$；然而权重只能在 $\sum_k \delta_k=0$ 的切空间内移动，经 Softmax 雅可比 $\sum_k \omega_k(\delta_{kj}-\omega_j)$ 反传后该常数向量精确消去！因此：**在经 Softmax 对打分 $u$ 求导的有效梯度意义下，乙式精确等于甲式的 $K^2$ 倍**（$K=8$ 时高达 $64\times$）。
 
-!!! example "数值验算｜偏置分布 $\bar\omega=[0.50,\ \tfrac{0.50}{7},\dots,\tfrac{0.50}{7}]$（$K=8$）"
+!!! example "数值验算｜8 专家偏置分布（K = 8，主专家权重 0.50）"
     - **损失数值**：$L_A = \frac{1}{8}[(0.375)^2 + 7(-0.053571)^2] = 0.020089$；$L_B = 8[0.5^2 + 7(0.071429)^2] = 2.285714$。校验恒等式 (4)：$64\times 0.020089 + 1 = 2.285714$ 精确吻合。
-    - **梯度对比**：$\partial L_A/\partial\bar\omega_1 = 0.09375$，$\partial L_B/\partial\bar\omega_1 = 8.0$（恰为 $64\times 0.09375 + 2$）；各自减去均值投影到切空间后，分量比值严格为 $64$。极端均匀时 $L_A=0,\ L_B=1$；单专家坍缩时 $L_A=0.109375,\ L_B=8$。
+    - **梯度对比**：$\partial L_A/\partial\bar\omega_1 = 0.09375$，$\partial L_B/\partial\bar\omega_1 = 8.0$（恰为 $64\times 0.09375 + 2$）；各自减去均值投影到切空间后，分量比值严格为 $64$。极端均匀时 $L_A=0,\ L_B=1$；单专家坍缩时 $L_A=0.109375,\ L_B=8$（两类公式取值对照见图 3）。
 
 ![两类均衡公式取值对照](../../assets/figures/moe_cts_lb_scale.svg)
 
 *图 3　甲式 $L_A$ 与乙式 $L_B$ 在完美均匀、偏置与坍缩三状态下的数值对照（条长按平方根缩放以便同图展示）。*
 
-!!! warning "调参红线：替换均衡公式必须同步将 $\beta$ 缩放 $K^2$ 倍"
+!!! warning "调参红线：替换均衡公式必须同步将 β 缩放 K² 倍"
     若将源码甲式（配套 $\beta=0.01$）替换为乙式却忘记将 $\beta$ 除以 $64$（应改约 $1.56\times 10^{-4}$），门控承受的均匀推力瞬间暴增 64 倍，所有工况被抹平为均摊 $1/8$，路由判别力完全丧失。
 
 ## 4. 更新次序、默认配置与双熵健康诊断
@@ -118,7 +123,7 @@ $$
 | `teacher_env_ratio` / 并行环境 / Rollout | 0.75 / 16384 / 24 步 | 双优化器：先 PPO（5 Epoch / 4 Mini-batch），再学生辅助 |
 | 均衡系数 $\beta$ | 0.01（配套甲式 $L_A$） | 改用乙式时须缩小至 $0.01/64\approx 1.56\times 10^{-4}$ |
 
-仅仅看到 $L_A \approx 0$ 无法区分“各司其职”还是“8 个专家学成了一模一样的复制向量（伪分工）”。必须并行监控**单样本路由熵 $H_{\mathrm{sample}}$**、**批平均路由熵 $H_{\mathrm{batch}}$** 与**专家头两两平均余弦相似度**。由熵的凹性与 Jensen 不等式，硬约束 $H_{\mathrm{batch}} \ge H_{\mathrm{sample}}$ 恒成立（$K=8$ 时上限 $\ln 8 \approx 2.08$）。
+仅仅看到 $L_A \approx 0$ 无法区分“各司其职”还是“8 个专家学成了一模一样的复制向量（伪分工）”。必须并行监控**单样本路由熵 $H_{\mathrm{sample}}$**、**批平均路由熵 $H_{\mathrm{batch}}$** 与**专家头两两平均余弦相似度**。由熵的凹性与 Jensen 不等式，硬约束 $H_{\mathrm{batch}} \ge H_{\mathrm{sample}}$ 恒成立（$K=8$ 时上限 $\ln 8 \approx 2.08$，诊断平面见图 5）。
 
 ![双熵诊断平面](../../assets/figures/moe_cts_entropy_quadrant.svg)
 

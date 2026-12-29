@@ -71,7 +71,10 @@ $$
 再对 $\operatorname{tr}(P_k)$ 求导置零得 $K_k = P_k^- H_k^T S_k^{-1}$。与线性 KF 不同，EKF 中经常对增益做限幅、降权或门控，且存在线性化截断误差。看一维定量反例（`test_joseph_vs_simplified_and_nees_nis`，图 3）：取 $P^- = 0.25,\; R = 0.09,\; H = 1$（理论最优增益 $K^* = 0.25/0.34 \approx 0.7353$）。若工程上将增益人为限幅为 $K = 0.40$：
 
 $$
-P_{\mathrm{simplified}} = (1 - 0.4)\times 0.25 = 0.1500 \;\neq\; P_{\mathrm{Joseph}} = (1 - 0.4)^2\times 0.25 + 0.4^2\times 0.09 = 0.1044
+\begin{aligned}
+P_{\mathrm{simplified}} &= (1 - 0.4)\times 0.25 = 0.1500, \\
+P_{\mathrm{Joseph}} &= (1 - 0.4)^2\times 0.25 + 0.4^2\times 0.09 = 0.1044
+\end{aligned}
 $$
 
 简式 $(I - KH)P^-$ 报告了完全错误的方差 $0.1500$（高估 $43.7\%$），而 Joseph 形式在任意增益下始终精准且保证正定。
@@ -150,7 +153,11 @@ $$
 
 用 `test_ekf_5state_full_numeric_update` 的完整双精度数据，亲眼见证 GNSS 仅测 $(p_x, p_y)$ 如何拉正 $\psi$ 与 $v$（步长 $\Delta t = 0.10\,\mathrm{s}$）：初值 $\hat x_{k-1} = [1.0, 2.0, 0.10, 1.0, 0.01]^T$、$u_k = [0.20, 0.030]^T$、$P_{k-1} = \operatorname{diag}(0.04, 0.04, 0.01, 0.04, 0.0004)$、$N_k = \operatorname{diag}(0.01, 0.0004)$、$Q_{\mathrm{drift}} = \operatorname{diag}(0,0,0,0,10^{-5})$、观测 $z_p = [1.18, 2.06]^T$、$R_p = \operatorname{diag}(0.09, 0.09)$。
 
-**步骤 1｜预测均值与雅可比**：$\delta = 0.029,\; \bar v = 1.10,\; \bar\psi = 0.1145 \implies \hat x_k^- = [1.109280,\; 2.012567,\; 0.129000,\; 1.200000,\; 0.010000]^T$。
+**步骤 1｜预测均值与雅可比**：先算中点量 $\delta = 0.029$、$\bar v = 1.10$、$\bar\psi = 0.1145$，代入式 (3) 得预测均值：
+
+$$
+\hat x_k^- = [1.109280,\; 2.012567,\; 0.129000,\; 1.200000,\; 0.010000]^T .
+$$
 
 **步骤 2｜协方差预测**：尽管 $P_{k-1}$ 完全对角，经 $F_k P_{k-1} F_k^T + G_k N_k G_k^T + Q_{\mathrm{drift}}$ 后，非对角交叉项自动涌现：$P_{p_x, v}^- = 0.004471$、$P_{p_y, \psi}^- = 0.001115$。
 

@@ -43,12 +43,15 @@
 <circle cx="514" cy="188" r="3.6" fill="#dc2626"/>
 <circle cx="567" cy="223" r="3.6" fill="#dc2626"/>
 <circle cx="620" cy="263" r="3.6" fill="#dc2626"/>
-<text x="430" y="120" font-size="13" fill="#059669" text-anchor="start" font-weight="700">精确离散（绿）</text>
-<text x="430" y="146" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">前向欧拉（红）</text>
+<rect x="116" y="188" width="144" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="128" y1="204" x2="152" y2="204" stroke="#059669" stroke-width="2.6"/>
+<text x="160" y="208" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">精确离散（绿）</text>
+<line x1="128" y1="226" x2="152" y2="226" stroke="#dc2626" stroke-width="2.6"/>
+<text x="160" y="230" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">前向欧拉（红）</text>
 <text x="630.0" y="288.5651402272159" font-size="13" fill="#059669" text-anchor="start" font-weight="700">−26.17°</text>
 <text x="630.0" y="266.50862620449436" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">−23.55°</text>
 <line x1="606" y1="285" x2="606" y2="263" stroke="#7c3aed" stroke-width="2.4"/>
-<text x="598.0" y="277.53688321585514" font-size="12.5" fill="#7c3aed" text-anchor="end" font-weight="700">差 2.62°</text>
+<text x="594.0" y="286.0" font-size="12.5" fill="#7c3aed" text-anchor="end" font-weight="700">差 2.62°</text>
 <text x="355" y="348" font-size="13" fill="#0f172a" text-anchor="middle">预测步 k</text>
 <text x="26" y="185" font-size="13" fill="#0f172a" text-anchor="middle">俯仰角</text>
 </svg>

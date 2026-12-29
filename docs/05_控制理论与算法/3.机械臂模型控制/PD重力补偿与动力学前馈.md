@@ -129,7 +129,12 @@ $$
 代回真实受扰动力学后，$h(q,\dot q)$ 严格抵消，整理并左乘 $M^{-1}(q)$（令 $d_\tau = 0$）：
 
 $$
-\boxed{M(q)\ddot e + K_d \dot e + K_p e = -d_\tau \implies \ddot e + M^{-1}(q) K_d \dot e + M^{-1}(q) K_p e = 0} \tag{5}
+\boxed{
+\begin{aligned}
+M(q)\ddot e + K_d \dot e + K_p e &= -d_\tau \\
+\implies \ddot e + M^{-1}(q) K_d \dot e + M^{-1}(q) K_p e &= 0
+\end{aligned}
+} \tag{5}
 $$
 
 虽然非线性偏置已全部清除，但==力矩层反馈在变成加速度之前仍须穿过构型相关的满阵 $M^{-1}(q)$==，直接引爆两大顽疾（图 2）：

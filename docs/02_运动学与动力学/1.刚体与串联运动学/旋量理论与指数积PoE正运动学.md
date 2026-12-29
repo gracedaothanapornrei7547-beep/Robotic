@@ -12,7 +12,7 @@
 
 > **当两根名义平行的关节轴（例如 UR5e 的肩部与肘部轴 $z_1, z_2$）因加工公差产生哪怕 $0.5^\circ$ 的倾斜时，它们的公法线交点会瞬间沿着轴线飞出数米乃至无穷远，导致偏距参数 $d_i$ 发生剧烈跳变！**
 
-这种并非机构本身奇异、纯粹由局部建系规则制造的**参数表示奇异**，会让标定迭代的雅可比病态甚至发散。此外，DH 约定要求沿着连杆树逐级建立严苛的随体坐标系，改动中间某根连杆的轴线方向，下游所有 DH 表的偏角与扭角都要联动重算；面对带分支的树形拓扑（如四足或人形机器人）时，DH 建系更是寸步难行。
+这种并非机构本身奇异、纯粹由局部建系规则制造的**参数表示奇异**，会让标定迭代的雅可比病态甚至发散。此外，DH 约定要求沿着连杆树逐级建立严苛的随体坐标系，改动中间某根连杆的轴线方向，下游所有 DH 表的偏角与扭角都要联动重算；面对带分支的树形拓扑（如四足或人形机器人）时，DH 建系更是寸步难行（见图 1）。
 
 ![DH 近平行轴奇异跳变与 PoE 全局旋量参数化对比](../../assets/figures/poe_screw_vs_dh_singularity.svg)
 
@@ -34,7 +34,7 @@
 | $\operatorname{Ad}_T$ | $\mathbb{R}^{6\times 6}$ | 线量在前的 $SE(3)$ 伴随矩阵 $\begin{bmatrix}R & [p]_\times R \\ 0 & R\end{bmatrix}$ | 混合 |
 | $J_s(\theta),\ J_b(\theta)$ | $\mathbb{R}^{6\times n}$ | 空间雅可比与体雅可比（列向量均为 $[v;\ \omega]$） | 混合 |
 
-!!! tip "与 *Modern Robotics* 原著及 Featherstone 记号的顺序对照"
+!!! tip "与 Modern Robotics 原著及 Featherstone 记号的顺序对照"
     Lynch & Park 的 *Modern Robotics* 与 Featherstone《*Rigid Body Dynamics Algorithms*》采用**角量在前** $\mathcal{S}=[\omega^T,\ v^T]^T$；而本知识库第一章、Pinocchio 与 OCS2 均采用**线量在前** $\mathcal{S}=[v^T,\ \omega^T]^T$。两套约定在物理与代数上完全等价，只需把上下三维分块对调，伴随矩阵的非对角块 $[p]_\times R$ 也随之从右上角移至左下角。阅读外部教材时先确认上下分块顺序，即可零障碍互译。
 
 ## 3. 核心推导：Chasles 定理、矩阵指数与 PoE 公式
@@ -93,9 +93,10 @@ $$
 $$
 \begin{aligned}
 G(\theta)
-&= \sum_{k=1}^{\infty} \frac{\theta^k}{k!}[\omega]_\times^{k-1}
-= I_3\theta + \frac{\theta^2}{2!}[\omega]_\times + \frac{\theta^3}{3!}[\omega]_\times^2 + \frac{\theta^4}{4!}(-[\omega]_\times) + \frac{\theta^5}{5!}(-[\omega]_\times^2) + \cdots \\
-&= I_3\theta + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \cdots\right)[\omega]_\times + \left(\frac{\theta^3}{3!} - \frac{\theta^5}{5!} + \cdots\right)[\omega]_\times^2 \\
+&= \sum_{k=1}^{\infty} \frac{\theta^k}{k!}[\omega]_\times^{k-1} \\
+&= I_3\theta + \frac{\theta^2}{2!}[\omega]_\times + \frac{\theta^3}{3!}[\omega]_\times^2 - \frac{\theta^4}{4!}[\omega]_\times - \frac{\theta^5}{5!}[\omega]_\times^2 + \cdots \\
+&= I_3\theta + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \cdots\right)[\omega]_\times \\
+&\quad + \left(\frac{\theta^3}{3!} - \frac{\theta^5}{5!} + \cdots\right)[\omega]_\times^2 \\
 &= I_3\theta + (1 - \cos\theta)[\omega]_\times + (\theta - \sin\theta)[\omega]_\times^2 .
 \end{aligned}\tag{2}
 $$
@@ -268,7 +269,7 @@ $$
 
 ### 5.2 算例 B：UR5e 六自由度 PoE 建模与随机校验
 
-在 [正运动学与 DH 参数](正运动学与DH参数.md) §4.2 中，我们已知 UR5e 名义零位 $q=0$ 时法兰位姿为 $p_6 = [-0.8172,\ -0.2329,\ 0.0628]^T\ \mathrm{m}$、$R_6 = R_x(90^\circ)$。用 PoE 建模时，无需推导任何中间连杆的 DH 矩阵，只需从零位几何读出各轴方向 $\omega_i$ 与轴上原点 $q_{0,i}$（其中 $d_1=0.1625, a_2=-0.425, a_3=-0.3922, d_4=0.1333, d_5=0.0997, d_6=0.0996$，单位 $\mathrm{m}$）：
+在 [正运动学与 DH 参数](正运动学与DH参数.md) §4.2 中，我们已知 UR5e 名义零位 $q=0$ 时法兰位姿为 $p_6 = [-0.8172,\ -0.2329,\ 0.0628]^T\ \mathrm{m}$、$R_6 = R_x(90^\circ)$。用 PoE 建模时，无需推导任何中间连杆的 DH 矩阵，只需从零位几何读出各轴方向 $\omega_i$ 与轴上原点 $q_{0,i}$（其中 $d_1=0.1625$、$a_2=-0.425$、$a_3=-0.3922$、$d_4=0.1333$、$d_5=0.0997$、$d_6=0.0996$，单位 $\mathrm{m}$）：
 
 | 关节 $i$ | 转轴方向 $\omega_i$ | 轴上一点 $q_{0,i}$ ($\mathrm{m}$) | 单位空间旋量 $\mathcal{S}_i^T = [(-\omega_i\times q_{0,i})^T,\ \omega_i^T]$ |
 |---|---|---|---|

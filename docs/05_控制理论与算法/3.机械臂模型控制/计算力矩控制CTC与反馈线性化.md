@@ -67,7 +67,8 @@ CTC 完美的线性解耦完全建立在“$\hat M = M,\; \hat h = h$ 精确抵�
 
 $$
 \begin{aligned}
-d &= M^{-1}\Big[\big(\hat M - M\big)u + \big(\hat h - h\big) + J^T F_{\mathrm{ext}} + \Delta\tau\Big], \\
+d &= M^{-1}\Big[\big(\hat M - M\big)u + \big(\hat h - h\big) \\
+&\qquad\qquad + J^T F_{\mathrm{ext}} + \Delta\tau\Big], \\
 \boxed{\ddot e + K_d \dot e + K_p e = -d}
 \end{aligned} \tag{4}
 $$

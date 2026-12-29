@@ -8,7 +8,7 @@
 
 ## 1. 五大功能切面与按目标选型
 
-学习足式强化学习最大的认知误区，是把 PPO、HiMLoco、CTS、MoE-CTS、DreamWaQ、DreamWaQ++ 与 AMP 当成“后者淘汰前者”的线性替代品。事实上它们分属不同功能层级：**PPO 负责策略优化引擎，HiMLoco / CTS / MoE-CTS / DreamWaQ / DreamWaQ++ 负责受限传感下的隐状态表征，AMP 负责参考运动风格先验**。
+学习足式强化学习最大的认知误区，是把 PPO、HiMLoco、CTS、MoE-CTS、DreamWaQ、DreamWaQ++ 与 AMP 当成“后者淘汰前者”的线性替代品。事实上它们分属不同功能层级（如图 1 所示）：**PPO 负责策略优化引擎，HiMLoco / CTS / MoE-CTS / DreamWaQ / DreamWaQ++ 负责受限传感下的隐状态表征，AMP 负责参考运动风格先验**。
 
 ![五大功能切面与按目标选型](../../assets/figures/rl07_sevenfw_facets_selection.svg)
 
@@ -131,6 +131,8 @@
 | **28. 24 步清库与低分负惩** | 误信每 24 步清空回放库，且低风格分产负优势 | 24 仅是 PPO Rollout 步长；$r_t^S\in[0,1]$ 非负，低分仅是少加分 |
 
 ## 5. 证据分层审计、综合自测题库与附录 A–G 归档
+
+本节先按图 6 展示的证据强度层级标定前文各项结论与配置数字的可信边界，再汇总自测题库与溯源附录：
 
 ![证据分层与配置数字审计](../../assets/figures/rl07_sevenfw_evidence_audit.svg)
 

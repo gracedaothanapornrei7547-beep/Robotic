@@ -64,7 +64,7 @@ $$
 e = \hat a_m \times \hat v_g \tag{2}
 $$
 
-设 $\hat a_m$ 与 $\hat v_g$ 夹角为 $\varphi$，则 $\|e\|_2 = \sin\varphi$，方向沿右手定则指向把 $\hat v_g$ 转向 $\hat a_m$ 的旋转轴。小倾角下 $\sin\varphi \approx \varphi$，$e$ 直接等于以弧度计的三维倾角误差矢量；大倾角时 $\sin\varphi$ 饱和，这解释了大初始倾角如果不做加计初始对准，直接从单位四元数起步为何收敛偏慢。
+设 $\hat a_m$ 与 $\hat v_g$ 夹角为 $\varphi$，则 $\|e\|_2 = \sin\varphi$，方向沿右手定则指向把 $\hat v_g$ 转向 $\hat a_m$ 的旋转轴。小倾角下 $\sin\varphi \approx \varphi$，$e$ 直接等于以弧度计的三维倾角误差矢量；大倾角时 $\sin\varphi$ 饱和，这解释了大初始倾角如果不做加计初始对准，直接从单位四元数起步为何收敛偏慢（几何关系与航向不可观根源见图 1）。
 
 ![叉乘误差的几何意义与航向不可观根源](../../assets/figures/mahony_cross_error_geometry.svg)
 
@@ -99,7 +99,7 @@ $$
 \hat q_k = \operatorname{normalize}\big(\hat q_{k-1} \otimes \operatorname{Exp}_q(\omega_{\mathrm{corr},k}\Delta t)\big)
 $$
 
-上电初期建议先用静止加速度计读数直接反解 $\mathrm{pitch}_0 = \arcsin(-\hat a_{m,x})$、$\mathrm{roll}_0 = \operatorname{atan2}(\hat a_{m,y}, \hat a_{m,z})$ 初始化四元数（令初始航向为 $0$），避免大初始误差把零偏积分器灌满。
+上电初期建议先用静止加速度计读数直接反解 $\mathrm{pitch}_0 = \arcsin(-\hat a_{m,x})$、$\mathrm{roll}_0 = \operatorname{atan2}(\hat a_{m,y}, \hat a_{m,z})$ 初始化四元数（令初始航向为 $0$），避免大初始误差把零偏积分器灌满（闭环信号流见图 2）。
 
 ![Mahony 显式互补闭环四步信号流](../../assets/figures/mahony_pi_complementary_loop.svg)
 
@@ -138,7 +138,10 @@ $$
 当车辆起步猛蹬或四足触地冲击时，式 (1) 中的线加速度 $a^w$ 使比力向运动反方向偏转（向前加速时比力向后偏，等效于静止抬头）。常见的工程保险丝是比力模长门限：
 
 $$
-\big|\,\|a_m\|_2 - g\,\big| \le \delta_{\mathrm{dyn}} \;\text{时放行式 (2) 与积分；否则置 } e = 0 \text{ 并冻结 } \hat b_g \tag{6}
+\begin{cases}
+\text{放行式 (2) 与积分}, & \big|\,\|a_m\|_2 - g\,\big| \le \delta_{\mathrm{dyn}} \\
+\text{置 } e = 0 \text{ 并冻结 } \hat b_g, & \text{其他情况}
+\end{cases} \tag{6}
 $$
 
 门限阈值通常取 $\delta_{\mathrm{dyn}} = 0.10\text{--}0.15\,g$。然而许多工程师忽略了模长门限的致命几何盲区：**水平加速度 $a_h$ 对重力方向（角度）的污染是一阶量 $\arctan(a_h / g)$，而对模长的污染却是二阶小量** $\|a_m\|_2 = \sqrt{g^2 + a_h^2} \approx g + a_h^2 / (2g)$。
@@ -156,7 +159,10 @@ $$
 机械加工公差与配重偏心常常使整车达到“脱手自平衡中立位”时，IMU 自身物理外壳存在 $1^\circ$–$2^\circ$ 倾角（例如实测 `MECHANICAL_ZERO_OFFSET = 1.2°`）。这一偏置属于刚体装配几何，**必须在姿态输出接口层剥离**：
 
 $$
-\theta_{\mathrm{corrected}} = \theta_{\mathrm{filtered}} - \mathrm{MECHANICAL\_ZERO\_OFFSET} = 3.5^\circ - 1.2^\circ = 2.3^\circ
+\begin{aligned}
+\theta_{\mathrm{corrected}} &= \theta_{\mathrm{filtered}} - \mathrm{MECHANICAL\_ZERO\_OFFSET} \\
+&= 3.5^\circ - 1.2^\circ = 2.3^\circ
+\end{aligned}
 $$
 
 如图 5 所示，绝对禁止将机械零点偏置硬写进加速度计三轴零偏标定参数中：修改底层加速度计偏置会破坏重力矢量模长约束 $\|a_m\|_2 = g$，导致车体在非水平滚转时出现交叉轴畸变，且更换机械结构或配重后标定完全不可复用。同时，紧凑机箱常将 IMU 竖直侧装，代码中名为 `angle.pitch_show` 的字段在整车坐标系下可能实际对应横滚角——接新硬件时绝不能望文生义，必须通过 §5 的静态极性手摇测试逐轴签字确认。

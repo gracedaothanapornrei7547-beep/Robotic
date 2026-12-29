@@ -10,7 +10,7 @@
 <text x="164" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">求逆量级约十亿次运算</text>
 <text x="164" y="192" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7f1d1d">点数越多越慢，实时性崩塌</text>
 <text x="164" y="216" text-anchor="middle" font-size="11.5" font-weight="400" fill="#475569">算例取一千个有效点面约束</text>
-<line x1="318" y1="144" x2="394" y2="144" stroke="#15803d" stroke-width="2.2" marker-end="url(#g)"/>
+<line x1="318" y1="144" x2="399" y2="144" stroke="#15803d" stroke-width="2.2" marker-end="url(#g)"/>
 <text x="356" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">代数等价</text>
 <text x="356" y="166" text-anchor="middle" font-size="11.5" font-weight="400" fill="#166534">改写</text>
 <rect x="402" y="46" width="300" height="196" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>

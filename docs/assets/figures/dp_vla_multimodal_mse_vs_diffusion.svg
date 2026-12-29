@@ -37,6 +37,7 @@
   <text x="263.5" y="113.6" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">右绕行 +1</text>
   <line x1="193.0" y1="290.0" x2="193.0" y2="193.4" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
   <circle cx="193.0" cy="290.0" r="5" fill="#dc2626"/>
+  <rect x="128" y="169" width="130" height="18" rx="3" fill="#ffffff"/>
   <text x="193.0" y="182.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">MSE 最优输出 E[a|o]=0</text>
   <text x="180" y="352" text-anchor="middle" font-size="11.5" fill="#475569">均方误差求期望，把两套合法策略平均成撞障零动作</text>
   <rect x="559.8" y="175.4" width="124.2" height="29.3" fill="#fee2e2" fill-opacity="0.72"/>
@@ -73,7 +74,7 @@
   <polyline fill="none" stroke="#0d9488" stroke-width="2.1" points="408.0,123.1 414.9,123.1 421.8,123.1 428.7,123.1 435.6,123.1 442.5,123.1 449.4,123.1 456.3,123.2 463.2,123.2 470.1,123.2 477.0,123.2 483.9,123.2 490.8,123.2 497.7,123.2 504.6,123.3 511.5,123.3 518.4,123.3 525.3,123.4 532.2,123.4 539.1,123.5 546.0,123.6 552.9,123.7 559.8,123.9 566.7,124.1 573.6,124.3 580.5,124.7 587.4,125.1 594.3,125.6 601.2,126.2 608.1,126.9 615.0,127.7 621.9,128.7 628.8,129.8 635.7,131.0 642.6,132.3 649.5,133.9 656.4,135.5 663.3,137.4 670.2,139.6 677.1,142.3 684.0,148.2"/>
   <circle cx="408.0" cy="123.1" r="3.0" fill="#64748b"/>
   <circle cx="684.0" cy="148.2" r="3.8" fill="#0d9488"/>
-  <text x="650.9" y="133.1" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">收敛至 +1</text>
-  <text x="650.9" y="249.4" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6d28d9">收敛至 -1</text>
+  <text x="650.9" y="116.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">收敛至 +1</text>
+  <text x="650.9" y="272.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6d28d9">收敛至 -1</text>
   <text x="540" y="352" text-anchor="middle" font-size="11.5" fill="#475569">按不同随机初值沿精确得分场反推，自然避开碰撞中区</text>
 </svg>

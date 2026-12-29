@@ -11,9 +11,9 @@
 <rect x="520" y="60" width="170" height="64" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
 <text x="605" y="88" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold">世界系 W</text>
 <text x="605" y="112" font-family="Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">点在世界系</text>
-<line x1="200" y1="92" x2="270" y2="92" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="200" y1="92" x2="274" y2="92" stroke="#059669" stroke-width="2" marker-end="url(#ag)"/>
 <text x="235" y="82" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal">外参变换</text>
-<line x1="445" y1="92" x2="515" y2="92" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="445" y1="92" x2="519" y2="92" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
 <text x="480" y="82" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal">机身位姿</text>
 <path d="M115,124 C230,175 490,175 605,124" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#ab)"/>
 <text x="360" y="172" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold">链式复合：相邻的机身系下标消去，雷达点直达世界系</text>

@@ -17,9 +17,9 @@
 <rect x="596" y="48" width="100" height="52" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.4"/>
 <text x="646" y="70" font-size="12" font-weight="700" fill="#a21caf" text-anchor="middle">最优增益</text>
 <text x="646" y="90" font-size="11.5" fill="#334155" text-anchor="middle">耦合矩阵</text>
-<line x1="186" y1="74" x2="220" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="376" y1="74" x2="410" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="566" y1="74" x2="590" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="186" y1="74" x2="224" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="376" y1="74" x2="414" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="566" y1="74" x2="594" y2="74" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
 <!-- closed loop -->
 <rect x="96" y="160" width="130" height="54" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.4"/>
 <text x="161" y="183" font-size="12" font-weight="700" fill="#a21caf" text-anchor="middle">负反馈增益</text>
@@ -27,14 +27,13 @@
 <rect x="330" y="160" width="150" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
 <text x="405" y="183" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">线性误差系统</text>
 <text x="405" y="202" font-size="11.5" fill="#334155" text-anchor="middle">平衡点线性化模型</text>
-<line x1="226" y1="187" x2="324" y2="187" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="275" y="176" font-size="11.5" fill="#475569" text-anchor="middle">输入增量</text>
-<line x1="480" y1="187" x2="600" y2="187" stroke="#64748b" stroke-width="1.6"/>
-<circle cx="600" cy="187" r="4" fill="#0f172a"/>
+<line x1="226" y1="187" x2="328" y2="187" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="278" y="176" font-size="11.5" fill="#475569" text-anchor="middle">输入增量</text>
+<path d="M480 187 L600 187 L600 252 L161 252 L161 216" fill="none" stroke="#a21caf" stroke-width="1.6" marker-end="url(#arp)"/>
+<line x1="480" y1="187" x2="598" y2="187" stroke="#64748b" stroke-width="1.6"/>
 <text x="545" y="176" font-size="11.5" fill="#475569" text-anchor="middle">误差状态</text>
-<path d="M600 187 L600 252 L161 252 L161 220" fill="none" stroke="#a21caf" stroke-width="1.6" marker-end="url(#arp)"/>
 <text x="380" y="270" font-size="11.5" fill="#a21caf" text-anchor="middle">全状态反馈：误差状态完整回送（无观测器、无采样延迟）</text>
 <!-- gain feeds controller -->
-<path d="M646 100 L646 132 L161 132 L161 154" fill="none" stroke="#a21caf" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arp)"/>
+<path d="M646 100 L646 132 L161 132 L161 158" fill="none" stroke="#a21caf" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arp)"/>
 <text x="405" y="124" font-size="11.5" fill="#a21caf" text-anchor="middle">增益离线算好，在线只做一次矩阵乘法</text>
 </g></svg>

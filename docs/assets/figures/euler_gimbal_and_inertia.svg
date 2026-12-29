@@ -20,7 +20,7 @@
 <text x="50" y="101.69230769230765" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569" text-anchor="end" font-weight="normal">3.0</text>
 <circle cx="240.0" cy="166.9230769230769" r="6" fill="#2563eb"/>
 <text x="232.0" y="152.9230769230769" font-family="Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="bold">六十度时放大二倍</text>
-<text x="105" y="232" font-family="Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="normal">小角区</text>
+<text x="105" y="216" font-family="Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="normal">小角区</text>
 <text x="195" y="296" font-family="Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="normal">仅小俯仰角可用简化欧拉速率</text>
 <text x="545" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">世界系惯量随姿态旋转</text>
 <rect x="405" y="70" width="130" height="84" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" width="720" height="278" style="font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif;">
-<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker></defs>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker><marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/></marker></defs>
 <rect x="1" y="1" width="718" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
 <text x="360" y="32" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">七步单变量消融闭环</text>
 <rect x="24" y="58" width="150" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
@@ -29,7 +29,7 @@
 <line x1="603" y1="118" x2="603" y2="166" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="526" y1="197" x2="512" y2="197" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="358" y1="197" x2="344" y2="197" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
-<path d="M 192 197 L 96 197 L 96 132 L 435 132 L 435 120" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 192 197 L 96 197 L 96 132 L 435 132 L 435 118" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrPurple)"/>
 
 <rect x="24" y="140" width="144" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
 <text x="96" y="157" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="bold">指标未达标</text>

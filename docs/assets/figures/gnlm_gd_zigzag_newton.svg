@@ -17,7 +17,7 @@
 <circle cx="200.0" cy="184.3" r="4" fill="#dc2626"/>
 <circle cx="345.5" cy="206.7" r="4" fill="#dc2626"/>
 <circle cx="226.4" cy="225.0" r="4" fill="#dc2626"/>
-<line x1="420.2" y1="90.5" x2="288.0" y2="299.5" stroke="#0d9488" stroke-width="2.6" marker-end="url(#ag)"/>
+<line x1="420.2" y1="90.5" x2="284.5" y2="303.0" stroke="#0d9488" stroke-width="2.6" marker-end="url(#ag)"/>
 <circle cx="280.0" cy="307.5" r="5" fill="#0d9488"/>
 <text x="426.2" y="70" font-size="12" fill="#334155" text-anchor="middle" font-weight="600">起点 (1, 10)</text>
 <text x="292" y="324" font-size="12" fill="#0d9488" text-anchor="start" font-weight="600">谷底 (0, 0)</text>

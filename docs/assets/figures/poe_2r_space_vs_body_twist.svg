@@ -18,7 +18,7 @@
   <circle cx="56.0" cy="205.0" r="5.5" fill="#1e293b"/>
   <circle cx="186.0" cy="205.0" r="5.5" fill="#6d28d9"/>
   <circle cx="290.0" cy="205.0" r="5" fill="#d97706"/>
-  <text x="56.0" y="227.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">O0 (0,0)</text>
+  <text x="64.0" y="191.0" text-anchor="start" font-size="12" font-weight="700" fill="#0f172a">O0 (0,0)</text>
   <text x="186.0" y="227.0" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">J2 (0.5,0)</text>
   <text x="290.0" y="191.0" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">M (0.9,0)</text>
   <line x1="56.0" y1="211.0" x2="56.0" y2="259.0" stroke="#6d28d9" stroke-width="2" marker-end="url(#arr-purple)"/>
@@ -34,7 +34,7 @@
   <circle cx="450.0" cy="122.0" r="5.5" fill="#6d28d9"/>
   <circle cx="538.0" cy="122.0" r="5" fill="#d97706"/>
   <line x1="456.0" y1="232.0" x2="532.0" y2="232.0" stroke="#6d28d9" stroke-width="2.2" marker-end="url(#arr-purple)"/>
-  <text x="494.0" y="250.0" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">J_s2 线量 [0.5, 0]</text>
+  <text x="458.0" y="250.0" text-anchor="start" font-size="12" font-weight="700" fill="#6d28d9">J_s2 线量 [0.5, 0]</text>
   <line x1="538.0" y1="116.0" x2="538.0" y2="60.0" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
   <text x="548.0" y="86.0" text-anchor="start" font-size="12" font-weight="700" fill="#0d9488">v_e2 = [0, 0.4]</text>
   <text x="546.0" y="140.0" text-anchor="start" font-size="12" fill="#0f172a">p_e (0.4, 0.5)</text>

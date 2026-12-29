@@ -1,9 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="315" viewBox="0 0 720 315" font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
-<rect width="720" height="315" fill="#ffffff"/>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
-<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
-<text x="360.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">三环串级：只有角速度内环能写平衡舵机指令</text>
-<rect x="25" y="70" width="150" height="78" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="100.0" y="95.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">转向外环 10 ms</text><text x="100.0" y="113.5" text-anchor="middle" font-size="12.5" fill="#0f172a">航向误差</text><text x="100.0" y="132.0" text-anchor="middle" font-size="12.5" fill="#0f172a">→ 期望倾角</text><rect x="205" y="70" width="150" height="78" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/><text x="280.0" y="95.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">角度中环 5 ms</text><text x="280.0" y="113.5" text-anchor="middle" font-size="12.5" fill="#0f172a">倾角误差</text><text x="280.0" y="132.0" text-anchor="middle" font-size="12.5" fill="#0f172a">→ 期望角速度</text><rect x="385" y="70" width="150" height="78" rx="9" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/><text x="460.0" y="95.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">角速度内环 1 ms</text><text x="460.0" y="113.5" text-anchor="middle" font-size="12.5" fill="#0f172a">角速度误差</text><text x="460.0" y="132.0" text-anchor="middle" font-size="12.5" fill="#0f172a">→ 平衡舵角</text><rect x="565" y="70" width="130" height="78" rx="9" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/><text x="630.0" y="95.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">前轮舵机</text><text x="630.0" y="113.5" text-anchor="middle" font-size="12.5" fill="#0f172a">200 Hz</text><text x="630.0" y="132.0" text-anchor="middle" font-size="12.5" fill="#0f172a">中位 92.5°</text><line x1="175" y1="109" x2="205" y2="109" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/><line x1="355" y1="109" x2="385" y2="109" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/><line x1="535" y1="109" x2="565" y2="109" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/><rect x="205" y="190" width="150" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/><text x="280.0" y="212.2" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">稳态倾角前馈</text><text x="280.0" y="230.8" text-anchor="middle" font-size="12.5" fill="#0f172a">注入中环</text><rect x="385" y="190" width="150" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/><text x="460.0" y="212.2" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">运动学转角前馈</text><text x="460.0" y="230.8" text-anchor="middle" font-size="12.5" fill="#0f172a">注入舵机端</text><line x1="280" y1="190" x2="280" y2="150" stroke="#ea580c" stroke-width="1.8" marker-end="url(#ar)"/><line x1="460" y1="190" x2="600" y2="150" stroke="#ea580c" stroke-width="1.8" marker-end="url(#ar)"/><path d="M630,148 L630,285 L100,285 L100,150" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/><circle cx="630" cy="285" r="4" fill="#7c3aed"/><circle cx="280" cy="285" r="4" fill="#7c3aed"/><circle cx="460" cy="285" r="4" fill="#7c3aed"/><text x="365" y="272" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#6d28d9">紫线：姿态反馈闭环（航向→外环，侧倾角→中环，角速度→内环）</text><text x="100" y="217" text-anchor="middle" font-size="12.5" fill="#475569">独立速度环 10 ms</text><text x="100" y="239" text-anchor="middle" font-size="12.5" fill="#475569">只控后轮电机</text><path d="M365,285 L365,130 L357,130" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
-<path d="M550,285 L550,130 L537,130" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
-<circle cx="365" cy="285" r="4" fill="#7c3aed"/><circle cx="550" cy="285" r="4" fill="#7c3aed"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect width="720" height="340" fill="#ffffff"/>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+  <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+</defs>
+<text x="360.0" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">三环串级：只有角速度内环能写平衡舵机指令</text>
+
+<!-- Top forward chain -->
+<rect x="25" y="54" width="140" height="74" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="95.0" y="77.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">转向外环 10 ms</text>
+<text x="95.0" y="96.0" text-anchor="middle" font-size="12" fill="#0f172a">航向误差</text>
+<text x="95.0" y="114.5" text-anchor="middle" font-size="12" fill="#0f172a">→ 期望倾角</text>
+
+<rect x="195" y="54" width="140" height="74" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="265.0" y="77.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">角度中环 5 ms</text>
+<text x="265.0" y="96.0" text-anchor="middle" font-size="12" fill="#0f172a">倾角误差</text>
+<text x="265.0" y="114.5" text-anchor="middle" font-size="12" fill="#0f172a">→ 期望角速度</text>
+
+<rect x="365" y="54" width="140" height="74" rx="9" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="435.0" y="77.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">角速度内环 1 ms</text>
+<text x="435.0" y="96.0" text-anchor="middle" font-size="12" fill="#0f172a">角速度误差</text>
+<text x="435.0" y="114.5" text-anchor="middle" font-size="12" fill="#0f172a">→ 平衡舵角</text>
+
+<rect x="535" y="54" width="160" height="74" rx="9" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="615.0" y="77.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">前轮舵机 200 Hz</text>
+<text x="615.0" y="96.0" text-anchor="middle" font-size="12" fill="#0f172a">ATOM2_CH1_P33_5</text>
+<text x="615.0" y="114.5" text-anchor="middle" font-size="12" fill="#0f172a">中位 92.5°</text>
+
+<line x1="165" y1="91" x2="195" y2="91" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="335" y1="91" x2="365" y2="91" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="505" y1="91" x2="535" y2="91" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+<!-- Middle row: Feedforward boxes + Plant/Sensor box -->
+<rect x="225" y="168" width="120" height="52" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="285.0" y="190.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">稳态倾角前馈</text>
+<text x="285.0" y="208.5" text-anchor="middle" font-size="12" fill="#0f172a">注入中环</text>
+
+<rect x="395" y="168" width="120" height="52" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="455.0" y="190.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">运动学转角前馈</text>
+<text x="455.0" y="208.5" text-anchor="middle" font-size="12" fill="#0f172a">注入舵机端</text>
+
+<rect x="535" y="168" width="160" height="52" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<text x="615.0" y="190.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">车体动态与传感</text>
+<text x="615.0" y="208.5" text-anchor="middle" font-size="12" fill="#0f172a">IMU / 编码器</text>
+
+<!-- Orange feedforward arrows with matching #ea580c markers -->
+<line x1="285" y1="168" x2="285" y2="128" stroke="#ea580c" stroke-width="1.8" marker-end="url(#aro)"/>
+<line x1="455" y1="168" x2="575" y2="128" stroke="#ea580c" stroke-width="1.8" marker-end="url(#aro)"/>
+
+<!-- Plant connection from servo -->
+<line x1="615" y1="128" x2="615" y2="168" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+<!-- Purple feedback loop bus (y=248), completely clear of all boxes and text -->
+<path d="M615,220 L615,248 L95,248 L95,128" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
+<path d="M210,248 L210,128" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
+<path d="M380,248 L380,128" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
+<circle cx="210" cy="248" r="4" fill="#7c3aed"/>
+<circle cx="380" cy="248" r="4" fill="#7c3aed"/>
+
+<!-- Bottom parallel isolated speed loop box (left) + clean purple legend (right) -->
+<rect x="25" y="274" width="225" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="137.5" y="295.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">独立速度环 10 ms（并行隔离）</text>
+<text x="137.5" y="313.5" text-anchor="middle" font-size="11.5" fill="#475569">只控后轮无刷电机，不介入舵机</text>
+
+<text x="480" y="295" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9">紫线：姿态与航向反馈闭环</text>
+<text x="480" y="314" text-anchor="middle" font-size="11.5" fill="#6d28d9">航向→外环 ｜ 侧倾角→中环 ｜ 陀螺角速度→内环</text>
 </svg>

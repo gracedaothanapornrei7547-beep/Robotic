@@ -1,7 +1,7 @@
 # DreamWaQ++：多模态融合、HEM 与对比感知
 
 !!! abstract "本章定位"
-    - **论文与证据边界**：I. M. A. Nahrendra et al., *DreamWaQ++: Learning Versatile Quadrupedal Locomotion via Implicit Multi-Modal Imagination*, arXiv:2409.19709v2（公开论文图 2–3 与式 4–13 可确证架构接线与辅助公式；完整训练脚本未开源，优化器拆分与未披露 `detach()` 均严谨保持待查）。
+    - **论文与证据边界**：I. M. A. Nahrendra et al., *DreamWaQ++: Learning Versatile Quadrupedal Locomotion via Implicit Multi-Modal Imagination*, arXiv:2409.19709v2（公开论文 Fig. 2–3 与式 4–13 可确证架构接线与辅助公式；完整训练脚本未开源，优化器拆分与未披露 `detach()` 均严谨保持待查）。
     - **核心突破**：针对纯本体历史“接触前失明”的信息论上限，引入约 $10\ \mathrm{Hz}$ 前向深度点云、$SE(3)$ 分层外感知记忆（HEM）、方差置信滤波与双重 VAE + 对比互信息融合，实现视觉正常时提前跨越、视觉受扰时平滑降级。
     - **前置依赖**：[DreamWaQ 隐式估计与 VAE 表征](DreamWaQ隐式估计与VAE表征.md)、[$SO(3)$ 与 $SE(3)$ 李代数扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)、[Odometry、TF、高程图与排障](../../04_感知与状态估计/4.传感器与LIO_VIO工程/Odometry_TF_高程图与排障.md)。
     - **代码验证**：`code/rl/test_rl_algorithms.py`（`test_dreamwaq_pp_hem_filter_and_contrastive_beta`）。
@@ -38,7 +38,7 @@ T_{t\leftarrow t-k} &= \begin{bmatrix} R_{t\leftarrow t-k} & t_{t\leftarrow t-k}
 \tag{2}
 $$
 
-上下楼梯或急转弯伴随剧烈俯仰与偏航旋转，必须采用先旋转再平移的完整 $SE(3)$ 变换。若历史点 $p_{t-k}=[1,0,0.2]^{\mathrm T}\ \mathrm{m}$ 经绕竖直轴旋转 $30^\circ$ 加平移 $[0.5,-0.2,0.1]^{\mathrm T}\ \mathrm{m}$，正确结果为 $[1.366, 0.300, 0.300]^{\mathrm T}\ \mathrm{m}$；若误写成先平移后旋转 $R(p+t)$，则会给出 $[1.399, 0.577, 0.300]^{\mathrm T}\ \mathrm{m}$，凭空产生 $0.277\ \mathrm{m}$ 横向错位。
+上下楼梯或急转弯伴随剧烈俯仰与偏航旋转，必须采用先旋转再平移的完整 $SE(3)$ 变换（如图 2 所示）。若历史点 $p_{t-k}=[1,0,0.2]^{\mathrm T}\ \mathrm{m}$ 经绕竖直轴旋转 $30^\circ$ 加平移 $[0.5,-0.2,0.1]^{\mathrm T}\ \mathrm{m}$，正确结果为 $[1.366, 0.300, 0.300]^{\mathrm T}\ \mathrm{m}$；若误写成先平移后旋转 $R(p+t)$，则会给出 $[1.399, 0.577, 0.300]^{\mathrm T}\ \mathrm{m}$，凭空产生 $0.277\ \mathrm{m}$ 横向错位。
 
 ![HEM 历史点云对齐](../../assets/figures/dreamwaqpp_hem_align.svg)
 
@@ -66,7 +66,7 @@ z &= g_\mu(x) + g_\sigma(x)\odot \varepsilon, \\
 \tag{4}
 $$
 
-==这属于“分布参数范围裁剪”，绝非统计学里的“截断高斯（Truncated Gaussian）”==：噪声 $\varepsilon$ 的支撑集仍是整条实数轴 $(-\infty,+\infty)$，潜变量尾部并没有被切掉。
+==这属于“分布参数范围裁剪”，绝非统计学里的“截断高斯（Truncated Gaussian）”==：噪声 $\varepsilon$ 的支撑集仍是整条实数轴 $(-\infty,+\infty)$，潜变量尾部并没有被切掉（图 3 对比了置信衰减曲线与标准差参数裁剪语义）。
 
 ![置信衰减与标准差裁剪](../../assets/figures/dreamwaqpp_confidence_clip.svg)
 

@@ -31,7 +31,11 @@
 不等式 KKT 中的互补松弛条件 $s_i \eta_i = 0$（$s_i \ge 0,\ \eta_i \ge 0$）在坐标轴原点形成了一条不可微的直角折线，直接阻碍了二阶牛顿法的应用。内点法分两步光滑化：先引入非负松弛变量将不等式改写为等式 $Cx + s = d$；再在目标函数里叠加对数障碍惩罚 $-\mu\sum_{i=1}^{m_i}\ln(s_i)$。一旦任意松弛分量 $s_i\to0^+$ 贴近边界，对数项飙升至 $+\infty$，迫使迭代点留在严格内部 $s_i > 0$。写拉格朗日函数：
 
 $$
-\mathcal{L}_\mu(x, s, \lambda, \eta) = \frac{1}{2}x^\top H x + g^\top x - \mu\sum_{i=1}^{m_i}\ln(s_i) + \lambda^\top(Ax - b) + \eta^\top(Cx + s - d).
+\begin{aligned}
+\mathcal{L}_\mu(x, s, \lambda, \eta)
+&= \frac{1}{2}x^\top H x + g^\top x - \mu\sum_{i=1}^{m_i}\ln(s_i) \\
+&\quad + \lambda^\top(Ax - b) + \eta^\top(Cx + s - d).
+\end{aligned}
 $$
 
 对 $s_i$ 求偏导并置零，得 $-\mu/s_i + \eta_i = 0$，即<span class="ekf-key">中心路径（Central Path）方程</span> $s_i\eta_i=\mu$。只要 $s_i>0,\ \mu>0$，乘子自动满足 $\eta_i=\mu/s_i>0$。连同梯度平衡与原始等式约束，得到处处光滑可微的扰动 KKT 系统：
@@ -86,19 +90,21 @@ $$
 **注意 $S^{-1}$ 的存在要求每一步严格维持 $s_i > 0$**（一旦某条约束彻底触界，$S$ 即奇异崩溃）。将 $\Delta\eta$ 代回第 1 行 $H\Delta x + A^\top\Delta\lambda + C^\top\Delta\eta = -r_d$，便压缩成只包含 $(\Delta x,\Delta\lambda)$ 的<span class="ekf-key">对称约化系统</span>：
 
 $$
-\begin{bmatrix}
+\begin{aligned}
+&\begin{bmatrix}
 H + C^\top S^{-1}\Lambda C & A^\top \\
 A & 0
 \end{bmatrix}
 \begin{bmatrix}
 \Delta x \\ \Delta \lambda
-\end{bmatrix}
-=
+\end{bmatrix} \\
+&\quad =
 -
 \begin{bmatrix}
 r_d - C^\top S^{-1}r_c + C^\top S^{-1}\Lambda r_i \\
 r_e
 \end{bmatrix}.
+\end{aligned}
 \tag{2}
 $$
 

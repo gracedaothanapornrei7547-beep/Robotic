@@ -80,7 +80,7 @@ $$
 \tag{1}
 $$
 
-式 (1) 中的偏序关系务必记牢：Reliability 上 `RELIABLE` $>$ `BEST_EFFORT`；Durability 上 `TRANSIENT_LOCAL` $>$ `VOLATILE`；而 **Deadline 比较的是周期上限，方向恰好相反**——发布端承诺的最大发送周期 $T_{\text{offered}}$ 必须不大于订阅端容忍的最长间隔 $T_{\text{requested}}$，这是联调中最容易写反的一项。至于 `History`（`KEEP_LAST` / `KEEP_ALL`）与 `Depth`，虽然不阻碍建链，但决定队列陈旧度：在频率 $f$ 下配置 `KEEP_LAST(d)` 意味着缓冲区最多滞留 $d / f$ 秒的旧帧（如 $1\ \mathrm{kHz}$ 配深度 $5$ 等价于引入最高 $5\ \mathrm{ms}$ 队列延迟），因此高频传感话题通常取 `KEEP_LAST(1)` 丢旧取新。
+式 (1) 中的偏序关系务必记牢：Reliability 上 `RELIABLE` $>$ `BEST_EFFORT`；Durability 上 `TRANSIENT_LOCAL` $>$ `VOLATILE`；而 **Deadline 比较的是周期上限，方向恰好相反**——发布端承诺的最大发送周期 $T_{\text{offered}}$ 必须不大于订阅端容忍的最长间隔 $T_{\text{requested}}$，这是联调中最容易写反的一项（兼容关系见图 3）。至于 `History`（`KEEP_LAST` / `KEEP_ALL`）与 `Depth`，虽然不阻碍建链，但决定队列陈旧度：在频率 $f$ 下配置 `KEEP_LAST(d)` 意味着缓冲区最多滞留 $d / f$ 秒的旧帧（如 $1\ \mathrm{kHz}$ 配深度 $5$ 等价于引入最高 $5\ \mathrm{ms}$ 队列延迟），因此高频传感话题通常取 `KEEP_LAST(1)` 丢旧取新。
 
 ![QoS RxO 矩阵](../../assets/figures/ros2ocs2_04_qos_rxo.svg)
 
@@ -143,9 +143,10 @@ $$
 将任意两式相加再减去第三式，例如 $I_1 + I_2 - I_3 = 2\int\rho z^2\,dV \ge 0$，同理轮换另外两轴，再结合非退化三维刚体主惯量严格为正的性质，立即得到**惯量正定与三角不等式判据**：
 
 $$
-I_i > 0\ (i=1,2,3),\qquad
-I_1+I_2 \ge I_3,\quad I_2+I_3 \ge I_1,\quad I_3+I_1 \ge I_2 .
-\tag{3}
+\begin{aligned}
+I_i &> 0\ (i=1,2,3), \\
+I_1+I_2 &\ge I_3,\quad I_2+I_3 \ge I_1,\quad I_3+I_1 \ge I_2 .
+\end{aligned} \tag{3}
 $$
 
 式 (3) 中等号仅在全部质量退化压扁到同一平面时取到；任何真实机械连杆都必须严格满足大于号。图 5 直观展示了固定 $I_3 = 0.05\ \mathrm{kg\cdot m^2}$ 时 $(I_1, I_2)$ 的合法交集区域：

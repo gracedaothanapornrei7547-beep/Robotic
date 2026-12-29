@@ -110,7 +110,7 @@ $$
 
 二次开发与排查源码时，重点盯防五个核心环节：`sync_packages()`（点云与 IMU 时间切片包裹对齐）、`IMU_Processing.hpp`（静止重力初始化与反向去畸变）、`update_iterated_dyn_share_modified()`（IKFoM 流形迭代更新，每轮重搜近邻重新拟合平面）、`map_incremental()`（维护局部移动盒与 `ikd-Tree` 增量增删）以及 `publish_odometry()`（发布 `camera_init -> body`，注意 `body` 指内置 IMU 系而非机械中心 `base_link`）。
 
-!!! warning "工程陷阱：`curvature` 字段借用约定"
+!!! warning "工程陷阱：curvature 字段借用约定"
     许多预处理实现借用 `PointXYZINormal` 的 `curvature` 字段暂存逐点相对时间偏移 $\Delta t_i$（不同驱动版本的单位可能是秒、毫秒或微秒），而非几何曲率。**绝对不可将该字段清零**——清零等于彻底摧毁去畸变时间轴。
 
 ---
@@ -158,7 +158,10 @@ $$
 在视觉-惯性系统中，IMU 测量的重力矢量将世界系铅垂方向强力锁定，因此横滚角（Roll）与俯仰角（Pitch）在局部滑窗内始终强可观，不会随时间累积漂移。真正存在规范自由度零空间、会沿长途行进产生累积漂移的，只有三维全局平移与绕重力轴的偏航角（Yaw）：
 
 $$
-\text{VINS-Mono 全局位姿图优化变量} = (x,\; y,\; z,\; \psi), \qquad \text{Roll / Pitch 由重力锁定冻结} \tag{5}
+\begin{aligned}
+\text{VINS-Mono 全局位姿图优化变量} &= (x,\; y,\; z,\; \psi), \\
+\text{Roll / Pitch} &\text{ 由重力锁定冻结}
+\end{aligned} \tag{5}
 $$
 
 在四足平台上部署 VIO 必须遵守两条硬件红线：第一，小跑落足高频冲击会引发卷帘快门相机的果冻畸变并撕裂光流，务必选用**硬件全局快门同步相机**并加装橡胶减振垫；第二，在暗光或纯白墙面场景，式 (4) 缺失梯度特征，退化机理与长直走廊的式 (2) 完全同源，需由本体腿式里程计或激光前端兜底。

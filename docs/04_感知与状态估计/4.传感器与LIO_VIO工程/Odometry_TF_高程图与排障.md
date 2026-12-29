@@ -79,7 +79,7 @@ $$
 
 ### 2.3 `pose` 住世界系、`twist` 住机体系
 
-ROS 标准消息 `nav_msgs/Odometry` 内部采用双参考系分离约定：`pose.pose` 表示 `child_frame_id` 在 `header.frame_id`（`odom`）世界系下的位姿，而 `twist.twist` 默认表达在局部 `child_frame_id`（`base_link`）机体系下，协方差亦同此分工。两者的线速度与角速度换算必须显式乘以当前姿态旋转矩阵：
+ROS 标准消息 `nav_msgs/Odometry` 内部采用双参考系分离约定：`pose.pose` 表示 `child_frame_id` 在 `header.frame_id`（`odom`）世界系下的位姿，而 `twist.twist` 默认表达在局部 `child_frame_id`（`base_link`）机体系下，协方差亦同此分工。两者的线速度与角速度换算必须显式乘以当前姿态旋转矩阵（见图 3）：
 
 $$
 \begin{aligned}

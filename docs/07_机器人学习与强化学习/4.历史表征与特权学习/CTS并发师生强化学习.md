@@ -27,7 +27,7 @@ a_t \sim \pi_\theta(\,\cdot\mid [z, o_t]\,), \qquad z = \begin{cases} z_T, & \te
 \tag{2}
 $$
 
-其中 $\operatorname{sg}(\cdot)$ 为停止梯度算子（`detach()`）。
+其中 $\operatorname{sg}(\cdot)$ 为停止梯度算子（`detach()`），前向接线如图 1 所示：
 
 ![CTS 双路径前向](../../assets/figures/cts_02_dual_path.svg)
 
@@ -55,9 +55,9 @@ L_{\mathrm{latent}} = \mathbb E_{\text{student}}\left[\frac{1}{D}\lVert z_S - \o
 \tag{4}
 $$
 
-对靶心施加 $\operatorname{sg}(z_T)$ 是为了防止师生双双坍缩为零常向量。**严禁从另一台教师机器人抓取 $z_T$ 配对当前学生样本**——姿态与接触错位会直接喂入虚假标签。
+对靶心施加 $\operatorname{sg}(z_T)$ 是为了防止师生双双坍缩为零常向量（同状态配对原则见图 2）。**严禁从另一台教师机器人抓取 $z_T$ 配对当前学生样本**——姿态与接触错位会直接喂入虚假标签。
 
-**4. 共享价值网络通道**：训练期 Critic 接入特权状态与截断后的潜变量 $V_\phi(x_t^{\mathrm{priv}}, \operatorname{sg}(z_t))$（如 Go2 MoE-CTS 实现），仅更新 $\phi$ 以压低优势方差，部署时整体裁掉。
+**4. 共享价值网络通道**：训练期 Critic 接入特权状态与截断后的潜变量 $V_\phi(x_t^{\mathrm{priv}}, \operatorname{sg}(z_t))$（如 Go2 MoE-CTS 实现），仅更新 $\phi$ 以压低优势方差，部署时整体裁掉（四条梯度通道总览见图 3）。
 
 ![同状态配对蒸馏](../../assets/figures/cts_03_same_state_pairing.svg)
 
@@ -88,7 +88,7 @@ $$
 \tag{6}
 $$
 
-学生组 PPO 同步更新共享策略头，本质上是在学生分布上直接压低有效敏感度 $L_\pi$。
+学生组 PPO 同步更新共享策略头，本质上是在学生分布上直接压低有效敏感度 $L_\pi$（协变量偏移对比见图 4）。
 
 ![协变量偏移与在线纠偏](../../assets/figures/cts_05_covariate_shift.svg)
 
@@ -112,7 +112,7 @@ $$
 \tag{8}
 $$
 
-$r_T=0.75$ 时仅需 $168.75\ \mathrm{MiB}$，相比纯学生环境（$r_T=0$ 需 $675.00\ \mathrm{MiB}$）省下 $506.25\ \mathrm{MiB}$ 显存。
+$r_T=0.75$ 时仅需 $168.75\ \mathrm{MiB}$，相比纯学生环境（$r_T=0$ 需 $675.00\ \mathrm{MiB}$）省下 $506.25\ \mathrm{MiB}$ 显存（各比例显存对照见图 5）。
 
 ![历史缓存显存对比](../../assets/figures/cts_06_history_memory.svg)
 
@@ -131,7 +131,7 @@ $$
 
 ## 4. 两步串行调度、选型对比与部署裁剪
 
-“并发（Concurrent）”指师生同处交互闭环协同演化，但在代码层面（如 `on_policy_runner_cts.py`）每轮 Iteration 仍分**两步串行、两个独立优化器**：① 先遍历合并 Rollout 执行多 Epoch PPO 更新（同步更新 $E_T$、$\pi_\theta$ 与 $V_\phi$）；② 再仅取学生子集的同状态配对 $(H_t,x_t^{\mathrm{priv}})$，无梯度计算 $z_T$ 作为靶心，用独立优化器更新 $E_S$。
+“并发（Concurrent）”指师生同处交互闭环协同演化，但在代码层面（如 `on_policy_runner_cts.py`）每轮 Iteration 仍分**两步串行、两个独立优化器**（图 6）：① 先遍历合并 Rollout 执行多 Epoch PPO 更新（同步更新 $E_T$、$\pi_\theta$ 与 $V_\phi$）；② 再仅取学生子集的同状态配对 $(H_t,x_t^{\mathrm{priv}})$，无梯度计算 $z_T$ 作为靶心，用独立优化器更新 $E_S$。
 
 ![训练调度与部署裁剪](../../assets/figures/cts_07_schedule_deploy.svg)
 

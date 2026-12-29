@@ -137,7 +137,10 @@ $$
 训练时不需要模拟整条去噪链，只需随机抽取扩散步 $k \sim \mathcal U\{1,\dots,K\}$ 与噪声 $\varepsilon$，构造加噪动作 $A_t^k$，让噪声预测网络 $\varepsilon_\theta(A_t^k, k, O_t)$ 预测注入的噪声本身：
 
 $$
-\mathcal L_{\mathrm{diff}}(\theta) = \mathbb E_{k,\, A_t^0,\, O_t,\, \varepsilon}\Big[\big\lVert \varepsilon - \varepsilon_\theta\big(\sqrt{\bar\alpha_k}A_t^0 + \sqrt{1-\bar\alpha_k}\,\varepsilon,\ k,\ O_t\big)\big\rVert_2^2\Big]
+\begin{aligned}
+\mathcal L_{\mathrm{diff}}(\theta) = \mathbb E_{k,\, A_t^0,\, O_t,\, \varepsilon}\Big[\big\lVert \varepsilon - \varepsilon_\theta\big(&\sqrt{\bar\alpha_k}A_t^0 \\
+&+ \sqrt{1-\bar\alpha_k}\,\varepsilon,\ k,\ O_t\big)\big\rVert_2^2\Big]
+\end{aligned}
 \tag{7}
 $$
 
@@ -146,7 +149,10 @@ $$
 原因在于预测对象变了：$\varepsilon_\theta$ 预测的不是干净动作 $A_t^0$，而是给定当前含噪点 $A_t^k$ 与观测 $O_t$ 下的条件期望噪声 $\mathbb E[\varepsilon\mid A_t^k, O_t]$。由 Tweedie 恒等式，它严格正比于加噪分布的对数密度梯度（即得分场）：
 
 $$
-\nabla_{A_t^k} \log p(A_t^k \mid O_t) = -\frac{1}{\sqrt{1 - \bar\alpha_k}}\,\mathbb E[\varepsilon \mid A_t^k, O_t] \approx -\frac{1}{\sqrt{1 - \bar\alpha_k}}\,\varepsilon_\theta(A_t^k, k, O_t)
+\begin{aligned}
+\nabla_{A_t^k} \log p(A_t^k \mid O_t) &= -\frac{1}{\sqrt{1 - \bar\alpha_k}}\,\mathbb E[\varepsilon \mid A_t^k, O_t] \\
+&\approx -\frac{1}{\sqrt{1 - \bar\alpha_k}}\,\varepsilon_\theta(A_t^k, k, O_t)
+\end{aligned}
 \tag{8}
 $$
 

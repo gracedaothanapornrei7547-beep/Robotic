@@ -36,7 +36,12 @@ $$
 当底层执行机构本身接收增量脉冲或速度增量指令时，可以将相邻两拍的位置式反馈相减（假设无滤波、无饱和且无状态重置），消去显式积分变量 $z_k$ 得到增量式 PID：
 
 $$
-\boxed{\Delta u_{\mathrm{fb}, k} = K_p (e_k - e_{k-1}) + K_i T_s e_k + \frac{K_d}{T_s}(e_k - 2e_{k-1} + e_{k-2})} \tag{2}
+\boxed{
+\begin{aligned}
+\Delta u_{\mathrm{fb}, k} &= K_p (e_k - e_{k-1}) + K_i T_s e_k \\
+&\quad + \frac{K_d}{T_s}(e_k - 2e_{k-1} + e_{k-2})
+\end{aligned}
+} \tag{2}
 $$
 
 总输出按 $u_{\mathrm{fb}, k} = u_{\mathrm{fb}, k-1} + \Delta u_{\mathrm{fb}, k}$ 递推并叠加当前拍前馈 $u_k = u_{\mathrm{ff}, k} + u_{\mathrm{fb}, k}$（若在总输出层作累加，必须同步加上前馈增量 $\Delta u_{\mathrm{ff}, k} = u_{\mathrm{ff}, k} - u_{\mathrm{ff}, k-1}$）。

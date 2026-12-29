@@ -45,7 +45,8 @@
 
   <!-- 俯仰角速度弧 -->
   <path d="M 88 102 A 26 26 0 0 1 114 84" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-a)"/>
-  <text x="20" y="84" text-anchor="start" font-size="11.5" fill="#b45309">omega_y = 1 rad/s</text>
+  <text x="16" y="82" text-anchor="start" font-size="11.5" fill="#b45309">omega_y =</text>
+  <text x="16" y="98" text-anchor="start" font-size="11.5" fill="#b45309">1 rad/s</text>
 
   <!-- 腿连杆与向量 p_f^B -->
   <line x1="182" y1="140" x2="218" y2="198" stroke="#334155" stroke-width="3"/>
@@ -55,12 +56,13 @@
 
   <!-- 相对矢量虚线 -->
   <line x1="138" y1="124" x2="194" y2="252" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-b)"/>
-  <text x="22" y="182" text-anchor="start" font-size="11.5" fill="#1d4ed8">p_f^B = [0.20, 0.14, -0.25]</text>
+  <text x="20" y="176" text-anchor="start" font-size="11.5" fill="#1d4ed8">p_f^B =</text>
+  <text x="20" y="193" text-anchor="start" font-size="11.5" fill="#1d4ed8">[0.20, 0.14, -0.25]</text>
 
   <!-- 杆臂诱导速度 -->
   <line x1="196" y1="256" x2="118" y2="220" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-r)"/>
-  <text x="22" y="226" text-anchor="start" font-size="11.5" font-weight="700" fill="#dc2626">omega x p_f^B</text>
-  <text x="22" y="244" text-anchor="start" font-size="11.5" fill="#b91c1c">[-0.25, 0, -0.20] m/s</text>
+  <text x="12" y="229" text-anchor="start" font-size="11.5" font-weight="700" fill="#dc2626">omega x p_f^B</text>
+  <text x="12" y="246" text-anchor="start" font-size="11.5" fill="#b91c1c">[-0.25, 0, -0.20] m/s</text>
 
   <!-- 底部算例对照 -->
   <rect x="20" y="280" width="324" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
@@ -74,17 +76,17 @@
   <!-- 支撑腿卡片 -->
   <rect x="378" y="76" width="322" height="106" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
   <text x="539" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">支撑腿（tau_i = 1.0，锚定地面）</text>
-  <text x="392" y="120" text-anchor="start" font-size="11.5" fill="#334155">足端位置过程噪声 q_f = sigma_f^2 dt（极小，锁定足端）</text>
-  <text x="392" y="140" text-anchor="start" font-size="11.5" fill="#334155">相对位置量测方差 r_p = 0.005^2（信任正运动学）</text>
-  <text x="392" y="160" text-anchor="start" font-size="11.5" fill="#334155">速度/高度方差 r_v = 0.08^2, r_h = 0.005^2（强锚定）</text>
+  <text x="388" y="120" text-anchor="start" font-size="11.5" fill="#334155">足端过程噪声 q_f = sigma_f^2 dt（极小，锁定足端）</text>
+  <text x="388" y="140" text-anchor="start" font-size="11.5" fill="#334155">相对位置量测方差 r_p = 0.005^2（信任正运动学）</text>
+  <text x="388" y="160" text-anchor="start" font-size="11.5" fill="#334155">速度/高度 r_v = 0.08^2, r_h = 0.005^2（强锚定）</text>
 
   <!-- 摆动腿卡片 -->
   <rect x="378" y="198" width="322" height="114" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
   <text x="539" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">摆动腿（tau_i = 0.0，切断速度与高度锚定）</text>
-  <text x="392" y="242" text-anchor="start" font-size="11.5" fill="#334155">过程噪声 q_f 膨胀 101 倍（允许足端随运动学自由移动）</text>
-  <text x="392" y="262" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f766e">相对位置 r_p 不膨胀（始终由编码器正运动学决定）</text>
-  <text x="392" y="282" text-anchor="start" font-size="11.5" fill="#b91c1c">速度/高度方差 r_v, r_h 膨胀 10001 倍（屏蔽悬空假观测）</text>
-  <text x="392" y="302" text-anchor="start" font-size="11.5" fill="#475569">单步更新: 4 次 7x7 等价 28x28 批更新，计算量降 16 倍</text>
+  <text x="388" y="242" text-anchor="start" font-size="11.5" fill="#334155">过程噪声 q_f 膨胀 101 倍（允许足端随运动学自由移动）</text>
+  <text x="388" y="262" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f766e">相对位置 r_p 不膨胀（始终由编码器正运动学决定）</text>
+  <text x="388" y="282" text-anchor="start" font-size="11.5" fill="#b91c1c">速度/高度 r_v, r_h 膨胀 10001 倍（屏蔽悬空假观测）</text>
+  <text x="388" y="302" text-anchor="start" font-size="11.5" fill="#475569">单步: 4 次 7x7 等价 28x28 批更新，计算量降 16 倍</text>
 
   <!-- 右下红线 -->
   <rect x="378" y="324" width="322" height="28" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>

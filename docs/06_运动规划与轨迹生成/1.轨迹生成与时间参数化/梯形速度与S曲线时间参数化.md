@@ -65,7 +65,7 @@ $$
     取 $v_m=60^\circ/\mathrm{s}$、$a_m=120^\circ/\mathrm{s}^2$，对称分界阈值 $v_m^2/a_m=30^\circ$：
     - **对称长行程（$D=90^\circ \ge 30^\circ$）**：$t_a=0.5\,\mathrm{s}$，$t_c=90/60-0.5=1.0\,\mathrm{s}$，总耗时 $T=2.00\,\mathrm{s}$，相比五次多项式的 $2.8125\,\mathrm{s}$ 直接提速 $28.9\%$。
     - **对称短行程（$D=20^\circ < 30^\circ$）**：自动切入三角形，$v_p=\sqrt{20\times 120}\approx 48.99^\circ/\mathrm{s}$，$T=2\sqrt{20/120}\approx 0.8165\,\mathrm{s}$。
-    - **非对称短行程（$d_m=80^\circ/\mathrm{s}^2,\; D=20^\circ$）**：门槛升至 $D_{\mathrm{thresh}}=\tfrac12\times 60^2(1/120+1/80)=37.50^\circ$；由式 (3) 解出 $v_p\approx 43.82^\circ/\mathrm{s}$、$t_{\mathrm{acc}}\approx 0.3651\,\mathrm{s}$、$t_{\mathrm{dec}}\approx 0.5477\,\mathrm{s}$、$T\approx 0.9129\,\mathrm{s}$，面积复核 $\tfrac12 v_p T=20.00^\circ$。
+    - **非对称短行程（$d_m=80^\circ/\mathrm{s}^2,\; D=20^\circ$）**：门槛升至 $D_{\mathrm{thresh}}=\tfrac12\times 60^2(1/120+1/80)=37.50^\circ$；由式 (3) 解出 $v_p\approx 43.82^\circ/\mathrm{s}$、$t_{\mathrm{acc}}\approx 0.3651\,\mathrm{s}$、$t_{\mathrm{dec}}\approx 0.5477\,\mathrm{s}$、$T\approx 0.9129\,\mathrm{s}$，面积复核 $\tfrac12 v_p T=20.00^\circ$（波形对比见图 1）。
 
 ![梯形速度与短行程三角形退化](../../assets/figures/plan_trap_vs_triangle.svg)
 
@@ -143,7 +143,7 @@ v_p &= a_m(t_j+t_b), \qquad T = 2(2t_j+t_b)
 \tag{7}
 $$
 
-整个四分支判定树完全闭式、无需任何数值迭代，且在所有边界点连续衔接、段时长严格非负。
+整个四分支判定树完全闭式、无需任何数值迭代，且在所有边界点连续衔接、段时长严格非负（四分支加速度形态对比见图 2）。
 
 ![四分支加速度形态](../../assets/figures/plan_scurve_4branch_regimes.svg)
 
@@ -173,6 +173,8 @@ $$
 | $1.75$ | 第 5 段末（$-j_m$） | $81.25$ | $45.0$ | $-120$ |
 | $2.00$ | 第 6 段末（$0$） | $88.75$ | $15.0$ | $-120$ |
 | $2.25$ | 第 7 段末（$+j_m$） | $90.00$ | $0.0$ | $0$ |
+
+其速度与加速度波形见图 3：
 
 ![七段 S 曲线波形](../../assets/figures/plan_scurve_7seg_profile.svg)
 

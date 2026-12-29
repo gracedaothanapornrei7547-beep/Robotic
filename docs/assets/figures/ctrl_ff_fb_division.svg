@@ -21,7 +21,7 @@
   <text x="443" y="220" font-size="11.5" fill="#64748b" text-anchor="end">t</text>
   <text x="269" y="98" font-size="11.5" fill="#64748b">q</text>
   <path d="M280 190 L350 120 L445 120" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <text x="405" y="112" font-size="11.5" fill="#64748b">目标 q<tspan dy="3" font-size="9.5">d</tspan></text>
+  <text x="415" y="103" font-size="11.5" fill="#64748b">目标 q<tspan dy="3" font-size="9.5">d</tspan></text>
   <polyline points="280,190 335,168 375,132 405,112 430,126 445,121" fill="none" stroke="#d97706" stroke-width="2.4"/>
   <text x="360" y="262" font-size="11.5" fill="#334155" text-anchor="middle">先出错再纠偏，滞后且需高增益</text>
 

@@ -62,7 +62,8 @@ $$
 \begin{aligned}
 \dot v_{\mathrm{true}}
 &\approx R(\bar q)\big(I + [\delta\theta]_\times\big)\big(\hat a - \delta b_a - n_a\big) + g^w \\
-&= R(\bar q)\hat a + g^w + R(\bar q)[\delta\theta]_\times \hat a - R(\bar q)\delta b_a - R(\bar q)n_a - \underbrace{R(\bar q)[\delta\theta]_\times(\delta b_a + n_a)}_{\text{二阶小量舍去}}
+&= R(\bar q)\hat a + g^w + R(\bar q)[\delta\theta]_\times \hat a - R(\bar q)\delta b_a \\
+&\quad - R(\bar q)n_a - \underbrace{R(\bar q)[\delta\theta]_\times(\delta b_a + n_a)}_{\text{二阶小量舍去}}
 \end{aligned}
 $$
 
@@ -135,7 +136,7 @@ $$
 
 ## 3. 量测更新、链式雅可比与指数流形注入 {: .derivation-heading }
 
-### 3.1 零均值先验化简与 16$\to$15 链式雅可比
+### 3.1 零均值先验化简与 16 $\to$ 15 链式雅可比
 
 在量测更新阶段，因为名义轨 $\bar x^-$ 已经吸纳了全部均值演进，所以先验误差期望严格为零（$\widehat{\delta x}^- = 0$）。一旦外部观测 $z = h(\bar x^- \boxplus \delta x) + n$ 抵达，创新 $y = z - h(\bar x^-)$ 的更新直接化简为：
 

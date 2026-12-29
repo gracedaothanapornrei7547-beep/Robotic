@@ -133,7 +133,7 @@ m[c]_\times^T & m I_3
 \end{bmatrix}. \tag{8}
 $$
 
-由于 $m, c, I_c$ 在连杆局部坐标系中全为恒定几何参数，==$\mathcal{I}_i$ 只在机器人模型初始化时计算一次即可永久固化为常矩阵==，所有构型旋转和平移耦合均被封装进帧间矩阵 $X_i(q_i)$ 中。这正是现代刚体库用 6D 空间向量替代世界系三维公式的核心加速秘诀。
+由于 $m, c, I_c$ 在连杆局部坐标系中全为恒定几何参数，==$\mathcal{I}_i$ 只在机器人模型初始化时计算一次即可永久固化为常矩阵==，所有构型旋转和平移耦合均被封装进帧间矩阵 $X_i(q_i)$ 中（空间对偶关系见图 2）。这正是现代刚体库用 6D 空间向量替代世界系三维公式的核心加速秘诀。
 
 ![空间对偶](../../assets/figures/rnea_spatial_duality.svg)
 
@@ -172,7 +172,7 @@ $$
 a_{\mathrm{cl},i} = a_{\mathrm{sp},i} + \omega_i \times v_{O_i} . \tag{11}
 $$
 
-千万不要以为这一项微不足道：取 $\omega_i = [0, 0, 2]^T\ \mathrm{rad/s}$、$v_{O_i} = [1, 0, 0]^T\ \mathrm{m/s}$，即使空间线加速度为 $0$，交叉项 $\omega_i \times v_{O_i} = [0, 2, 0]^T\ \mathrm{m/s^2}$ 也高达 $2\ \mathrm{m/s^2}$！因此，计算 WBC/OSC 所需的任务空间偏置加速度 $\dot J\dot q$ 时，务必关闭重力与加速度、提取**经典加速度**（对应 Pinocchio 的 `getFrameClassicalAcceleration`）：
+千万不要以为这一项微不足道：取 $\omega_i = [0, 0, 2]^T\ \mathrm{rad/s}$、$v_{O_i} = [1, 0, 0]^T\ \mathrm{m/s}$，即使空间线加速度为 $0$，交叉项 $\omega_i \times v_{O_i} = [0, 2, 0]^T\ \mathrm{m/s^2}$ 也高达 $2\ \mathrm{m/s^2}$（见图 3）！因此，计算 WBC/OSC 所需的任务空间偏置加速度 $\dot J\dot q$ 时，务必关闭重力与加速度、提取**经典加速度**（对应 Pinocchio 的 `getFrameClassicalAcceleration`）：
 
 $$
 \dot J_k \dot q = \begin{bmatrix}\alpha_k \\ a_{\mathrm{cl},k}\end{bmatrix}_{\ddot q = 0,\ g_0 = 0}. \tag{12}
@@ -190,7 +190,7 @@ $$
 \tau = M(q)\ddot q + C(q,\dot q)\dot q + G(q) - J_{\mathrm{ext}}^T f_{\mathrm{ext}} + I_a\ddot q + b\dot q . \tag{13}
 $$
 
-只需按需开关 $\dot q, \ddot q, g_0$（调用前须置 $f_{\mathrm{ext}}=0$），同一个 RNEA 函数即可无痛复用为全控制栈所需的五种核心算子：
+只需按需开关 $\dot q, \ddot q, g_0$（调用前须置 $f_{\mathrm{ext}}=0$），同一个 RNEA 函数即可无痛复用为全控制栈所需的五种核心算子（见图 4）：
 
 $$
 \begin{aligned}
@@ -210,7 +210,7 @@ $$
 
 ## 5. 2R 基准算例与拉格朗日法交叉核验
 
-沿用 [拉格朗日动力学](拉格朗日动力学.md) 统一 2R 基准模型：$L_1=0.5\ \mathrm{m},\ L_2=0.4\ \mathrm{m},\ m_1=2\ \mathrm{kg},\ m_2=1\ \mathrm{kg}$，质心在中点，$I_1=0.0416667\ \mathrm{kg\cdot m^2},\ I_2=0.0133333\ \mathrm{kg\cdot m^2}$，$g_0 = [0, -9.81, 0]^T\ \mathrm{m/s^2}$，取直角构型 $q = [0, \pi/2]^T$。
+沿用 [拉格朗日动力学](拉格朗日动力学.md) 统一 2R 基准模型：$L_1=0.5\ \mathrm{m},\ L_2=0.4\ \mathrm{m},\ m_1=2\ \mathrm{kg},\ m_2=1\ \mathrm{kg}$，质心在中点，$I_1=0.0416667\ \mathrm{kg\cdot m^2},\ I_2=0.0133333\ \mathrm{kg\cdot m^2}$，$g_0 = [0, -9.81, 0]^T\ \mathrm{m/s^2}$，取直角构型 $q = [0, \pi/2]^T$（见图 5）。
 
 ![2R 算例模型](../../assets/figures/rnea_2r_model.svg)
 
@@ -218,7 +218,7 @@ $$
 
 ### 5.1 静止加速工况：$\dot q = 0,\ \ddot q = [2, 0]^T$
 
-此时 $z_1=z_2=[0,0,1]^T,\ r_1=[0.25,0,0]^T,\ r_{12}=[0.5,0,0]^T,\ r_2=[0,0.2,0]^T$（单位 $\mathrm{m}$）。正向递推得 $\alpha_1=\alpha_2=[0,0,2]^T\ \mathrm{rad/s^2}$，线加速度为 $a_{c1}=[0, 0.5, 0]^T$、$a_{O_2}=[0, 1.0, 0]^T$、$a_{c2}=[-0.4, 1.0, 0]^T\ \mathrm{m/s^2}$。由式 (1) 算净负载：
+此时 $z_1=z_2=[0,0,1]^T$、$r_1=[0.25,0,0]^T$、$r_{12}=[0.5,0,0]^T$、$r_2=[0,0.2,0]^T$（单位 $\mathrm{m}$）。正向递推得 $\alpha_1=\alpha_2=[0,0,2]^T\ \mathrm{rad/s^2}$，线加速度为 $a_{c1}=[0, 0.5, 0]^T$、$a_{O_2}=[0, 1.0, 0]^T$、$a_{c2}=[-0.4, 1.0, 0]^T\ \mathrm{m/s^2}$。由式 (1) 算净负载：
 
 $$
 \begin{aligned}
@@ -228,7 +228,7 @@ N_1 &= 0.0833333\ \mathrm{N\cdot m}, \qquad N_2 = 0.0266667\ \mathrm{N\cdot m}.
 \end{aligned}
 $$
 
-反向回传投影（取 $z$ 分量 $r_x F_y - r_y F_x$）：
+反向回传投影（取 $z$ 分量 $r_x F_y - r_y F_x$，数值流程见图 6）：
 
 $$
 \begin{aligned}

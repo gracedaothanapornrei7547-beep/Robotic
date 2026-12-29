@@ -62,15 +62,18 @@ $$
 
 $$
 \boxed{\begin{aligned}
-\Delta R_{ij} &\triangleq R_i^T R_j = \prod_{t\in[t_i,t_j)} \operatorname{Exp}\big(( \omega_{m,t} - b_{g,i})\,dt\big),\\
-\Delta v_{ij} &\triangleq R_i^T\left(v_j - v_i - g^w \Delta t_{ij}\right) = \int_{t_i}^{t_j} \Delta R_{it}\left(a_{m,t}-b_{a,i}\right) dt,\\
-\Delta p_{ij} &\triangleq R_i^T\left(p_j - p_i - v_i \Delta t_{ij} - \frac{1}{2} g^w \Delta t_{ij}^2\right) = \int_{t_i}^{t_j}\!\!\int_{t_i}^t \Delta R_{i\tau}\left(a_{m,\tau}-b_{a,i}\right) d\tau\,dt.
+\Delta R_{ij} &\triangleq R_i^T R_j \\
+&= \prod_{t\in[t_i,t_j)} \operatorname{Exp}\big(( \omega_{m,t} - b_{g,i})\,dt\big),\\
+\Delta v_{ij} &\triangleq R_i^T\left(v_j - v_i - g^w \Delta t_{ij}\right) \\
+&= \int_{t_i}^{t_j} \Delta R_{it}\left(a_{m,t}-b_{a,i}\right) dt,\\
+\Delta p_{ij} &\triangleq R_i^T\left(p_j - p_i - v_i \Delta t_{ij} - \frac{1}{2} g^w \Delta t_{ij}^2\right) \\
+&= \int_{t_i}^{t_j}\!\!\int_{t_i}^t \Delta R_{i\tau}\left(a_{m,\tau}-b_{a,i}\right) d\tau\,dt.
 \end{aligned}} \tag{1}
 $$
 
 式 (1) 右端彻底消失了 $(R_i, v_i, p_i)$ 的踪影——这就是图 1 右侧“无论优化器如何调整起点位姿与速度，积分结果均可直接复用”的代数根源。
 
-!!! warning "常见符号红线：$\Delta p_{ij}$ 不是两帧位置差"
+!!! warning "常见符号红线：预积分位移增量 Δp_ij 不是两帧位置差"
     即使 $R_i = I_3$，$\Delta p_{ij} \neq p_j - p_i$。预积分位移增量不仅投影在起始机体系 $B_i$ 下，而且已经扣除了初速度惯性位移 $v_i\Delta t_{ij}$ 与重力自由落体位移 $\frac{1}{2}g^w\Delta t_{ij}^2$。任何将其直接当作视觉平移或里程计位移对齐的做法都会产生严重偏差。
 
 ### 2.2 离散递推与一阶零偏雅可比补偿

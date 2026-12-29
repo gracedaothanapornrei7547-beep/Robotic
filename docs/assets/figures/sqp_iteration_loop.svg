@@ -23,12 +23,11 @@
 <rect x="240" y="190" width="170" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
 <text x="325.0" y="220.0" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="bold">更新轨迹</text>
 <text x="325.0" y="240.0" text-anchor="middle" font-size="13" fill="#0f172a">乘子取 QP 乘子</text>
-<path d="M 240 225 L 22 225 L 22 105 L 38 105" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
-<circle cx="22" cy="225" r="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M 240 225 L 22 225 L 22 105 L 40 105" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arp)"/>
 <text x="330" y="295" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="bold">未收敛：沿紫线重新线性化</text>
 <rect x="40" y="285" width="180" height="52" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
 <text x="130.0" y="316.0" text-anchor="middle" font-size="12.5" fill="#0f172a" font-weight="bold">残差达阈值 → 输出</text>
-<path d="M 115 140 L 115 283" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arg)"/>
+<path d="M 115 140 L 115 285" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arg)"/>
 <text x="590" y="295" text-anchor="middle" font-size="12" fill="#dc2626">局部 QP 不可行时先松弛，</text>
 <text x="590" y="315" text-anchor="middle" font-size="12" fill="#dc2626">不要直接接受无步长结果</text>
 </svg>

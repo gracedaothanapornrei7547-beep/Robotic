@@ -18,7 +18,7 @@
 
   <line x1="175" y1="154" x2="505" y2="154" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6,4"/>
   <line x1="340" y1="154" x2="452" y2="154" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
-  <text x="462" y="159" font-size="13" font-weight="700" fill="#0f766e">切方向 d ∈ ker(J<tspan dy="3" font-size="9.5">c</tspan><tspan dy="-3">)</tspan></text>
+  <text x="462" y="144" font-size="13" font-weight="700" fill="#0f766e">切方向 d ∈ ker(J<tspan dy="3" font-size="9.5">c</tspan><tspan dy="-3">)</tspan></text>
 
   <line x1="340" y1="154" x2="340" y2="68" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
   <text x="326" y="80" text-anchor="end" font-size="13" font-weight="700" fill="#1d4ed8">−∇J（目标下降）</text>

@@ -24,8 +24,7 @@
 <line x1="168" y1="130" x2="204" y2="130" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
 <line x1="252" y1="130" x2="292" y2="130" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
 <line x1="452" y1="130" x2="512" y2="130" stroke="#475569" stroke-width="1.8" marker-end="url(#as)"/>
-<path d="M602 168 L602 238 L228 238 L228 158" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ap)"/>
-<circle cx="602" cy="238" r="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.8"/>
+<path d="M602 168 L602 238 L228 238 L228 155" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ap)"/>
 <text x="415" y="228" font-size="12.5" fill="#7c3aed" text-anchor="middle">位置反馈（紫色闭环）</text>
 <rect x="150" y="262" width="420" height="48" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
 <text x="360.0" y="286.0" font-size="13" fill="#1e293b" text-anchor="middle">能量变化率只剩阻尼耗散，不大于零</text>

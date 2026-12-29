@@ -40,10 +40,12 @@
   <text x="204.0" y="193.8" font-size="11.5" font-weight="700" fill="#5b21b6" text-anchor="start">衔接点 (0.25, 1.39)</text>
 
   <circle cx="136.0" cy="156.3" r="4" fill="#2563eb"/>
-  <text x="144.0" y="160.3" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="start">(0, 2.89)</text>
+  <text x="130.0" y="188.0" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="end">(0, 2.89)</text>
 
   <circle cx="76.0" cy="83.8" r="4" fill="#2563eb"/>
-  <text x="84.0" y="87.8" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="start">(−0.25, 5.39)</text>
+  <line x1="76.0" y1="88.5" x2="86.0" y2="136.0" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="68.0" y="150.0" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="start">(−0.25,</text>
+  <text x="68.0" y="164.0" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="start">5.39)</text>
 
   <text x="208" y="114" font-size="11.5" font-weight="600" fill="#dc2626" text-anchor="start">纯对数障碍 −μ ln h</text>
 

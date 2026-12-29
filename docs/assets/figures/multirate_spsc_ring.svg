@@ -27,8 +27,8 @@
 <line x1="548" y1="118" x2="564" y2="118" stroke="#2563eb" stroke-width="1.8"/><polygon points="564,118 555.8,121.7 555.8,114.3" fill="#2563eb"/>
 <text x="335" y="80" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="bold">写指针</text>
 <line x1="335" y1="84" x2="335" y2="90" stroke="#7c3aed" stroke-width="1.8"/><polygon points="335,90 331.3,81.8 338.7,81.8" fill="#7c3aed"/>
-<text x="197" y="168" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold">读指针</text>
-<line x1="197" y1="162" x2="197" y2="148" stroke="#2563eb" stroke-width="1.8"/><polygon points="197,148 200.7,156.2 193.3,156.2" fill="#2563eb"/>
+<text x="197" y="176" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold">读指针</text>
+<line x1="197" y1="160" x2="197" y2="148" stroke="#2563eb" stroke-width="1.8"/><polygon points="197,148 200.7,156.2 193.3,156.2" fill="#2563eb"/>
 <text x="360" y="196" font-size="12.5" fill="#475569" text-anchor="middle">先写满数据格，再以 release 发布写指针；消费者以 acquire 读到新指针后才读数据</text>
 <rect x="60" y="224" width="270" height="78" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
 <text x="195" y="250" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold">缓存行甲：只放写指针</text>

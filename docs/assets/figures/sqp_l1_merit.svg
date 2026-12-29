@@ -1,17 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" style="font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
 <marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
-<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+<marker id="ars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
 <rect width="720" height="340" fill="#ffffff"/>
 <text x="360.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">L1 价值函数：罚权重越过乘子阈值才保证下降方向</text>
 <line x1="90" y1="275" x2="650" y2="275" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
 <line x1="90" y1="275" x2="90" y2="70" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
 <text x="655" y="280" text-anchor="start" font-size="12" fill="#0f172a">罚权重</text>
 <text x="90" y="58" text-anchor="middle" font-size="12" fill="#0f172a">方向导数</text>
-<line x1="90" y1="205" x2="650" y2="205" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<line x1="90" y1="205" x2="650" y2="205" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ars)" stroke-dasharray="5 4"/>
 <text x="635" y="195" text-anchor="middle" font-size="12" fill="#64748b">零</text>
-<line x1="150" y1="165" x2="560" y2="272" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/>
-<line x1="360" y1="275" x2="360" y2="226" stroke="#dc2626" stroke-width="1.6" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<line x1="150" y1="165" x2="560" y2="272" stroke="#2563eb" stroke-width="3" marker-end="url(#arb)"/>
+<line x1="360" y1="275" x2="360" y2="226" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)" stroke-dasharray="5 4"/>
 <circle cx="360" cy="220" r="6" fill="#dc2626" stroke="#0f172a" stroke-width="1.4"/>
 <text x="360" y="298" text-anchor="middle" font-size="12.5" fill="#dc2626" font-weight="bold">乘子无穷范数阈值</text>
 <text x="215" y="130" text-anchor="middle" font-size="12.5" fill="#dc2626">罚太小：上界可能为正</text>

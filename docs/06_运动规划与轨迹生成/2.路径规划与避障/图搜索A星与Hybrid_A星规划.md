@@ -84,6 +84,8 @@ $$
 | 欧氏启发 A\* ($h_{\mathrm{euc}}$) | $(0,0)\to(1,1)\to(2,1)\to(3,2)\to(4,3)\to(4,4)$ | $2+3\sqrt2\approx6.2426$ | $9$ | 扩展缩减 $57\%$，但 $h_{\mathrm{euc}}$ 略低于 $h_{\mathrm{oct}}$ |
 | Octile 启发 A\* ($h_{\mathrm{oct}}$) | $(0,0)\to(1,1)\to(2,1)\to(3,2)\to(4,3)\to(4,4)$ | $2+3\sqrt2\approx6.2426$ | $9$ | 最紧可采纳启发，逐拍代价精确等于 $6.2426$ |
 
+上述栅格算例沿途各节点的 $(g, f)$ 数值与绕障决策如图 2 左所示（右栏则示意了下一节将在连续三维状态空间中展开的自行车运动原语）：
+
 ![5x5 栅格 A* 算例与自行车运动原语](../../assets/figures/astar_worked_grid_and_primitives.svg)
 
 *图 2　左：表列 $5\times 5$ 栅格算例中沿最优路径的 $(g, f)$ 精确数值及障碍绕行；右：Hybrid A\* 在三维状态空间中展开的前向与倒车圆弧运动原语。*
@@ -146,7 +148,10 @@ $$
 由于三维姿态桶 $(x,y,\theta)$ 中加入了转弯半径和障碍物双重约束，仅用二维欧氏距离作为启发函数显得过于乐观——例如车头背对终点、旁边又是窄墙时，欧氏距离接近零，真实掉头轨迹却很长。Hybrid A\* 因此取**两项互为补充的下界启发最大值**：
 
 $$
-h_{\mathrm{hybrid}}(x,y,\theta) = \max\Big(h_{\mathrm{non\text{-}holonomic}}(x,y,\theta),\;\; h_{\mathrm{2D\text{-}obs}}(x,y)\Big)
+\begin{aligned}
+h_{\mathrm{hybrid}}(x,y,\theta) = \max\Big(& h_{\mathrm{non\text{-}holonomic}}(x,y,\theta), \\
+& h_{\mathrm{2D\text{-}obs}}(x,y)\Big)
+\end{aligned}
 \tag{5}
 $$
 

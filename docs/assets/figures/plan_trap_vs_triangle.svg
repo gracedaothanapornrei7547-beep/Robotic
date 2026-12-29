@@ -47,7 +47,7 @@
 <text x="636.0" y="322.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal">0.8</text>
 <text x="688.0" y="322.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal">1.0</text>
 <text x="560.0" y="128.0" font-size="12.5" fill="#047857" text-anchor="middle" font-weight="normal">对称：峰值 49.0°/s，总时长 0.816 s</text>
-<rect x="448" y="190" width="254" height="22" rx="3" fill="#ffffff" opacity="0.92"/>
+<rect x="448" y="190" width="254" height="22" rx="3" fill="#ffffff" opacity="1"/>
 <text x="575.0" y="205.0" font-size="12.5" fill="#b45309" text-anchor="middle" font-weight="normal">非对称：峰值 43.8°/s，总时长 0.913 s</text>
 <text x="360.0" y="352.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="normal">时间 t（s）；行程小于加减速门槛时巡航时长为零，而不是负数</text>
 </svg>

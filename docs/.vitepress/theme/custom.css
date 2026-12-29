@@ -262,7 +262,15 @@
   color: var(--vp-c-brand-1);
 }
 
-/* 5. 三线学术表格（100% 满宽、无杂乱竖线、清爽表头与悬停行） */
+/* 5. 三线学术表格（100% 满宽、无杂乱竖线、清爽表头与悬停行，外层由 .kb-table-wrap 兜底横向滚动） */
+.vp-doc .kb-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.35rem 0;
+}
+
 .vp-doc table {
   display: table;
   width: 100%;
@@ -272,6 +280,11 @@
   line-height: 1.65;
   border-top: 2px solid var(--vp-c-text-2);
   border-bottom: 2px solid var(--vp-c-text-2);
+}
+
+.vp-doc .kb-table-wrap > table {
+  margin: 0;
+  width: 100%;
 }
 
 .vp-doc thead tr {
@@ -292,14 +305,6 @@
   font-weight: 650;
   color: var(--vp-c-text-1);
   white-space: normal;
-}
-
-@media (max-width: 768px) {
-  .vp-doc table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
 }
 
 .vp-doc tbody tr:nth-child(2n) {
@@ -438,6 +443,13 @@
 
 .kb-math-block {
   display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }
 
 .kb-math-defs {
@@ -471,6 +483,7 @@ mjx-container[jax="SVG"][display="true"] {
 
 mjx-container[jax="SVG"][display="true"][width="full"] {
   display: flex;
+  width: 100%;
 }
 
 mjx-container[jax="SVG"][justify="left"] {
@@ -570,13 +583,29 @@ mjx-container[jax="SVG"] use[data-c] {
 }
 
 /* 8. MathJax 行间公式（教材级留白排版，去除逐公式灰底边框噪声） */
+.vp-doc .kb-math-block {
+  margin: 1.1rem 0;
+  padding: 0.25rem 0;
+}
+
 .vp-doc mjx-container[display='true'] {
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
-  margin: 1.1rem 0;
+  min-width: 0 !important;
+  margin: 1.1rem auto;
   padding: 0.35rem 0.25rem;
+  box-sizing: border-box;
+}
+
+.vp-doc .kb-math-block > mjx-container[display='true'] {
+  margin: 0 auto;
+}
+
+.vp-doc mjx-container[jax='SVG'][display='true'][width='full'] {
+  display: flex;
+  width: 100%;
 }
 
 .dark .vp-doc mjx-container[display='true'],

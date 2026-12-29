@@ -72,8 +72,10 @@ $$
 
 $$
 \begin{aligned}
-I_O &= \int\big(\|r\|^2 I_3 - r r^T\big)\,\mathrm{d}m = \int\big(\|d+s\|^2 I_3 - (d+s)(d+s)^T\big)\,\mathrm{d}m \\
-&= \underbrace{\int\big(\|s\|^2 I_3 - s s^T\big)\,\mathrm{d}m}_{I_C} + m\big(\|d\|^2 I_3 - d d^T\big) + \text{含 }\int s\,\mathrm{d}m = 0\text{ 的交叉项} .
+I_O &= \int\big(\|r\|^2 I_3 - r r^T\big)\,\mathrm{d}m \\
+&= \int\big(\|d+s\|^2 I_3 - (d+s)(d+s)^T\big)\,\mathrm{d}m \\
+&= \underbrace{\int\big(\|s\|^2 I_3 - s s^T\big)\,\mathrm{d}m}_{I_C} + m\big(\|d\|^2 I_3 - d d^T\big) \\
+&\quad + \text{含 }\int s\,\mathrm{d}m = 0\text{ 的交叉项} .
 \end{aligned}
 $$
 
@@ -202,7 +204,8 @@ $$
 
     $$
     \begin{aligned}
-    M_{11} &= \big(I_1 + m_1(l_1/2)^2\big) + \big(I_2 + m_2(l_1^2 + (l_2/2)^2)\big) = 0.16667 + 0.30333 = 0.47\ \mathrm{kg\cdot m^2}, \\
+    M_{11} &= \big(I_1 + m_1(l_1/2)^2\big) + \big(I_2 + m_2(l_1^2 + (l_2/2)^2)\big) \\
+    &= 0.16667 + 0.30333 = 0.47\ \mathrm{kg\cdot m^2}, \\
     M_{12} &= M_{22} = I_2 + m_2(l_2/2)^2 = 0.01333 + 0.04 = 0.05333\ \mathrm{kg\cdot m^2} .
     \end{aligned}
     $$
@@ -210,7 +213,10 @@ $$
     **重力矩与位置 Jacobian**：由势能偏导得 $G = [9.81,\; 0]^T\ \mathrm{N\cdot m}$；末端坐标 $(0.5, 0.4)\ \mathrm{m}$，位置雅可比
 
     $$
-    J_p = \begin{bmatrix} -l_1\sin q_1 - l_2\sin(q_1+q_2) & -l_2\sin(q_1+q_2) \\ l_1\cos q_1 + l_2\cos(q_1+q_2) & l_2\cos(q_1+q_2) \end{bmatrix} = \begin{bmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{bmatrix}\ \mathrm{m/rad} .
+    \begin{aligned}
+    J_p &= \begin{bmatrix} -l_1\sin q_1 - l_2\sin(q_1+q_2) & -l_2\sin(q_1+q_2) \\ l_1\cos q_1 + l_2\cos(q_1+q_2) & l_2\cos(q_1+q_2) \end{bmatrix} \\
+    &= \begin{bmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{bmatrix}\ \mathrm{m/rad} .
+    \end{aligned}
     $$
 
     **五项闸门闭环复算**：在一般运动状态 $q = (0.6, -1.1)$、$\dot q = (1.2, -0.7)$ 处运行测试，中心差分（$h = 10^{-6}$）与解析 $J_p$ 偏差在 $10^{-8}$ 门限内；正逆动力学互逆残差落在双精度浮点舍入量级；零外力矩 RK4 自由摆 $500$ 步（$\Delta t = 2\ \mathrm{ms}$，共 $1\ \mathrm{s}$）能量漂移约 $-4.2\times 10^{-8}\ \mathrm{J}$，远优于 $10^{-4}\ \mathrm{J}$ 闸门上限。

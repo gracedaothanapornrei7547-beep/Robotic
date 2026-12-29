@@ -25,8 +25,8 @@ $$
 
 $$
 \begin{aligned}
-x_k &= F_k x_{k-1} + B_k u_k + w_k && \text{（真实状态演化，过程噪声 }\operatorname{Cov}(w_k) = Q_k\text{）} \\
-z_k &= H_k x_k + \nu_k && \text{（传感器量测模型，测量噪声 }\operatorname{Cov}(\nu_k) = R_k\text{）}
+x_k &= F_k x_{k-1} + B_k u_k + w_k && \text{（}\operatorname{Cov}(w_k) = Q_k\text{）} \\
+z_k &= H_k x_k + \nu_k && \text{（}\operatorname{Cov}(\nu_k) = R_k\text{）}
 \end{aligned} \tag{1}
 $$
 
@@ -69,7 +69,8 @@ $$
 $$
 \begin{aligned}
 P_k^- &= E\big[(F_k e_{k-1} + w_k)(F_k e_{k-1} + w_k)^T\big] \\
-&= F_k E[e_{k-1} e_{k-1}^T] F_k^T + F_k E[e_{k-1} w_k^T] + E[w_k e_{k-1}^T] F_k^T + E[w_k w_k^T] \\
+&= F_k E[e_{k-1} e_{k-1}^T] F_k^T + F_k E[e_{k-1} w_k^T] \\
+&\quad + E[w_k e_{k-1}^T] F_k^T + E[w_k w_k^T] \\
 &= F_k P_{k-1} F_k^T + Q_k
 \end{aligned} \tag{3}
 $$

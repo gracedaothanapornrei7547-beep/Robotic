@@ -94,7 +94,7 @@ $$
 \tag{1}
 $$
 
-式 (1) 右上块 $[t]_\times R$ 正是刚体力臂效应的代数体现：更换坐标系时，角运动 $\theta$ 会通过原点偏移 $t$ 额外诱发一份线量变化。伴随矩阵直接满足群共轭恒等式 $T\operatorname{Exp}(\xi^\wedge)T^{-1} = \operatorname{Exp}((\operatorname{Ad}_T \xi)^\wedge)$，是串联机械臂[旋量理论与指数积（PoE）](../../02_运动学与动力学/1.刚体与串联运动学/旋量理论与指数积PoE正运动学.md)中构建空间/体雅可比矩阵的核心算子。
+式 (1) 右上块 $[t]_\times R$ 正是刚体力臂效应的代数体现：更换坐标系时，角运动 $\theta$ 会通过原点偏移 $t$ 额外诱发一份线量变化。伴随矩阵直接满足群共轭恒等式 $T\operatorname{Exp}(\xi^\wedge)T^{-1} = \operatorname{Exp}((\operatorname{Ad}_T \xi)^\wedge)$，是串联机械臂[旋量理论与指数积（PoE）](../../02_运动学与动力学/1.刚体与串联运动学/旋量理论与指数积PoE正运动学.md)中构建空间/体雅可比矩阵的核心算子（见图 1）。
 
 ![多坐标系复合、逆变换与六维伴随搬移](../../assets/figures/se3_frame_chain_inverse.svg)
 
@@ -146,10 +146,10 @@ $$
 
 $$
 \begin{aligned}
-\operatorname{Exp}([\delta\theta]_\times)
-&= I_3 + \left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) U && \text{（奇次幂收敛为 } \sin\theta \text{）} \\
-&\quad + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \frac{\theta^6}{6!} - \cdots\right) U^2 && \text{（偶次幂收敛为 } 1-\cos\theta \text{）} \\
-&= I_3 + \sin\theta\,[\hat u]_\times + (1 - \cos\theta)[\hat u]_\times^2
+&\operatorname{Exp}([\delta\theta]_\times) \\
+&\quad = I_3 + \left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) U && \text{（奇次幂收敛为 } \sin\theta \text{）} \\
+&\quad\quad + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \frac{\theta^6}{6!} - \cdots\right) U^2 && \text{（偶次幂收敛为 } 1-\cos\theta \text{）} \\
+&\quad = I_3 + \sin\theta\,[\hat u]_\times + (1 - \cos\theta)[\hat u]_\times^2
 \end{aligned}
 $$
 
@@ -311,7 +311,7 @@ $$
 
 ### 4.4 算例 D：BCH 一阶近似、左右雅可比与伴随恒等式
 
-取大旋转 $\phi = [0.3, -0.4, 0.5]^T$（$\|\phi\|_2 \approx 40.5^\circ$）、微扰 $\delta\phi = [10^{-4}, -2\times 10^{-4}, 1.5\times 10^{-4}]^T$ 及平移 $t = [1.0, -0.5, 2.0]^T$。按式 (4) 算得 $\|J_r(\phi) - R_\phi^T J_l(\phi)\|_F \approx 1.6\times 10^{-16}$、$\|J_r(\phi)J_r^{-1}(\phi) - I_3\|_F \approx 1.4\times 10^{-16}$。精确复合对数 $\operatorname{Log}(\operatorname{Exp}([\phi]_\times)\operatorname{Exp}([\delta\phi]_\times))^\vee = [0.3001205, -0.4001953, 0.5001415]^T$，式 (5) 的 BCH 预测 $\phi + J_r^{-1}(\phi)\delta\phi$ 误差仅 $1.04\times 10^{-9}$，比直接欧氏相加 $\phi + \delta\phi$ 的误差（$2.27\times 10^{-5}$）小四个数量级；同时对任意 6D 旋量 $\xi$ 验证 $\|\operatorname{Ad}_T\xi - (T\xi^\wedge T^{-1})^\vee\|_2 \approx 1.1\times 10^{-16}$。
+取大旋转 $\phi = [0.3, -0.4, 0.5]^T$（$\|\phi\|_2 \approx 40.5^\circ$）、微扰 $\delta\phi = [10^{-4}, -2\times 10^{-4}, 1.5\times 10^{-4}]^T$ 及平移 $t = [1.0, -0.5, 2.0]^T$。按式 (4) 算得 $\|J_r(\phi) - R_\phi^T J_l(\phi)\|_F \approx 1.6\times 10^{-16}$、$\|J_r(\phi)J_r^{-1}(\phi) - I_3\|_F \approx 1.4\times 10^{-16}$。精确复合对数 $\operatorname{Log}(\operatorname{Exp}([\phi]_\times)\operatorname{Exp}([\delta\phi]_\times))^\vee$ 为 $[0.3001205, -0.4001953, 0.5001415]^T$，式 (5) 的 BCH 预测 $\phi + J_r^{-1}(\phi)\delta\phi$ 误差仅 $1.04\times 10^{-9}$，比直接欧氏相加 $\phi + \delta\phi$ 的误差（$2.27\times 10^{-5}$）小四个数量级；同时对任意 6D 旋量 $\xi$ 验证 $\|\operatorname{Ad}_T\xi - (T\xi^\wedge T^{-1})^\vee\|_2 \approx 1.1\times 10^{-16}$。
 
 ## 5. 工程实现与数值保护要点
 

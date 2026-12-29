@@ -8,7 +8,8 @@
 <line x1="250" y1="52" x2="250" y2="358" stroke="#94a3b8" stroke-width="1.2"/>
 <circle cx="338.3883477966369" cy="116.61165220336312" r="4.5" fill="#15803d"/>
 <circle cx="375" cy="80" r="4.5" fill="#dc2626"/>
-<text x="250" y="210" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">法向力 100 N</text>
+<rect x="202" y="194" width="96" height="21" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="250" y="209" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">法向力 100 N</text>
 <text x="330" y="138" font-size="12" font-weight="700" fill="#15803d" text-anchor="end">内接角点</text>
 <text x="383" y="72" font-size="12" font-weight="700" fill="#dc2626" text-anchor="start">未折减角点</text>
 <rect x="500" y="84" width="200" height="236" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>

@@ -4,13 +4,14 @@
 <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#2563eb"/></marker>
 <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#16a34a"/></marker>
 <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#dc2626"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#94a3b8"/></marker>
 </defs>
 <rect width="720" height="400" fill="#ffffff"/>
 <text x="180" y="30" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="bold">左：末端安全，第一连杆穿柱</text>
 <text x="540" y="30" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="bold">右：边检查加密防穿墙漏检</text>
-<line x1="45" y1="330" x2="320" y2="330" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ab)"/>
+<line x1="45" y1="330" x2="320" y2="330" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#as)"/>
 <text x="322" y="334" font-size="12" fill="#64748b" text-anchor="start" font-weight="normal">x</text>
-<line x1="70" y1="330" x2="70" y2="90" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ab)"/>
+<line x1="70" y1="330" x2="70" y2="90" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#as)"/>
 <text x="62" y="86" font-size="12" fill="#64748b" text-anchor="middle" font-weight="normal">y</text>
 <circle cx="145" cy="300" r="24" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
 <line x1="70" y1="300" x2="220" y2="300" stroke="#2563eb" stroke-width="9"/>
@@ -27,7 +28,7 @@
 <rect x="382" y="52" width="318" height="300" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
 <text x="541" y="76" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="normal">构型空间中的一条边</text>
 <ellipse cx="541" cy="205" rx="52" ry="34" fill="#fecaca" stroke="#dc2626" stroke-width="1.8" transform="rotate(-32 541 205)"/>
-<text x="541" y="209" font-size="12.5" fill="#991b1b" text-anchor="middle" font-weight="bold">障碍区</text>
+<text x="520" y="188" font-size="12.5" fill="#991b1b" text-anchor="middle" font-weight="bold">障碍区</text>
 <line x1="415" y1="290" x2="665" y2="125" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 6"/>
 <circle cx="415" cy="290" r="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <circle cx="665" cy="125" r="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>

@@ -131,7 +131,10 @@ $$
 此外，连续全状态反馈 LQR 在频域中满足 Kalman 返回差不等式。记回路传函矩阵 $L(s) = K_c(sI - A)^{-1}B$，由 CARE 代数整理可得对一切频率 $\omega$ 恒成立：
 
 $$
-\big[I + L(-j\omega)\big]^T R_c \big[I + L(j\omega)\big] = R_c + B^T(-j\omega I - A)^{-T} Q_c (j\omega I - A)^{-1} B \succeq R_c
+\begin{aligned}
+\big[I + L(-j\omega)\big]^T R_c \big[I + L(j\omega)\big] &= R_c + B^T(-j\omega I - A)^{-T} \\
+&\quad \cdot Q_c (j\omega I - A)^{-1} B \succeq R_c
+\end{aligned}
 $$
 
 在单输入退化情形下化为：

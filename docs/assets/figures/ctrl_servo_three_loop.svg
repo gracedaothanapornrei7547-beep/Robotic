@@ -29,22 +29,25 @@
     <line x1="418" y1="95" x2="438" y2="95"/><path d="M442 95 l-8 -4 v8 z"/>
     <line x1="558" y1="95" x2="578" y2="95"/><path d="M582 95 l-8 -4 v8 z"/>
   </g>
-  <text x="360" y="146" font-size="11.5" fill="#475569" text-anchor="middle">ω<tspan dy="3" font-size="9">cmd</tspan><tspan dy="-3"> = dq</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3">/dt + K</tspan><tspan dy="3" font-size="9">p,q</tspan><tspan dy="-3">(q</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3">−q)　·　i</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = τ</tspan><tspan dy="3" font-size="9">cmd</tspan><tspan dy="-3">/K</tspan><tspan dy="3" font-size="9">t</tspan></text>
 
   <path d="M640 126 V176 H220 V130" fill="none" stroke="#2563eb" stroke-width="1.6"/>
   <path d="M220 126 l-4 8 h8 z" fill="#2563eb"/>
-  <rect x="368" y="158" width="124" height="16" fill="#ffffff"/>
-  <text x="430" y="170" font-size="11.5" fill="#1e3a8a" text-anchor="middle">编码器位置 q 反馈</text>
 
   <path d="M640 126 V212 H360 V130" fill="none" stroke="#a21caf" stroke-width="1.6"/>
   <path d="M360 126 l-4 8 h8 z" fill="#a21caf"/>
-  <rect x="452" y="194" width="96" height="16" fill="#ffffff"/>
-  <text x="500" y="206" font-size="11.5" fill="#701a75" text-anchor="middle">速度 ω 反馈</text>
 
   <path d="M640 126 V248 H500 V130" fill="none" stroke="#d97706" stroke-width="1.6"/>
   <path d="M500 126 l-4 8 h8 z" fill="#d97706"/>
-  <rect x="526" y="230" width="96" height="16" fill="#ffffff"/>
-  <text x="574" y="242" font-size="11.5" fill="#78350f" text-anchor="middle">相电流 i 反馈</text>
+
+  <rect x="368" y="158" width="124" height="16" fill="#ffffff"/>
+  <text x="430" y="170" font-size="11.5" fill="#1e3a8a" text-anchor="middle">编码器位置 q 反馈</text>
+
+  <rect x="382" y="194" width="96" height="16" fill="#ffffff"/>
+  <text x="430" y="206" font-size="11.5" fill="#701a75" text-anchor="middle">速度 ω 反馈</text>
+
+  <rect x="522" y="230" width="96" height="16" fill="#ffffff"/>
+  <text x="570" y="242" font-size="11.5" fill="#78350f" text-anchor="middle">相电流 i 反馈</text>
 
   <text x="180" y="242" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">整定顺序：电流 → 速度 → 位置</text>
+  <text x="360" y="278" font-size="11.5" fill="#475569" text-anchor="middle">ω<tspan dy="3" font-size="9">cmd</tspan><tspan dy="-3"> = dq</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3">/dt + K</tspan><tspan dy="3" font-size="9">p,q</tspan><tspan dy="-3">(q</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3">−q)　·　i</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = τ</tspan><tspan dy="3" font-size="9">cmd</tspan><tspan dy="-3">/K</tspan><tspan dy="3" font-size="9">t</tspan></text>
 </svg>

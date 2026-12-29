@@ -64,12 +64,12 @@ $$
 $$
 \begin{aligned}
 &\frac12\Big[(A_{\mathrm{task}}U-b_{\mathrm{task}})^\top W(A_{\mathrm{task}}U-b_{\mathrm{task}})+U^\top RU\Big]\\
-&=\frac12\Big[U^\top A_{\mathrm{task}}^\top WA_{\mathrm{task}}U
--2\,b_{\mathrm{task}}^\top WA_{\mathrm{task}}U
-+b_{\mathrm{task}}^\top Wb_{\mathrm{task}}+U^\top RU\Big]\\
-&=\frac12U^\top\underbrace{(A_{\mathrm{task}}^\top WA_{\mathrm{task}}+R)}_{H}U
-+\underbrace{(-A_{\mathrm{task}}^\top Wb_{\mathrm{task}})^\top}_{g^\top}U
-+\frac12b_{\mathrm{task}}^\top Wb_{\mathrm{task}}
+&\quad=\frac12\Big[U^\top A_{\mathrm{task}}^\top WA_{\mathrm{task}}U
+-2\,b_{\mathrm{task}}^\top WA_{\mathrm{task}}U\\
+&\qquad\quad+b_{\mathrm{task}}^\top Wb_{\mathrm{task}}+U^\top RU\Big]\\
+&\quad=\frac12U^\top\underbrace{(A_{\mathrm{task}}^\top WA_{\mathrm{task}}+R)}_{H}U
++\underbrace{(-A_{\mathrm{task}}^\top Wb_{\mathrm{task}})^\top}_{g^\top}U\\
+&\qquad\quad+\frac12b_{\mathrm{task}}^\top Wb_{\mathrm{task}}
 \end{aligned}
 \tag{2}
 $$
@@ -202,9 +202,12 @@ $$
 
 $$
 \begin{aligned}
-J(U)-J(U^*)&=\nabla J(U^*)^\top(U-U^*)+\tfrac12(U-U^*)^\top H(U-U^*)\\
-&=-\lambda^\top A_e(U-U^*)-\eta^\top A_i(U-U^*)+\tfrac12(U-U^*)^\top H(U-U^*)\\
-&=-\eta^\top\big[(A_iU-d)-(A_iU^*-d)\big]+\tfrac12(U-U^*)^\top H(U-U^*)\\
+J(U)-J(U^*)
+&=\nabla J(U^*)^\top(U-U^*)+\tfrac12(U-U^*)^\top H(U-U^*)\\
+&=-\lambda^\top A_e(U-U^*)-\eta^\top A_i(U-U^*)\\
+&\quad+\tfrac12(U-U^*)^\top H(U-U^*)\\
+&=-\eta^\top\big[(A_iU-d)-(A_iU^*-d)\big]\\
+&\quad+\tfrac12(U-U^*)^\top H(U-U^*)\\
 &=-\eta^\top(A_iU-d)+\tfrac12(U-U^*)^\top H(U-U^*)\ \ge\ 0,
 \end{aligned}
 $$
@@ -242,7 +245,11 @@ $$
 当 $H\succ0$ 时，对式 (6) 令 $\nabla_U\mathcal{L}=0$ 解得 $U=-H^{-1}(g+A_e^\top\lambda+A_i^\top\eta)$ 并回代，即可获得显式对偶函数：
 
 $$
-d(\lambda,\eta)=-\frac12\big(g+A_e^\top\lambda+A_i^\top\eta\big)^\top H^{-1}\big(g+A_e^\top\lambda+A_i^\top\eta\big)-b^\top\lambda-d^\top\eta.
+\begin{aligned}
+d(\lambda,\eta)
+&=-\frac12\big(g+A_e^\top\lambda+A_i^\top\eta\big)^\top H^{-1}\big(g+A_e^\top\lambda+A_i^\top\eta\big)\\
+&\quad-b^\top\lambda-d^\top\eta.
+\end{aligned}
 \tag{7}
 $$
 

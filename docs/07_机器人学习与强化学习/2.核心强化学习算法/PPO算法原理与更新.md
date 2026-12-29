@@ -20,7 +20,7 @@
 - **Actor** $\pi_\theta(\cdot\mid u_t)$ 直接输出动作分布。连续控制中通常采用对角高斯 $\mathcal{N}\big(\mu_\theta(u_t),\operatorname{diag}(\sigma^2)\big)$：训练期按分布采样探索，部署期通常剥离方差直接输出均值 $\mu_\theta$。
 - **$V$-Critic** $V_\phi(x_t)$ 仅在训练期运行，为 GAE 提供自举基线以压低方差；它从不评价单个候选动作，也不直接输出力矩或关节目标，部署时整体剥离。
 
-更重要的是计算图的生命周期隔离。并行仿真一次推进数千个环境几十步，若在采样阶段保留计算图，显存会瞬间溢出；且在后续多个 Mini-Batch 更新中 $\theta$ 不断改变，采样时缓存的旧特征早已脱离当前参数。因此 PPO 严格切分为两条独立闭环：左侧无梯度采样固化经验缓存，右侧按最新参数重跑前向构建计算图。
+更重要的是计算图的生命周期隔离。并行仿真一次推进数千个环境几十步，若在采样阶段保留计算图，显存会瞬间溢出；且在后续多个 Mini-Batch 更新中 $\theta$ 不断改变，采样时缓存的旧特征早已脱离当前参数。因此 PPO 严格切分为两条独立闭环（图 1）：左侧无梯度采样固化经验缓存，右侧按最新参数重跑前向构建计算图。
 
 ![采样闭环与更新闭环](../../assets/figures/ppo_rollout_update_loops.svg)
 
@@ -50,11 +50,13 @@ $$
 将 $\log P(\tau\mid\theta)$ 展开求和后求 $\nabla_\theta$，初始分布与环境转移概率均不显含 $\theta$，两项导数严格归零：
 
 $$
+\begin{aligned}
 \nabla_\theta\log P(\tau\mid\theta)
-=\underbrace{\nabla_\theta\log d_0(s_0)}_{=0}
-+\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)
-+\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log P(s_{t+1}\mid s_t,a_t)}_{=0}
+&=\underbrace{\nabla_\theta\log d_0(s_0)}_{=0}
++\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t) \\
+&\quad +\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log P(s_{t+1}\mid s_t,a_t)}_{=0}
 =\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)
+\end{aligned}
 $$
 
 可见环境导数并非“近似为零”，而是参数 $\theta$ 压根不出现在物理转移因子中——环境对梯度的贡献完全通过采样轨迹的分布进入期望。
@@ -65,7 +67,7 @@ $$
 \nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}\left[\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)\,A^\pi(s_t,a_t)\right] \tag{1}
 $$
 
-实操中用上一章算出的 GAE 优势 $\widehat A_t$ 替代 $A^\pi$，并在更新期间视为不求导的常数标量权重。
+实操中用上一章算出的 GAE 优势 $\widehat A_t$ 替代 $A^\pi$，并在更新期间视为不求导的常数标量权重（梯度通路见图 2）。
 
 ![策略梯度通道](../../assets/figures/ppo_policy_gradient_channel.svg)
 
@@ -80,19 +82,23 @@ $$
 缓存中的动作来自采样时的旧策略 $\pi_{\mathrm{old}}$。利用重要性采样恒等式，可用旧策略分布的样本估计新策略分布下的期望：
 
 $$
+\begin{aligned}
 \mathbb{E}_{a_t\sim\pi_\theta}\big[f(a_t)\big]
-=\int\pi_{\mathrm{old}}(a_t\mid u_t)\,\frac{\pi_\theta(a_t\mid u_t)}{\pi_{\mathrm{old}}(a_t\mid u_t)}\,f(a_t)\,da_t
-=\mathbb{E}_{a_t\sim\pi_{\mathrm{old}}}\big[\rho_t(\theta)f(a_t)\big]
+&=\int\pi_{\mathrm{old}}(a_t\mid u_t)\,\frac{\pi_\theta(a_t\mid u_t)}{\pi_{\mathrm{old}}(a_t\mid u_t)}\,f(a_t)\,da_t \\
+&=\mathbb{E}_{a_t\sim\pi_{\mathrm{old}}}\big[\rho_t(\theta)f(a_t)\big]
+\end{aligned}
 $$
 
 工程上在对数空间作差再取指数以防 12 维联合概率密度直接相除下溢：
 
 $$
-\rho_t(\theta)=\frac{\pi_\theta(a_t\mid u_t)}{\pi_{\mathrm{old}}(a_t\mid u_t)}
-=\exp\big(\log\pi_\theta(a_t\mid u_t)-\log\pi_{\mathrm{old}}(a_t\mid u_t)\big) \tag{2}
+\begin{aligned}
+\rho_t(\theta) &= \frac{\pi_\theta(a_t\mid u_t)}{\pi_{\mathrm{old}}(a_t\mid u_t)} \\
+&= \exp\big(\log\pi_\theta(a_t\mid u_t)-\log\pi_{\mathrm{old}}(a_t\mid u_t)\big)
+\end{aligned} \tag{2}
 $$
 
-首个更新步 $\theta=\theta_{\mathrm{old}}$ 时 $\rho_t\equiv 1$，代理梯度 $\nabla_\theta(\rho_t\widehat A_t)=\rho_t\nabla_\theta\log\pi_\theta\widehat A_t$ 严格还原式 (1)。需要看清这一近似的边界：==式 (2) 只纠正了动作分布，并未纠正状态访问分布偏移==；因此当新旧策略偏离过远时，重要性采样方差与状态分布近似误差会同时失控。
+首个更新步 $\theta=\theta_{\mathrm{old}}$ 时 $\rho_t\equiv 1$，代理梯度 $\nabla_\theta(\rho_t\widehat A_t)=\rho_t\nabla_\theta\log\pi_\theta\widehat A_t$ 严格还原式 (1)（几何含义见图 3）。需要看清这一近似的边界：==式 (2) 只纠正了动作分布，并未纠正状态访问分布偏移==；因此当新旧策略偏离过远时，重要性采样方差与状态分布近似误差会同时失控。
 
 ![密度比几何含义](../../assets/figures/ppo_density_ratio_geometry.svg)
 
@@ -103,7 +109,10 @@ $$
 若直接优化未裁剪代理目标 $\rho_t(\theta)\tilde A_t$ 连续跑多个 Epoch，优化器会把正优势动作的 $\rho_t$ 无限推高、把负优势动作压向零，导致策略在单轮更新内坍缩。TRPO 通过二阶共轭梯度求解显式 KL 信赖域约束，大规模并行开销过高；PPO-Clip 则用一阶分段裁剪代替：
 
 $$
-L_{\mathrm{actor}}(\theta)=-\mathbb{E}_t\left[\min\Big(\rho_t(\theta)\tilde A_t,\ \operatorname{clip}\big(\rho_t(\theta),1-\epsilon,1+\epsilon\big)\tilde A_t\Big)\right] \tag{3}
+\begin{aligned}
+L_{\mathrm{actor}}(\theta) = -\mathbb{E}_t\Big[\min\Big(&\rho_t(\theta)\tilde A_t, \\
+&\operatorname{clip}\big(\rho_t(\theta),1-\epsilon,1+\epsilon\big)\tilde A_t\Big)\Big]
+\end{aligned} \tag{3}
 $$
 
 按优势正负拆开单样本代理收益 $L_t^{\mathrm{clip}}(\rho_t)$（注意 $\tilde A_t<0$ 时提出负号使 $\min$ 翻转为 $\max$）：
@@ -130,7 +139,7 @@ $$
 \widehat D_{\mathrm{KL}}^{(k_3)}=\mathbb{E}_{a_t\sim\pi_{\mathrm{old}}}\big[(\rho_t-1)-\log\rho_t\big] \tag{4}
 $$
 
-由 $\log x\le x-1$ 恒成立，每个样本 $(\rho_t-1)-\log\rho_t\ge 0$；又因 $\mathbb{E}_{\pi_{\mathrm{old}}}[\rho_t]=\int \pi_\theta(a)\,da=1$，其期望严格无偏等于 $D_{\mathrm{KL}}(\pi_{\mathrm{old}}\Vert\pi_\theta)$。例如 `rsl_rl` 在批平均 $k_3$ 超过目标散度（`desired_kl = 0.01`）的 2 倍时将学习率除以 1.5，低于 0.5 倍时乘以 1.5（夹紧在 $[10^{-5},10^{-2}]$）。
+由 $\log x\le x-1$ 恒成立，每个样本 $(\rho_t-1)-\log\rho_t\ge 0$；又因 $\mathbb{E}_{\pi_{\mathrm{old}}}[\rho_t]=\int \pi_\theta(a)\,da=1$，其期望严格无偏等于 $D_{\mathrm{KL}}(\pi_{\mathrm{old}}\Vert\pi_\theta)$（曲线对比见图 5）。例如 `rsl_rl` 在批平均 $k_3$ 超过目标散度（`desired_kl = 0.01`）的 2 倍时将学习率除以 1.5，低于 0.5 倍时乘以 1.5（夹紧在 $[10^{-5},10^{-2}]$）。
 
 ![k3 估计量曲线](../../assets/figures/ppo_k3_kl_estimator.svg)
 
@@ -148,7 +157,7 @@ $$
 L_{\mathrm{RL}}=L_{\mathrm{actor}}+c_V L_V-c_H\,\mathcal{H}\big(\pi_\theta(\cdot\mid u_t)\big) \tag{5}
 $$
 
-其中 $L_V=\mathbb{E}_t[(V_\phi(x_t)-\widehat R_t)^2]$（部分实现带 $1/2$ 系数，等效吸收进 $c_V$）。
+其中 $L_V=\mathbb{E}_t[(V_\phi(x_t)-\widehat R_t)^2]$（部分实现带 $1/2$ 系数，等效吸收进 $c_V$），三项损失的梯度归属见图 6：
 
 ![复合损失分工](../../assets/figures/ppo_actor_critic_update_graph.svg)
 
@@ -158,7 +167,8 @@ $$
 
 $$
 \begin{aligned}
-\log\pi_\theta(a_t\mid u_t) &= -\frac{1}{2}\sum_{j=1}^{d_a}\left[\frac{\big(a_{t,j}-\mu_{\theta,j}(u_t)\big)^2}{\sigma_j^2}+2\log\sigma_j+\log(2\pi)\right], \\
+\log\pi_\theta(a_t\mid u_t) &= -\frac{1}{2}\sum_{j=1}^{d_a}\bigg[\frac{\big(a_{t,j}-\mu_{\theta,j}(u_t)\big)^2}{\sigma_j^2} \\
+&\qquad\qquad\quad +2\log\sigma_j+\log(2\pi)\bigg], \\
 \mathcal{H}\big(\pi_\theta(\cdot\mid u_t)\big) &= \frac{1}{2}\sum_{j=1}^{d_a}\big(1+\log(2\pi\sigma_j^2)\big)
 \end{aligned} \tag{6}
 $$

@@ -27,6 +27,8 @@ $$
 | **显式线速度 $\hat v\in\mathbb R^3$** | 具有明确量纲的估计速度（含配置缩放） | 与指令 $(v_x^{\mathrm{cmd}},v_y^{\mathrm{cmd}},\omega_z^{\mathrm{cmd}})$ 比对，判定是否达到目标速率 |
 | **隐式响应特征 $z_H\in\mathbb R^{d_z}$** | 历史“动作—响应”残差的抽象编码 | 区分同速度下的打滑摩擦、软地面陷落与外力扰动（无人工逐维语义标签） |
 
+整体架构与物理闭环如图 1 所示：
+
 ![HiMLoco 混合内部模型架构与闭环反馈](../../assets/figures/himloco_architecture.svg)
 
 *图 1　HiMLoco 架构与物理闭环：实线为主干部署推理链，红色虚线框内的步后切片、原型矩阵与 Critic 仅在训练期运行；紫色底部回线构成时间闭环。*
@@ -53,7 +55,7 @@ $$
 - **历史侧（Source）**：读取动作前历史 $H_t$，输出潜在向量 $z_s\in\mathbb R^d$；
 - **后继侧（Target）**：读取步后物理状态特征切片（官方提交去掉速度指令、保留真线速度，并非原封不动复制下一帧 Actor 观测），输出 $z_n\in\mathbb R^d$。
 
-将 $Z_s, Z_n\in\mathbb R^{d\times B}$ 各列与 $C$ 各列 L2 归一化至单位超球面，内积即余弦相似度，经温度 $\tau_{\mathrm{temp}}>0$ 做 Softmax 得到预测概率：
+将 $Z_s, Z_n\in\mathbb R^{d\times B}$ 各列与 $C$ 各列 L2 归一化至单位超球面，内积即余弦相似度，经温度 $\tau_{\mathrm{temp}}>0$ 做 Softmax 得到预测概率（双向机制见图 2）：
 
 $$
 \begin{aligned}
@@ -89,6 +91,8 @@ $$
 | 样本 0 | 0.90 / 0.40 | [1.0000, 0.0000] | [0.6801, 0.3199] |
 | 样本 1 | 0.75 / 0.55 | [1.0000, 0.0000] | [0.3217, 0.6783] |
 | 原型平均 | — | 1.0000 / 0.0000 | 0.5009 / 0.4991 |
+
+`argmax` 塌缩与 Sinkhorn 软分配对照如图 3 所示：
 
 ![Sinkhorn 算例：argmax 塌缩与软分配](../../assets/figures/himloco_sinkhorn_example.svg)
 

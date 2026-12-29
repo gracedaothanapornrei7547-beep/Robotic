@@ -7,15 +7,15 @@
 <text x="102" y="200" font-size="11.5" fill="#475569" text-anchor="end">0</text>
 <text x="102" y="80" font-size="11.5" fill="#475569" text-anchor="end">0.015</text>
 <polyline points="110,196 620,196 620,76" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
-<text x="348" y="186" font-size="12" fill="#dc2626" text-anchor="middle">零阶保持：阶跃冲击</text>
+<text x="500" y="186" font-size="12" fill="#dc2626" text-anchor="middle">零阶保持：阶跃冲击</text>
 <line x1="110" y1="196" x2="620" y2="76" stroke="#2563eb" stroke-width="2.6"/>
-<text x="528.2" y="98" font-size="12.5" fill="#2563eb" text-anchor="middle">线性插值</text>
+<text x="510" y="84" font-size="12.5" fill="#2563eb" text-anchor="middle">线性插值</text>
 <circle cx="110" cy="196.0" r="4.5" fill="#2563eb"/>
 <circle cx="620" cy="76.0" r="4.5" fill="#2563eb"/>
 <circle cx="382" cy="132.0" r="5" fill="#ea580c"/>
 <line x1="382" y1="132.0" x2="382" y2="196" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4,3"/>
 <line x1="110" y1="132.0" x2="382" y2="132.0" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4,3"/>
-<text x="392" y="118.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="bold">查询 8 毫秒 → 0.008</text>
+<text x="392" y="152" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="bold">查询 8 毫秒 → 0.008</text>
 <text x="110" y="216" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
 <text x="280" y="216" font-size="11.5" fill="#475569" text-anchor="middle">5</text>
 <text x="450" y="216" font-size="11.5" fill="#475569" text-anchor="middle">10</text>
@@ -29,7 +29,7 @@
 <polyline points="110,272 620,272 620,342" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
 <text x="365.0" y="262" font-size="12.5" fill="#7c3aed" text-anchor="middle">硬切换：区间内恒定</text>
 <line x1="110" y1="272" x2="620" y2="342" stroke="#dc2626" stroke-width="2"/>
-<text x="392" y="313.3333333333333" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">插值成 0.53 无定义 ×</text>
+<text x="400" y="296" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">插值成 0.53 无定义 ×</text>
 <text x="110" y="362" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
 <text x="280" y="362" font-size="11.5" fill="#475569" text-anchor="middle">5</text>
 <text x="450" y="362" font-size="11.5" fill="#475569" text-anchor="middle">10</text>

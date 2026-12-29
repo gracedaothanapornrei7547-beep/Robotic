@@ -37,7 +37,7 @@
 
   <!-- Start & Origin markers -->
   <circle cx="99.1" cy="150.0" r="4.5" fill="#2563eb"/>
-  <text x="107.1" y="144.0" font-size="11.5" font-weight="600" fill="#1d4ed8">初始误差点</text>
+  <text x="99.1" y="168.0" font-size="11.5" font-weight="600" fill="#1d4ed8">初始误差点</text>
 
   <circle cx="304.7" cy="220.0" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.3"/>
   <text x="296.7" y="238.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">原点 (0, 0)</text>

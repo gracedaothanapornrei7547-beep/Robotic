@@ -47,11 +47,11 @@
   <rect x="545" y="78" width="90" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
   <text x="590" y="94" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="middle">下一拍 RTI</text>
   <!-- Forward extrapolation dashed line -->
-  <line x1="485" y1="102" x2="485" y2="144" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="485" y1="102" x2="485" y2="129" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
   <text x="492" y="124" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">原子更新策略缓冲（初态前推 t<tspan dy="2" font-size="9">0</tspan><tspan dy="-2">+τ</tspan><tspan dy="2" font-size="9">mpc</tspan><tspan dy="-2">）</tspan></text>
 
   <!-- WBC thread row (every 2 ms = 30px) -->
-  <text x="395" y="142" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">WBC 主循环 (500 Hz，每 2 ms 线性插值 + K<tspan dy="2" font-size="9">fb</tspan><tspan dy="-2">)</tspan></text>
+  <text x="395" y="143" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d">WBC 主循环 (500 Hz，每 2 ms 线性插值 + K<tspan dy="2" font-size="9">fb</tspan><tspan dy="-2">)</tspan></text>
   <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.1">
     <rect x="395" y="149" width="26" height="20" rx="2"/>
     <rect x="425" y="149" width="26" height="20" rx="2"/>

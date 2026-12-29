@@ -23,9 +23,10 @@
 3. 转弯圆心 $O$、后轴与前视点构成腰长为 $R$、底边为弦长 $L_d$、顶角为 $2\alpha$ 的等腰三角形（两底角为 $\frac{\pi}{2}-\alpha$）。由正弦定理：
 
 $$
-\frac{L_d}{\sin(2\alpha)} = \frac{R}{\sin\left(\frac{\pi}{2}-\alpha\right)}
-\implies \frac{L_d}{2\sin\alpha\cos\alpha} = \frac{R}{\cos\alpha}
-\implies \kappa = \frac{1}{R} = \frac{2\sin\alpha}{L_d}
+\begin{aligned}
+\frac{L_d}{\sin(2\alpha)} &= \frac{R}{\sin\left(\frac{\pi}{2}-\alpha\right)} \\
+\implies \frac{L_d}{2\sin\alpha\cos\alpha} &= \frac{R}{\cos\alpha} \implies \kappa = \frac{1}{R} = \frac{2\sin\alpha}{L_d}
+\end{aligned}
 $$
 
 （当 $\cos\alpha=0$ 即目标点正处于车体正侧方时，意味着路径检索已出错，应先重置索引而非硬算。）代入阿克曼几何 $\tan\delta = L\kappa$，即得 **Pure Pursuit 控制律**：
@@ -35,7 +36,7 @@ $$
 \tag{1}
 $$
 
-尽管式 (1) 仅有一个核心参数 $L_d$ 且天生平滑抗毛刺，它却存在无法调和的结构性短板：工程上必须按车速线性调度 $L_d=\operatorname{clip}(k_{ld}|v|+L_{d,\min},\;L_{d,\min},\;L_{d,\max})$。若 $L_d$ 太小，高速下等效增益飙升导致画龙振荡；若 $L_d$ 太大，急弯时前视点直接跨过弯顶，车辆顺着割线圆弧抄近道切弯（**Corner Cutting**）。例如在实测单车轴距 $L=0.205\,\mathrm{m}$、弯道半径 $R_{\mathrm{path}}=2.0\,\mathrm{m}$ 上，前视弦相对圆弧的最大法向偏离（弓高）$R_{\mathrm{path}}-\sqrt{R_{\mathrm{path}}^2-(L_d/2)^2}$ 在 $L_d=1.0\,\mathrm{m}$ 时为 $0.0635\,\mathrm{m}$，当 $L_d$ 放大到 $2.0\,\mathrm{m}$ 时弓高暴增至 $0.2679\,\mathrm{m}$（放大 $4.22$ 倍，近似按 $L_d^2/(8R_{\mathrm{path}})$ 平方恶化）。
+尽管式 (1) 仅有一个核心参数 $L_d$ 且天生平滑抗毛刺，它却存在无法调和的结构性短板：工程上必须按车速线性调度 $L_d=\operatorname{clip}(k_{ld}|v|+L_{d,\min},\;L_{d,\min},\;L_{d,\max})$。若 $L_d$ 太小，高速下等效增益飙升导致画龙振荡；若 $L_d$ 太大，急弯时前视点直接跨过弯顶，车辆顺着割线圆弧抄近道切弯（**Corner Cutting**）。例如在实测单车轴距 $L=0.205\,\mathrm{m}$、弯道半径 $R_{\mathrm{path}}=2.0\,\mathrm{m}$ 上，前视弦相对圆弧的最大法向偏离（弓高）$R_{\mathrm{path}}-\sqrt{R_{\mathrm{path}}^2-(L_d/2)^2}$ 在 $L_d=1.0\,\mathrm{m}$ 时为 $0.0635\,\mathrm{m}$，当 $L_d$ 放大到 $2.0\,\mathrm{m}$ 时弓高暴增至 $0.2679\,\mathrm{m}$（放大 $4.22$ 倍，近似按 $L_d^2/(8R_{\mathrm{path}})$ 平方恶化，见图 1）。
 
 ![Pure Pursuit 几何与切弯弓高](../../assets/figures/plan_pure_pursuit_geometry.svg)
 
@@ -73,7 +74,7 @@ e_{\mathrm{left}} = -(x_f-x_0)\sin\psi + (y_f-y_0)\cos\psi
 $$
 
 !!! danger "符号铁律：控制器横向误差必须取右偏为正（CT_SIGN = -1）"
-    在左转 $\delta>0$ 约定下，当车位于路径**左侧**（$e_{\mathrm{left}}>0$）时，前轮必须向**右**打舵（$\delta<0$）才能回到中线。如果糊涂地把 $e_{\mathrm{left}}$ 直接塞进式 (2) 的 $+\arctan(Ke/v)$，左偏反而输出正转角继续往左死拐，形成正反馈发散！因此控制器内部必须取 $e = -e_{\mathrm{left}}$（工程参数常命名为 `CT_SIGN = -1.0`）。**实车首测第一动作**：人工将车放到路径一侧静置或低速起步，观察舵轮打角方向；只要往偏外侧反打，立刻翻转 `CT_SIGN`，绝不要先调增益。
+    在左转 $\delta>0$ 约定下，当车位于路径**左侧**（$e_{\mathrm{left}}>0$）时，前轮必须向**右**打舵（$\delta<0$）才能回到中线。如果糊涂地把 $e_{\mathrm{left}}$ 直接塞进式 (2) 的 $+\arctan(Ke/v)$，左偏反而输出正转角继续往左死拐，形成正反馈发散（见图 2）！因此控制器内部必须取 $e = -e_{\mathrm{left}}$（工程参数常命名为 `CT_SIGN = -1.0`）。**实车首测第一动作**：人工将车放到路径一侧静置或低速起步，观察舵轮打角方向；只要往偏外侧反打，立刻翻转 `CT_SIGN`，绝不要先调增益。
 
 ![Stanley 前轴几何与符号约定](../../assets/figures/plan_stanley_front_axle_geometry.svg)
 
@@ -125,6 +126,8 @@ $$
 | **瞬时闭环收敛率** | $e=+0.25\,\mathrm{m},\;\psi_e=-0.1\,\mathrm{rad},\;v=2.0\,\mathrm{m/s}$ | $\delta=+0.08535\,\mathrm{rad}\,(4.89^\circ)$；$\dot e=-0.3686\,\mathrm{m/s}$ | 与非线性收敛律式 (3) 精确吻合 |
 | **低速软化抑制** | 起步 $v=0.05\,\mathrm{m/s},\;e=0.30\,\mathrm{m},\;k_s=0.5\,\mathrm{m/s}$ | 首拍横向角由 $83.7^\circ$ 柔和压至 $39.3^\circ$；$2\,\mathrm{m/s}$ 下 $\tau=0.833\,\mathrm{s}$ | 消除原地打死抽搐，巡航仅轻微变慢 |
 | **弯道曲率前馈** | $R=2.0\,\mathrm{m}\,(\kappa=0.5\,\mathrm{m}^{-1}),\;v=2.0\,\mathrm{m/s}$ | $\delta_{\mathrm{ff}}=0.10214\,\mathrm{rad}\,(5.85^\circ)$；无前馈稳态外漂 $13.67\,\mathrm{cm}$ | 预先抵消阿克曼转向几何需求，外偏归零 |
+
+上述收敛轨迹与低速软化对比见图 3：
 
 ![Stanley 收敛曲线与低速软化对比](../../assets/figures/plan_stanley_convergence_and_ff.svg)
 

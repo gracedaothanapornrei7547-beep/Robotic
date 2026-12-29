@@ -6,15 +6,15 @@
 <text x="620" y="267" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">x1</text>
 <text x="203" y="50" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="normal">x2</text>
 <polygon points="185,262 365,262 185,82" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
-<text x="240" y="244" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal">可行域</text>
-<text x="273" y="112" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal">斜边 x1 + x2 = 3</text>
+<text x="225" y="244" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal">可行域</text>
+<text x="284" y="106" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal">斜边 x1 + x2 = 3</text>
 <circle cx="365" cy="142" r="6" fill="#dc2626"/>
 <text x="379" y="134" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal">无约束极小 (3, 2)</text>
 <circle cx="305" cy="202" r="6" fill="#15803d"/>
-<text x="291" y="188" font-size="13.5" fill="#15803d" text-anchor="end" font-weight="bold">最优点 (2, 1)</text>
+<text x="324" y="206" font-size="13.5" fill="#15803d" text-anchor="start" font-weight="bold">最优点 (2, 1)</text>
 <line x1="305" y1="202" x2="349" y2="158" stroke="#7c3aed" stroke-width="2.6"/><polygon points="349,158 345.8,166.4 340.6,161.2" fill="#7c3aed"/>
 <text x="359" y="162" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="normal">约束推力 (1, 1)</text>
 <line x1="305" y1="202" x2="261" y2="246" stroke="#dc2626" stroke-width="2.4"/><polygon points="261,246 264.2,237.6 269.4,242.8" fill="#dc2626"/>
-<text x="207" y="208" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="normal">梯度 (−1, −1)</text>
+<text x="196" y="198" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="normal">梯度 (−1, −1)</text>
 <text x="360" y="302" font-size="13" fill="#15803d" text-anchor="middle" font-weight="normal">两条坐标轴边界未触及，对应乘子为零</text>
 </svg>

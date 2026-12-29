@@ -27,9 +27,9 @@
 <circle cx="200" cy="297" r="5" fill="#dc2626"/>
 <text x="208.0" y="285.295492835227" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">15°：1.035</text>
 <circle cx="310" cy="288" r="5" fill="#dc2626"/>
-<text x="320.0" y="276.13962539092404" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">30°：1.155</text>
+<text x="308.0" y="260.0" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="700">30°：1.155</text>
 <circle cx="530" cy="223" r="5" fill="#dc2626"/>
-<text x="524.0" y="207.33333333333337" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">60°：2.000</text>
+<text x="518.0" y="214.0" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="700">60°：2.000</text>
 <text x="360" y="348" font-size="13" fill="#0f172a" text-anchor="middle">俯仰角 θ</text>
 <text x="150" y="58" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">放大倍数 1/cosθ</text>
 <text x="520" y="120" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">θ → 90° 时发散（万向节锁）</text>
