@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+  --vp-nav-height: 0px;
   --vp-layout-max-width: 1680px;
   --vp-sidebar-width: 268px;
   --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC',
@@ -29,6 +30,64 @@
   --kb-surface-card: #1e2330;
   --kb-border-subtle: rgba(255, 255, 255, 0.1);
   --kb-shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* 0. 移除文档顶部页眉（释放阅读视野，工具入口移至左侧栏顶部） */
+.VPNav {
+  display: none !important;
+}
+
+@media (min-width: 960px) {
+  .VPLocalNav {
+    display: none !important;
+  }
+
+  .VPContent {
+    padding-top: 0 !important;
+  }
+
+  .VPSidebar {
+    padding-top: 16px !important;
+  }
+
+  .VPSidebar .curtain {
+    display: none !important;
+  }
+
+  .VPDoc {
+    padding-top: 28px !important;
+  }
+
+  .VPDoc .aside-container {
+    padding-top: 28px !important;
+  }
+
+  .VPDoc .aside-content {
+    min-height: calc(100vh - 28px) !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPSidebar {
+    padding-left: max(32px, calc((100vw - var(--vp-layout-max-width)) / 2 + 32px)) !important;
+    width: calc(max(0px, (100vw - var(--vp-layout-max-width)) / 2) + var(--vp-sidebar-width)) !important;
+  }
+
+  .VPContent.has-sidebar {
+    padding-left: calc(max(0px, (100vw - var(--vp-layout-max-width)) / 2) + var(--vp-sidebar-width)) !important;
+    padding-right: max(0px, calc((100vw - var(--vp-layout-max-width)) / 2)) !important;
+  }
+}
+
+@media (max-width: 959px) {
+  .VPLocalNav {
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .VPDoc {
+    padding-top: 20px !important;
+  }
 }
 
 /* 1. 真正铺宽正文阅读区（兼容笔记本 125%/150% 缩放，不再受 1280px 断点限制） */
@@ -159,7 +218,7 @@
   padding-top: 4px !important;
 }
 
-.VPSidebar .group:nth-child(2) {
+.VPSidebar .group:nth-of-type(2) {
   border-top: 1px solid var(--vp-c-divider) !important;
   margin-top: 8px;
   padding-top: 14px !important;
