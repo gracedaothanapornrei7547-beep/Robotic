@@ -389,6 +389,158 @@ def test_eskf_error_dynamics_and_injection() -> None:
     assert np.allclose(J_fd, Jr_exact, atol=1e-6)
     assert np.allclose(J_fd, Gamma[6:9, 6:9], atol=(ang_d**2))
 
+    # 4. 显式校验 Gamma_theta = I_3 - 0.5 [dtheta_hat]_x 中 -0.5 [dtheta_hat]_x 项的 BCH 来源:
+    #    Log(Exp(dth_hat)^-1 Exp(dth_true))^vee = (I_3 - 0.5 [dth_hat]_x)(dth_true - dth_hat) + O(||dth||^2)
+    u_hat = np.array([0.4, -0.2, 0.3])
+    u_true = np.array([0.43, -0.24, 0.32])
+    errs_gamma, errs_eye, scales = [], [], [0.2, 0.1, 0.05]
+    for sc in scales:
+        dth_h = sc * u_hat
+        dth_t = sc * u_true
+        delta = dth_t - dth_h
+        dth_plus = _so3_log(so3_exp(-dth_h) @ so3_exp(dth_t))
+        gamma_th = np.eye(3) - 0.5 * hat(dth_h)
+        errs_gamma.append(float(np.linalg.norm(dth_plus - gamma_th @ delta)))
+        errs_eye.append(float(np.linalg.norm(dth_plus - delta)))
+    # 含 -0.5 [dth_hat]_x 时余项远小于 ||dth||^2（实际上为 O(||dth||^3)），且显著优于忽略该项的 I_3
+    for sc, eg, ee in zip(scales, errs_gamma, errs_eye):
+        assert eg < 0.05 * (sc**2)
+        assert eg < 0.1 * ee
+    assert errs_gamma[2] / errs_gamma[1] < 0.25
+
+    # 5. 验证 §4 数值算例: dtheta_hat = [0, 0, 0.1]^T, P_upd_theta = diag(0.04, 0.01, 0.01)
+    dth_ex = np.array([0.0, 0.0, 0.1])
+    Gamma_ex = np.eye(3) - 0.5 * hat(dth_ex)
+    P_upd_ex = np.diag([0.04, 0.01, 0.01])
+    P_reset_ex = Gamma_ex @ P_upd_ex @ Gamma_ex.T
+    assert np.allclose(
+        P_reset_ex,
+        [[0.040025, -0.0015, 0.0], [-0.0015, 0.0101, 0.0], [0.0, 0.0, 0.01]],
+        atol=1e-12,
+    )
+    ang_ex = float(np.linalg.norm(dth_ex))
+    K_ex = hat(dth_ex)
+    Jr_ex = (
+        np.eye(3)
+        - ((1.0 - np.cos(ang_ex)) / (ang_ex**2)) * K_ex
+        + ((ang_ex - np.sin(ang_ex)) / (ang_ex**3)) * (K_ex @ K_ex)
+    )
+    assert np.isclose(Jr_ex[0, 0], 0.998334, atol=1e-6)
+
+    # 6. 验证 IEKF 式 (9) 与 MAP 目标 (0.5 ||x (-) x^-||_{P^-1}^2 + 0.5 ||z - h(x)||_{R^-1}^2) 高斯-牛顿极小化等价性
+    #    15 维状态中非线性测距观测量 h(x) = ||p + R(q) l_b - p_anchor|| (含姿态杆臂耦合) 与纯测距对照
+    rng_iekf = np.random.default_rng(seed=37)
+    p_minus = np.array([0.8, 0.3, 0.2])
+    v_minus = np.array([0.1, -0.2, 0.0])
+    q_minus = quat_exp(np.array([0.05, -0.04, 0.12]))
+    ba_minus = np.zeros(3)
+    bg_minus = np.zeros(3)
+
+    # 构造带交叉协方差的 15x15 正定先验协方差 P_prior
+    A_tmp = rng_iekf.normal(scale=0.05, size=(15, 15))
+    P_prior = A_tmp @ A_tmp.T + np.diag([0.36] * 3 + [0.04] * 3 + [0.04] * 3 + [0.01] * 6)
+    P_prior_inv = np.linalg.inv(P_prior)
+
+    p_anchor = np.array([2.5, 1.8, -0.4])
+    l_body = np.array([0.25, -0.10, 0.05])
+    R_meas = np.array([[0.01]])
+    R_meas_inv = np.linalg.inv(R_meas)
+    z_range = np.array([2.15])
+
+    def boxplus(state: tuple[np.ndarray, ...], dx: np.ndarray):
+        p, v, q, ba, bg = state
+        return (
+            p + dx[0:3],
+            v + dx[3:6],
+            quat_mul(q, quat_exp(dx[6:9])),
+            ba + dx[9:12],
+            bg + dx[12:15],
+        )
+
+    def boxminus(state: tuple[np.ndarray, ...], ref: tuple[np.ndarray, ...]) -> np.ndarray:
+        p, v, q, ba, bg = state
+        pr, vr, qr, bar, bgr = ref
+        dR = quat_to_rot(qr).T @ quat_to_rot(q)
+        return np.concatenate([p - pr, v - vr, _so3_log(dR), ba - bar, bg - bgr])
+
+    def h_range_and_jac(state: tuple[np.ndarray, ...]) -> tuple[np.ndarray, np.ndarray]:
+        p, _, q, _, _ = state
+        R_wb = quat_to_rot(q)
+        diff = p + R_wb @ l_body - p_anchor
+        dist = float(np.linalg.norm(diff))
+        u_dir = diff / dist
+        H_delta = np.zeros((1, 15))
+        H_delta[0, 0:3] = u_dir
+        # 右扰动 R(q) Exp(dth) l_b ≈ R(q)(I + [dth]_x) l_b = R(q) l_b - R(q)[l_b]_x dth
+        H_delta[0, 6:9] = -u_dir @ R_wb @ hat(l_body)
+        return np.array([dist]), H_delta
+
+    def map_cost(state: tuple[np.ndarray, ...], x_ref: tuple[np.ndarray, ...]) -> float:
+        e_p = boxminus(state, x_ref)
+        r_m = z_range - h_range_and_jac(state)[0]
+        return 0.5 * float(e_p @ P_prior_inv @ e_p) + 0.5 * float(r_m @ R_meas_inv @ r_m)
+
+    x_ref = (p_minus, v_minus, q_minus, ba_minus, bg_minus)
+    x_iekf = x_ref
+    for _ in range(2):
+        h_k, H_k = h_range_and_jac(x_iekf)
+        r_k = z_range - h_k
+        dx_prior = boxminus(x_iekf, x_ref)
+        # 式 (9) 信息形式
+        H_info = P_prior_inv + H_k.T @ R_meas_inv @ H_k
+        b_info = H_k.T @ R_meas_inv @ r_k - P_prior_inv @ dx_prior
+        dx_eq9 = np.linalg.solve(H_info, b_info)
+        # 等价卡尔曼增益形式: K(r_k + H_k dx_prior) - dx_prior
+        K_k = P_prior @ H_k.T @ np.linalg.inv(H_k @ P_prior @ H_k.T + R_meas)
+        dx_kalman = K_k @ (r_k + H_k @ dx_prior) - dx_prior
+        assert np.allclose(dx_eq9, dx_kalman, atol=1e-11)
+        x_iekf = boxplus(x_iekf, dx_eq9)
+
+    # 独立 Gauss-Newton 最小化 MAP 目标 J_MAP(x)（运行 10 轮至收敛，并对比 2 轮 GN 与 2 轮 IEKF）
+    x_gn = x_ref
+    x_gn_2 = None
+    for it in range(10):
+        h_k, H_k = h_range_and_jac(x_gn)
+        r_k = z_range - h_k
+        dx_prior = boxminus(x_gn, x_ref)
+        dth_pr = dx_prior[6:9]
+        ang_pr = float(np.linalg.norm(dth_pr))
+        J_prior_mat = np.eye(15)
+        if ang_pr > 1e-12:
+            Kp = hat(dth_pr)
+            J_prior_mat[6:9, 6:9] = (
+                np.eye(3)
+                + 0.5 * Kp
+                + (1.0 / (ang_pr**2) - (1.0 + np.cos(ang_pr)) / (2.0 * ang_pr * np.sin(ang_pr))) * (Kp @ Kp)
+            )
+        H_gn = J_prior_mat.T @ P_prior_inv @ J_prior_mat + H_k.T @ R_meas_inv @ H_k
+        g_gn = J_prior_mat.T @ P_prior_inv @ dx_prior - H_k.T @ R_meas_inv @ r_k
+        x_gn = boxplus(x_gn, np.linalg.solve(H_gn, -g_gn))
+        if it == 1:
+            x_gn_2 = x_gn
+
+    assert np.allclose(boxminus(x_iekf, x_gn_2), np.zeros(15), atol=1e-4)
+    assert np.allclose(boxminus(x_iekf, x_gn), np.zeros(15), atol=1e-4)
+    assert map_cost(x_iekf, x_ref) < map_cost(boxplus(x_ref, np.linalg.solve(P_prior_inv + h_range_and_jac(x_ref)[1].T @ R_meas_inv @ h_range_and_jac(x_ref)[1], h_range_and_jac(x_ref)[1].T @ R_meas_inv @ (z_range - h_range_and_jac(x_ref)[0]))), x_ref)
+
+    # 纯位置测距 (l_body = 0, 分块先验无 p-theta 交叉) 时 IEKF 式 (9) 2 轮与 GN 2 轮精确严格一致 (< 1e-12)
+    P_p_only = np.diag([0.36, 0.25, 0.16])
+    P_p_inv = np.linalg.inv(P_p_only)
+    p_iekf_2, p_gn_2 = p_minus.copy(), p_minus.copy()
+    for _ in range(2):
+        for state_vec, is_gn in [(p_iekf_2, False), (p_gn_2, True)]:
+            diff = state_vec - p_anchor
+            dist = float(np.linalg.norm(diff))
+            H_p = (diff / dist)[None, :]
+            r_p = z_range - np.array([dist])
+            dp_pr = state_vec - p_minus
+            step = np.linalg.solve(P_p_inv + H_p.T @ R_meas_inv @ H_p, H_p.T @ R_meas_inv @ r_p - P_p_inv @ dp_pr)
+            if is_gn:
+                p_gn_2 += step
+            else:
+                p_iekf_2 += step
+    assert np.allclose(p_iekf_2, p_gn_2, atol=1e-12)
+
 
 def test_ukf_vs_ekf_polar_to_cartesian() -> None:
     # 极坐标转直角坐标非线性变换: r ~ N(2.0, 0.05^2), theta ~ N(pi/2, 0.25^2)
@@ -495,11 +647,69 @@ def test_schur_complement_and_loop_closure() -> None:
     assert np.isclose(1.0 / H_prior, 0.05, atol=1e-12)
     assert np.isclose(b_prior / H_prior, 1.0, atol=1e-12)
 
+    # 1. 验证式 (2) 联合高斯边际协方差恒等式 (H_prior)^-1 == (H^-1)_rr 与信息单调性 H_prior <= H_rr
+    H_inv = np.linalg.inv(H)
+    assert np.isclose(1.0 / H_prior, H_inv[1, 1], atol=1e-12)
+    assert H[1, 1] - H_prior >= -1e-12
+
     # 2. 一维闭环算例: x0=0 固定, x1-x0=1, x2-x1=1, 回环 x2-x0=1.7 -> x1=0.9, x2=1.8
     H_loop = np.array([[2.0, -1.0], [-1.0, 2.0]])
     b_loop = np.array([0.0, 2.7])
     x_loop = np.linalg.solve(H_loop, b_loop)
     assert np.allclose(x_loop, [0.9, 1.8], atol=1e-12)
+
+    # 3. 最小 2-位姿 + 1-路标 2D 玩具系统 FEJ 零空间一致性检验（全局平移 + 全局偏航不可观）
+    #    状态 x = [px0, py0, th0, px1, py1, th1, lx, ly]^T (8 维)
+    def rot2d(th: float) -> np.ndarray:
+        c, s = np.cos(th), np.sin(th)
+        return np.array([[c, -s], [s, c]], dtype=float)
+
+    def residuals_2d(x: np.ndarray, z_odom: np.ndarray, z_obs0: np.ndarray, z_obs1: np.ndarray):
+        p0, th0 = x[0:2], float(x[2])
+        p1, th1 = x[3:5], float(x[5])
+        lm = x[6:8]
+        r_odom = np.concatenate([rot2d(th0).T @ (p1 - p0) - z_odom[:2], [th1 - th0 - z_odom[2]]])
+        r_obs0 = rot2d(th0).T @ (lm - p0) - z_obs0
+        r_obs1 = rot2d(th1).T @ (lm - p1) - z_obs1
+        return r_odom, r_obs0, r_obs1
+
+    def fd_jac(fn, x: np.ndarray) -> np.ndarray:
+        eps_j = 1e-7
+        y0 = fn(x)
+        J = np.zeros((len(y0), len(x)), dtype=float)
+        for col in range(len(x)):
+            dx = np.zeros_like(x)
+            dx[col] = eps_j
+            J[:, col] = (fn(x + dx) - fn(x - dx)) / (2.0 * eps_j)
+        return J
+
+    x_lin = np.array([0.2, -0.1, 0.15, 1.4, 0.5, 0.40, 2.2, 1.1], dtype=float)
+    z_odom = np.concatenate([rot2d(x_lin[2]).T @ (x_lin[3:5] - x_lin[0:2]), [x_lin[5] - x_lin[2]]])
+    z_obs0 = rot2d(x_lin[2]).T @ (x_lin[6:8] - x_lin[0:2])
+    z_obs1 = rot2d(x_lin[5]).T @ (x_lin[6:8] - x_lin[3:5])
+
+    J_old = np.vstack([
+        fd_jac(lambda xv: residuals_2d(xv, z_odom, z_obs0, z_obs1)[0], x_lin),
+        fd_jac(lambda xv: residuals_2d(xv, z_odom, z_obs0, z_obs1)[1], x_lin),
+    ])
+    J_new_fej = fd_jac(lambda xv: residuals_2d(xv, z_odom, z_obs0, z_obs1)[2], x_lin)
+    H_old = J_old.T @ J_old
+
+    # 状态漂移至 x_now != x_lin（例如优化迭代使位姿与路标整体/相对偏移）
+    x_now = x_lin + np.array([0.15, -0.25, 0.08, 0.35, 0.10, -0.05, -0.20, 0.30])
+    J_new_nofej = fd_jac(lambda xv: residuals_2d(xv, z_odom, z_obs0, z_obs1)[2], x_now)
+
+    H_fej = H_old + J_new_fej.T @ J_new_fej
+    H_no_fej = H_old + J_new_nofej.T @ J_new_nofej
+
+    evals_fej = np.linalg.eigvalsh(H_fej)
+    evals_no_fej = np.linalg.eigvalsh(H_no_fej)
+    # 开启 FEJ 保持完整 3 维不可观零空间 (tx, ty, yaw -> 前 3 个特征值 < 1e-12)
+    assert np.min(evals_fej) < 1e-12
+    assert np.all(evals_fej[:3] < 1e-12)
+    assert evals_fej[3] > 1e-2
+    # 关闭 FEJ 时前两个全局平移仍是零空间，但第 3 个全局偏航模式泄漏出显著非零特征值
+    assert evals_no_fej[2] > 1e-3
 
 
 def test_lidar_deskew_and_quadruped_contact() -> None:
@@ -665,8 +875,19 @@ def test_kf_supplements_qd_information_dare_sequential() -> None:
 
 def test_eskf_chain_rule_quaternion_jacobian() -> None:
     # 校验右乘误差约定 q_true = q_nom (*) dq(dtheta) 下 4x3 雅可比 Q_dtheta
+    # 显式验证 Q_dtheta 来源于 q_bar (*) [1, 0.5*dtheta^T]^T 的左乘矩阵分块
     q_nom = quat_exp(np.array([0.2, -0.15, 0.4]))
     w, x, y, z = q_nom
+    q_left_mat = np.array(
+        [
+            [w, -x, -y, -z],
+            [x, w, -z, y],
+            [y, z, w, -x],
+            [z, -y, x, w],
+        ],
+        dtype=float,
+    )
+    Q_from_mul = 0.5 * q_left_mat[:, 1:4]
     Q_ana = 0.5 * np.array(
         [
             [-x, -y, -z],
@@ -676,6 +897,10 @@ def test_eskf_chain_rule_quaternion_jacobian() -> None:
         ],
         dtype=float,
     )
+    assert np.allclose(Q_from_mul, Q_ana, atol=1e-14)
+    dth_test = np.array([0.03, -0.02, 0.04])
+    dq_lin = np.array([1.0, *(0.5 * dth_test)])
+    assert np.allclose(quat_mul(q_nom, dq_lin), q_nom + Q_ana @ dth_test, atol=1e-14)
 
     eps = 1e-7
     Q_num = np.zeros((4, 3), dtype=float)
@@ -1114,6 +1339,127 @@ def test_opt_preintegration_residual_and_schur_fillin_svd() -> None:
     assert np.allclose(Sigma_ij, Sigma_ij.T, atol=1e-12)
     assert np.min(np.linalg.eigvalsh(Sigma_ij)) > 0.0
 
+    # 1b. 单步逐块有限差分校验 5 块零偏雅可比 (J_R_bg, J_v_ba, J_v_bg, J_p_ba, J_p_bg) 及 15x15 (A_k, 15x12 B_k)
+    #     选取第 5 步的非零状态与已有非零雅可比，确保递推中的所有交叉耦合项均被激活
+    dR_k = np.eye(3)
+    dv_k = np.zeros(3)
+    dp_k = np.zeros(3)
+    JR_k = np.zeros((3, 3))
+    Jv_ba_k = np.zeros((3, 3))
+    Jv_bg_k = np.zeros((3, 3))
+    Jp_ba_k = np.zeros((3, 3))
+    Jp_bg_k = np.zeros((3, 3))
+    for k_idx in range(5):
+        ak_p = a_meas_seq[k_idx] - ba_bar
+        wk_p = w_meas_seq[k_idx] - bg_bar
+        dRs = so3_exp(wk_p * dt)
+        Jrs = jr_so3(wk_p * dt)
+        Jp_ba_k = Jp_ba_k + Jv_ba_k * dt - 0.5 * dR_k * (dt**2)
+        Jp_bg_k = Jp_bg_k + Jv_bg_k * dt - 0.5 * dR_k @ hat(ak_p) @ JR_k * (dt**2)
+        Jv_ba_k = Jv_ba_k - dR_k * dt
+        Jv_bg_k = Jv_bg_k - dR_k @ hat(ak_p) @ JR_k * dt
+        JR_k = dRs.T @ JR_k - Jrs * dt
+        dp_k = dp_k + dv_k * dt + 0.5 * (dR_k @ ak_p) * (dt**2)
+        dv_k = dv_k + (dR_k @ ak_p) * dt
+        dR_k = dR_k @ dRs
+
+    a_k = a_meas_seq[5] - ba_bar
+    w_k = w_meas_seq[5] - bg_bar
+    dR_step_k = so3_exp(w_k * dt)
+    Jr_step_k = jr_so3(w_k * dt)
+    dp_next_nom = dp_k + dv_k * dt + 0.5 * (dR_k @ a_k) * (dt**2)
+    dv_next_nom = dv_k + (dR_k @ a_k) * dt
+    dR_next_nom = dR_k @ dR_step_k
+
+    # 解析单步五块零偏雅可比更新
+    Jp_ba_next = Jp_ba_k + Jv_ba_k * dt - 0.5 * dR_k * (dt**2)
+    Jp_bg_next = Jp_bg_k + Jv_bg_k * dt - 0.5 * dR_k @ hat(a_k) @ JR_k * (dt**2)
+    Jv_ba_next = Jv_ba_k - dR_k * dt
+    Jv_bg_next = Jv_bg_k - dR_k @ hat(a_k) @ JR_k * dt
+    JR_next = dR_step_k.T @ JR_k - Jr_step_k * dt
+
+    def step_with_bias_delta(dba_v: np.ndarray, dbg_v: np.ndarray):
+        dR_in = dR_k @ so3_exp(JR_k @ dbg_v)
+        dv_in = dv_k + Jv_ba_k @ dba_v + Jv_bg_k @ dbg_v
+        dp_in = dp_k + Jp_ba_k @ dba_v + Jp_bg_k @ dbg_v
+        a_eff = a_k - dba_v
+        w_eff = w_k - dbg_v
+        dp_o = dp_in + dv_in * dt + 0.5 * (dR_in @ a_eff) * (dt**2)
+        dv_o = dv_in + (dR_in @ a_eff) * dt
+        dR_o = dR_in @ so3_exp(w_eff * dt)
+        return dR_o, dv_o, dp_o
+
+    eps_s = 1e-7
+    for col in range(3):
+        ed = np.zeros(3)
+        ed[col] = eps_s
+        Rp, vp, pp = step_with_bias_delta(np.zeros(3), ed)
+        Rm, vm, pm = step_with_bias_delta(np.zeros(3), -ed)
+        assert np.allclose(JR_next[:, col], (so3_log(dR_next_nom.T @ Rp) - so3_log(dR_next_nom.T @ Rm)) / (2.0 * eps_s), atol=1e-6)
+        assert np.allclose(Jv_bg_next[:, col], (vp - vm) / (2.0 * eps_s), atol=1e-6)
+        assert np.allclose(Jp_bg_next[:, col], (pp - pm) / (2.0 * eps_s), atol=1e-6)
+
+        _, vp_a, pp_a = step_with_bias_delta(ed, np.zeros(3))
+        _, vm_a, pm_a = step_with_bias_delta(-ed, np.zeros(3))
+        assert np.allclose(Jv_ba_next[:, col], (vp_a - vm_a) / (2.0 * eps_s), atol=1e-6)
+        assert np.allclose(Jp_ba_next[:, col], (pp_a - pm_a) / (2.0 * eps_s), atol=1e-6)
+
+    # 解析单步误差传递阵 A_k (15x15) 与 B_k (15x12)
+    A_k = np.eye(15)
+    A_k[0:3, 0:3] = dR_step_k.T
+    A_k[0:3, 12:15] = -Jr_step_k * dt
+    A_k[3:6, 0:3] = -dR_k @ hat(a_k) * dt
+    A_k[3:6, 9:12] = -dR_k * dt
+    A_k[6:9, 0:3] = -0.5 * dR_k @ hat(a_k) * (dt**2)
+    A_k[6:9, 3:6] = np.eye(3) * dt
+    A_k[6:9, 9:12] = -0.5 * dR_k * (dt**2)
+
+    B_k = np.zeros((15, 12))
+    B_k[0:3, 3:6] = -Jr_step_k * dt
+    B_k[3:6, 0:3] = -dR_k * dt
+    B_k[6:9, 0:3] = -0.5 * dR_k * (dt**2)
+    B_k[9:12, 6:9] = np.eye(3) * dt
+    B_k[12:15, 9:12] = np.eye(3) * dt
+
+    def step_err(eta_k: np.ndarray, noise_k: np.ndarray) -> np.ndarray:
+        dth, dv_e, dp_e, dba_e, dbg_e = (
+            eta_k[0:3],
+            eta_k[3:6],
+            eta_k[6:9],
+            eta_k[9:12],
+            eta_k[12:15],
+        )
+        na, ng, nba, nbg = noise_k[0:3], noise_k[3:6], noise_k[6:9], noise_k[9:12]
+        dR_t = dR_k @ so3_exp(dth)
+        dv_t = dv_k + dv_e
+        dp_t = dp_k + dp_e
+        a_eff = a_k - dba_e - na
+        w_eff = w_k - dbg_e - ng
+        dp_1 = dp_t + dv_t * dt + 0.5 * (dR_t @ a_eff) * (dt**2)
+        dv_1 = dv_t + (dR_t @ a_eff) * dt
+        dR_1 = dR_t @ so3_exp(w_eff * dt)
+        return np.concatenate([
+            so3_log(dR_next_nom.T @ dR_1),
+            dv_1 - dv_next_nom,
+            dp_1 - dp_next_nom,
+            dba_e + nba * dt,
+            dbg_e + nbg * dt,
+        ])
+
+    A_num = np.zeros((15, 15))
+    for col in range(15):
+        de = np.zeros(15)
+        de[col] = eps_s
+        A_num[:, col] = (step_err(de, np.zeros(12)) - step_err(-de, np.zeros(12))) / (2.0 * eps_s)
+    B_num = np.zeros((15, 12))
+    for col in range(12):
+        dn = np.zeros(12)
+        dn[col] = eps_s
+        B_num[:, col] = (step_err(np.zeros(15), dn) - step_err(np.zeros(15), -dn)) / (2.0 * eps_s)
+
+    assert np.allclose(A_num, A_k, atol=1e-6)
+    assert np.allclose(B_num, B_k, atol=1e-6)
+
     # 用中心有限差分交叉校验零偏一阶雅可比 (J_R_bg, J_v_ba, J_v_bg, J_p_ba, J_p_bg)
     eps_b = 1e-6
     for col in range(3):
@@ -1195,6 +1541,10 @@ def test_opt_preintegration_residual_and_schur_fillin_svd() -> None:
     assert abs(H_prior[0, 2]) > 0.5
     assert np.allclose(H_prior, H_prior.T, atol=1e-12)
     assert np.min(np.linalg.eigvalsh(H_prior)) > 0.0
+    # 验证式 (2) 边际协方差恒等式 (H_prior)^-1 == (H^-1)_rr 与 H_prior <= H_rr
+    H_star_inv = np.linalg.inv(H_star)
+    assert np.allclose(np.linalg.inv(H_prior), H_star_inv[1:4, 1:4], atol=1e-12)
+    assert np.min(np.linalg.eigvalsh(Hrr - H_prior)) >= -1e-12
 
     # 对称特征分解构造等价先验 Jacobian J_prior 与线性化初残差 e_prior0
     eigvals, eigvecs = np.linalg.eigh(0.5 * (H_prior + H_prior.T))

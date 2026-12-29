@@ -25,8 +25,13 @@ def so3_exp(theta_vec: np.ndarray) -> np.ndarray:
     """SO(3) Rodrigues 指数映射 Exp([theta]_x)。"""
     theta = float(np.linalg.norm(theta_vec))
     K = hat(theta_vec)
-    if theta < 1e-12:
-        return np.eye(3) + K + 0.5 * (K @ K)
+    if theta < 1e-6:
+        t2 = theta * theta
+        return (
+            np.eye(3)
+            + (1.0 - t2 / 6.0 + (t2 * t2) / 120.0) * K
+            + (0.5 - t2 / 24.0 + (t2 * t2) / 720.0) * (K @ K)
+        )
     return (
         np.eye(3)
         + (np.sin(theta) / theta) * K
@@ -38,9 +43,72 @@ def so3_log(R: np.ndarray) -> np.ndarray:
     """SO(3) 对数映射 Log(R)^v，返回旋转矢量 theta。"""
     cos_t = np.clip(0.5 * (np.trace(R) - 1.0), -1.0, 1.0)
     theta = float(np.arccos(cos_t))
-    if theta < 1e-12:
-        return vee(0.5 * (R - R.T))
+    if theta < 1e-6:
+        v = vee(0.5 * (R - R.T))
+        s = float(np.linalg.norm(v))
+        if s < 1e-15:
+            return v
+        return (1.0 + (s * s) / 6.0) * v
     return (theta / (2.0 * np.sin(theta))) * vee(R - R.T)
+
+
+def so3_left_jacobian(phi: np.ndarray) -> np.ndarray:
+    """SO(3) 左雅可比 J_l(phi)。"""
+    theta = float(np.linalg.norm(phi))
+    K = hat(phi)
+    if theta < 1e-6:
+        t2 = theta * theta
+        c1 = 0.5 - t2 / 24.0 + (t2 * t2) / 720.0
+        c2 = 1.0 / 6.0 - t2 / 120.0 + (t2 * t2) / 5040.0
+    else:
+        c1 = (1.0 - np.cos(theta)) / (theta**2)
+        c2 = (theta - np.sin(theta)) / (theta**3)
+    return np.eye(3) + c1 * K + c2 * (K @ K)
+
+
+def so3_right_jacobian(phi: np.ndarray) -> np.ndarray:
+    """SO(3) 右雅可比 J_r(phi) = J_l(-phi)。"""
+    return so3_left_jacobian(-phi)
+
+
+def so3_right_jacobian_inv(phi: np.ndarray) -> np.ndarray:
+    """SO(3) 右雅可比逆 J_r^{-1}(phi)。"""
+    theta = float(np.linalg.norm(phi))
+    K = hat(phi)
+    if theta < 1e-6:
+        t2 = theta * theta
+        c2 = 1.0 / 12.0 + t2 / 720.0
+    else:
+        c2 = 1.0 / (theta**2) - (1.0 + np.cos(theta)) / (2.0 * theta * np.sin(theta))
+    return np.eye(3) + 0.5 * K + c2 * (K @ K)
+
+
+def se3_hat(xi: np.ndarray) -> np.ndarray:
+    """SE(3) 帽算子 xi^，采用先线后角顺序 xi = [rho^T, theta^T]^T。"""
+    M = np.zeros((4, 4), dtype=float)
+    M[:3, :3] = hat(xi[3:6])
+    M[:3, 3] = xi[:3]
+    return M
+
+
+def se3_exp(xi: np.ndarray) -> np.ndarray:
+    """SE(3) 指数映射 Exp(xi^)。"""
+    rho, theta = xi[:3], xi[3:6]
+    T = np.eye(4, dtype=float)
+    T[:3, :3] = so3_exp(theta)
+    T[:3, 3] = so3_left_jacobian(theta) @ rho
+    return T
+
+
+def se3_adjoint(T: np.ndarray) -> np.ndarray:
+    """SE(3) 伴随矩阵 Ad_T（先线后角顺序）。"""
+    R = T[:3, :3]
+    t = T[:3, 3]
+    Ad = np.zeros((6, 6), dtype=float)
+    Ad[:3, :3] = R
+    Ad[:3, 3:] = hat(t) @ R
+    Ad[3:, 3:] = R
+    return Ad
 
 
 def zoh_discretize(
@@ -319,3 +387,143 @@ def test_wls_kf_equivalence_and_chi2() -> None:
     L_chol = np.linalg.cholesky(S_2d)
     w_white = np.linalg.solve(L_chol, y_2d)
     assert np.isclose(float(y_2d @ np.linalg.inv(S_2d) @ y_2d), float(w_white @ w_white), atol=1e-12)
+
+
+def test_so3_se3_jacobians_bch_and_wrench() -> None:
+    # 1. Rodrigues 幂次循环律 U^3 = -U 与矩阵指数级数收敛验证
+    u_hat = np.array([2.0, -1.0, 2.0]) / 3.0
+    U = hat(u_hat)
+    U2 = U @ U
+    assert np.allclose(U2, np.outer(u_hat, u_hat) - np.eye(3), atol=1e-12)
+    assert np.allclose(U @ U2, -U, atol=1e-12)
+    assert np.allclose(U2 @ U2, -U2, atol=1e-12)
+    assert np.allclose((U2 @ U2) @ U, U, atol=1e-12)
+
+    for theta in (0.0, 1e-8, 0.75, 2.1):
+        R_rod = so3_exp(theta * u_hat)
+        R_expm = expm(theta * U)
+        assert np.linalg.norm(R_expm - R_rod, ord="fro") < 1e-12
+
+        # 截断级数 sum_{k=0}^{25} (theta*U)^k / k! 收敛至 Rodrigues 闭合解
+        R_series = np.eye(3)
+        term = np.eye(3)
+        for k in range(1, 26):
+            term = term @ (theta * U) / float(k)
+            R_series = R_series + term
+        assert np.linalg.norm(R_series - R_rod, ord="fro") < 1e-12
+
+    # 2. 左右雅可比 Jl / Jr / Jr^{-1} 与 12 项幂级数、对称恒等式及 BCH 有限差分核验
+    def jl_series_12(phi: np.ndarray) -> np.ndarray:
+        K = hat(phi)
+        acc = np.eye(3)
+        term = np.eye(3)
+        for k in range(1, 13):
+            term = term @ K / float(k + 1)
+            acc = acc + term
+        return acc
+
+    phis = [
+        np.array([0.3, -0.4, 0.5]),
+        np.array([-0.5, 0.25, 0.45]),
+        np.array([1e-8, -2e-8, 1.5e-8]),
+        np.zeros(3),
+    ]
+    for phi in phis:
+        Jl = so3_left_jacobian(phi)
+        Jr = so3_right_jacobian(phi)
+        Jr_inv = so3_right_jacobian_inv(phi)
+        R_phi = so3_exp(phi)
+
+        assert np.allclose(Jl, jl_series_12(phi), atol=1e-12)
+        assert np.allclose(Jr, jl_series_12(-phi), atol=1e-12)
+        assert np.allclose(Jr, R_phi.T @ Jl, atol=1e-12)
+        assert np.allclose(Jr @ Jr_inv, np.eye(3), atol=1e-12)
+        assert np.allclose(Jr_inv @ Jr, np.eye(3), atol=1e-12)
+
+    # BCH 有限差分与 O(||delta_phi||^2) 截断阶检验（常规角与小角 theta -> 0）
+    for phi_test, is_small in (
+        (np.array([0.3, -0.4, 0.5]), False),
+        (np.array([1e-8, -2e-8, 1.5e-8]), True),
+    ):
+        Jr = so3_right_jacobian(phi_test)
+        Jr_inv = so3_right_jacobian_inv(phi_test)
+        R_phi = so3_exp(phi_test)
+
+        eps = 1e-6
+        J_bch_inv_fd = np.zeros((3, 3))
+        J_bch_fwd_fd = np.zeros((3, 3))
+        for idx in range(3):
+            e_i = np.zeros(3)
+            e_i[idx] = eps
+            lp = so3_log(R_phi @ so3_exp(e_i))
+            lm = so3_log(R_phi @ so3_exp(-e_i))
+            J_bch_inv_fd[:, idx] = (lp - lm) / (2.0 * eps)
+
+            fp = so3_log(R_phi.T @ so3_exp(phi_test + e_i))
+            fm = so3_log(R_phi.T @ so3_exp(phi_test - e_i))
+            J_bch_fwd_fd[:, idx] = (fp - fm) / (2.0 * eps)
+
+        assert np.allclose(J_bch_inv_fd, Jr_inv, atol=1e-7)
+        assert np.allclose(J_bch_fwd_fd, Jr, atol=1e-7)
+
+        eta = np.array([1.0, -2.0, 1.5])
+        d1 = 1e-3 * eta
+        d2 = 0.5 * d1
+        err_inv_1 = float(np.linalg.norm(so3_log(R_phi @ so3_exp(d1)) - (phi_test + Jr_inv @ d1)))
+        err_inv_2 = float(np.linalg.norm(so3_log(R_phi @ so3_exp(d2)) - (phi_test + Jr_inv @ d2)))
+        err_fwd_1 = float(
+            np.linalg.norm(so3_exp(phi_test + d1) - R_phi @ so3_exp(Jr @ d1), ord="fro")
+        )
+        err_fwd_2 = float(
+            np.linalg.norm(so3_exp(phi_test + d2) - R_phi @ so3_exp(Jr @ d2), ord="fro")
+        )
+        assert err_inv_1 < 1e-5 and err_fwd_1 < 1e-5
+        if not is_small:
+            # 二阶余项随步长减半呈 ~1/4 衰减
+            assert np.isclose(err_inv_2 / err_inv_1, 0.25, rtol=0.05)
+            assert np.isclose(err_fwd_2 / err_fwd_1, 0.25, rtol=0.05)
+
+    # 算例 D 数值验证
+    phi_d = np.array([0.3, -0.4, 0.5])
+    dphi_d = np.array([1e-4, -2e-4, 1.5e-4])
+    bch_exact = so3_log(so3_exp(phi_d) @ so3_exp(dphi_d))
+    bch_pred = phi_d + so3_right_jacobian_inv(phi_d) @ dphi_d
+    assert np.linalg.norm(bch_exact - bch_pred) < 2e-9
+
+    # 3. SE(3) 矩阵指数 Exp(dxi^) 与 scipy.linalg.expm 分块核验（含右上块 J_l(dtheta) @ drho）
+    xis = [
+        np.array([0.4, -0.7, 1.1, 0.3, -0.4, 0.5]),
+        np.array([0.2, -0.1, 0.3, 1e-8, -2e-8, 1.5e-8]),
+    ]
+    for xi in xis:
+        drho, dtheta = xi[:3], xi[3:6]
+        T_ana = se3_exp(xi)
+        T_expm = expm(se3_hat(xi))
+        assert np.allclose(T_expm, T_ana, atol=1e-12)
+        assert np.allclose(T_expm[:3, 3], so3_left_jacobian(dtheta) @ drho, atol=1e-12)
+        assert np.allclose(T_expm[3, :], [0.0, 0.0, 0.0, 1.0], atol=1e-12)
+
+    # 4. 伴随变换与力旋量对偶变换验证: f_B^T v_B = f_A^T (Ad_{T_AB} v_B)
+    T_AB = se3_exp(np.array([1.0, -0.5, 2.0, 0.3, -0.4, 0.5]))
+    T_BA = np.linalg.inv(T_AB)
+    Ad_AB = se3_adjoint(T_AB)
+    Ad_BA = se3_adjoint(T_BA)
+
+    v_B = np.array([0.6, -0.3, 1.2, -0.4, 0.9, 0.2])
+    f_A = np.array([12.0, -5.0, 8.0, 1.5, -2.2, 0.7])
+
+    # 伴随矩阵与群共轭 (T_AB v_B^ T_AB^{-1})^v 一致性
+    conj_hat = T_AB @ se3_hat(v_B) @ T_BA
+    assert np.allclose(conj_hat, se3_hat(Ad_AB @ v_B), atol=1e-12)
+
+    v_A = Ad_AB @ v_B
+    f_B = Ad_AB.T @ f_A  # A -> B
+    assert np.isclose(float(f_B @ v_B), float(f_A @ (Ad_AB @ v_B)), atol=1e-12)
+    assert np.isclose(float(f_B @ v_B), float(f_A @ v_A), atol=1e-12)
+
+    # B -> A 逆转置等价性: f_A = Ad_{T_AB}^{-T} f_B = Ad_{T_BA}^T f_B
+    f_A_via_invT = np.linalg.inv(Ad_AB).T @ f_B
+    f_A_via_BA = Ad_BA.T @ f_B
+    assert np.allclose(np.linalg.inv(Ad_AB).T, Ad_BA.T, atol=1e-12)
+    assert np.allclose(f_A_via_invT, f_A, atol=1e-12)
+    assert np.allclose(f_A_via_BA, f_A, atol=1e-12)

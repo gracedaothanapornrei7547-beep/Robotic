@@ -28,9 +28,68 @@ B_d &= \left(\int_0^{T_s} e^{A \tau}\,d\tau\right) B
 } \tag{1}
 $$
 
-对比一阶截断的前向欧拉近似 $A_d \approx I + A T_s,\; B_d \approx B T_s$ 即可看清结构差异：对双积分运动学 $[s, v]^T$，精确 ZOH 给出 $B_d = [\frac{1}{2}T_s^2,\; T_s]^T$，精准还原常加速度周期内的位移贡献 $\frac{1}{2}a_k T_s^2$；而前向欧拉丢光了这半步二次位移项（仅得 $[0,\; T_s]^T$）。当控制周期偏长（如 `20–50 ms` 外环）或系统快模态显著时，这种 $O(T_s^2)$ 误差在闭环中直接表现为相位滞后与模型失配。
+对比一阶截断的前向欧拉近似 $A_d \approx I + A T_s,\; B_d \approx B T_s$，以双积分运动学 $[s, v]^T$（$\dot s = v,\; \dot v = a$）为例即可看清结构差异：
 
-## 2. 离散二次代价与 Bellman 最优性导出 DARE
+- **精确 ZOH**：$A_d = \begin{bsmallmatrix} 1 & T_s \\ 0 & 1 \end{bsmallmatrix}$，$B_d = \begin{bsmallmatrix} \frac{1}{2}T_s^2 \\ T_s \end{bsmallmatrix}$，精准还原常加速度周期内的位移更新 $s_{k+1} = s_k + v_k T_s + \frac{1}{2}a_k T_s^2$；
+- **前向欧拉**：$B_d = [0,\; T_s]^T$，完全丢失了 $\frac{1}{2}a_k T_s^2$ 的二阶积分项。
+
+当控制周期偏长（如 `20–50 ms` 外环）或系统快模态显著时，这种 $O(T_s^2)$ 误差在闭环中直接表现为相位滞后与模型失配。
+
+??? derivation "完整推导：精确 ZOH 增广矩阵指数积分与二阶滞后分析"
+    **步骤 1｜变分常数积分导出式 (1)**：
+
+    在 $t \in [k T_s, (k+1)T_s)$ 内保持 $\Delta u(t) \equiv \Delta u_k$，对线性时不变系统 $\dot e(t) = A e(t) + B \Delta u_k$ 两边左乘积分因子 $e^{-At}$ 并从 $kT_s$ 积分至 $(k+1)T_s$：
+
+    $$
+    e_{k+1} = e^{A T_s} e_k + \left(\int_{k T_s}^{(k+1)T_s} e^{A((k+1)T_s - t)}\,dt\right) B \Delta u_k
+    $$
+
+    作变量代换 $\tau = (k+1)T_s - t \in [0, T_s]$，立得式 (1) 中的精确转移阵 $A_d = e^{A T_s}$ 与 $B_d = \big(\int_0^{T_s} e^{A\tau}\,d\tau\big) B$。
+
+    **步骤 2｜Van Loan 增广分块矩阵指数等价证明**：
+
+    构造 $(n+m)\times(n+m)$ 上三角分块阵并求其矩阵幂次（注意块乘下左下与右下恒零）：
+
+    $$
+    \begin{aligned}
+    M &= \begin{bmatrix} A & B \\ 0 & 0 \end{bmatrix}, \\
+    M^k &= \begin{bmatrix} A^k & A^{k-1} B \\ 0 & 0 \end{bmatrix} \qquad (k \ge 1)
+    \end{aligned}
+    $$
+
+    代入矩阵指数幂级数定义 $\exp(M T_s) = \sum_{k=0}^\infty \frac{T_s^k}{k!} M^k$：
+
+    $$
+    \begin{aligned}
+    \exp(M T_s)
+    &= \begin{bmatrix}
+    \sum_{k=0}^\infty \frac{(A T_s)^k}{k!} & \Big(\sum_{k=1}^\infty \frac{A^{k-1} T_s^k}{k!}\Big) B \\
+    0 & I_m
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+    e^{A T_s} & \big(\int_0^{T_s} e^{A\tau}\,d\tau\big) B \\
+    0 & I_m
+    \end{bmatrix}
+    = \begin{bmatrix} A_d & B_d \\ 0 & I_m \end{bmatrix}
+    \end{aligned}
+    $$
+
+    因此即使 $A$ 奇异（如含积分器链），一次增广矩阵指数即可同时精确算得 $(A_d, B_d)$，完全避开 $A^{-1}$ 奇异问题。
+
+    **步骤 3｜双积分器幂零截断与二阶滞后**：
+
+    对双积分器 $A = \begin{bsmallmatrix} 0 & 1 \\ 0 & 0 \end{bsmallmatrix}$ 与 $B = \begin{bsmallmatrix} 0 \\ 1 \end{bsmallmatrix}$，有 $A^2 = 0$，级数精确截断为两项：
+
+    $$
+    \begin{aligned}
+    A_d &= I + A T_s = \begin{bmatrix} 1 & T_s \\ 0 & 1 \end{bmatrix}, \\
+    B_d &= \Big(I T_s + \frac{1}{2} A T_s^2\Big) B = \begin{bmatrix} \frac{1}{2} T_s^2 \\ T_s \end{bmatrix}
+    \end{aligned}
+    $$
+
+    前向欧拉截去 $\frac{1}{2} A T_s^2 B$ 导致位置通道失去半拍二阶位移预测，在频率 $\omega$ 处引入相当于 $\approx T_s/2$ 延迟的额外相位滞后，累积误差为 $O(T_s^2)$。
+
+## 2. 离散二次代价与 Bellman 最优性导出 DARE {: .derivation-heading }
 
 针对离散误差系统 (1)，定义离散无限时域二次代价（小步长下常取尺度匹配 $Q_d \approx Q_c T_s,\; R_d \approx R_c T_s$）：
 
@@ -80,7 +139,47 @@ P_d &= A_d^T P_d A_d + Q_d \\
 } \tag{4}
 $$
 
-对照连续 CARE 公式即可发现离散增益的精妙之处：$K_d$ 中多出的分母矩阵 $B_d^T P_d B_d$ 与右乘矩阵 $A_d$，恰恰把“当前输入经过一整拍 ZOH 保持对下一拍未来状态造成的代价增长”算了进去——因此==DARE 增益天生地比连续增益更收敛克制，绝不是 $K_c$ 的简单采样==。
+对比上一章 CARE 可见离散增益的精妙之处：$K_d$ 中多出的分母矩阵 $B_d^T P_d B_d$ 与右乘矩阵 $A_d$，恰恰把“当前输入经过一整拍 ZOH 保持对下一拍未来状态造成的代价增长”算了进去——因此==DARE 增益天生地比连续增益更收敛克制，绝不是 $K_c$ 的简单采样==。
+
+??? derivation "完整推导：Bellman 二次配方法与 Δuk* = -Kd ek 回代导出 DARE"
+    **步骤 1｜Bellman 单步二次展开与 Hessian 正定性证明**：
+
+    将 $e_{k+1} = A_d e_k + B_d \Delta u_k$ 代入 Bellman 方程右端并用 $P_d^T = P_d$ 合并交叉项：
+
+    $$
+    \begin{aligned}
+    J_k(\Delta u_k) &= e_k^T(Q_d + A_d^T P_d A_d)e_k + 2\Delta u_k^T B_d^T P_d A_d e_k \\
+    &\quad + \Delta u_k^T(R_d + B_d^T P_d B_d)\Delta u_k
+    \end{aligned}
+    $$
+
+    记二次项矩阵 $H_u = R_d + B_d^T P_d B_d$。对任意非零向量 $v \in \mathbb{R}^m \setminus \{0\}$，因 $R_d \succ 0$ 且 $P_d \succeq 0$，有：
+
+    $$
+    v^T H_u v = v^T R_d v + (B_d v)^T P_d (B_d v) > 0
+    $$
+
+    因此 $H_u$ 严格对称正定且无条件可逆。令梯度 $\nabla_{\Delta u_k} J_k = 0$，即得：
+
+    $$
+    2 B_d^T P_d A_d e_k + 2 H_u \Delta u_k = 0 \implies \Delta u_k^* = -K_d e_k
+    $$
+
+    **步骤 2｜三项展开回代消元导出 DARE（式 (4)）**：
+
+    将 $\Delta u_k^* = -K_d e_k$ 代回 $J_k(\Delta u_k^*)$，并利用式 (3) 等价关系 $(R_d + B_d^T P_d B_d) K_d = B_d^T P_d A_d$：
+
+    $$
+    \begin{aligned}
+    V^*(e_k)
+    &= e_k^T(Q_d + A_d^T P_d A_d)e_k - 2 e_k^T K_d^T(B_d^T P_d A_d)e_k \\
+    &\quad + e_k^T K_d^T(R_d + B_d^T P_d B_d) K_d e_k \\
+    &= e_k^T(Q_d + A_d^T P_d A_d)e_k - e_k^T K_d^T(B_d^T P_d A_d)e_k \\
+    &= e_k^T\Big[Q_d + A_d^T P_d A_d - A_d^T P_d B_d H_u^{-1} B_d^T P_d A_d\Big]e_k
+    \end{aligned}
+    $$
+
+    由于 $V^*(e_k) = e_k^T P_d e_k$ 对任意 $e_k \in \mathbb{R}^n$ 恒成立且两端方阵均对称，故矩阵本身逐项相等，即得 DARE 式 (4)。
 
 ## 3. 有限时域反向递推与单位圆稳定判据
 
@@ -151,7 +250,7 @@ K_d^T \approx
 }
 $$
 
-当某控制拍测得偏差 $e_k = [0.01,\; 0.10,\; 0.02,\; 0.03,\; -0.01,\; -0.04]^T$，在线控制只需一次仅耗时微秒级的 $2 \times 6$ 矩阵乘向量（图 3），立即输出双电机力矩 $u_k = u_d - K_d e_k \approx [1.606483,\; -1.055498]^T\ \mathrm{N\cdot m}$。检验闭环矩阵 $(A_d - B_d K_d)$ 的六个特征值（$0.873792,\; 0.985517,\; 0.998752 \pm 0.001049i,\; 0.995829,\; 0.995539$），全部模长严格小于 $1$。
+当某控制拍测得偏差 $e_k = [0.01,\; 0.10,\; 0.02,\; 0.03,\; -0.01,\; -0.04]^T$，在线控制只需一次仅耗时微秒级的 $2 \times 6$ 矩阵乘向量（图 3），立即输出双电机力矩 $u_k = u_d - K_d e_k \approx [1.606483,\; -1.055498]^T\ \mathrm{N\cdot m}$。检验闭环矩阵 $(A_d - B_d K_d)$ 的六个特征值（$0.873792,\; 0.985517,\; 0.998752 \pm 0.001049i,\; 0.995829,\; 0.995539$），全部模长严格小于 $1$。需要注意最慢模态极点模达 $0.9988$（对应连续时间常数 $\tau \approx -T_s / \ln(0.9988) \approx 0.83\ \mathrm{s}$），这正是 $1\ \mathrm{ms}$ 采样下反向 Riccati 递推需要上万步才完全收敛的根本原因。
 
 ![在线控制闭环：离线算增益，在线只做一次乘法](../../assets/figures/ctrl_lqr_online_loop.svg)
 

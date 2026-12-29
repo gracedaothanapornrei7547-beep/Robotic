@@ -459,6 +459,7 @@ def _admm_qp_solve(
     rho = np.where(np.abs(u - l) < 1e-9, rho_eq, rho_ineq)
     H = 0.5 * (P + P.T) + sigma * np.eye(n) + A.T @ (rho[:, None] * A)
     H = 0.5 * (H + H.T)
+    assert float(np.min(np.linalg.eigvalsh(H))) >= sigma - 1e-12
     x = np.zeros(n)
     z = np.zeros(m)
     y = np.zeros(m)
@@ -507,6 +508,123 @@ def test_quadruped_closed_chain_projection_and_reduced_dynamics() -> None:
     assert np.allclose(M_bar, M_bar.T, atol=1e-12)
     assert float(np.min(np.linalg.eigvalsh(M_bar))) > 0.0
     assert np.all(np.isfinite(h_bar))
+
+    # 1. 闭链动力学与MPC_WBC核心算法.md §1.4 FL 站立算例 (独立双圆求交 IK + detM/J_pa/b_p)
+    def circle_intersections(center: np.ndarray, r0: float, rc: float) -> list[np.ndarray]:
+        dist = float(np.linalg.norm(center))
+        if dist < 1e-12 or dist > r0 + rc or dist < abs(r0 - rc):
+            return []
+        a = (r0 * r0 - rc * rc + dist * dist) / (2.0 * dist)
+        h_sq = max(0.0, r0 * r0 - a * a)
+        ex = center / dist
+        ey = np.array([-ex[1], ex[0]])
+        return [a * ex + np.sqrt(h_sq) * ey, a * ex - np.sqrt(h_sq) * ey]
+
+    def five_bar_ik_local(p_d: np.ndarray) -> np.ndarray:
+        l1_v, l2_v, l3_v = 0.130, 0.160, 0.055
+        k_v = (l2_v + l3_v) / l2_v
+        gam = np.deg2rad(60.0)
+        kx_v, kz_v = float(np.sin(gam)), float(np.cos(gam))
+        th3_cands = [
+            float(np.arctan2(p_d[1], kz_v * p_d[0] - kx_v * p_d[2])),
+            float(np.arctan2(-p_d[1], -(kz_v * p_d[0] - kx_v * p_d[2]))),
+        ]
+        best_q, best_cost = None, float("inf")
+        for t3 in th3_cands:
+            c3, s3 = np.cos(-t3), np.sin(-t3)
+            v3 = 1.0 - c3
+            R_inv = np.array(
+                [
+                    [c3 + kx_v * kx_v * v3, -kz_v * s3, kx_v * kz_v * v3],
+                    [kz_v * s3, c3, -kx_v * s3],
+                    [kx_v * kz_v * v3, kx_v * s3, c3 + kz_v * kz_v * v3],
+                ]
+            )
+            p_loc = R_inv @ p_d
+            L_tgt = np.array([p_loc[0], p_loc[2]])
+            for A_pt in circle_intersections(L_tgt, l1_v, k_v * l2_v):
+                t1 = float(np.arctan2(A_pt[1], A_pt[0]))
+                B_pt = A_pt + (L_tgt - A_pt) / k_v
+                for C_pt in circle_intersections(B_pt, l1_v, l2_v):
+                    if float(np.linalg.norm(A_pt - C_pt)) < 1e-4:
+                        continue
+                    t2 = float(np.arctan2(C_pt[1], C_pt[0]))
+                    cc_cand = _leg_closed_chain_ref(t3, t1, t2, 0.0, 0.0, 0.0, signs=(1.0, 1.0, 1.0), hip_xy=(0.0, 0.0))
+                    err = float(np.linalg.norm(cc_cand["p_body"] - p_d)) + 10.0 * abs(float(p_loc[1]))
+                    if err < best_cost:
+                        best_cost = err
+                        best_q = np.array([t3, t1, t2])
+        assert best_q is not None
+        return best_q
+
+    p_fl_flu = np.array([0.0, 0.05, -0.23])
+    S_fl = np.array([1.0, -1.0, -1.0])
+    p_d_fl = S_fl * p_fl_flu
+    assert np.allclose(p_d_fl, [0.0, -0.05, 0.23], atol=1e-12)
+    q_fl = five_bar_ik_local(p_d_fl)
+    assert np.allclose(np.rad2deg(q_fl), [14.091, 25.972, 137.474], atol=1e-3)
+
+    cc_fl = _leg_closed_chain_ref(float(q_fl[0]), float(q_fl[1]), float(q_fl[2]), 0.5, 1.5, -1.0)
+    r_AB_fl = 0.160 * np.array([np.cos(cc_fl["alpha"][0]), np.sin(cc_fl["alpha"][0])])
+    r_CB_fl = 0.160 * np.array([np.cos(cc_fl["alpha"][1]), np.sin(cc_fl["alpha"][1])])
+    det_M_fl = float(r_AB_fl[0] * r_CB_fl[1] - r_AB_fl[1] * r_CB_fl[0])
+    assert np.isclose(det_M_fl, -0.025477, atol=1e-6)
+    assert np.allclose(cc_fl["J_pa"], [[-0.8086, 0.8086], [0.8086, -0.8086]], atol=1e-4)
+    assert np.allclose(cc_fl["b_p"], [-0.876883, 0.876883], atol=1e-6)
+
+    # 2. FR (+1,+1,-1) & BL (-1,-1,-1) 伪向量叉乘恒等式与机身系 u_theta3^B 有限差分核对
+    rng_ps = np.random.default_rng(99)
+    gamma_60 = np.deg2rad(60.0)
+    for signs_i, hip_i in (((1.0, 1.0, -1.0), (0.201, -0.102)), ((-1.0, -1.0, -1.0), (-0.201, 0.102))):
+        sx, sy, sz = signs_i
+        S_diag = np.diag(signs_i)
+        det_S = sx * sy * sz
+        assert det_S == -1.0
+        for _ in range(5):
+            a_v, b_v = rng_ps.normal(size=3), rng_ps.normal(size=3)
+            assert np.allclose(np.cross(S_diag @ a_v, S_diag @ b_v), det_S * (S_diag @ np.cross(a_v, b_v)), atol=1e-12)
+
+        u_th3_B = np.array([sy * sz * np.sin(gamma_60), 0.0, sx * sy * np.cos(gamma_60)])
+        th3_t, th1_t, th2_t = 0.25, 0.55, 2.25
+        cc_0 = _leg_closed_chain_ref(th3_t, th1_t, th2_t, 0.0, 0.0, 0.0, signs_i, hip_i)
+        cc_p = _leg_closed_chain_ref(th3_t + eps, th1_t, th2_t, 0.0, 0.0, 0.0, signs_i, hip_i)
+        cc_m = _leg_closed_chain_ref(th3_t - eps, th1_t, th2_t, 0.0, 0.0, 0.0, signs_i, hip_i)
+        dp_fd = (cc_p["p_body"] - cc_m["p_body"]) / (2.0 * eps)
+        R_body_p = S_diag @ cc_p["R_th3"] @ S_diag
+        R_body_m = S_diag @ cc_m["R_th3"] @ S_diag
+        R_body_0 = S_diag @ cc_0["R_th3"] @ S_diag
+        dR_fd = (R_body_p - R_body_m) / (2.0 * eps)
+        assert np.allclose(dR_fd @ R_body_0.T, _skew3(u_th3_B), atol=1e-8)
+        assert np.allclose(dp_fd, np.cross(u_th3_B, cc_0["p_body"] - np.array([hip_i[0], hip_i[1], 0.0])), atol=1e-8)
+
+    # 3. 显式 26->18 闭链雅可比正交性 J_loop @ T == 0 (物理环路位置约束与速度约束双重检验)
+    q_legs_test = [(0.12, 0.65, 2.15), (-0.10, 0.60, 2.20), (0.05, 0.70, 2.10), (-0.08, 0.58, 2.22)]
+    T_proj = np.zeros((26, 18))
+    T_proj[:18, :18] = np.eye(18)
+    J_loop_vel = np.zeros((8, 26))
+    J_loop_pos = np.zeros((8, 26))
+    for i, (t3_i, t1_i, t2_i) in enumerate(q_legs_test):
+        cc_i = _leg_closed_chain_ref(t3_i, t1_i, t2_i, 0.0, 0.0, 0.0)
+        a_col = 6 + 3 * i
+        p_row = 18 + 2 * i
+        T_proj[p_row : p_row + 2, a_col + 1 : a_col + 3] = cc_i["J_pa"]
+        J_loop_vel[2 * i : 2 * i + 2, a_col + 1 : a_col + 3] = -cc_i["J_pa"]
+        J_loop_vel[2 * i : 2 * i + 2, p_row : p_row + 2] = np.eye(2)
+
+        rOA_i, rOC_i = cc_i["r_OA"], cc_i["r_OC"]
+        rAB_i = 0.160 * np.array([np.cos(cc_i["alpha"][0]), np.sin(cc_i["alpha"][0])])
+        rCB_i = 0.160 * np.array([np.cos(cc_i["alpha"][1]), np.sin(cc_i["alpha"][1])])
+        perp = lambda v2: np.array([-v2[1], v2[0]])
+        J_loop_pos[2 * i : 2 * i + 2, a_col + 1] = perp(rOA_i) + perp(rAB_i)
+        J_loop_pos[2 * i : 2 * i + 2, a_col + 2] = -(perp(rOC_i) + perp(rCB_i))
+        J_loop_pos[2 * i : 2 * i + 2, p_row] = perp(rAB_i)
+        J_loop_pos[2 * i : 2 * i + 2, p_row + 1] = -perp(rCB_i)
+
+    assert np.linalg.matrix_rank(T_proj) == 18
+    assert np.linalg.matrix_rank(J_loop_vel) == 8
+    assert np.linalg.matrix_rank(J_loop_pos) == 8
+    assert np.allclose(J_loop_vel @ T_proj, 0.0, atol=1e-12)
+    assert np.allclose(J_loop_pos @ T_proj, 0.0, atol=1e-12)
 
 
 def test_quadruped_18dof_kf_and_admm_mpc_wbc() -> None:
@@ -665,6 +783,30 @@ def test_quadruped_18dof_kf_and_admm_mpc_wbc() -> None:
     for i in range(4):
         fx, fy, fz = f_w[3 * i : 3 * i + 3]
         assert fz >= -1e-2 and abs(fx) <= mu * max(fz, 0.0) + 1e-2 and abs(fy) <= mu * max(fz, 0.0) + 1e-2
+
+    # 3. AdmmQpSolver H = P + sigma*I + A^T diag(rho) A 严格正定性 (含腾空 P=0 退化情形)
+    sigma_t = 1e-5
+    rho_w = np.where(np.abs(u_w - l_w) < 1e-9, 200.0, 10.0)
+    H_wbc = 0.5 * (P_w + P_w.T) + sigma_t * np.eye(NX) + A_w.T @ (rho_w[:, None] * A_w)
+    H_zero_P = sigma_t * np.eye(NX) + A_w.T @ (rho_w[:, None] * A_w)
+    assert float(np.min(np.linalg.eigvalsh(H_wbc))) >= sigma_t - 1e-12
+    assert float(np.min(np.linalg.eigvalsh(H_zero_P))) >= sigma_t - 1e-12
+
+    # 4. WeightedWbc R_BW 偏航不变性检验 (置零机身 Pitch 权重下 90 deg 偏航不误关 Roll)
+    W_ori = np.diag([2000.0, 0.0, 2000.0])
+    err_roll_body = np.array([1.0, 0.0, 0.0])
+    costs_rbw = []
+    for psi in (0.0, 0.5 * np.pi, 0.92):
+        c_p, s_p = np.cos(psi), np.sin(psi)
+        R_WB = np.array([[c_p, -s_p, 0.0], [s_p, c_p, 0.0], [0.0, 0.0, 1.0]])
+        R_BW = R_WB.T
+        err_W = R_WB @ err_roll_body
+        cost_rbw = float((R_BW @ err_W) @ W_ori @ (R_BW @ err_W))
+        costs_rbw.append(cost_rbw)
+        if np.isclose(psi, 0.5 * np.pi):
+            cost_world_bug = float(err_W @ W_ori @ err_W)
+            assert np.isclose(cost_world_bug, 0.0, atol=1e-12)
+    assert np.allclose(costs_rbw, 2000.0, atol=1e-10)
 
 
 # ---------------------------------------------------------------------------
@@ -888,24 +1030,43 @@ def test_frontier_sim2real_phase_margin_and_rls_id() -> None:
     assert np.isclose(pm_rl, -19.80, atol=1e-12)
     assert pm_wbc > 0.0 and pm_rl < 0.0
 
-    # (b) 遗忘因子递推最小二乘 (RLS) 在线辨识有效负载质量与粘性阻尼
+    # (b) 遗忘因子递推最小二乘 (RLS) 在线辨识有效负载质量与粘性阻尼 + Sherman-Morrison 批正则方程严格等价
     rng = np.random.default_rng(seed=7)
     lam = 0.98
     theta_true = np.array([2.25, 0.14])  # [delta_m (kg), b_visc (N*m*s/rad)]
     theta_hat = np.zeros(2)
-    p_cov = 100.0 * np.eye(2)
+    p0_cov = 100.0 * np.eye(2)
+    p0_inv = np.linalg.inv(p0_cov)
+    p_cov = p0_cov.copy()
     g_val, r_arm = 9.81, 0.45
+    phis_hist: list[np.ndarray] = []
+    ys_hist: list[float] = []
 
     for k in range(120):
         q = 0.6 * np.sin(0.15 * k)
         dq = 1.2 * np.cos(0.15 * k)
         phi = np.array([g_val * r_arm * np.cos(q), dq])
         y = float(phi @ theta_true + rng.normal(0.0, 0.02))
+        phis_hist.append(phi)
+        ys_hist.append(y)
+
         denom = lam + float(phi @ p_cov @ phi)
         gain = (p_cov @ phi) / denom
         theta_hat = theta_hat + gain * (y - float(phi @ theta_hat))
         p_cov = (np.eye(2) - np.outer(gain, phi)) @ p_cov / lam
         p_cov = 0.5 * (p_cov + p_cov.T)
+
+        if k in (0, 5, 25, 119):
+            info_batch = (lam ** (k + 1)) * p0_inv.copy()
+            rhs_batch = np.zeros(2)
+            for i in range(k + 1):
+                w_i = lam ** (k - i)
+                info_batch += w_i * np.outer(phis_hist[i], phis_hist[i])
+                rhs_batch += w_i * phis_hist[i] * ys_hist[i]
+            p_batch = np.linalg.inv(info_batch)
+            theta_batch = p_batch @ rhs_batch
+            assert np.allclose(p_cov, p_batch, atol=1e-10)
+            assert np.allclose(theta_hat, theta_batch, atol=1e-10)
 
     assert np.allclose(theta_hat, theta_true, atol=0.03)
     assert float(np.min(np.linalg.eigvalsh(p_cov))) > 0.0
@@ -947,13 +1108,24 @@ def test_frontier_ecbf_qp_safety_filter_and_rate_limit() -> None:
     assert np.isclose(u_cbf_max, -0.30, atol=1e-12)
     assert np.isclose(u_star, -0.30, atol=1e-12)
     assert np.isclose(delta, 0.0, atol=1e-12)
-    # 验证 KKT 对偶乘子 lambda = u_nom - u_star > 0
-    assert np.isclose(3.0 - u_star, 3.30, atol=1e-12)
+    # 验证完整 KKT 条件: 平稳性 (u* - u_nom) + lam_cbf * g2 = 0 (注意 ECBF 写成 g2*u <= rhs)
+    # 文档记法下 2*u <= -0.6 与 u <= -0.30 对应单轴乘子 lambda_cbf = u_nom - u* = 3.30
+    lam_cbf_u = 3.0 - u_star
+    assert np.isclose(lam_cbf_u, 3.30, atol=1e-12)
+    assert lam_cbf_u > 0.0 and np.isclose(lam_cbf_u * (u_star - u_cbf_max), 0.0, atol=1e-12)
 
     # 2. 过紧速率限制诱发可行性冲突: u_prev = +2.5 -> u_lo = +0.50 > -0.30
     u_tight, delta_tight, _ = solve_ecbf_scalar(0.24, 0.20, u_nom=3.0, u_prev=2.5)
     assert np.isclose(u_tight, 0.50, atol=1e-4)
     assert np.isclose(delta_tight, 1.60, atol=1e-4)
+    # 冲突算例 KKT 对偶校验: min 0.5*(u-u_nom)^2 + p_delta*delta^2 s.t. g2*u - delta <= rhs, u >= u_lo
+    p_d_val = 1e4
+    rhs_conflict = (alpha1 * alpha2) * (theta_max - 0.24) - (alpha1 + alpha2) * 0.20
+    lam_cbf_c = 2.0 * p_d_val * delta_tight
+    lam_rate_lo = (u_tight - 3.0) + lam_cbf_c * g2
+    assert lam_cbf_c > 0.0 and lam_rate_lo > 0.0
+    assert np.isclose(lam_cbf_c * (g2 * u_tight - delta_tight - rhs_conflict), 0.0, atol=1e-9)
+    assert np.isclose(lam_rate_lo * (u_tight - 0.50), 0.0, atol=1e-6)
 
     # 3. 闭环前向不变性仿真 (t = 0..0.70 s, dt = 2 ms, 对抗性持续 u_nom = +3.0)
     th, dth, u_prev = 0.15, 0.45, 0.0

@@ -38,7 +38,7 @@ T_{t\leftarrow t-k} &= \begin{bmatrix} R_{t\leftarrow t-k} & t_{t\leftarrow t-k}
 \tag{2}
 $$
 
-上下楼梯或急转弯伴随剧烈俯仰与偏航旋转，必须采用先旋转再平移的完整 $SE(3)$ 变换（如图 2 所示）。若历史点 $p_{t-k}=[1,0,0.2]^{\mathrm T}\ \mathrm{m}$ 经绕竖直轴旋转 $30^\circ$ 加平移 $[0.5,-0.2,0.1]^{\mathrm T}\ \mathrm{m}$，正确结果为 $[1.366, 0.300, 0.300]^{\mathrm T}\ \mathrm{m}$；若误写成先平移后旋转 $R(p+t)$，则会给出 $[1.399, 0.577, 0.300]^{\mathrm T}\ \mathrm{m}$，凭空产生 $0.277\ \mathrm{m}$ 横向错位。
+上下楼梯或急转弯伴随剧烈俯仰与偏航旋转，必须采用先旋转再平移的完整 $SE(3)$ 变换（如图 2 所示）。若历史点 $p_{t-k}=[1,0,0.2]^T\ \mathrm{m}$ 经绕竖直轴旋转 $30^\circ$ 加平移 $[0.5,-0.2,0.1]^T\ \mathrm{m}$，正确结果为 $[1.366, 0.300, 0.300]^T\ \mathrm{m}$；若误写成先平移后旋转 $R(p+t)$，则会给出 $[1.399, 0.577, 0.300]^T\ \mathrm{m}$，凭空产生 $0.277\ \mathrm{m}$ 横向错位。
 
 ![HEM 历史点云对齐](../../assets/figures/dreamwaqpp_hem_align.svg)
 
@@ -109,7 +109,7 @@ L_- &= (1-\lambda_c)\big\lVert \max\!\big(0,\ m - (z_t^{pe} - z_t^{\mathrm{rando
 \tag{7}
 $$
 
-如二维向量 $z_t^{pe}=[0.2,-0.1]^{\mathrm T}$、负锚点 $[0.0,0.4]^{\mathrm T}$、$m=1,\lambda_c=0.5$ 时，逐维差 $[0.2,-0.5]^{\mathrm T}$，负项得 $0.5\times(0.8^2+1.5^2)=1.445$——它塑造的是逐维偏序而非球面欧氏距离裕度。式 (13) 另设互信息目标 $\mathcal G_{\mathrm{versatility}} = I(o_t^{pe}; z_t^{pe}) = \mathcal H(z_t^{pe}) - \mathcal H(z_t^{pe}\mid o_t^{pe})$ 兼顾技能多样性与观测确定性（图 5）。
+如二维向量 $z_t^{pe}=[0.2,-0.1]^T$、负锚点 $[0.0,0.4]^T$、$m=1,\lambda_c=0.5$ 时，逐维差 $[0.2,-0.5]^T$，负项得 $0.5\times(0.8^2+1.5^2)=1.445$——它塑造的是逐维偏序而非球面欧氏距离裕度。式 (13) 另设互信息目标 $\mathcal G_{\mathrm{versatility}} = I(o_t^{pe}; z_t^{pe}) = \mathcal H(z_t^{pe}) - \mathcal H(z_t^{pe}\mid o_t^{pe})$ 兼顾技能多样性与观测确定性（图 5）。
 
 ![对比锚点与互信息](../../assets/figures/dreamwaqpp_contrast_mi.svg)
 

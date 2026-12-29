@@ -264,16 +264,51 @@ def test_quadruped_vmc_and_weighted_grasp_qp() -> None:
 
 def test_continuous_care_and_discrete_dare() -> None:
     """验证 LQR.md 第 10、11、14 章：连续 CARE 与六状态轮腿 1 ms 离散 DARE。"""
-    # 1. 2-state 双积分器连续 LQR 解析与数值验证
+    # 1. 2-state 双积分器连续 LQR 解析、Lyapunov 恒等式与 Kalman 返回差验证
+    def check_care_identities(
+        A_sys: np.ndarray,
+        B_sys: np.ndarray,
+        Q_sys: np.ndarray,
+        R_sys: np.ndarray,
+        P_sys: np.ndarray,
+        K_sys: np.ndarray,
+        *,
+        is_siso: bool = False,
+    ) -> None:
+        A_cl = A_sys - B_sys @ K_sys
+        lyap_lhs = A_cl.T @ P_sys + P_sys @ A_cl
+        lyap_rhs = -(Q_sys + K_sys.T @ R_sys @ K_sys)
+        assert np.allclose(lyap_lhs, lyap_rhs, atol=1e-10)
+
+        n_s, n_u = B_sys.shape
+        I_n = np.eye(n_s, dtype=complex)
+        I_u = np.eye(n_u, dtype=complex)
+        for omega in (0.1, 1.0, 5.0, 20.0):
+            s = 1j * omega
+            res_pos = np.linalg.inv(s * I_n - A_sys)
+            res_neg = np.linalg.inv(-s * I_n - A_sys)
+            L_pos = K_sys @ res_pos @ B_sys
+            L_neg = K_sys @ res_neg @ B_sys
+            lhs = (I_u + L_neg).T @ R_sys @ (I_u + L_pos)
+            rhs = R_sys + B_sys.T @ res_neg.T @ Q_sys @ res_pos @ B_sys
+            assert np.allclose(lhs, rhs, atol=1e-10)
+            # Hermitian PSD excess: [I + L(-jw)]^T R_c [I + L(jw)] >= R_c
+            diff_herm = 0.5 * ((lhs - R_sys) + (lhs - R_sys).conj().T)
+            assert float(np.min(np.linalg.eigvalsh(diff_herm))) >= -1e-11
+            if is_siso:
+                assert abs(1.0 + L_pos[0, 0]) >= 1.0 - 1e-12
+
     A2 = np.array([[0.0, 1.0], [0.0, 0.0]])
     B2 = np.array([[0.0], [1.0]])
-    Q2 = np.diag([1.0, 0.0])
-    R2 = np.array([[1.0]])
-    P2 = solve_continuous_are(A2, B2, Q2, R2)
-    K2 = np.linalg.solve(R2, B2.T @ P2)
-    # 解析解：K = [1, sqrt(2)], 极点 -sqrt(2)/2 +- i*sqrt(2)/2
-    assert np.allclose(K2, [[1.0, np.sqrt(2.0)]], atol=1e-10)
-    assert np.max(np.real(np.linalg.eigvals(A2 - B2 @ K2))) < -0.7
+    for q_val, r_val in ((100.0, 1.0), (1.0, 1.0), (0.04, 1.0), (100.0, 100.0)):
+        Q2 = np.diag([q_val, 0.0])
+        R2 = np.array([[r_val]])
+        P2 = solve_continuous_are(A2, B2, Q2, R2)
+        K2 = np.linalg.solve(R2, B2.T @ P2)
+        ratio = q_val / r_val
+        assert np.allclose(K2, [[np.sqrt(ratio), np.sqrt(2.0 * np.sqrt(ratio))]], atol=1e-10)
+        assert np.max(np.real(np.linalg.eigvals(A2 - B2 @ K2))) < 0.0
+        check_care_identities(A2, B2, Q2, R2, P2, K2, is_siso=True)
 
     # 2. LQR.md 第 11 & 14 章 6 状态轮腿教学模型
     M0 = np.array([[29.044444, 3.44, 1.00], [3.44, 0.5584, 0.15], [1.00, 0.15, 0.55]])
@@ -311,6 +346,10 @@ def test_continuous_care_and_discrete_dare() -> None:
 
     Qc = np.diag([300.0, 20.0, 80.0, 10.0, 400.0, 20.0])
     Rc = np.diag([0.5, 0.5])
+    Pc = solve_continuous_are(A, B, Qc, Rc)
+    Kc = np.linalg.solve(Rc, B.T @ Pc)
+    check_care_identities(A, B, Qc, Rc, Pc, Kc, is_siso=False)
+
     Qd, Rd = Ts * Qc, Ts * Rc
     Pd = solve_discrete_are(Ad, Bd, Qd, Rd)
     Kd = np.linalg.solve(Rd + Bd.T @ Pd @ Bd, Bd.T @ Pd @ Ad)
@@ -326,6 +365,47 @@ def test_continuous_care_and_discrete_dare() -> None:
     u_k = -Kd @ e_k
     assert np.allclose(u_k, [1.606483, -1.055498], atol=1e-4)
     assert np.max(np.abs(np.linalg.eigvals(Ad - Bd @ Kd))) < 1.0
+
+    # Bellman 值函数恒等式: e_k^T P_d e_k = e_k^T Q_d e_k + (u_k^*)^T R_d u_k^* + (e_{k+1}^*)^T P_d e_{k+1}^*
+    rng_dare = np.random.default_rng(123)
+    for e_vec in [e_k] + [rng_dare.normal(scale=0.1, size=6) for _ in range(4)]:
+        u_star = -Kd @ e_vec
+        e_next = Ad @ e_vec + Bd @ u_star
+        v_lhs = float(e_vec @ Pd @ e_vec)
+        v_rhs = float(e_vec @ Qd @ e_vec + u_star @ Rd @ u_star + e_next @ Pd @ e_next)
+        assert np.isclose(v_lhs, v_rhs, atol=1e-12)
+
+    # 3. 离散LQR与DARE.md §3 倒立摆算例 (ddtheta = 20*theta + u, Ts = 0.10 s)
+    Ap = np.array([[0.0, 1.0], [20.0, 0.0]])
+    Bp = np.array([[0.0], [1.0]])
+    Qcp = np.diag([400.0, 1.0])
+    Rcp = np.array([[0.01]])
+    Ts_p = 0.10
+    aug_p = np.zeros((3, 3))
+    aug_p[:2, :2] = Ap
+    aug_p[:2, 2:] = Bp
+    M_exp_p = expm(aug_p * Ts_p)
+    Ad_p, Bd_p = M_exp_p[:2, :2], M_exp_p[:2, 2:]
+    Pc_p = solve_continuous_are(Ap, Bp, Qcp, Rcp)
+    Kc_p = np.linalg.solve(Rcp, Bp.T @ Pc_p)
+    eigs_kc_p = np.linalg.eigvals(Ad_p - Bd_p @ Kc_p)
+    assert np.max(np.abs(eigs_kc_p)) > 1.0
+    assert np.isclose(np.min(np.real(eigs_kc_p)), -1.51356468, atol=1e-4)
+
+    Qd_p, Rd_p = Ts_p * Qcp, Ts_p * Rcp
+    Pd_p = solve_discrete_are(Ad_p, Bd_p, Qd_p, Rd_p)
+    Kd_p = np.linalg.solve(Rd_p + Bd_p.T @ Pd_p @ Bd_p, Bd_p.T @ Pd_p @ Ad_p)
+    eigs_kd_p = np.linalg.eigvals(Ad_p - Bd_p @ Kd_p)
+    assert np.all(np.abs(eigs_kd_p) < 1.0)
+    assert np.allclose(np.abs(eigs_kd_p), 0.32955278, atol=1e-4)
+    for e_vec in (np.array([0.1, -0.2]), np.array([-0.05, 0.4])):
+        u_star = -Kd_p @ e_vec
+        e_next = Ad_p @ e_vec + Bd_p @ u_star
+        assert np.isclose(
+            float(e_vec @ Pd_p @ e_vec),
+            float(e_vec @ Qd_p @ e_vec + u_star @ Rd_p @ u_star + e_next @ Pd_p @ e_next),
+            atol=1e-12,
+        )
 
 
 def test_convex_mpc_3step_and_unconstrained_lqr() -> None:
@@ -759,3 +839,93 @@ def test_ilqr_ddp_2step_and_pendulum() -> None:
     assert J_cur < 0.2 * J_start
     assert abs(xs[-1, 0] - np.pi) < 0.01
     assert abs(xs[-1, 1]) < 0.02
+
+    # 3. 含正则化 (mu > 0) 未消元式 (4) 核验：证明不能假设 Q_u + Q_uu k_k = 0
+    # (a) 单步非线性算例 (N=1, f(x,u) = x + u - 0.2*u^2): alpha -> 0 方向导数与二阶曲率精确匹配 dV1, dV2
+    def f_1step(x_v: float, u_v: float) -> float:
+        return x_v + u_v - 0.2 * (u_v**2)
+
+    def J_1step(u_v: float, x_init_1: float = 0.8) -> float:
+        x1 = f_1step(x_init_1, u_v)
+        return 0.5 * (x_init_1**2 + u_v**2) + 2.0 * (x1**2)
+
+    u_bar_1 = 0.3
+    x1_bar = f_1step(0.8, u_bar_1)
+    Vx_1, Vxx_1 = 4.0 * x1_bar, 4.0
+    fu_1, fuu_1 = 1.0 - 0.4 * u_bar_1, -0.4
+    Qu_1 = u_bar_1 + fu_1 * Vx_1
+    Quu_1 = 1.0 + fu_1 * Vxx_1 * fu_1 + Vx_1 * fuu_1
+    mu_1 = 3.0
+    k_1 = -Qu_1 / (Quu_1 + mu_1)
+    dV1_1 = k_1 * Qu_1
+    dV2_1 = 0.5 * k_1 * Quu_1 * k_1
+    h_fd = 1e-5
+    J0_1 = J_1step(u_bar_1)
+    d1_fd = (J_1step(u_bar_1 + h_fd * k_1) - J_1step(u_bar_1 - h_fd * k_1)) / (2.0 * h_fd)
+    d2_fd = 0.5 * (J_1step(u_bar_1 + h_fd * k_1) - 2.0 * J0_1 + J_1step(u_bar_1 - h_fd * k_1)) / (h_fd**2)
+    assert np.isclose(dV1_1, d1_fd, atol=1e-6)
+    assert np.isclose(dV2_1, d2_fd, atol=1e-6)
+    assert abs(0.5 * k_1 * (Quu_1 + mu_1) * k_1 - d2_fd) > 0.1
+
+    # (b) 多步式 (4) 未消元回传 (Quu + mu*I 与 Vxx + mu*I 两种注入方式) vs 消元错式对比
+    for reg_mode in ("Quu", "Vxx"):
+        for use_ddp_2 in (True, False):
+            mu_reg = 2.0
+            Vx_u, Vxx_u = 4.0 * xs_nom[-1], 4.0
+            Vx_e, Vxx_e = Vx_u, Vxx_u
+            Vx_a0 = Vx_u
+            ks_u, Ks_u = [0.0, 0.0], [0.0, 0.0]
+            dV1_u, dV2_u, dV1_e, dV2_e, dV1_a0 = 0.0, 0.0, 0.0, 0.0, 0.0
+            for k in (1, 0):
+                xk = float(xs_nom[k])
+                A_k, B_k = 1.0 - 0.4 * xk, 1.0
+                Qx_k = xk + A_k * Vx_u
+                Qu_k = float(u_nom[k]) + B_k * Vx_u
+                Qxx_k = 1.0 + A_k * Vxx_u * A_k + (Vx_u * (-0.4) if use_ddp_2 else 0.0)
+                Qux_k = B_k * Vxx_u * A_k
+                Quu_k = 1.0 + B_k * Vxx_u * B_k
+                if reg_mode == "Quu":
+                    Qux_reg, Quu_reg = Qux_k, Quu_k + mu_reg
+                else:
+                    Qux_reg = B_k * (Vxx_u + mu_reg) * A_k
+                    Quu_reg = 1.0 + B_k * (Vxx_u + mu_reg) * B_k
+                kk_u = -Qu_k / Quu_reg
+                Kk_u = -Qux_reg / Quu_reg
+                ks_u[k], Ks_u[k] = kk_u, Kk_u
+                dV1_u += kk_u * Qu_k
+                dV2_u += 0.5 * kk_u * Quu_k * kk_u
+                # 未消元式 (4)
+                Vx_u = Qx_k + Kk_u * Quu_k * kk_u + Kk_u * Qu_k + Qux_k * kk_u
+                Vxx_u = Qxx_k + Kk_u * Quu_k * Kk_u + 2.0 * Kk_u * Qux_k
+                # alpha -> 0 纯一阶方向灵敏度跟踪
+                Qu_a0 = float(u_nom[k]) + B_k * Vx_a0
+                dV1_a0 += kk_u * Qu_a0
+                Vx_a0 = (xk + A_k * Vx_a0) + Kk_u * Qu_a0
+                # 错用消元式 (假设 Qu + Quu*kk = 0)
+                Qx_e, Qu_e = xk + A_k * Vx_e, float(u_nom[k]) + B_k * Vx_e
+                Qxx_e = 1.0 + A_k * Vxx_e * A_k + (Vx_e * (-0.4) if use_ddp_2 else 0.0)
+                Qux_e, Quu_e = B_k * Vxx_e * A_k, 1.0 + B_k * Vxx_e * B_k
+                Quu_er = Quu_e + mu_reg if reg_mode == "Quu" else 1.0 + B_k * (Vxx_e + mu_reg) * B_k
+                Qux_er = Qux_e if reg_mode == "Quu" else B_k * (Vxx_e + mu_reg) * A_k
+                kk_e, Kk_e = -Qu_e / Quu_er, -Qux_er / Quu_er
+                dV1_e += kk_e * Qu_e
+                dV2_e += 0.5 * kk_e * Quu_er * kk_e
+                Vx_e = Qx_e + Kk_e * Qu_e
+                Vxx_e = Qxx_e + Kk_e * Qux_e
+
+            def rollout_cl_2(alpha_v: float) -> float:
+                x_new = [x0]
+                u_new = []
+                for idx in (0, 1):
+                    uk = float(u_nom[idx]) + alpha_v * ks_u[idx] + Ks_u[idx] * (x_new[-1] - float(xs_nom[idx]))
+                    u_new.append(uk)
+                    x_new.append(f_step(x_new[-1], uk))
+                return cost_2step(np.array(u_new))
+
+            d1_cl = (rollout_cl_2(h_fd) - rollout_cl_2(-h_fd)) / (2.0 * h_fd)
+            assert np.isclose(dV1_a0, d1_cl, atol=1e-6)
+            if use_ddp_2:
+                d2_cl = 0.5 * (rollout_cl_2(h_fd) - 2.0 * J0 + rollout_cl_2(-h_fd)) / (h_fd**2)
+                # 完整 DDP 下式 (4) dV1 + dV2 精确还原闭合二阶展开预测，而消元错式严重失真
+                assert np.isclose(dV1_u + dV2_u, d1_cl + d2_cl, atol=1e-6)
+                assert abs((dV1_e + dV2_e) - (d1_cl + d2_cl)) > 0.15

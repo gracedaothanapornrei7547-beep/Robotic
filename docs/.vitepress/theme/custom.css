@@ -479,6 +479,25 @@
   user-select: none;
 }
 
+.vp-doc details.custom-block.derivation {
+  border-left-color: #6d28d9;
+  color: var(--vp-c-text-1);
+  background-color: rgba(109, 40, 217, 0.05);
+}
+
+.vp-doc details.custom-block.derivation summary {
+  color: #4c1d95;
+}
+
+.dark .vp-doc details.custom-block.derivation {
+  border-left-color: #a78bfa;
+  background-color: rgba(167, 139, 250, 0.09);
+}
+
+.dark .vp-doc details.custom-block.derivation summary {
+  color: #ddd6fe;
+}
+
 /* 7. 行内核心机理重点标注（<span class="ekf-key">） */
 .vp-doc .ekf-key {
   color: #0f766e;

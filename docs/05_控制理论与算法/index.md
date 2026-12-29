@@ -29,7 +29,7 @@ flowchart TD
 
 1. **前馈与反馈正统分工**：从控制仿射非线性系统导出平衡点与轨迹误差动力学，辨析纯开环前馈与实时状态补偿，掌握显式 $T_s$ 离散 PID、微分低通与总输入反计算抗饱和。
 2. **全驱动机械臂动力学解耦与交互**：证明 PD+G 能量镇定与 CTC 全局指数稳定，推导 OSC 操作空间惯量 $\Lambda(q)$ 与动态一致零空间 $N^T$，掌握阻抗/导纳因果对偶与正交力位混合控制中的跨轴惯性前馈。
-3. **足式瞬时分配与现代最优预测**：掌握 VMC 虚拟扳手与摩擦棱锥约束 Grasp QP 的边界，从 HJB/Bellman 方程零跳步导出 CARE、DARE 与 iLQR/DDP 双向递推，进而构造 13D Convex MPC（凝聚 QP）与 24D CMM NMPC（Multiple Shooting + RTI）。
+3. **足式瞬时分配与现代最优预测**：掌握 VMC 虚拟扳手与摩擦棱锥约束 Grasp QP 的边界，按“正文物理骨架 + 折叠细节”完整导出 CARE、DARE 与 iLQR/DDP 双向递推，进而构造 13D Convex MPC（凝聚 QP）与 24D CMM NMPC（Multiple Shooting + RTI）。
 4. **全身约束优化与多频闭环耦合**：在 42 维硬可行域内装配 WBC-QP 与严格字典序 HQP，打通“18D KF $\to$ 100 Hz MPC/NMPC $\to$ 500 Hz WBC $\to$ $\ge 1\ \mathrm{kHz}$ 混合力矩环”的跨层信号流与时延防护。
 
 ## 3. 前置知识

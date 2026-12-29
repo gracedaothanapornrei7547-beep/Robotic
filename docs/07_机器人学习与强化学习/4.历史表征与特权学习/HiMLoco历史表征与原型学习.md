@@ -10,7 +10,7 @@
 
 在没有前向相机与特权高程图的盲走四足中，最朴素的表征思路有两条：要么让 Actor 直接吞下数百维本体历史窗口 $H_t$ 靠奖励端到端硬学，要么先训练一个里程计估计机身线速度 $\hat v$ 再喂给 Actor。然而前者在稀疏且延迟的奖励下极难拆解“电机指令 $\to$ 接触响应”的物理因果；后者则立刻撞上 <span class="ekf-key">同速异境不可辨识困境</span>。
 
-设想机器人正以完全相同的 $0.4\ \mathrm{m/s}$ 前向速度行进，但脚下分别处于三种物理状态：高摩擦硬地匀速小跑、泥地脚底持续打滑空转、以及前足顶着隐蔽台阶硬撑蹬爬。三维速度估计 $\hat v$ 把三种状态压成同一个向量 $[0.4, 0, 0]^{\mathrm T}$，Actor 收到相同输入却必须输出截然不同的关节力矩。
+设想机器人正以完全相同的 $0.4\ \mathrm{m/s}$ 前向速度行进，但脚下分别处于三种物理状态：高摩擦硬地匀速小跑、泥地脚底持续打滑空转、以及前足顶着隐蔽台阶硬撑蹬爬。三维速度估计 $\hat v$ 把三种状态压成同一个向量 $[0.4, 0, 0]^T$，Actor 收到相同输入却必须输出截然不同的关节力矩。
 
 HiMLoco（Hybrid Internal Model，混合内部模型）的解法是让历史编码器 $E_{\mathrm{HIM}}$ 并行输出**显式速度**与**隐式动力学响应**两路特征：
 
@@ -59,8 +59,8 @@ $$
 
 $$
 \begin{aligned}
-S_s &= Z_s^{\mathrm T} C, \\
-S_n &= Z_n^{\mathrm T} C, \\
+S_s &= Z_s^T C, \\
+S_n &= Z_n^T C, \\
 P_{s,ik} &= \frac{\exp(S_{s,ik}/\tau_{\mathrm{temp}})}{\sum_{j=1}^{K}\exp(S_{s,ij}/\tau_{\mathrm{temp}})}, \\
 P_{n,ik} &= \frac{\exp(S_{n,ik}/\tau_{\mathrm{temp}})}{\sum_{j=1}^{K}\exp(S_{n,ij}/\tau_{\mathrm{temp}})}
 \end{aligned}
@@ -75,13 +75,13 @@ $$
 
 $$
 \begin{aligned}
-\max_{Q\in\mathcal U}\ & \operatorname{Tr}(Q^{\mathrm T} C^{\mathrm T} Z) + \varepsilon_{\mathrm{ot}} H(Q), \\
-\mathcal U &= \left\{Q\ge 0 \;\middle|\; Q\mathbf 1_B = \tfrac{1}{K}\mathbf 1_K,\; Q^{\mathrm T}\mathbf 1_K = \tfrac{1}{B}\mathbf 1_B\right\}
+\max_{Q\in\mathcal U}\ & \operatorname{Tr}(Q^T C^T Z) + \varepsilon_{\mathrm{ot}} H(Q), \\
+\mathcal U &= \left\{Q\ge 0 \;\middle|\; Q\mathbf 1_B = \tfrac{1}{K}\mathbf 1_K,\; Q^T\mathbf 1_K = \tfrac{1}{B}\mathbf 1_B\right\}
 \end{aligned}
 \tag{4}
 $$
 
-对拉格朗日函数求偏导 $\partial \mathcal L / \partial Q_{ki} = (C^{\mathrm T}Z)_{ki} - \varepsilon_{\mathrm{ot}}(\log Q_{ki}+1) - \alpha_k - \beta_i = 0$，即得吉布斯缩放解 $Q^* = \operatorname{Diag}(u)\exp(C^{\mathrm T}Z/\varepsilon_{\mathrm{ot}})\operatorname{Diag}(v)$。工程上用 3 轮 **Sinkhorn–Knopp 交替行列归一化**（先按样本减去行最大值防指数上溢，最后整体乘 $B$ 转置使每样本行和为 1）并在 `no_grad()` 下锁定为监督目标 $Q_s,Q_n$。
+对拉格朗日函数求偏导 $\partial \mathcal L / \partial Q_{ki} = (C^TZ)_{ki} - \varepsilon_{\mathrm{ot}}(\log Q_{ki}+1) - \alpha_k - \beta_i = 0$，即得吉布斯缩放解 $Q^* = \operatorname{Diag}(u)\exp(C^TZ/\varepsilon_{\mathrm{ot}})\operatorname{Diag}(v)$。工程上用 3 轮 **Sinkhorn–Knopp 交替行列归一化**（先按样本减去行最大值防指数上溢，最后整体乘 $B$ 转置使每样本行和为 1）并在 `no_grad()` 下锁定为监督目标 $Q_s,Q_n$。
 
 !!! example "数值算例｜Sinkhorn 如何救回原型塌缩"
     设 $B=2, K=2, \varepsilon_{\mathrm{ot}}=0.2$，两样本打分均偏向原型 0（样本 0：$[0.90, 0.40]$；样本 1：$[0.75, 0.55]$）。直接 `argmax` 将两者全部分给原型 0（均值 $1.00 / 0.00$，原型 1 彻底闲置）；经过 3 轮 Sinkhorn 交替归一化后：
@@ -117,7 +117,7 @@ $$
 \tag{6}
 $$
 
-> **核心读码纠偏**：==`detach()` 锁定的仅仅是 Sinkhorn 软目标 $Q_s, Q_n$，绝不是冻结后继侧编码器！== 由式 (6)，只要预测 $P_n\ne Q_s$，梯度就会沿 $S_n=Z_n^{\mathrm T}C$ 照常更新后继侧编码器与原型矩阵 $C$。
+> **核心读码纠偏**：==`detach()` 锁定的仅仅是 Sinkhorn 软目标 $Q_s, Q_n$，绝不是冻结后继侧编码器！== 由式 (6)，只要预测 $P_n\ne Q_s$，梯度就会沿 $S_n=Z_n^TC$ 照常更新后继侧编码器与原型矩阵 $C$。
 
 ## 3. 梯度隔离设计取舍与为什么不用 InfoNCE
 

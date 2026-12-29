@@ -3,7 +3,7 @@
 !!! abstract "本章定位"
     - **核心问题**：三维旋转与刚体位姿被非线性正交约束限制在弯曲流形上，无法直接进行欧氏加法或简单求导；如何在平坦切空间（李代数）里计算无约束微调量，再精确卷回流形并导出一致的解析 Jacobian？
     - **前置与下游**：承接 [矩阵求导、链式法则与泰勒展开](../2.微积分与矩阵求导/矩阵求导与泰勒展开.md)；直通 [正运动学与 DH 参数](../../02_运动学与动力学/1.刚体与串联运动学/正运动学与DH参数.md)、[旋量理论与指数积 PoE 正运动学](../../02_运动学与动力学/1.刚体与串联运动学/旋量理论与指数积PoE正运动学.md)、[牛顿欧拉与 RNEA](../../02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md)、[单刚体动力学 SRBD](../../02_运动学与动力学/5.浮动基座与接触动力学/单刚体动力学SRBD.md) 与 [误差状态卡尔曼滤波（ESKF）](../../04_感知与状态估计/1.滤波式状态估计/误差状态卡尔曼滤波ESKF.md)。
-    - **代码验证**：`code/math_foundations/test_math_foundations.py`（`test_so3_se3_and_point_to_plane_jacobian`）。
+    - **代码验证**：`code/math_foundations/test_math_foundations.py`（`test_so3_se3_and_point_to_plane_jacobian`、`test_so3_se3_jacobians_bch_and_wrench`）。
 
 ## 1. 为什么 IMU 姿态积分与激光配准会离开旋转流形
 
@@ -100,7 +100,7 @@ $$
 
 *图 1　多坐标系齐次变换链按相邻下标消去，逆变换须将平移矢量投影回局部系，6D 旋量跨系搬移由伴随矩阵式 (1) 完成。*
 
-对应地，在 [牛顿欧拉与 RNEA](../../02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 与 [CRBA 与 ABA 正动力学](../../02_运动学与动力学/4.刚体动力学与递归算法/CRBA与ABA正动力学.md) 中，6D 空间速度在连杆间的 Featherstone 变换阵本质上即为式 (1) 的 $\operatorname{Ad}_{T_{BA}}$（仅注意 Featherstone 采用先角后线 $[\omega^T, v^T]^T$ 分量顺序，对接时需做行/列置换）；而 6D 空间力旋量（Wrench）变换由虚功不变性 $f_B^T v_B = f_A^T v_A = f_A^T \operatorname{Ad}_T v_B$ 导出，满足 $f_B = \operatorname{Ad}_T^T f_A$，即力旋量按逆转置 $\operatorname{Ad}_T^{-T}$ 变换。
+对应地，在 [牛顿欧拉与 RNEA](../../02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 与 [CRBA 与 ABA 正动力学](../../02_运动学与动力学/4.刚体动力学与递归算法/CRBA与ABA正动力学.md) 中，6D 空间速度在连杆间的 Featherstone 变换阵本质上即为式 (1) 的 $\operatorname{Ad}_{T_{BA}}$（仅注意 Featherstone 采用先角后线 $[\omega^T, v^T]^T$ 分量顺序，对接时需做行/列置换）。对于 6D 空间力旋量（Wrench），设 $T = T_{AB}$ 将运动旋量由 $B$ 系映至 $A$ 系（$v_A = \operatorname{Ad}_{T_{AB}} v_B$），由虚功不变性 $f_B^T v_B = f_A^T v_A = f_A^T \operatorname{Ad}_{T_{AB}} v_B$ 导出双向变换：$A \to B$ 为 $f_B = \operatorname{Ad}_{T_{AB}}^T f_A$，而反向 $B \to A$（与速度变换同向）则按逆转置变换，即 $f_A = \operatorname{Ad}_{T_{AB}}^{-T} f_B = \operatorname{Ad}_{T_{BA}}^T f_B$。
 
 ### 3.2 泊松运动学方程与角速度坐标转换
 
@@ -133,34 +133,14 @@ $$
 
 离散采样周期 $\Delta t$ 内，IMU 测得切空间旋转矢量 $\delta\theta = \omega^B \Delta t = \theta \hat u$（转角 $\theta = \|\delta\theta\|_2 \ge 0$，单位轴 $\|\hat u\|_2 = 1$，记 $U = [\hat u]_\times$）。要将 $\delta\theta$ 精确卷回 $SO(3)$ 流形，需对矩阵指数 $\operatorname{Exp}([\delta\theta]_\times) = e^{\theta U}$ 求闭合解。
 
-对任意 $v \in \mathbb{R}^3$ 应用三重叉乘公式 $a \times (b \times c) = (a^T c)b - (a^T b)c$，结合 $\|\hat u\|_2 = 1$：
-
-$$
-\begin{aligned}
-U^2 v &= \hat u \times (\hat u \times v) = (\hat u^T v)\hat u - (\hat u^T \hat u)v = (\hat u \hat u^T - I_3)v \\
-U^3 v &= [\hat u]_\times (\hat u \hat u^T - I_3)v = \underbrace{(\hat u \times \hat u)}_{=0}(\hat u^T v) - [\hat u]_\times v = -U v
-\end{aligned}
-$$
-
-于是 $U$ 的幂次呈现 4 阶循环律：$U^3 = -U$、$U^4 = -U^2$、$U^5 = U \dots$。将其代入矩阵指数幂级数 $e^{\theta U} = \sum_{k=0}^\infty \frac{\theta^k}{k!} U^k$ 并按奇偶次幂分组：
-
-$$
-\begin{aligned}
-&\operatorname{Exp}([\delta\theta]_\times) \\
-&\quad = I_3 + \left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) U && \text{（奇次幂收敛为 } \sin\theta \text{）} \\
-&\quad\quad + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \frac{\theta^6}{6!} - \cdots\right) U^2 && \text{（偶次幂收敛为 } 1-\cos\theta \text{）} \\
-&\quad = I_3 + \sin\theta\,[\hat u]_\times + (1 - \cos\theta)[\hat u]_\times^2
-\end{aligned}
-$$
-
-代入 $[\hat u]_\times = [\delta\theta]_\times / \theta$，即得 **Rodrigues 旋转公式**：
+关键代数桥梁在于三维单位轴叉乘满足三重叉乘缩并律 $U^2 = \hat u\hat u^T - I_3$ 与 4 阶幂次循环律 $U^3 = -U$：无限幂级数 $e^{\theta U} = \sum_{k=0}^\infty \frac{\theta^k}{k!} U^k$ 只需按奇偶次幂分组，即可分别收敛为 $\sin\theta\,U$ 与 $(1-\cos\theta)U^2$，代入 $[\hat u]_\times = [\delta\theta]_\times / \theta$ 即得 **Rodrigues 旋转公式**：
 
 $$
 \operatorname{Exp}([\delta\theta]_\times) = I_3 + \frac{\sin\theta}{\theta}[\delta\theta]_\times + \frac{1 - \cos\theta}{\theta^2}[\delta\theta]_\times^2
 \tag{3}
 $$
 
-其逆过程对数映射 $\operatorname{Log}(R)^\vee$ 由矩阵迹与反对称差解出：由于 $\operatorname{tr}([\hat u]_\times)=0$、$\operatorname{tr}([\hat u]_\times^2)=-2$，故 $\operatorname{tr}(R) = 1 + 2\cos\theta$；又因 $[\hat u]_\times^2$ 对称而 $[\hat u]_\times$ 反对称，故 $R - R^T = 2\sin\theta[\hat u]_\times$。联立得：
+其逆过程对数映射 $\operatorname{Log}(R)^\vee$ 则由 $\operatorname{tr}(R) = 1 + 2\cos\theta$ 与 $R - R^T = 2\sin\theta[\hat u]_\times$ 联立反解出主值旋转角 $\theta \in [0, \pi]$ 与旋转矢量：
 
 $$
 \begin{aligned}
@@ -168,6 +148,50 @@ $$
 \operatorname{Log}(R)^\vee &= \frac{\theta}{2\sin\theta}(R - R^T)^\vee
 \end{aligned}
 $$
+
+??? derivation "完整推导：SO(3) Rodrigues 幂次循环律与对数映射主值反演"
+    **步骤 1｜三重叉乘与 4 阶幂次循环律**：
+
+    对任意 $v \in \mathbb{R}^3$ 应用三重叉乘公式 $a \times (b \times c) = (a^T c)b - (a^T b)c$，结合单位轴条件 $\|\hat u\|_2 = 1$：
+
+    $$
+    \begin{aligned}
+    U^2 v &= \hat u \times (\hat u \times v) = (\hat u^T v)\hat u - (\hat u^T \hat u)v = (\hat u \hat u^T - I_3)v \\
+    U^3 v &= [\hat u]_\times (\hat u \hat u^T - I_3)v = (\hat u \times \hat u)(\hat u^T v) - [\hat u]_\times v = -U v
+    \end{aligned}
+    $$
+
+    因此 $U^2 = \hat u\hat u^T - I_3$ 且 $U^3 = -U$，递推可得 $U^4 = -U^2$、$U^5 = U$，高次幂满足 $U^{2m+1} = (-1)^m U$ 与 $U^{2m+2} = (-1)^m U^2$（$m \ge 0$）。
+
+    **步骤 2｜矩阵指数幂级数奇偶分组求和**：
+
+    将幂次循环律代入 $\operatorname{Exp}([\delta\theta]_\times) = e^{\theta U} = \sum_{k=0}^\infty \frac{\theta^k}{k!} U^k$，分离出 $I_3$、奇次幂与偶次幂：
+
+    $$
+    \begin{aligned}
+    e^{\theta U} &= I_3 + \sum_{m=0}^\infty \frac{(-1)^m \theta^{2m+1}}{(2m+1)!} U + \sum_{m=0}^\infty \frac{(-1)^m \theta^{2m+2}}{(2m+2)!} U^2 \\
+    &= I_3 + \sin\theta\, U + (1 - \cos\theta) U^2
+    \end{aligned}
+    $$
+
+    其中偶次幂系数 $\sum_{m=0}^\infty \frac{(-1)^m\theta^{2m+2}}{(2m+2)!} = 1 - \cos\theta$。再将 $U = [\delta\theta]_\times/\theta$ 回代即得式 (3)。
+
+    **步骤 3｜矩阵迹与反对称差导出对数主值反演**：
+
+    因为 $\operatorname{tr}(U) = 0$ 且 $\operatorname{tr}(U^2) = \operatorname{tr}(\hat u\hat u^T - I_3) = 1 - 3 = -2$，对 $R = I_3 + \sin\theta\,U + (1-\cos\theta)U^2$ 取迹得：
+
+    $$
+    \begin{aligned}
+    \operatorname{tr}(R) &= 3 + (1-\cos\theta)(-2) = 1 + 2\cos\theta \\
+    &\implies \theta = \arccos\!\left(\frac{\operatorname{tr}(R)-1}{2}\right)
+    \end{aligned}
+    $$
+
+    又因为 $U^T = -U$ 且 $(U^2)^T = U^2$ 对称，做差消去对称部分得 $R - R^T = 2\sin\theta\,U = 2\sin\theta\,[\hat u]_\times$，从而 $\delta\theta = \theta\hat u = \frac{\theta}{2\sin\theta}(R - R^T)^\vee$。
+
+    **步骤 4｜小角零点与 180 度反演数值保护**：
+
+    当 $\theta \to 0$ 时，先将 $\frac{\operatorname{tr}(R)-1}{2}$ 限幅至 $[-1, 1]$，并利用 $\sin\theta = \theta - \frac{\theta^3}{6} + O(\theta^5)$ 取 $\frac{\theta}{2\sin\theta} \approx \frac{1}{2}(1 + \frac{\theta^2}{6})$（`Exp` 同步用 $\frac{\sin\theta}{\theta} \approx 1 - \frac{\theta^2}{6}$ 与 $\frac{1-\cos\theta}{\theta^2} \approx \frac{1}{2} - \frac{\theta^2}{24}$）。当 $\theta \to \pi$ 时，$\sin\theta \to 0$ 使 $R - R^T$ 退化且 $\hat u$ 与 $-\hat u$ 对应同一旋转，此时由式 (3) 在 $\theta=\pi$ 处化简为 $R + I_3 = 2I_3 + 2U^2 = 2\hat u\hat u^T$，从 $R + I_3$ 模最大的非零列归一化即可稳定提取单位转轴 $\hat u$，最终 $\operatorname{Log}$ 返回主值区间 $\theta \in [0, \pi]$。
 
 图 3 揭示了为什么不能用一阶截断 $\tilde R = I_3 + [\delta\theta]_\times$ 更新姿态：直接计算 $\tilde R^T \tilde R = I_3 - [\delta\theta]_\times^2 = I_3 + \theta^2(I_3 - \hat u\hat u^T) \neq I_3$，一阶截断会沿垂直于转轴的平面产生 $\|\delta\theta\|^2$ 量级的尺度膨胀，使矩阵迅速滑出流形。因此，==一阶近似 $I_3 + [\delta\theta]_\times$ 只允许用于推导解析 Jacobian；实际姿态积分与状态更新必须使用 Rodrigues 指数映射式 (3) 或单位四元数乘法==。
 
@@ -204,6 +228,113 @@ $$
 
 仅当 $\|\phi\| \to 0$ 时 $J_r(\phi) \approx I_3$；在 IMU 预积分与大转角因子图残差求导中，必须完整保留 $J_r^{-1}(\phi)$。
 
+??? derivation "完整推导：左右雅可比 Jl / Jr / Jr⁻¹ 幂级数闭合求和与 BCH 一阶近似"
+    **步骤 1｜左雅可比幂级数按奇偶幂闭合求和**：
+
+    记 $K = [\phi]_\times$、$\theta = \|\phi\|_2$，则 $K^3 = -\theta^2 K$，从而 $K^{2m+1} = (-1)^m \theta^{2m} K$、$K^{2m+2} = (-1)^m \theta^{2m} K^2$（$m \ge 0$）。代入定义级数 $J_l(\phi) = \sum_{k=0}^\infty \frac{K^k}{(k+1)!}$ 并分离出 $k=0$ 项与奇偶幂：
+
+    $$
+    \begin{aligned}
+    J_l(\phi) &= I_3 + \sum_{m=0}^\infty \frac{(-1)^m\theta^{2m}}{(2m+2)!} K + \sum_{m=0}^\infty \frac{(-1)^m\theta^{2m}}{(2m+3)!} K^2 \\
+    &= I_3 + \frac{1 - \cos\theta}{\theta^2} K + \frac{\theta - \sin\theta}{\theta^3} K^2
+    \end{aligned}
+    $$
+
+    当 $\theta \to 0$ 时，截断前两项泰勒展开给出无奇异保护公式：$\frac{1-\cos\theta}{\theta^2} \approx \frac{1}{2} - \frac{\theta^2}{24}$ 与 $\frac{\theta-\sin\theta}{\theta^3} \approx \frac{1}{6} - \frac{\theta^2}{120}$。
+
+    **步骤 2｜右雅可比对称恒等式推导**：
+
+    由级数定义可知 $J_r(\phi) = J_l(-\phi)$ 仅翻转奇次幂 $K$ 的符号。为验证 $R_\phi^T J_l(\phi) = J_l(-\phi)$，令 $s = \frac{\sin\theta}{\theta}$、$c_1 = \frac{1-\cos\theta}{\theta^2}$、$c_2 = \frac{\theta-\sin\theta}{\theta^3}$，将 $R_\phi^T = I_3 - sK + c_1 K^2$ 与 $J_l(\phi) = I_3 + c_1 K + c_2 K^2$ 相乘，并利用 $K^3 = -\theta^2 K$ 与 $K^4 = -\theta^2 K^2$ 合并同类项：
+
+    $$
+    \begin{aligned}
+    R_\phi^T J_l(\phi) &= I_3 + \big(c_1 - s + \theta^2(s c_2 - c_1^2)\big) K \\
+    &\quad + \big(c_2 + c_1 - s c_1 - \theta^2 c_1 c_2\big) K^2
+    \end{aligned}
+    $$
+
+    分别化简两项系数：$K$ 项分子为 $(1-\cos\theta) - \theta\sin\theta + \sin\theta(\theta-\sin\theta) - (1-\cos\theta)^2$，整理如下：
+
+    $$
+    \begin{aligned}
+    K\text{ 项分子} &= (1-\cos\theta) - \sin^2\theta - (1-\cos\theta)^2 \\
+    &= (1-\cos\theta)\big(1 - (1+\cos\theta) - (1-\cos\theta)\big) \\
+    &= -(1-\cos\theta)
+    \end{aligned}
+    $$
+
+    故 $K$ 项系数等于 $-c_1$；同理化简 $K^2$ 项分子：
+
+    $$
+    \begin{aligned}
+    K^2\text{ 项分子} &= (\theta-\sin\theta) + (1-\cos\theta)(\theta - \sin\theta - \theta + \sin\theta) \\
+    &= \theta - \sin\theta
+    \end{aligned}
+    $$
+
+    故 $K^2$ 项系数等于 $c_2$，从而严格成立 $J_r(\phi) = J_l(-\phi) = R_\phi^T J_l(\phi)$。
+
+    **步骤 3｜待定系数法求解右雅可比逆矩阵**：
+
+    设待定形式 $J_r^{-1}(\phi) = I_3 + a K + b K^2$，代入 $J_r(\phi) J_r^{-1}(\phi) = I_3$ 并按 $I_3, K, K^2$ 展开（仍用 $K^3=-\theta^2 K,\; K^4=-\theta^2 K^2$）：
+
+    $$
+    \begin{aligned}
+    J_r(\phi)J_r^{-1}(\phi) &= I_3 + \big((1-\theta^2 c_2)a + \theta^2 c_1 b - c_1\big) K \\
+    &\quad + \big(-c_1 a + (1-\theta^2 c_2)b + c_2\big) K^2 = I_3
+    \end{aligned}
+    $$
+
+    注意 $1 - \theta^2 c_2 = 1 - \frac{\theta-\sin\theta}{\theta} = \frac{\sin\theta}{\theta}$。联立两标量方程使 $K$ 与 $K^2$ 系数同时归零：直接试代 $a = \frac{1}{2}$，由第一式解得：
+
+    $$
+    \begin{aligned}
+    b &= \frac{c_1 - \frac{\sin\theta}{2\theta}}{\theta^2 c_1}
+      = \frac{1}{\theta^2} - \frac{\sin\theta}{2\theta(1-\cos\theta)} \\
+      &= \frac{1}{\theta^2} - \frac{1+\cos\theta}{2\theta\sin\theta}
+    \end{aligned}
+    $$
+
+    将 $a = \frac{1}{2}$ 与 $b$ 回代第二式验证，系数恒等归零：
+
+    $$
+    \begin{aligned}
+    -\frac{1}{2}c_1 + \frac{\sin\theta}{\theta}b &= -\frac{1-\cos\theta}{2\theta^2} + \frac{\sin\theta}{\theta^3} - \frac{1+\cos\theta}{2\theta^2} \\
+    &= \frac{\sin\theta}{\theta^3} - \frac{1}{\theta^2} = -c_2
+    \end{aligned}
+    $$
+
+    当 $\theta \to 0$ 时，泰勒展开给出 $b \approx \frac{1}{12} + \frac{\theta^2}{720}$。
+
+    **步骤 4｜BCH 一阶近似的群方向导数推导**：
+
+    考察矩阵指数在 $\phi$ 处沿方向 $\eta$ 的右乘切向微扰，由矩阵指数导数积分公式有：
+
+    $$
+    \begin{aligned}
+    &\operatorname{Exp}([\phi]_\times)^T \left.\frac{d}{d\tau}\right|_{\tau=0}\!\operatorname{Exp}([\phi + \tau\eta]_\times) \\
+    &\quad = \int_0^1 \operatorname{Exp}([-s\phi]_\times) [\eta]_\times \operatorname{Exp}([s\phi]_\times)\,ds \\
+    &\quad = \left[\left(\int_0^1 \operatorname{Exp}([-s\phi]_\times)\,ds\right)\eta\right]_\times
+    \end{aligned}
+    $$
+
+    其中最后一步反复应用叉乘搬移恒等式 $Q[\eta]_\times Q^T = [Q\eta]_\times$。对被积矩阵逐项积分：
+
+    $$
+    \int_0^1 \sum_{k=0}^\infty \frac{(-s)^k}{k!}[\phi]_\times^k\,ds = \sum_{k=0}^\infty \frac{[-\phi]_\times^k}{(k+1)!} = J_l(-\phi) = J_r(\phi)
+    $$
+
+    由此立得前向一阶展开与（令 $\delta\phi \leftarrow J_r^{-1}(\phi)\delta\phi$ 并取对数映射后的）BCH 逆近似：
+
+    $$
+    \begin{aligned}
+    &\operatorname{Exp}([\phi + \delta\phi]_\times) \\
+    &\quad = \operatorname{Exp}([\phi]_\times)\operatorname{Exp}([J_r(\phi)\delta\phi]_\times + O(\|\delta\phi\|^2)) \\[4pt]
+    &\operatorname{Log}\!\left(\operatorname{Exp}([\phi]_\times)\operatorname{Exp}([\delta\phi]_\times)\right)^\vee \\
+    &\quad = \phi + J_r^{-1}(\phi)\delta\phi + O(\|\delta\phi\|^2)
+    \end{aligned}
+    $$
+
 #### SE(3) 指数映射与点到平面残差 Jacobian
 
 在 $SE(3)$ 上，对 6 维向量 $\delta\xi = [\delta\rho^T, \delta\theta^T]^T$ 求矩阵指数级数可得 $\operatorname{Exp}(\delta\xi^\wedge) = \begin{bmatrix}\operatorname{Exp}([\delta\theta]_\times) & J_l(\delta\theta)\delta\rho \\ 0 & 1\end{bmatrix}$——可见有限位移上旋转与平移通过 $J_l(\delta\theta)$ 发生螺旋耦合，这正是刚体螺旋运动（Screw Motion）与机械臂指数积（PoE）正运动学的核心构件：在多连杆机械臂中，串联各关节的螺旋指数映射连乘 $T(\theta) = \operatorname{Exp}([\mathcal{S}_1]\theta_1)\cdots \operatorname{Exp}([\mathcal{S}_n]\theta_n) M$（其中 $\mathcal{S}_i \in \mathfrak{se}(3)$ 为关节旋量轴），无需反复设定 DH 局部坐标系即可全局无奇异地描述正运动学，并在 [正运动学与 DH 参数](../../02_运动学与动力学/1.刚体与串联运动学/正运动学与DH参数.md) 及后续旋量运动学中直接应用。
@@ -239,6 +370,59 @@ $$
 ![点到平面残差几何与扰动约定对比](../../assets/figures/se3_point_to_plane_jacobian.svg)
 
 *图 4　点面残差的几何投影（左）及右扰动、解耦左扰动、群左乘三种扰动约定下的 Jacobian 结构差异（右）。*
+
+??? derivation "完整推导：SE(3) 指数映射平移耦合项 Jl δρ 与点面左右扰动差异"
+    **步骤 1｜SE(3) 幂次递推与右上角平移耦合项求和**：
+
+    对 $\delta\xi^\wedge = \begin{bmatrix} [\delta\theta]_\times & \delta\rho \\ 0 & 0 \end{bmatrix}$ 做数学归纳：当 $k = 1$ 时右上块为 $I_3\,\delta\rho = [\delta\theta]_\times^0 \delta\rho$；若 $k$ 阶幂满足 $(\delta\xi^\wedge)^k = \begin{bmatrix} [\delta\theta]_\times^k & [\delta\theta]_\times^{k-1}\delta\rho \\ 0 & 0 \end{bmatrix}$，再右乘一次 $\delta\xi^\wedge$ 即得：
+
+    $$
+    (\delta\xi^\wedge)^{k+1} = \begin{bmatrix} [\delta\theta]_\times^{k+1} & [\delta\theta]_\times^k\delta\rho \\ 0 & 0 \end{bmatrix}
+    $$
+
+    将其代入矩阵指数级数 $\operatorname{Exp}(\delta\xi^\wedge) = I_4 + \sum_{k=1}^\infty \frac{(\delta\xi^\wedge)^k}{k!}$，左上 $3\times 3$ 块收敛为 $\operatorname{Exp}([\delta\theta]_\times)$，而右上 $3\times 1$ 平移块为：
+
+    $$
+    \left(\sum_{k=1}^\infty \frac{[\delta\theta]_\times^{k-1}}{k!}\right)\delta\rho = \left(\sum_{m=0}^\infty \frac{[\delta\theta]_\times^m}{(m+1)!}\right)\delta\rho = J_l(\delta\theta)\delta\rho
+    $$
+
+    可见只有当旋转 $\delta\theta = 0$ 或取一阶线性化 $J_l(\delta\theta) \approx I_3$ 时，平移块才退化为单纯的 $\delta\rho$。
+
+    **步骤 2｜机体系右扰动点面残差展开**：
+
+    右扰动 $T^+ = T\operatorname{Exp}(\delta\xi^\wedge)$ 在一阶近似下为 $R^+ \approx R(I_3 + [\delta\theta]_\times)$、$t^+ \approx t + R\delta\rho$。代入 $r_i(T^+) = n_i^T(R^+ p_i + t^+ - q_i)$ 并利用叉乘反对称交换 $[\delta\theta]_\times p_i = \delta\theta \times p_i = -p_i \times \delta\theta = -[p_i]_\times \delta\theta$：
+
+    $$
+    \begin{aligned}
+    r_i(T^+) &\approx n_i^T(Rp_i + t - q_i) + n_i^T R\,\delta\rho + n_i^T R[\delta\theta]_\times p_i \\
+    &= r_i(T) + n_i^T R\,\delta\rho - n_i^T R[p_i]_\times \delta\theta
+    \end{aligned}
+    $$
+
+    由此读出式 (6) 的 $1\times 6$ 解析雅可比 $J_i = n_i^T[R,\; -R[p_i]_\times]$。
+
+    **步骤 3｜解耦左扰动与严格群左乘的耦合差异**：
+
+    若改在世界系下施加**严格群左乘** $T^+ = \operatorname{Exp}(\delta\xi^\wedge)T$，一阶展开变为：
+
+    $$
+    \begin{aligned}
+    T^+ &\approx \begin{bmatrix} I_3 + [\delta\theta^W]_\times & \delta\rho^W \\ 0 & 1 \end{bmatrix}
+    \begin{bmatrix} R & t \\ 0 & 1 \end{bmatrix} \\
+    &= \begin{bmatrix} (I_3 + [\delta\theta^W]_\times)R & t + \delta\rho^W + [\delta\theta^W]_\times t \\ 0 & 1 \end{bmatrix}
+    \end{aligned}
+    $$
+
+    与右扰动不同，群左乘在平移项中额外耦合了角扰动通过位置矢量 $t$ 产生的力臂 $[\delta\theta^W]_\times t$。代入残差后得：
+
+    $$
+    \begin{aligned}
+    r_i(T^+) &\approx r_i(T) + n_i^T\delta\rho^W + n_i^T[\delta\theta^W]_\times(Rp_i + t) \\
+    &= r_i(T) + n_i^T\delta\rho^W - n_i^T[Rp_i + t]_\times\delta\theta^W
+    \end{aligned}
+    $$
+
+    对应旋转块力臂为世界系点坐标 $Rp_i + t$；而工程中常用的**解耦左扰动**（直接令 $t^+ = t + \delta\rho^W$）刻意舍弃了 $[\delta\theta^W]_\times t$ 项，导致旋转块力臂变为 $Rp_i$（图 4 右）。二者仅在求导与状态更新使用同一套约定且步长足够小时才能各自收敛至同一极小点，切忌混用。
 
 ### 3.5 单位四元数、ZYX 欧拉速率与惯量张量旋转
 

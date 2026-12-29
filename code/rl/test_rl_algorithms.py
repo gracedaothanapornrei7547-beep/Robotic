@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import numpy as np
+from scipy.integrate import quad
 
 
 # ---------------------------------------------------------------------------
@@ -81,6 +82,93 @@ def test_ppo_clip_surrogate_and_zero_gradient_plateau() -> None:
     assert math.isclose(_ppo_actor_loss_scalar(0.8, -1.0, eps), 0.8)
     assert math.isclose(_ppo_actor_loss_scalar(0.4, -1.0, eps), 0.8)
     assert math.isclose(_ppo_actor_loss_scalar(1.4, -1.0, eps), 1.4)
+
+
+def test_ppo_k3_kl_and_gaussian_closed_form() -> None:
+    """验证 PPO算法原理与更新.md §4.2 单样本数值例、得分函数零均值与 k3 KL 无偏性。"""
+    def gauss_log_prob(a: float, mu: float, std: float) -> float:
+        return -0.5 * (((a - mu) / std) ** 2 + 2.0 * math.log(std) + math.log(2.0 * math.pi))
+
+    # 1. §4.2 单样本全链路数值例
+    a_t, mu_old, std = 0.8, 0.0, 1.0
+    mu_1, mu_2 = 0.275, 0.50
+    v_val, ret_val, adv_val, eps, c_v, c_h = 1.6, 2.0, 1.0, 0.2, 0.5, 0.01
+
+    lp_old = gauss_log_prob(a_t, mu_old, std)
+    assert math.isclose(lp_old, -1.2389, abs_tol=1e-4)
+    assert math.isclose(math.exp(lp_old), 0.2897, abs_tol=1e-4)
+
+    lp_1 = gauss_log_prob(a_t, mu_1, std)
+    rho_1 = math.exp(lp_1 - lp_old)
+    l_actor_1 = _ppo_actor_loss_scalar(rho_1, adv_val, eps)
+    l_v = (v_val - ret_val) ** 2
+    entropy_val = 0.5 * (1.0 + math.log(2.0 * math.pi * (std**2)))
+    l_rl_1 = l_actor_1 + c_v * l_v - c_h * entropy_val
+    d_l_actor_d_mu_1 = -rho_1 * adv_val * (a_t - mu_1) / (std**2)
+    k3_1 = (rho_1 - 1.0) - (lp_1 - lp_old)
+
+    assert math.isclose(lp_1, -1.0568, abs_tol=1e-4)
+    assert math.isclose(rho_1, 1.1998, abs_tol=1e-4)
+    assert math.isclose(l_actor_1, -1.1998, abs_tol=1e-4)
+    assert math.isclose(l_v, 0.1600, abs_tol=1e-12)
+    assert math.isclose(entropy_val, 1.4189, abs_tol=1e-4)
+    assert math.isclose(l_rl_1, -1.1340, abs_tol=1e-4)
+    assert math.isclose(d_l_actor_d_mu_1, -0.6299, abs_tol=1e-4)
+    assert math.isclose(k3_1, 0.0177, abs_tol=1e-4)
+
+    # 有限差分核对 dL_actor/dmu 在 mu_1 处与平台区 mu_2 处
+    h_fd = 1e-6
+    d_fd_1 = (
+        _ppo_actor_loss_scalar(math.exp(gauss_log_prob(a_t, mu_1 + h_fd, std) - lp_old), adv_val, eps)
+        - _ppo_actor_loss_scalar(math.exp(gauss_log_prob(a_t, mu_1 - h_fd, std) - lp_old), adv_val, eps)
+    ) / (2.0 * h_fd)
+    assert math.isclose(d_fd_1, d_l_actor_d_mu_1, abs_tol=1e-7)
+
+    lp_2 = gauss_log_prob(a_t, mu_2, std)
+    rho_2 = math.exp(lp_2 - lp_old)
+    l_actor_2 = _ppo_actor_loss_scalar(rho_2, adv_val, eps)
+    k3_2 = (rho_2 - 1.0) - (lp_2 - lp_old)
+    d_fd_2 = (
+        _ppo_actor_loss_scalar(math.exp(gauss_log_prob(a_t, mu_2 + h_fd, std) - lp_old), adv_val, eps)
+        - _ppo_actor_loss_scalar(math.exp(gauss_log_prob(a_t, mu_2 - h_fd, std) - lp_old), adv_val, eps)
+    ) / (2.0 * h_fd)
+    assert math.isclose(lp_2, -0.9639, abs_tol=1e-4)
+    assert math.isclose(rho_2, 1.3165, abs_tol=1e-4)
+    assert math.isclose(l_actor_2, -1.2000, abs_tol=1e-12)
+    assert math.isclose(d_fd_2, 0.0, abs_tol=1e-12)
+    assert math.isclose(k3_2, 0.0415, abs_tol=1e-4)
+
+    # 2. k3(rho) = (rho - 1) - log(rho) >= 0 恒非负性
+    for rho_val in np.logspace(-3.0, 2.0, 50):
+        assert (float(rho_val) - 1.0) - math.log(float(rho_val)) >= -1e-15
+
+    # 3. 1D 高斯得分函数零均值 E[d/dmu log pi(a)] = 0 与 E_{pi_old}[k3] = D_KL(pi_old || pi_theta)
+    for m_old, s_old, m_new, s_new in (
+        (0.0, 1.0, 0.4, 1.3),
+        (-0.5, 0.8, 0.3, 1.5),
+        (1.2, 1.1, 0.9, 0.7),
+    ):
+        score_mean, _ = quad(
+            lambda a: (1.0 / (math.sqrt(2.0 * math.pi) * s_new))
+            * math.exp(-0.5 * ((a - m_new) / s_new) ** 2)
+            * ((a - m_new) / (s_new**2)),
+            m_new - 15.0 * s_new,
+            m_new + 15.0 * s_new,
+        )
+        assert math.isclose(score_mean, 0.0, abs_tol=1e-12)
+
+        kl_exact = math.log(s_new / s_old) + (s_old**2 + (m_old - m_new) ** 2) / (2.0 * (s_new**2)) - 0.5
+        k3_exp, _ = quad(
+            lambda a: (1.0 / (math.sqrt(2.0 * math.pi) * s_old))
+            * math.exp(-0.5 * ((a - m_old) / s_old) ** 2)
+            * (
+                (math.exp(gauss_log_prob(a, m_new, s_new) - gauss_log_prob(a, m_old, s_old)) - 1.0)
+                - (gauss_log_prob(a, m_new, s_new) - gauss_log_prob(a, m_old, s_old))
+            ),
+            m_old - 15.0 * s_old,
+            m_old + 15.0 * s_old,
+        )
+        assert math.isclose(k3_exp, kl_exact, abs_tol=1e-10)
 
 
 # ---------------------------------------------------------------------------

@@ -79,7 +79,7 @@ $$
 
 $$
 \begin{aligned}
-\nabla_f\,\mathbb E_{a\sim p(\cdot\mid o)}\big[(a - f)^{\mathrm T}(a - f)\big]
+\nabla_f\,\mathbb E_{a\sim p(\cdot\mid o)}\big[(a - f)^T(a - f)\big]
 &= \mathbb E_{a\sim p(\cdot\mid o)}\big[-2(a - f)\big] = 0 \\
 &\Longrightarrow \quad f^*(o) = \mathbb E_{a\sim p(\cdot\mid o)}[a]
 \end{aligned}

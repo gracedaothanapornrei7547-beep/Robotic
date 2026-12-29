@@ -135,11 +135,16 @@ def crba_2r_spatial(q: np.ndarray) -> np.ndarray:
 
 
 def aba_2r_spatial(
-    q: np.ndarray, dq: np.ndarray, tau: np.ndarray, g: float = G_ACC
+    q: np.ndarray,
+    dq: np.ndarray,
+    tau: np.ndarray,
+    g: float = G_ACC,
+    armature: np.ndarray | None = None,
 ) -> np.ndarray:
-    """平面 2R 空间 ABA 三次递推正动力学。"""
+    """平面 2R 空间 ABA 三次递推正动力学（支持转子反射惯量 armature = I_r * N^2）。"""
     q1, q2 = float(q[0]), float(q[1])
     dq1, dq2 = float(dq[0]), float(dq[1])
+    Ia = np.zeros(2, dtype=float) if armature is None else np.asarray(armature, dtype=float)
     S = np.array([1.0, 0.0, 0.0], dtype=float)
 
     I1_sp = _planar_spatial_inertia(M1_2R, I1_2R, LC1_2R)
@@ -159,7 +164,7 @@ def aba_2r_spatial(
 
     # 2. 反向消元
     U2 = I2_sp @ S
-    d2 = float(S @ U2)
+    d2 = float(S @ U2) + float(Ia[1])
     u2 = float(tau[1] - S @ p2_A)
     I2_bar = I2_sp - np.outer(U2, U2) / d2
     p2_bar = p2_A + I2_bar @ c2 + U2 * (u2 / d2)
@@ -168,7 +173,7 @@ def aba_2r_spatial(
     p1_A = p1_A + X2.T @ p2_bar
 
     U1 = I1_A @ S
-    d1 = float(S @ U1)
+    d1 = float(S @ U1) + float(Ia[0])
     u1 = float(tau[0] - S @ p1_A)
 
     # 3. 正向回代（基座虚拟向上加速度 = +g）
@@ -180,6 +185,131 @@ def aba_2r_spatial(
     a2_prime = X2 @ a1 + c2
     ddq2 = (u2 - float(U2 @ a2_prime)) / d2
     return np.array([ddq1, ddq2], dtype=float)
+
+
+def _planar_chain_crba(
+    q: np.ndarray, lengths: list[float], inertias: list[np.ndarray]
+) -> np.ndarray:
+    """任意深度 n 平面串联臂空间 CRBA 质量矩阵。"""
+    n = len(q)
+    S = np.array([1.0, 0.0, 0.0], dtype=float)
+    X = [
+        _planar_spatial_xform(float(q[i]), 0.0 if i == 0 else lengths[i - 1], 0.0)
+        for i in range(n)
+    ]
+    Ic = [mat.copy() for mat in inertias]
+    for i in range(n - 1, 0, -1):
+        Ic[i - 1] = Ic[i - 1] + X[i].T @ Ic[i] @ X[i]
+
+    M = np.zeros((n, n), dtype=float)
+    for i in range(n):
+        F = Ic[i] @ S
+        M[i, i] = float(S @ F)
+        j = i
+        while j > 0:
+            F = X[j].T @ F
+            j -= 1
+            M[j, i] = float(S @ F)
+            M[i, j] = M[j, i]
+    return M
+
+
+def _planar_chain_rnea(
+    q: np.ndarray,
+    dq: np.ndarray,
+    ddq: np.ndarray,
+    lengths: list[float],
+    inertias: list[np.ndarray],
+    g: float = G_ACC,
+    armature: np.ndarray | None = None,
+) -> tuple[np.ndarray, list[np.ndarray]]:
+    """任意深度 n 平面串联臂空间 RNEA 逆动力学（同时返回各连杆空间速度 v_i）。"""
+    n = len(q)
+    Ia = np.zeros(n, dtype=float) if armature is None else np.asarray(armature, dtype=float)
+    S = np.array([1.0, 0.0, 0.0], dtype=float)
+    X = [
+        _planar_spatial_xform(float(q[i]), 0.0 if i == 0 else lengths[i - 1], 0.0)
+        for i in range(n)
+    ]
+
+    v_list: list[np.ndarray] = []
+    a_list: list[np.ndarray] = []
+    f_list: list[np.ndarray] = []
+    a0 = np.array([0.0, 0.0, g], dtype=float)
+
+    for i in range(n):
+        v_prev = np.zeros(3) if i == 0 else v_list[i - 1]
+        a_prev = a0 if i == 0 else a_list[i - 1]
+        vi = X[i] @ v_prev + S * float(dq[i])
+        ai = X[i] @ a_prev + S * float(ddq[i]) + _planar_crm(vi) @ (S * float(dq[i]))
+        fi = inertias[i] @ ai - _planar_crm(vi).T @ (inertias[i] @ vi)
+        v_list.append(vi)
+        a_list.append(ai)
+        f_list.append(fi)
+
+    tau = np.zeros(n, dtype=float)
+    for i in range(n - 1, -1, -1):
+        tau[i] = float(S @ f_list[i]) + float(Ia[i] * ddq[i])
+        if i > 0:
+            f_list[i - 1] = f_list[i - 1] + X[i].T @ f_list[i]
+    return tau, v_list
+
+
+def _planar_chain_aba(
+    q: np.ndarray,
+    dq: np.ndarray,
+    tau: np.ndarray,
+    lengths: list[float],
+    inertias: list[np.ndarray],
+    g: float = G_ACC,
+    armature: np.ndarray | None = None,
+) -> tuple[np.ndarray, list[np.ndarray]]:
+    """任意深度 n 平面串联臂空间 ABA 正动力学（同时返回各关节消元后 Schur 补惯量 I_bar_i）。"""
+    n = len(q)
+    Ia = np.zeros(n, dtype=float) if armature is None else np.asarray(armature, dtype=float)
+    S = np.array([1.0, 0.0, 0.0], dtype=float)
+    X = [
+        _planar_spatial_xform(float(q[i]), 0.0 if i == 0 else lengths[i - 1], 0.0)
+        for i in range(n)
+    ]
+
+    v = [np.zeros(3)] * n
+    c = [np.zeros(3)] * n
+    I_A = [mat.copy() for mat in inertias]
+    p_A = [np.zeros(3)] * n
+
+    for i in range(n):
+        v_prev = np.zeros(3) if i == 0 else v[i - 1]
+        v[i] = X[i] @ v_prev + S * float(dq[i])
+        c[i] = _planar_crm(v[i]) @ (S * float(dq[i]))
+        p_A[i] = -_planar_crm(v[i]).T @ (inertias[i] @ v[i])
+
+    U = [np.zeros(3)] * n
+    d = np.zeros(n, dtype=float)
+    u = np.zeros(n, dtype=float)
+    I_bar_list = [np.zeros((3, 3))] * n
+
+    for i in range(n - 1, -1, -1):
+        U[i] = I_A[i] @ S
+        d[i] = float(S @ U[i]) + float(Ia[i])
+        u[i] = float(tau[i] - S @ p_A[i])
+        I_bar = I_A[i] - np.outer(U[i], U[i]) / d[i]
+        I_bar_list[i] = I_bar
+        if i > 0:
+            p_bar = p_A[i] + I_bar @ c[i] + U[i] * (u[i] / d[i])
+            I_A[i - 1] = I_A[i - 1] + X[i].T @ I_bar @ X[i]
+            p_A[i - 1] = p_A[i - 1] + X[i].T @ p_bar
+
+    a0 = np.array([0.0, 0.0, g], dtype=float)
+    a = [np.zeros(3)] * n
+    ddq = np.zeros(n, dtype=float)
+    for i in range(n):
+        a_prev = a0 if i == 0 else a[i - 1]
+        a_prime = X[i] @ a_prev + c[i]
+        ddq[i] = (u[i] - float(U[i] @ a_prime)) / d[i]
+        a[i] = a_prime + S * ddq[i]
+
+    return ddq, I_bar_list
 
 
 def test_2r_lagrangian_matrices_and_skew_symmetry() -> None:
@@ -259,6 +389,69 @@ def test_2r_crba_and_aba_match_lagrangian() -> None:
         ddq_lag = np.linalg.solve(M, tau - C @ dq - G)
         ddq_aba = aba_2r_spatial(q, dq, tau, g=G_ACC)
         assert np.allclose(ddq_aba, ddq_lag, atol=1e-11)
+
+
+def test_aba_projection_nullspace_armature_and_3r() -> None:
+    """校验 ABA 零空间投影 I_bar S = 0 与半正定性、转子反射惯量 armature 等价性、以及深度 3 的 3R 链 CRBA/动能/ABA 一致性。"""
+    S = np.array([1.0, 0.0, 0.0], dtype=float)
+    rng = np.random.default_rng(seed=41)
+
+    # 1. 2R 链反射惯量 armature (I_a = I_r * N^2) 在 CRBA 与 ABA 间的等价性 (10 组随机状态)
+    I_r_2r = np.array([2.0e-4, 1.5e-4])
+    N_2r = np.array([50.0, 80.0])
+    I_a_2r = I_r_2r * (N_2r**2)  # [0.5, 0.96] kg*m^2
+    for _ in range(10):
+        q = rng.uniform(-np.pi, np.pi, size=2)
+        dq = rng.normal(size=2)
+        tau = rng.normal(scale=5.0, size=2)
+        M_crba, C, G = lagrangian_matrices_2r(q, dq)
+        h = C @ dq + G
+        M_eff = crba_2r_spatial(q) + np.diag(I_a_2r)
+        assert np.allclose(M_eff, M_crba + np.diag(I_a_2r), atol=1e-12)
+        ddq_crba = np.linalg.solve(M_eff, tau - h)
+        ddq_aba = aba_2r_spatial(q, dq, tau, g=G_ACC, armature=I_a_2r)
+        assert np.allclose(ddq_aba, ddq_crba, atol=1e-11)
+
+    # 2. 深度 3 的 3R 平面链：ABA Schur 补零投影 I_bar_i S_i = 0、半正定性、动能等价性与 ABA == M^-1(tau - h)
+    lengths_3r = [0.5, 0.4, 0.3]
+    masses_3r = [2.0, 1.2, 0.8]
+    lc_3r = [0.25, 0.20, 0.15]
+    inertias_3r = [
+        _planar_spatial_inertia(m, m * (L**2) / 12.0, lc)
+        for m, L, lc in zip(masses_3r, lengths_3r, lc_3r)
+    ]
+    I_a_3r = np.array([0.5, 0.32, 0.18])
+
+    for _ in range(10):
+        q3 = rng.uniform(-np.pi, np.pi, size=3)
+        dq3 = rng.normal(size=3)
+        tau3 = rng.normal(scale=6.0, size=3)
+
+        M_3r = _planar_chain_crba(q3, lengths_3r, inertias_3r)
+        assert np.allclose(M_3r, M_3r.T, atol=1e-12)
+        assert np.min(np.linalg.eigvalsh(M_3r)) > 0.0
+
+        # CRBA 动能 0.5 dq^T M dq == 连杆空间动能 0.5 sum(v_i^T I_i v_i)
+        h_3r, v_3r = _planar_chain_rnea(q3, dq3, np.zeros(3), lengths_3r, inertias_3r, g=G_ACC)
+        ke_crba = 0.5 * float(dq3 @ M_3r @ dq3)
+        ke_links = 0.5 * sum(float(vi @ Ii @ vi) for vi, Ii in zip(v_3r, inertias_3r))
+        assert np.isclose(ke_crba, ke_links, atol=1e-12)
+
+        # 无 armature 时：ABA Schur 补满足 I_bar_i S_i = 0 与 I_bar_i >= 0，且 ddq == M^-1(tau - h)
+        ddq_aba_3r, I_bar_list = _planar_chain_aba(q3, dq3, tau3, lengths_3r, inertias_3r, g=G_ACC)
+        for I_bar in I_bar_list:
+            assert np.allclose(I_bar, I_bar.T, atol=1e-12)
+            assert np.allclose(I_bar @ S, np.zeros(3), atol=1e-12)
+            assert np.min(np.linalg.eigvalsh(I_bar)) >= -1e-12
+        ddq_crba_3r = np.linalg.solve(M_3r, tau3 - h_3r)
+        assert np.allclose(ddq_aba_3r, ddq_crba_3r, atol=1e-11)
+
+        # 含 armature 时：ABA(..., I_a) == (M_crba + diag(I_a))^-1 (tau - h)
+        ddq_aba_arm, _ = _planar_chain_aba(
+            q3, dq3, tau3, lengths_3r, inertias_3r, g=G_ACC, armature=I_a_3r
+        )
+        ddq_crba_arm = np.linalg.solve(M_3r + np.diag(I_a_3r), tau3 - h_3r)
+        assert np.allclose(ddq_aba_arm, ddq_crba_arm, atol=1e-11)
 
 
 def test_srbd_and_cmm_two_mass_examples() -> None:

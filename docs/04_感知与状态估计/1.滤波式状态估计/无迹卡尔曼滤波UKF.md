@@ -16,7 +16,7 @@
 
 ### 1.1 Sigma 点构造与病态超参数陷阱
 
-设 $n$ 维欧氏状态的均值为 $\hat x \in \mathbb{R}^n$、对称正定协方差为 $P \in \mathbb{R}^{n\times n}$。对 $P$ 做 Cholesky 分解 $P = L L^{\mathrm T}$（记第 $i$ 列为 $L_{:,i}$），定义复合缩放因子 $\lambda = \alpha^2(n + \kappa) - n$，生成 $2n+1$ 个对称 Sigma 点及两组权重（均值权重 $W_i^{(m)}$ 与协方差权重 $W_i^{(c)}$，图 1）：
+设 $n$ 维欧氏状态的均值为 $\hat x \in \mathbb{R}^n$、对称正定协方差为 $P \in \mathbb{R}^{n\times n}$。对 $P$ 做 Cholesky 分解 $P = L L^T$（记第 $i$ 列为 $L_{:,i}$），定义复合缩放因子 $\lambda = \alpha^2(n + \kappa) - n$，生成 $2n+1$ 个对称 Sigma 点及两组权重（均值权重 $W_i^{(m)}$ 与协方差权重 $W_i^{(c)}$，图 1）：
 
 $$
 \begin{aligned}
@@ -46,9 +46,9 @@ $$
 **步骤 1｜输入端一、二阶矩精确恢复**：所有均值权重之和 $\sum_{i=0}^{2n} W_i^{(m)} = \frac{\lambda}{n+\lambda} + \frac{2n}{2(n+\lambda)} = 1$，正负点对称抵消，故加权均值严格等于 $\hat x$；中心点偏移为零外积不贡献方差，其余 $2n$ 个点的协方差加权和为：
 
 $$
-\sum_{i=0}^{2n} W_i^{(c)} (\mathcal{X}_i - \hat x)(\mathcal{X}_i - \hat x)^{\mathrm T}
-= 2 \sum_{i=1}^{n} \frac{n+\lambda}{2(n+\lambda)} L_{:,i} L_{:,i}^{\mathrm T}
-= L L^{\mathrm T} = P
+\sum_{i=0}^{2n} W_i^{(c)} (\mathcal{X}_i - \hat x)(\mathcal{X}_i - \hat x)^T
+= 2 \sum_{i=1}^{n} \frac{n+\lambda}{2(n+\lambda)} L_{:,i} L_{:,i}^T
+= L L^T = P
 $$
 
 **步骤 2｜输出端二阶（对称分布下三阶）均值精度证明**：令 $\Delta_i = \sqrt{n+\lambda}\,L_{:,i}$，将光滑非线性标量输出 $g_r(\hat x \pm \Delta_i)$ 泰勒展开至三阶。由于正负对称点相加时所有奇次阶导数（一阶梯度与三阶导数）精确消去，代入式 (1) 权重求均值：
@@ -57,8 +57,8 @@ $$
 \begin{aligned}
 \hat y_r^{\mathrm{SUT}}
 &= W_0^{(m)} g_r(\hat x) + \sum_{i=1}^{n} \frac{1}{2(n+\lambda)}\bigl[g_r(\hat x + \Delta_i) + g_r(\hat x - \Delta_i)\bigr] \\
-&= g_r(\hat x) + \frac{1}{2(n+\lambda)} \sum_{i=1}^{n} \Delta_i^{\mathrm T}\nabla^2 g_r(\hat x)\Delta_i + \mathcal{O}(\|P\|^2) \\
-&= g_r(\hat x) + \frac{1}{2}\sum_{i=1}^{n} L_{:,i}^{\mathrm T}\nabla^2 g_r(\hat x) L_{:,i} + \mathcal{O}(\|P\|^2) \\
+&= g_r(\hat x) + \frac{1}{2(n+\lambda)} \sum_{i=1}^{n} \Delta_i^T\nabla^2 g_r(\hat x)\Delta_i + \mathcal{O}(\|P\|^2) \\
+&= g_r(\hat x) + \frac{1}{2}\sum_{i=1}^{n} L_{:,i}^T\nabla^2 g_r(\hat x) L_{:,i} + \mathcal{O}(\|P\|^2) \\
 &= g_r(\hat x) + \frac{1}{2}\operatorname{tr}\!\big(\nabla^2 g_r(\hat x)\, P\big) + \mathcal{O}(\|P\|^2)
 \end{aligned} \tag{2}
 $$
@@ -77,15 +77,15 @@ $$
 
 对于加性噪声模型 $x_k = f(x_{k-1}, u_k) + w_{k-1}$、$z_k = h(x_k) + \nu_k$：
 
-**步骤 1｜预测步**：由 $(\hat x_{k-1}, P_{k-1})$ 生成点群 $\mathcal{X}_{k-1}^{(i)}$ 穿过运动模型 $\mathcal{X}_{k|k-1}^{(i)} = f(\mathcal{X}_{k-1}^{(i)}, u_k)$，加权重构 $\hat x_k^-$ 与 $P_k^- = \sum W_i^{(c)} (\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-)(\cdot)^{\mathrm T} + Q_k$。
+**步骤 1｜预测步**：由 $(\hat x_{k-1}, P_{k-1})$ 生成点群 $\mathcal{X}_{k-1}^{(i)}$ 穿过运动模型 $\mathcal{X}_{k|k-1}^{(i)} = f(\mathcal{X}_{k-1}^{(i)}, u_k)$，加权重构 $\hat x_k^-$ 与 $P_k^- = \sum W_i^{(c)} (\mathcal{X}_{k|k-1}^{(i)} - \hat x_k^-)(\cdot)^T + Q_k$。
 
 **步骤 2｜量测重采样与交叉协方差统计**：对加入 $Q_k$ 后的 $P_k^-$ 重新采样 $\mathcal{X}_k^{-(i)}$ 并穿过观测模型得 $\mathcal{Z}_k^{(i)} = h(\mathcal{X}_k^{-(i)})$：
 
 $$
 \begin{aligned}
 \hat z_k^- &= \sum_{i=0}^{2n} W_i^{(m)} \mathcal{Z}_k^{(i)}, \\
-S_k &= \sum_{i=0}^{2n} W_i^{(c)} \bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)\bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)^{\mathrm T} + R_k, \\
-P_{xz,k} &= \sum_{i=0}^{2n} W_i^{(c)} \bigl(\mathcal{X}_k^{-(i)} - \hat x_k^-\bigr)\bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)^{\mathrm T}
+S_k &= \sum_{i=0}^{2n} W_i^{(c)} \bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)\bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)^T + R_k, \\
+P_{xz,k} &= \sum_{i=0}^{2n} W_i^{(c)} \bigl(\mathcal{X}_k^{-(i)} - \hat x_k^-\bigr)\bigl(\mathcal{Z}_k^{(i)} - \hat z_k^-\bigr)^T
 \end{aligned} \tag{3}
 $$
 
@@ -95,28 +95,28 @@ $$
 \begin{aligned}
 K_k &= P_{xz,k} S_k^{-1}, \\
 \hat x_k &= \hat x_k^- + K_k(z_k - \hat z_k^-), \\
-P_k &= P_k^- - K_k S_k K_k^{\mathrm T}
+P_k &= P_k^- - K_k S_k K_k^T
 \end{aligned}
 \tag{4}
 $$
 
-当噪声以非加性方式耦合（如旋转调制噪声）时，将噪声并入增广状态 $x^a = [x^{\mathrm T}, w^{\mathrm T}, \nu^{\mathrm T}]^{\mathrm T} \in \mathbb{R}^{n_a}$ 联合采样；当分量含角度（如 $\pm\pi$ 边界附近方位角）时，必须以中心点角度为基准将各采样点角度差回绕至 $(-\pi, \pi]$ 后再线性加权平均。
+当噪声以非加性方式耦合（如旋转调制噪声）时，将噪声并入增广状态 $x^a = [x^T, w^T, \nu^T]^T \in \mathbb{R}^{n_a}$ 联合采样；当分量含角度（如 $\pm\pi$ 边界附近方位角）时，必须以中心点角度为基准将各采样点角度差回绕至 $(-\pi, \pi]$ 后再线性加权平均。
 
 ---
 
 ## 3. 二维雷达极坐标更新完整算例
 
-对照 `test_ukf_full_five_step_update`，取位置先验 $\hat x^- = [3.0, 4.0]^{\mathrm T}\,\mathrm{m}$、$P^- = \operatorname{diag}(0.25, 0.25)$，极坐标观测模型 $h(p_x, p_y) = [\sqrt{p_x^2 + p_y^2},\; \operatorname{atan2}(p_y, p_x)]^{\mathrm T}$、实测 $z = [5.20\,\mathrm{m},\; 0.90\,\mathrm{rad}]^{\mathrm T}$、量测方差 $R = \operatorname{diag}(0.04, 0.0001)$。选 $\alpha = 0.5,\; \beta = 2,\; \kappa = 0$（得 $\sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107$、$W_0^{(m)} = -3$、$W_0^{(c)} = -0.25$、$W_{1..4} = 1$）。
+对照 `test_ukf_full_five_step_update`，取位置先验 $\hat x^- = [3.0, 4.0]^T\,\mathrm{m}$、$P^- = \operatorname{diag}(0.25, 0.25)$，极坐标观测模型 $h(p_x, p_y) = [\sqrt{p_x^2 + p_y^2},\; \operatorname{atan2}(p_y, p_x)]^T$、实测 $z = [5.20\,\mathrm{m},\; 0.90\,\mathrm{rad}]^T$、量测方差 $R = \operatorname{diag}(0.04, 0.0001)$。选 $\alpha = 0.5,\; \beta = 2,\; \kappa = 0$（得 $\sqrt{n+\lambda} = \sqrt{0.5} \approx 0.707107$、$W_0^{(m)} = -3$、$W_0^{(c)} = -0.25$、$W_{1..4} = 1$）。
 
-| 序号 | 状态 Sigma 点 $[p_x, p_y]^{\mathrm T}$ | 观测传播点 $[r, \theta]^{\mathrm T}$ | $W_i^{(m)}$ | $W_i^{(c)}$ |
+| 序号 | 状态 Sigma 点 $[p_x, p_y]^T$ | 观测传播点 $[r, \theta]^T$ | $W_i^{(m)}$ | $W_i^{(c)}$ |
 |---|---|---|---|---|
-| 0 | $[3.000000,\; 4.000000]^{\mathrm T}$ | $[5.000000,\; 0.927295]^{\mathrm T}$ | $-3$ | $-0.25$ |
-| 1 | $[3.353553,\; 4.000000]^{\mathrm T}$ | $[5.219801,\; 0.873082]^{\mathrm T}$ | $1$ | $1$ |
-| 2 | $[3.000000,\; 4.353553]^{\mathrm T}$ | $[5.287100,\; 0.967429]^{\mathrm T}$ | $1$ | $1$ |
-| 3 | $[2.646447,\; 4.000000]^{\mathrm T}$ | $[4.796215,\; 0.986302]^{\mathrm T}$ | $1$ | $1$ |
-| 4 | $[3.000000,\; 3.646447]^{\mathrm T}$ | $[4.721925,\; 0.882355]^{\mathrm T}$ | $1$ | $1$ |
+| 0 | $[3.000000,\; 4.000000]^T$ | $[5.000000,\; 0.927295]^T$ | $-3$ | $-0.25$ |
+| 1 | $[3.353553,\; 4.000000]^T$ | $[5.219801,\; 0.873082]^T$ | $1$ | $1$ |
+| 2 | $[3.000000,\; 4.353553]^T$ | $[5.287100,\; 0.967429]^T$ | $1$ | $1$ |
+| 3 | $[2.646447,\; 4.000000]^T$ | $[4.796215,\; 0.986302]^T$ | $1$ | $1$ |
+| 4 | $[3.000000,\; 3.646447]^T$ | $[4.721925,\; 0.882355]^T$ | $1$ | $1$ |
 
-按式 (3)–(4) 统计得：预测观测均值 $\hat z^- = [5.025041,\; 0.927282]^{\mathrm T}$——注意预测距离比 EKF 中心点 $5.000\,\mathrm{m}$ 多出 $0.025\,\mathrm{m}$，与海森曲率理论解 $5 + \frac{1}{2}\operatorname{tr}(\nabla^2 r\, P^-) = 5.025\,\mathrm{m}$ 吻合至小数点后第四位！继续算出：
+按式 (3)–(4) 统计得：预测观测均值 $\hat z^- = [5.025041,\; 0.927282]^T$——注意预测距离比 EKF 中心点 $5.000\,\mathrm{m}$ 多出 $0.025\,\mathrm{m}$，与海森曲率理论解 $5 + \frac{1}{2}\operatorname{tr}(\nabla^2 r\, P^-) = 5.025\,\mathrm{m}$ 吻合至小数点后第四位！继续算出：
 
 $$
 \begin{aligned}
@@ -138,7 +138,7 @@ $$
 
 ## 4. 强非线性定量对照：为何 UKF 均值误差仅 EKF 的 1/76
 
-回到开篇的极坐标转直角坐标强弯曲问题（`test_ukf_vs_ekf_polar_to_cartesian`）：设 $r \sim \mathcal{N}(2.0, 0.05^2)$、$\theta \sim \mathcal{N}(\pi/2, 0.25^2)$ 经 $[r\cos\theta, r\sin\theta]^{\mathrm T}$ 映射，UKF 取 $(\alpha=0.5, \beta=2, \kappa=0)$（**引用 UKF 数值必须绑定超参数**）：
+回到开篇的极坐标转直角坐标强弯曲问题（`test_ukf_vs_ekf_polar_to_cartesian`）：设 $r \sim \mathcal{N}(2.0, 0.05^2)$、$\theta \sim \mathcal{N}(\pi/2, 0.25^2)$ 经 $[r\cos\theta, r\sin\theta]^T$ 映射，UKF 取 $(\alpha=0.5, \beta=2, \kappa=0)$（**引用 UKF 数值必须绑定超参数**）：
 
 | 方法 | 纵轴均值 $E[y]\;(\mathrm{m})$ | 均值绝对误差 | 横向方差 ($\mathrm{m^2}$) | 纵向方差 ($\mathrm{m^2}$) |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ $$
 
 *图 5　UKF 三道工程护栏：负中心权重需升级平方根形式 SR-UKF，三维姿态须采用切空间 UKF-M，稠密观测须先行核算 $(2n+1)$ 倍模型调用代价。*
 
-1. **负中心权重导致 Cholesky 崩溃 $\to$ 平方根形式（SR-UKF）**：由于 $\alpha < 1$ 常使 $W_0^{(c)} < 0$，加之式 (4) 的减法更新 $P^- - K S K^{\mathrm T}$ 缺乏 EKF Joseph 形式的结构正定保障，浮点舍入累积常导致几分钟后 $P$ 出现负特征值并使 Cholesky 分解抛出异常。长期运行的高可靠系统应采用 **SR-UKF**，直接利用 QR 分解与秩一降阶（`cholupdate` downdate）递推协方差平方根因子 $S_x$，从结构上锁定 $P = S_x S_x^{\mathrm T} \succeq 0$。
+1. **负中心权重导致 Cholesky 崩溃 $\to$ 平方根形式（SR-UKF）**：由于 $\alpha < 1$ 常使 $W_0^{(c)} < 0$，加之式 (4) 的减法更新 $P^- - K S K^T$ 缺乏 EKF Joseph 形式的结构正定保障，浮点舍入累积常导致几分钟后 $P$ 出现负特征值并使 Cholesky 分解抛出异常。长期运行的高可靠系统应采用 **SR-UKF**，直接利用 QR 分解与秩一降阶（`cholupdate` downdate）递推协方差平方根因子 $S_x$，从结构上锁定 $P = S_x S_x^T \succeq 0$。
 2. **三维旋转禁止欧氏采样 $\to$ 流形无迹滤波（UKF-M）**：绝不能对 4 分量单位四元数直接加减 $\pm\sqrt{n+\lambda} L_{:,i}$。**UKF-M** 在当前姿态的 3 维欧氏切空间中生成 $2d+1$ 个切向量 $\xi_i$，经指数映射 $\hat x \boxplus \xi_i$ 推至流形穿过模型，再用 $\boxminus$ 拉回切空间统计均值和方差。
 3. **计算成本红线在模型调用次数**：每步需调用 $2n+1$ 次运动与观测函数。对于低维稀疏追踪这是极小开销；但在每帧上千个平面点的稠密激光 SLAM 中，每次观测评估都包含全量近邻搜索，$2n+1$ 倍调用量使算力成本远高于 IEKF（见下一篇定量对照）。
 
@@ -174,15 +174,15 @@ UKF 用确定性对称采样穿行真实非线性函数，免除了繁琐的解�
 
 ### 自测题
 
-1. UKF 既然完全不求观测雅可比 $H$，更新公式里的增益 $K$ 是怎么闭合出来的？哪两个样本统计量分别替代了 $P^- H^{\mathrm T}$ 与 $H P^- H^{\mathrm T} + R$？
+1. UKF 既然完全不求观测雅可比 $H$，更新公式里的增益 $K$ 是怎么闭合出来的？哪两个样本统计量分别替代了 $P^- H^T$ 与 $H P^- H^T + R$？
 2. 在 §4 极坐标算例中，为什么 EKF 的 $E[y]$ 偏高、纵向方差被严重低估 $74\%$？为什么 UKF 的纵向方差也依然高估了 $16\%$ 而不是零误差？
 3. 标准 UKF 在真机跑了几分钟后突然报 Cholesky 分解失败，按什么顺序排查三个根因？
 4. 为什么把 $\alpha$ 从 $0.5$ 压小到 $10^{-3}$ 往往会让嵌入式单精度 UKF 变得更差而不是更准？
 
 ??? example "参考解析"
-    1. 利用成对穿行点云的样本外积算出状态-观测交叉协方差 $P_{xz}$（替代 $P^- H^{\mathrm T}$）与创新协方差 $S = P_{zz} + R$（替代 $H P^- H^{\mathrm T} + R$），由线性 MMSE 准则直接闭合为 $K = P_{xz} S^{-1}$。
+    1. 利用成对穿行点云的样本外积算出状态-观测交叉协方差 $P_{xz}$（替代 $P^- H^T$）与创新协方差 $S = P_{zz} + R$（替代 $H P^- H^T + R$），由线性 MMSE 准则直接闭合为 $K = P_{xz} S^{-1}$。
     2. 极坐标圆弧带向圆心内弯，真实质心内缩至 $1.9385\,\mathrm{m}$ 且两翼弯曲拉开纵向方差；EKF 沿顶点切线线性化完全丢失曲率。UKF 虽精确捕获了二阶曲率均值，但输出协方差只是加权样本近似，$\beta=2$ 仅在轴向匹配四阶峰度，无法消除高阶交叉曲率误差。
-    3. 按顺序排查：① $\alpha$ 是否过小导致负中心权重放大量级与舍入；② 减法更新 $P^- - K S K^{\mathrm T}$ 是否累积浮点误差破坏正定（应升级 SR-UKF）；③ 状态向量是否混入过参数化四元数导致秩亏（应改用切空间 UKF-M）。
+    3. 按顺序排查：① $\alpha$ 是否过小导致负中心权重放大量级与舍入；② 减法更新 $P^- - K S K^T$ 是否累积浮点误差破坏正定（应升级 SR-UKF）；③ 状态向量是否混入过参数化四元数导致秩亏（应改用切空间 UKF-M）。
     4. $n=2, \kappa=0, \alpha=10^{-3}$ 时 $n+\lambda = 2\times 10^{-6}$，中心点权重 $W_0^{(m)} \approx -10^6$、轴向权重 $+2.5\times 10^5$，加权重构退化为大数相消，将浮点舍入误差放大六个数量级。
 
 ---

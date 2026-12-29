@@ -116,6 +116,95 @@ $$
 
 注意离散格式必须全链一致：如果将递增格式由显式欧拉切换为中值积分，五块雅可比与下节的误差传递矩阵 $(A_k, B_k)$ 必须按中值形式同步重推，绝不可只改增量不改雅可比。
 
+??? derivation "完整推导：左乘 Riᵀ 剥离全局状态与五块零偏递推雅可比"
+    **步骤 1｜连续双重积分分离全局状态与重力（导出式 (1)）**：
+
+    将速度积分式 $v_t = v_i + g^w(t - t_i) + \int_{t_i}^t R_\tau \hat a_\tau\,d\tau$ 代入位置积分 $p_j = p_i + \int_{t_i}^{t_j} v_t\,dt$，先对常向量与线性时间项直接解析积分：
+
+    $$
+    \begin{aligned}
+    p_j &= p_i + \int_{t_i}^{t_j}\!\Big(v_i + g^w(t - t_i) + \int_{t_i}^t R_\tau\hat a_\tau\,d\tau\Big)dt \\
+    &= p_i + v_i\Delta t_{ij} + \frac{1}{2}g^w\Delta t_{ij}^2 + \int_{t_i}^{t_j}\!\!\int_{t_i}^t R_\tau\hat a_\tau\,d\tau\,dt
+    \end{aligned}
+    $$
+
+    引入相对旋转 $\Delta R_{it} := R_i^T R_t$（从而 $R_t = R_i \Delta R_{it}$）。因 $R_i$ 不随积分变量 $t,\tau$ 变化，将其提出积分号外，再对速度、位置与旋转三式左乘 $R_i^T$，即得仅由区间内部 IMU 读数决定的式 (1)。
+
+    **步骤 2｜伴随恒等式与 BCH 右雅可比导出旋转零偏递推**：
+
+    设零偏产生微扰 $\tilde b_g = \bar b_g + \delta b_g$，则去偏角速度变为 $\hat\omega_k - \delta b_g$。设第 $k$ 步一阶近似为：
+
+    $$
+    \Delta R_k(\tilde b_g) \approx \Delta\bar R_k \operatorname{Exp}(J_{\Delta R,k}^{b_g}\delta b_g)
+    $$
+
+    对步进旋转做 BCH 一阶展开：
+
+    $$
+    \operatorname{Exp}\big((\hat\omega_k - \delta b_g)\Delta t_k\big)
+    \approx \Delta R_{\mathrm{step}}\operatorname{Exp}\big(-J_r\Delta t_k\,\delta b_g\big)
+    $$
+
+    其中 $J_r = J_r(\hat\omega_k\Delta t_k)$。代回 $\Delta R_{k+1} = \Delta R_k \operatorname{Exp}((\hat\omega_k - \delta b_g)\Delta t_k)$ 得：
+
+    $$
+    \begin{aligned}
+    \Delta R_{k+1}(\tilde b_g)
+    &\approx \Delta\bar R_k \operatorname{Exp}\big(J_{\Delta R,k}^{b_g}\delta b_g\big)\,
+    \Delta R_{\mathrm{step}} \operatorname{Exp}\big(-J_r\Delta t_k\,\delta b_g\big)
+    \end{aligned}
+    $$
+
+    利用 $SO(3)$ 伴随恒等式 $\operatorname{Exp}(\phi)R = R(R^T\operatorname{Exp}(\phi)R) = R\operatorname{Exp}(R^T\phi)$，将 $\Delta R_{\mathrm{step}}$ 越过前一项指数映射左移：
+
+    $$
+    \begin{aligned}
+    \Delta R_{k+1}(\tilde b_g)
+    &\approx \Delta\bar R_k \Delta R_{\mathrm{step}}
+    \operatorname{Exp}\big(\Delta R_{\mathrm{step}}^T J_{\Delta R,k}^{b_g}\delta b_g\big)
+    \operatorname{Exp}\big(-J_r\Delta t_k\,\delta b_g\big) \\
+    &\approx \Delta\bar R_{k+1}
+    \operatorname{Exp}\Big[\big(\Delta R_{\mathrm{step}}^T J_{\Delta R,k}^{b_g} - J_r\Delta t_k\big)\delta b_g\Big]
+    \end{aligned}
+    $$
+
+    比较式 (2) 系数，即证 $J_{\Delta R,k+1}^{b_g} = \Delta R_{\mathrm{step}}^T J_{\Delta R,k}^{b_g} - J_r\Delta t_k$。
+
+    **步骤 3｜一阶比力展开与速度零偏雅可比**：
+
+    同时扰动加计零偏 $\tilde b_a = \bar b_a + \delta b_a$ 与陀螺零偏 $\tilde b_g = \bar b_g + \delta b_g$，利用 $\operatorname{Exp}(\phi) \approx I_3 + [\phi]_\times$ 与 $[u]_\times \hat a_k = -[\hat a_k]_\times u$，并舍去二阶乘积 $\delta b_g \cdot \delta b_a$：
+
+    $$
+    \begin{aligned}
+    \Delta R_k(\tilde b_g)(\hat a_k - \delta b_a)
+    &\approx \Delta\bar R_k\big(I_3 + [J_{\Delta R,k}^{b_g}\delta b_g]_\times\big)(\hat a_k - \delta b_a) \\
+    &\approx \Delta\bar R_k\hat a_k - \Delta\bar R_k\delta b_a
+    - \Delta\bar R_k[\hat a_k]_\times J_{\Delta R,k}^{b_g}\delta b_g
+    \end{aligned}
+    $$
+
+    将上式与 $\Delta v_k(\tilde b)$ 一阶式代入 $\Delta v_{k+1} = \Delta v_k + \Delta R_k\hat a_k\Delta t_k$，分别合并 $\delta b_a$ 与 $\delta b_g$ 线性系数：
+
+    $$
+    \begin{aligned}
+    J_{\Delta v,k+1}^{b_a} &= J_{\Delta v,k}^{b_a} - \Delta\bar R_k\Delta t_k \\
+    J_{\Delta v,k+1}^{b_g} &= J_{\Delta v,k}^{b_g} - \Delta\bar R_k[\hat a_k]_\times J_{\Delta R,k}^{b_g}\Delta t_k
+    \end{aligned}
+    $$
+
+    **步骤 4｜位置零偏雅可比递推**：
+
+    同理将 $\Delta p_k, \Delta v_k$ 与 $\Delta R_k\hat a_k$ 的一阶扰动代入位置更新 $\Delta p_{k+1} = \Delta p_k + \Delta v_k\Delta t_k + \frac{1}{2}\Delta R_k\hat a_k\Delta t_k^2$，对比系数即得：
+
+    $$
+    \begin{aligned}
+    J_{\Delta p,k+1}^{b_a} &= J_{\Delta p,k}^{b_a} + J_{\Delta v,k}^{b_a}\Delta t_k - \tfrac{1}{2}\Delta\bar R_k\Delta t_k^2 \\
+    J_{\Delta p,k+1}^{b_g} &= J_{\Delta p,k}^{b_g} + J_{\Delta v,k}^{b_g}\Delta t_k - \tfrac{1}{2}\Delta\bar R_k[\hat a_k]_\times J_{\Delta R,k}^{b_g}\Delta t_k^2
+    \end{aligned}
+    $$
+
+    上述五块单步递推已由 `test_opt_preintegration_residual_and_schur_fillin_svd` 在非零前置雅可比步处通过中心有限差分逐列验证（误差 $< 10^{-6}$）。
+
 ### 2.3 15 维预积分因子残差与协方差递推
 
 设经式 (2) 补偿后的预积分测量为 $(\Delta\tilde R_{ij}, \Delta\tilde v_{ij}, \Delta\tilde p_{ij})$。依照“预测 − 测量”约定，连接关键帧 $i$ 与 $j$ 的 15 维残差向量 $r_{\mathcal B}(x_i, x_j) \in \mathbb{R}^{15}$ 为：
@@ -155,6 +244,77 @@ B_k &= \begin{bmatrix}
 \end{bmatrix}.
 \end{aligned}
 $$
+
+??? derivation "完整推导：15 维预积分误差传递矩阵 (Ak, Bk) 逐块一阶扰动"
+    令含噪声与零偏误差的真实预积分状态满足右乘扰动模型 $\Delta\tilde R_k = \Delta R_k \operatorname{Exp}(\delta\theta_k)$、$\Delta\tilde v_k = \Delta v_k + \delta v_k$、$\Delta\tilde p_k = \Delta p_k + \delta p_k$，真实输入为 $\tilde a_k = \hat a_k - \delta b_{a,k} - n_{a,k}$ 与 $\tilde\omega_k = \hat\omega_k - \delta b_{g,k} - n_{g,k}$（名义去偏量 $\hat a_k, \hat\omega_k$ 推进名义轨 $\Delta R_k, \Delta v_k, \Delta p_k$）。
+
+    **步骤 1｜旋转切空间误差 $\delta\theta_{k+1}$ 传递**：
+
+    将扰动代入旋转单步更新 $\Delta\tilde R_{k+1} = \Delta\tilde R_k \operatorname{Exp}(\tilde\omega_k \Delta t_k)$，对后一项做 BCH 一阶近似，并利用伴随性质：
+
+    $$
+    \operatorname{Exp}(\delta\theta_k)\Delta R_{\mathrm{step}}
+    = \Delta R_{\mathrm{step}}\operatorname{Exp}(\Delta R_{\mathrm{step}}^T\delta\theta_k)
+    $$
+
+    将两项小旋转指数合并：
+
+    $$
+    \begin{aligned}
+    \Delta\tilde R_{k+1}
+    &= \Delta R_k \operatorname{Exp}(\delta\theta_k) \operatorname{Exp}\big((\hat\omega_k - \delta b_{g,k} - n_{g,k})\Delta t_k\big) \\
+    &\approx \Delta R_k \Delta R_{\mathrm{step}}
+    \operatorname{Exp}\big(\Delta R_{\mathrm{step}}^T\delta\theta_k\big)
+    \operatorname{Exp}\big(-J_r\Delta t_k(\delta b_{g,k} + n_{g,k})\big)
+    \end{aligned}
+    $$
+
+    由 $\Delta R_{k+1} = \Delta R_k \Delta R_{\mathrm{step}}$ 及一阶指数合并，得：
+
+    $$
+    \delta\theta_{k+1} = \Delta R_{\mathrm{step}}^T\delta\theta_k - J_r\Delta t_k\,\delta b_{g,k} - J_r\Delta t_k\,n_{g,k}
+    $$
+
+    **步骤 2｜速度误差 $\delta v_{k+1}$ 传递**：
+
+    将 $\Delta\tilde R_k \approx \Delta R_k(I_3 + [\delta\theta_k]_\times)$ 与 $\tilde a_k$ 代入比力项，舍去二阶乘积 $[\delta\theta_k]_\times(\delta b_{a,k} + n_{a,k})$ 并用 $[\delta\theta_k]_\times\hat a_k = -[\hat a_k]_\times\delta\theta_k$：
+
+    $$
+    \begin{aligned}
+    \Delta\tilde R_k \tilde a_k
+    &\approx \Delta R_k\hat a_k - \Delta R_k[\hat a_k]_\times\delta\theta_k - \Delta R_k(\delta b_{a,k} + n_{a,k})
+    \end{aligned}
+    $$
+
+    减去名义速度递推 $\Delta v_{k+1} = \Delta v_k + \Delta R_k\hat a_k\Delta t_k$，即得：
+
+    $$
+    \delta v_{k+1} = \delta v_k - \Delta R_k[\hat a_k]_\times\Delta t_k\,\delta\theta_k - \Delta R_k\Delta t_k\,(\delta b_{a,k} + n_{a,k})
+    $$
+
+    **步骤 3｜位置误差 $\delta p_{k+1}$ 传递**：
+
+    将同一比力展开式与 $\Delta\tilde v_k = \Delta v_k + \delta v_k$ 代入受扰位置更新方程：
+
+    $$
+    \Delta\tilde p_{k+1}
+    = \Delta\tilde p_k + \Delta\tilde v_k\Delta t_k
+    + \frac{1}{2}\Delta\tilde R_k\tilde a_k\Delta t_k^2
+    $$
+
+    减去名义位置更新 $\Delta p_{k+1} = \Delta p_k + \Delta v_k\Delta t_k + \frac{1}{2}\Delta R_k\hat a_k\Delta t_k^2$ 即得：
+
+    $$
+    \begin{aligned}
+    \delta p_{k+1}
+    &= \delta p_k + \delta v_k\Delta t_k - \tfrac{1}{2}\Delta R_k[\hat a_k]_\times\Delta t_k^2\,\delta\theta_k \\
+    &\quad - \tfrac{1}{2}\Delta R_k\Delta t_k^2\,(\delta b_{a,k} + n_{a,k})
+    \end{aligned}
+    $$
+
+    **步骤 4｜零偏随机游走与 $(A_k, B_k)$ 组装**：
+
+    由离散随机游走定义 $\delta b_{a,k+1} = \delta b_{a,k} + n_{ba,k}\Delta t_k$ 与 $\delta b_{g,k+1} = \delta b_{g,k} + n_{bg,k}\Delta t_k$，将步骤 1–4 按 $\delta\eta_k$ 与 $n_k$ 列序填入即得 $(A_k, B_k)$（已由 `test_opt_preintegration_residual_and_schur_fillin_svd` 对全 15×15 与 15×12 矩阵元素做有限差分逐列核验）。
 
 当四类噪声密度均非零且区间长度非零时，区间末协方差 $\Sigma_{ij} = \Sigma_N$ 对称正定，求逆即得信息权重 $W_{\mathcal B} = \Sigma_{ij}^{-1}$（图 3）。若某类随机游走噪声设为零导致 $\Sigma_{ij}$ 退化半正定，不可强行求逆，应补全非退化噪声模型或改用信息形式递推。切记：==残差式 (3) 与协方差 $\Sigma_{ij}$ 的 3+3+3+3+3 分块排序必须严格一致，否则信息权重会在矩阵乘法中静默串行错位==。
 

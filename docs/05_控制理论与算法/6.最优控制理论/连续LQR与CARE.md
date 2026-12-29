@@ -12,13 +12,16 @@
 
 ## 1. 二次型代价函数与 Bryson 尺度归一化
 
-围绕满足静态平衡方程的工作点 $(x_d, u_d)$ 线性化，全篇严格沿用状态空间偏差符号约定（与经典跟踪误差 $x_d - x$ 差一个负号，混用必导致正反馈发散）：
+围绕满足静态平衡方程的工作点 $(x_d, u_d)$ 线性化，全篇严格沿用状态空间偏差符号约定（与经典跟踪误差 $e_{\mathrm{track}} = x_d - x$ 差一个负号）：
 
 | 物理量 | 定义与符号 | 维度 |
 |---|---|---|
 | 状态偏差 | $e = x - x_d$（实际减目标） | $e \in \mathbb{R}^n$ |
 | 控制增量 | $\Delta u = u - u_d$ | $\Delta u \in \mathbb{R}^m$ |
 | 最优控制律 | $\Delta u = -K_c e \implies u = u_d - K_c(x - x_d)$ | $K_c \in \mathbb{R}^{m \times n}$ |
+
+!!! note "与经典跟踪误差的符号衔接"
+    [一般非线性系统与误差动力学](../1.控制理论基础/一般非线性系统与误差动力学.md) 第 1–4 节采用“目标减实际”的跟踪误差 $e_{\mathrm{track}} = x_d - x$（对应正反馈号 $u_{\mathrm{fb}} = +K_p e_{\mathrm{track}}$）；本节与后续最优控制/MPC 章节统一切换为状态空间偏差 $e_{\mathrm{LQR}} = x - x_d = -e_{\mathrm{track}}$。两者代回反馈律有 $\Delta u = -K_c(x - x_d) = +K_c(x_d - x)$，==物理恢复力方向完全一致，仅误差参考方向取反==，写代码时切勿混用两套符号。
 
 针对线性误差动力学 $\dot e = A e + B \Delta u$（$A \in \mathbb{R}^{n\times n},\; B \in \mathbb{R}^{n\times m}$），定义无限时域二次型性能指标：
 
@@ -41,7 +44,7 @@ $$
 !!! warning "软代价惩罚绝不等于硬物理限幅"
     Bryson 中的 $R_{jj} = 1/t_j^2$ 仅仅是二次型软惩罚。在剧烈冲击或大初始偏差下，$\Delta u = -K_c e$ 照样会突破 $t_j$ 并打满力矩。必须严格守住执行器边界、摩擦锥或关节限位时，应当转向[Convex MPC](../7.模型预测控制/Convex_MPC.md)。
 
-## 2. 从 HJB 最优性方程零跳步导出 CARE
+## 2. 从 HJB 最优性方程导出 CARE {: .derivation-heading }
 
 为什么无限时域二次型最优控制律的解恰好是线性的定常状态反馈 $\Delta u^* = -K_c e$？答案藏在连续时间动态规划的 <span class="ekf-key">Hamilton–Jacobi–Bellman（HJB）方程</span>里。如图 1 所示，CARE 的求解完全离线进行，在线运行阶段只需读取全状态做一次矩阵乘法。
 
@@ -120,6 +123,53 @@ $$
 
 最优剩余代价严格沿闭环单调消耗，衰减速率恰好等于当前瞬时代价。
 
+??? derivation "完整推导：HJB 二次值函数配方法导出 CARE 与闭环 Lyapunov 证书"
+    **步骤 1｜二次值函数梯度与 HJB 展开**：
+
+    由对称矩阵二次型求导法则与标量转置不变性，$V^*(e) = e^T P_c e$（$P_c = P_c^T \succeq 0$）满足 $\nabla_e V^*(e) = 2P_c e$ 且 $2 e^T P_c A e = e^T (A^T P_c + P_c A) e$。将其代入稳态 HJB 方程的线性系统分支：
+
+    $$
+    \begin{aligned}
+    0 &= \min_{\Delta u}\Big\{e^T Q_c e + \Delta u^T R_c \Delta u + 2 e^T P_c(Ae + B\Delta u)\Big\} \\
+    &= \min_{\Delta u}\Big\{e^T(Q_c + A^T P_c + P_c A)e + 2\Delta u^T B^T P_c e + \Delta u^T R_c \Delta u\Big\}
+    \end{aligned}
+    $$
+
+    **步骤 2｜极值配方法消元导出 CARE（式 (3)）**：
+
+    由于 $R_c \succ 0$，被积函数关于 $\Delta u$ 严格凸，一阶梯度置零得 $2 R_c \Delta u + 2 B^T P_c e = 0$，唯一全局极小解为 $\Delta u^* = -R_c^{-1} B^T P_c e = -K_c e$。回代含 $\Delta u^*$ 的两项，其交叉项与二次项恰好呈 $-2$ 比 $+1$ 抵消：
+
+    $$
+    \begin{aligned}
+    &2(\Delta u^*)^T B^T P_c e + (\Delta u^*)^T R_c \Delta u^* \\
+    &\quad= -2 e^T P_c B R_c^{-1} B^T P_c e \\
+    &\qquad + e^T P_c B R_c^{-1} R_c R_c^{-1} B^T P_c e \\
+    &\quad= -e^T P_c B R_c^{-1} B^T P_c e
+    \end{aligned}
+    $$
+
+    回代后要求对称矩阵 $M_{\mathrm{CARE}}$ 对应的二次型 $e^T M_{\mathrm{CARE}} e = 0$ 对任意 $e \in \mathbb{R}^n$ 恒成立，由此得矩阵本身为零，即式 (3)。
+
+    **步骤 3｜闭环 Lyapunov 方程与单调衰减证书（式 (4)）**：
+
+    记 $A_{\mathrm{cl}} = A - B K_c$，并注意由式 (2) 有 $B^T P_c = R_c K_c$ 与 $P_c B = K_c^T R_c$，故 $P_c B R_c^{-1} B^T P_c = K_c^T R_c K_c$。结合 CARE 式 (3) 将 $A^T P_c + P_c A$ 替换为 $K_c^T R_c K_c - Q_c$：
+
+    $$
+    \begin{aligned}
+    A_{\mathrm{cl}}^T P_c + P_c A_{\mathrm{cl}}
+    &= (A - B K_c)^T P_c + P_c(A - B K_c) \\
+    &= A^T P_c + P_c A - K_c^T B^T P_c - P_c B K_c \\
+    &= (K_c^T R_c K_c - Q_c) - 2 K_c^T R_c K_c \\
+    &= -(Q_c + K_c^T R_c K_c)
+    \end{aligned}
+    $$
+
+    沿闭环轨线 $\dot e = A_{\mathrm{cl}} e$ 对 $V^*(e)$ 求导即得式 (4)：
+
+    $$
+    \dot V^*(e) = e^T(A_{\mathrm{cl}}^T P_c + P_c A_{\mathrm{cl}})e = -e^T(Q_c + K_c^T R_c K_c)e
+    $$
+
 ## 3. 存在唯一解条件与 60° 相位裕度的失效边界
 
 并非随便写一组 $(A, B, Q_c, R_c)$ 就能让 CARE 解出镇定控制器，必须同时满足两条结构条件：
@@ -142,6 +192,53 @@ $$
 $$
 \boxed{\big|1 + L(j\omega)\big| \ge 1, \qquad \forall \omega \in \mathbb{R}} \tag{5}
 $$
+
+??? derivation "完整推导：CARE 加减 ±jωPc 配方导出 Kalman 返回差不等式"
+    **步骤 1｜在 CARE 中加减 $\pm j\omega P_c$ 构造频域预解因子**：
+
+    利用复虚轴偏移恒等式：
+
+    $$
+    \begin{aligned}
+    &(-j\omega I - A)^T P_c + P_c(j\omega I - A) \\
+    &\quad= -j\omega P_c - A^T P_c + j\omega P_c - P_c A \\
+    &\quad= -(A^T P_c + P_c A)
+    \end{aligned}
+    $$
+
+    将 CARE 式 (3) 中的 $A^T P_c + P_c A$ 替换并移项整理：
+
+    $$
+    (-j\omega I - A)^T P_c + P_c(j\omega I - A) + P_c B R_c^{-1} B^T P_c = Q_c
+    $$
+
+    **步骤 2｜左右夹乘输入预解矩阵**：
+
+    假设 $j\omega$ 不是开环矩阵 $A$ 的特征值（或按频域极限延拓），将上式左乘 $B^T(-j\omega I - A)^{-T}$、右乘 $(j\omega I - A)^{-1} B$。前两项各消去一个预解因子：
+
+    $$
+    \begin{aligned}
+    \text{左项}_{1+2} &= B^T P_c (j\omega I - A)^{-1} B + B^T(-j\omega I - A)^{-T} P_c B \\
+    &= R_c K_c (j\omega I - A)^{-1} B + B^T(-j\omega I - A)^{-T} K_c^T R_c \\
+    &= R_c L(j\omega) + L(-j\omega)^T R_c
+    \end{aligned}
+    $$
+
+    其中最后一步利用了式 (2) 的 $B^T P_c = R_c K_c$ 与回路传函定义 $L(s) = K_c(sI - A)^{-1}B$；同理第三项化为 $L(-j\omega)^T R_c L(j\omega)$。
+
+    **步骤 3｜两侧同加 $R_c$ 配方成返回差矩阵**：
+
+    将三项合并并在等式两边同时加上 $R_c$：
+
+    $$
+    \begin{aligned}
+    &\big[I + L(-j\omega)\big]^T R_c \big[I + L(j\omega)\big] \\
+    &\quad= R_c + L(-j\omega)^T R_c + R_c L(j\omega) + L(-j\omega)^T R_c L(j\omega) \\
+    &\quad= R_c + B^T(-j\omega I - A)^{-T} Q_c (j\omega I - A)^{-1} B
+    \end{aligned}
+    $$
+
+    因 $Q_c \succeq 0$ 且对实矩阵有 $(-j\omega I - A)^{-T} = [(j\omega I - A)^{-1}]^H$，右端第二项为 Hermitian 半正定矩阵，故对一切 $\omega \in \mathbb{R}$ 满足多变量返回差不等式 $\succeq R_c$；单输入下同除 $R_c > 0$ 且 $|1 + L(-j\omega)| = |1 + L(j\omega)|$，即得式 (5)。
 
 如图 2 所示，开环频率曲线 $L(j\omega)$ 永远不会闯入以临界点 $(-1, 0)$ 为圆心、半径 $1$ 的红色禁区圆内部，直接保证单输入连续 LQR 具备：向上无穷大增益裕度、向下至少 $1/2$（$-6\ \mathrm{dB}$）增益裕度，以及至少 **$60^\circ$ 的相位裕度**（单位圆与禁区圆交角为 $\pm 120^\circ$）。
 
@@ -166,7 +263,16 @@ R_c &= r \quad (q, r > 0)
 \end{aligned}
 $$
 
-验证 $(A, B)$ 能控且 $C_q = [\sqrt{q}, 0]$ 满秩可观。设 $P_c = \begin{bsmallmatrix} p_{11} & p_{12} \\ p_{12} & p_{22} \end{bsmallmatrix}$ 代入 CARE (3) 逐元素展开：
+验证 $(A, B)$ 能控且 $C_q = [\sqrt{q}, 0]$ 满秩可观。设 $P_c = \begin{bsmallmatrix} p_{11} & p_{12} \\ p_{12} & p_{22} \end{bsmallmatrix}$ 代入 CARE (3) 展开矩阵乘积：
+
+$$
+\begin{aligned}
+A^T P_c + P_c A &= \begin{bmatrix} 0 & p_{11} \\ p_{11} & 2 p_{12} \end{bmatrix}, \\
+\frac{1}{r} P_c B B^T P_c &= \frac{1}{r}\begin{bmatrix} p_{12}^2 & p_{12} p_{22} \\ p_{12} p_{22} & p_{22}^2 \end{bmatrix}
+\end{aligned}
+$$
+
+逐元素相等得到三个代数方程：
 
 $$
 \begin{aligned}
@@ -200,7 +306,16 @@ $$
 | $1$ | $[1.000,\; 1.414]$ | $-0.707 \pm 0.707j$ | $1.000\ \mathrm{rad/s}$ | $1.0$ |
 | $0.04$ | $[0.200,\; 0.632]$ | $-0.316 \pm 0.316j$ | $0.447\ \mathrm{rad/s}$ | $0.2$ |
 
-此外，纯状态反馈 LQR 面对重心偏置或斜坡阻力等常值扰动时同样会残留静差；若需零静差，可引入输出积分状态 $\dot z = C_y e$ 增广成 $\tilde e = [e^T, z^T]^T$ 构成 **LQI**（增广后必须重查能稳/能检条件，并在实机配合抗积分饱和）。而要把连续设计的增益真正装进固定周期微控制器而不因采样滞后出界，则必须进入下一章[离散 LQR 与 DARE](离散LQR与DARE.md)。
+此外，纯状态反馈 LQR 面对重心偏置或斜坡阻力等常值扰动时同样会残留静差；若需零静差，可引入输出积分状态 $\dot z = C_y e$，构成 **LQI** 增广状态 $\tilde e = [e^T, z^T]^T$ 与增广系统：
+
+$$
+\begin{aligned}
+\tilde A &= \begin{bmatrix} A & 0 \\ C_y & 0 \end{bmatrix}, \\
+\tilde B &= \begin{bmatrix} B \\ 0 \end{bmatrix}
+\end{aligned}
+$$
+
+对 $(\tilde A, \tilde B)$ 求解 CARE 即可同时获得状态反馈增益 $K_e$ 与积分增益 $K_i$，输出 $u = u_d - K_e e - K_i z$（增广后必须重查能稳/能检条件，并在实机配合抗积分饱和）。而要把连续设计的增益真正装进固定周期微控制器而不因采样滞后出界，则必须进入下一章[离散 LQR 与 DARE](离散LQR与DARE.md)。
 
 ## 5. 易混概念与工程红线
 

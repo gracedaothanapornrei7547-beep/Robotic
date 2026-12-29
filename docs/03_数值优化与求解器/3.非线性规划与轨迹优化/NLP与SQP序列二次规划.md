@@ -28,9 +28,9 @@ $$
 
 三类主流直接转录（Direct Transcription）范式的分歧，集中在一件事上：**中间时刻状态 $x_k$ 是通过前向积分被隐式消去，还是作为独立决策变量显式暴露给优化器？** 这一选择决定了敏感度条件数、并行化能力与热启动效率。
 
-**1. 单次射击（Direct Single Shooting）**：决策向量只保留控制序列 $z=[u_0^\top,\dots,u_{N-1}^\top]^\top$，状态 $x_k$ 完全从 $x_0$ 出发沿 $\dot x=f(x,u)$ 串行积分递推。表面上看变量数最少，但对长时域强非线性或不稳定系统（如倒立摆、足式躯干俯仰）却是灾难性的：初期控制量 $u_0$ 的微小扰动经链式法则连乘敏感度矩阵 $\frac{\partial x_N}{\partial u_0}=\left(\prod_{k=1}^{N-1}\frac{\partial F_k}{\partial x_k}\right)\frac{\partial F_0}{\partial u_0}$ 后会呈指数级放大。结果是目标与终端约束的雅可比极其稠密且条件数极差，更无法用已知的参考状态轨迹做热启动。
+**1. 单次射击（Direct Single Shooting）**：决策向量只保留控制序列 $z=[u_0^T,\dots,u_{N-1}^T]^T$，状态 $x_k$ 完全从 $x_0$ 出发沿 $\dot x=f(x,u)$ 串行积分递推。表面上看变量数最少，但对长时域强非线性或不稳定系统（如倒立摆、足式躯干俯仰）却是灾难性的：初期控制量 $u_0$ 的微小扰动经链式法则连乘敏感度矩阵 $\frac{\partial x_N}{\partial u_0}=\left(\prod_{k=1}^{N-1}\frac{\partial F_k}{\partial x_k}\right)\frac{\partial F_0}{\partial u_0}$ 后会呈指数级放大。结果是目标与终端约束的雅可比极其稠密且条件数极差，更无法用已知的参考状态轨迹做热启动。
 
-**2. 多重射击（Direct Multiple Shooting）**：将每个网格点的状态与控制一同放入决策向量 $z=[x_0^\top,u_0^\top,\dots,x_N^\top]^\top$，同时施加段间连续性**缺陷约束（Defect Constraints）**：
+**2. 多重射击（Direct Multiple Shooting）**：将每个网格点的状态与控制一同放入决策向量 $z=[x_0^T,u_0^T,\dots,x_N^T]^T$，同时施加段间连续性**缺陷约束（Defect Constraints）**：
 
 $$
 x_{k+1}-F_k(x_k,u_k)=0,\qquad k=0,\dots,N-1,
@@ -103,13 +103,13 @@ $$
 
 ### 2.1 拉格朗日海森中的约束曲率项
 
-在平直约束上优化时，目标曲率完全由 $\nabla^2 J$ 描述；但在弯曲流形 $c(z)=0$ 上行走时，约束边界自身的弯曲会改变沿流形切线观察到的有效曲率。因此二阶导必须对包含约束项的拉格朗日函数求导。以等式约束 $\mathcal L(z,\lambda)=J(z)+\lambda^\top c(z)$ 为例（求二阶导时视乘子 $\lambda$ 固定）：
+在平直约束上优化时，目标曲率完全由 $\nabla^2 J$ 描述；但在弯曲流形 $c(z)=0$ 上行走时，约束边界自身的弯曲会改变沿流形切线观察到的有效曲率。因此二阶导必须对包含约束项的拉格朗日函数求导。以等式约束 $\mathcal L(z,\lambda)=J(z)+\lambda^T c(z)$ 为例（求二阶导时视乘子 $\lambda$ 固定）：
 
 $$
 \begin{aligned}
 \nabla_z\mathcal L(z,\lambda)
 &=\nabla J(z)+\sum_{i=1}^{m_e}\lambda_i\nabla c_i(z)
-=\nabla J(z)+J_c(z)^\top\lambda,\\
+=\nabla J(z)+J_c(z)^T\lambda,\\
 H_{\mathcal L}(z,\lambda)
 &=\nabla_z^2\mathcal L(z,\lambda)
 =\nabla^2 J(z)+\sum_{i=1}^{m_e}\lambda_i\nabla^2 c_i(z)
@@ -117,7 +117,7 @@ H_{\mathcal L}(z,\lambda)
 \tag{2}
 $$
 
-含不等式约束 $\eta^\top a(z)$ 时再叠加 $\sum_j\eta_j\nabla^2a_j(z)$。第二项 $\sum_i\lambda_i\nabla^2c_i$ 便是<span class="ekf-key">约束曲率项</span>：乘子绝对值越大、约束弯曲越剧烈，忽略它越会丧失局部二次收敛。
+含不等式约束 $\eta^T a(z)$ 时再叠加 $\sum_j\eta_j\nabla^2a_j(z)$。第二项 $\sum_i\lambda_i\nabla^2c_i$ 便是<span class="ekf-key">约束曲率项</span>：乘子绝对值越大、约束弯曲越剧烈，忽略它越会丧失局部二次收敛。
 
 但精确组装 $H_{\mathcal L}$ 会立刻遇到两个棘手问题：第一，刚体动力学本身已是一阶导数的嵌套，其二阶导数张量 $\nabla^2 c_i$ 的计算极其耗时；第二，由于乘子 $\lambda_i$ 可正可负，$H_{\mathcal L}$ 在全空间完全可能**非正定**！例如取 $J=z_1^2+z_2^2$、$c=z_1^2+z_2-1=0$，则
 
@@ -137,16 +137,16 @@ $$
 $$
 G(z,\lambda)=
 \begin{bmatrix}
-\nabla J(z)+J_c(z)^\top\lambda\\
+\nabla J(z)+J_c(z)^T\lambda\\
 c(z)
 \end{bmatrix}=0.
 $$
 
-对其施加牛顿迭代 $G+J_G\Delta w=0$。逐块求雅可比：左上块是 $\nabla_z\mathcal L$ 对 $z$ 的导数（即式 (2) 的 $H_{\mathcal L}$），右上块是对 $\lambda$ 的导数 $J_c^\top$，左下块是 $c$ 对 $z$ 的导数 $J_c$，右下块为零。由此得到四块牛顿方程：
+对其施加牛顿迭代 $G+J_G\Delta w=0$。逐块求雅可比：左上块是 $\nabla_z\mathcal L$ 对 $z$ 的导数（即式 (2) 的 $H_{\mathcal L}$），右上块是对 $\lambda$ 的导数 $J_c^T$，左下块是 $c$ 对 $z$ 的导数 $J_c$，右下块为零。由此得到四块牛顿方程：
 
 $$
 \begin{bmatrix}
-H_{\mathcal L} & J_c^\top\\
+H_{\mathcal L} & J_c^T\\
 J_c & 0
 \end{bmatrix}
 \begin{bmatrix}
@@ -155,28 +155,28 @@ J_c & 0
 \end{bmatrix}
 =
 -\begin{bmatrix}
-\nabla J(z)+J_c^\top\lambda\\
+\nabla J(z)+J_c^T\lambda\\
 c(z)
 \end{bmatrix}.
 \tag{3}
 $$
 
-将式 (3) 拆开并定义更新后的乘子 $\lambda_{\mathrm{QP}}:=\lambda+\Delta\lambda$，把右端旧乘子项 $-J_c^\top\lambda$ 移至左端合并：
+将式 (3) 拆开并定义更新后的乘子 $\lambda_{\mathrm{QP}}:=\lambda+\Delta\lambda$，把右端旧乘子项 $-J_c^T\lambda$ 移至左端合并：
 
 $$
 \begin{aligned}
-H_{\mathcal L}\Delta z+J_c^\top\Delta\lambda
-&=-\nabla J(z)-J_c^\top\lambda,\\
-\nabla J(z)+H_{\mathcal L}\Delta z+J_c^\top\lambda_{\mathrm{QP}}&=0,\\
+H_{\mathcal L}\Delta z+J_c^T\Delta\lambda
+&=-\nabla J(z)-J_c^T\lambda,\\
+\nabla J(z)+H_{\mathcal L}\Delta z+J_c^T\lambda_{\mathrm{QP}}&=0,\\
 J_c\Delta z+c(z)&=0.
 \end{aligned}
 $$
 
-对照 [标准 QP 与 KKT 条件](../2.凸优化与二次规划/标准QP与KKT条件.md) 中的等式 KKT 系统：上面两行恰好对应二次目标 $\frac12\Delta z^\top H_{\mathcal L}\Delta z+\nabla J(z)^\top\Delta z$ 与线性约束 $J_c(z)\Delta z=-c(z)$ 的最优性条件！再把线性化的不等式约束 $a(z)+J_a(z)\Delta z\le0$ 一并加入，即得一般 SQP 每轮求解的<span class="ekf-key">局部 QP 子问题</span>：
+对照 [标准 QP 与 KKT 条件](../2.凸优化与二次规划/标准QP与KKT条件.md) 中的等式 KKT 系统：上面两行恰好对应二次目标 $\frac12\Delta z^T H_{\mathcal L}\Delta z+\nabla J(z)^T\Delta z$ 与线性约束 $J_c(z)\Delta z=-c(z)$ 的最优性条件！再把线性化的不等式约束 $a(z)+J_a(z)\Delta z\le0$ 一并加入，即得一般 SQP 每轮求解的<span class="ekf-key">局部 QP 子问题</span>：
 
 $$
 \begin{aligned}
-\min_{\Delta z}\quad & \frac12\Delta z^\top H\Delta z+\nabla J(z)^\top\Delta z\\
+\min_{\Delta z}\quad & \frac12\Delta z^T H\Delta z+\nabla J(z)^T\Delta z\\
 \text{s.t.}\quad & J_c(z)\Delta z=-c(z),\\
 & J_a(z)\Delta z\le -a(z)
 \end{aligned}
@@ -197,7 +197,7 @@ $$
 
 *图 4　海森构造的三条路线对比：无论采用哪类海森近似，式 (4) 中的线性化动力学与不等式约束一行都不能省。*
 
-**方案一｜高斯–牛顿近似（GN-SQP）**：追踪型 MPC 的目标几乎总是加权残差平方和 $J(z)=\frac12 r(z)^\top W r(z)$（$W\succeq0$）。如上一节所述，直接舍弃目标二阶曲率与约束曲率，取 $H_{\mathrm{GN}}=J_r^\top W J_r$。由于 $v^\top H_{\mathrm{GN}}v=\|W^{1/2}J_rv\|_2^2\ge0$，==$H_{\mathrm{GN}}$ 天生恒半正定、免二阶导，是 `acados` 和 `OCS2` 在线 NMPC 的默认海森==。需警惕两点：若 $J_r$ 列不满秩，$H_{\mathrm{GN}}$ 仍会奇异导致步长不唯一，工程上须叠加微小正则 $\delta I$；此外 GN-SQP 的收敛阶通常为线性（仅在零残差时逼近二次），切莫将其与精确牛顿的二次收敛混为一谈。
+**方案一｜高斯–牛顿近似（GN-SQP）**：追踪型 MPC 的目标几乎总是加权残差平方和 $J(z)=\frac12 r(z)^T W r(z)$（$W\succeq0$）。如上一节所述，直接舍弃目标二阶曲率与约束曲率，取 $H_{\mathrm{GN}}=J_r^T W J_r$。由于 $v^T H_{\mathrm{GN}}v=\|W^{1/2}J_rv\|_2^2\ge0$，==$H_{\mathrm{GN}}$ 天生恒半正定、免二阶导，是 `acados` 和 `OCS2` 在线 NMPC 的默认海森==。需警惕两点：若 $J_r$ 列不满秩，$H_{\mathrm{GN}}$ 仍会奇异导致步长不唯一，工程上须叠加微小正则 $\delta I$；此外 GN-SQP 的收敛阶通常为线性（仅在零残差时逼近二次），切莫将其与精确牛顿的二次收敛混为一谈。
 
 **方案二｜Powell 阻尼 BFGS**：对于非最小二乘的通用目标（如最短时间、最小能耗），利用前后两轮的步差 $s_k=z_{k+1}-z_k$ 与同乘子下的拉格朗日梯度差
 
@@ -205,17 +205,17 @@ $$
 y_k=\nabla_z\mathcal L(z_{k+1},\lambda_{k+1})-\nabla_z\mathcal L(z_k,\lambda_{k+1})
 $$
 
-维护对称正定阵 $B_k$。由于非凸约束可能导致 $s_k^\top y_k\le0$ 破坏正定性，Powell 阻尼在检测到 $s_k^\top y_k<0.2\,s_k^\top B_ks_k$ 时，沿 $B_ks_k$ 与 $y_k$ 构造凸组合 $r_k=\theta_ky_k+(1-\theta_k)B_ks_k$，迫使修正后严格满足 $s_k^\top r_k=0.2\,s_k^\top B_ks_k$：
+维护对称正定阵 $B_k$。由于非凸约束可能导致 $s_k^T y_k\le0$ 破坏正定性，Powell 阻尼在检测到 $s_k^T y_k<0.2\,s_k^T B_ks_k$ 时，沿 $B_ks_k$ 与 $y_k$ 构造凸组合 $r_k=\theta_ky_k+(1-\theta_k)B_ks_k$，迫使修正后严格满足 $s_k^T r_k=0.2\,s_k^T B_ks_k$：
 
 $$
 \begin{aligned}
-\theta_k s_k^\top y_k+(1-\theta_k)s_k^\top B_ks_k&=0.2\,s_k^\top B_ks_k,\\
-\theta_k\bigl(s_k^\top y_k-s_k^\top B_ks_k\bigr)&=-0.8\,s_k^\top B_ks_k,\\
-\theta_k&=\frac{0.8\,s_k^\top B_ks_k}{s_k^\top B_ks_k-s_k^\top y_k}.
+\theta_k s_k^T y_k+(1-\theta_k)s_k^T B_ks_k&=0.2\,s_k^T B_ks_k,\\
+\theta_k\bigl(s_k^T y_k-s_k^T B_ks_k\bigr)&=-0.8\,s_k^T B_ks_k,\\
+\theta_k&=\frac{0.8\,s_k^T B_ks_k}{s_k^T B_ks_k-s_k^T y_k}.
 \end{aligned}
 $$
 
-随后代入标准 BFGS 公式 $B_{k+1}=B_k-\frac{B_ks_ks_k^\top B_k}{s_k^\top B_ks_k}+\frac{r_kr_k^\top}{s_k^\top r_k}$。只要 $B_k\succ0$ 且 $s_k\ne0$，就有 $s_k^\top r_k=0.2\,s_k^\top B_ks_k>0$，保证 $B_{k+1}\succ0$。例如当 $s_k^\top B_ks_k=0.2$、$s_k^\top y_k=-0.14$ 时，算出 $\theta_k=0.16/0.34\approx0.4706$，修正后 $s_k^\top r_k=0.04>0$。在二阶充分条件成立下，阻尼 BFGS-SQP 可获得超线性收敛。
+随后代入标准 BFGS 公式 $B_{k+1}=B_k-\frac{B_ks_ks_k^T B_k}{s_k^T B_ks_k}+\frac{r_kr_k^T}{s_k^T r_k}$。只要 $B_k\succ0$ 且 $s_k\ne0$，就有 $s_k^T r_k=0.2\,s_k^T B_ks_k>0$，保证 $B_{k+1}\succ0$。例如当 $s_k^T B_ks_k=0.2$、$s_k^T y_k=-0.14$ 时，算出 $\theta_k=0.16/0.34\approx0.4706$，修正后 $s_k^T r_k=0.04>0$。在二阶充分条件成立下，阻尼 BFGS-SQP 可获得超线性收敛。
 
 ### 2.4 L1 精确价值函数：在目标下降与缺陷修复之间做裁判
 
@@ -225,24 +225,24 @@ $$
 \phi_\nu(z)=J(z)+\nu\|c(z)\|_1,
 $$
 
-其中罚权重 $\nu>0$（量纲为目标量纲除以约束量纲）。沿 $\Delta z$ 求方向导数：由式 (4) 等式约束 $J_c\Delta z=-c(z)$，有 $c_i(z+\alpha\Delta z)=c_i+\alpha(J_c\Delta z)_i+o(\alpha)=(1-\alpha)c_i+o(\alpha)$，故 $\frac{d}{d\alpha}\big|_{\alpha=0^+}\|c(z+\alpha\Delta z)\|_1=-\|c(z)\|_1$。再利用式 (4) 驻点条件 $\nabla J=-H\Delta z-J_c^\top\lambda_{\mathrm{QP}}$ 左乘 $\Delta z^\top$ 并代入 $J_c\Delta z=-c$：
+其中罚权重 $\nu>0$（量纲为目标量纲除以约束量纲）。沿 $\Delta z$ 求方向导数：由式 (4) 等式约束 $J_c\Delta z=-c(z)$，有 $c_i(z+\alpha\Delta z)=c_i+\alpha(J_c\Delta z)_i+o(\alpha)=(1-\alpha)c_i+o(\alpha)$，故 $\frac{d}{d\alpha}\big|_{\alpha=0^+}\|c(z+\alpha\Delta z)\|_1=-\|c(z)\|_1$。再利用式 (4) 驻点条件 $\nabla J=-H\Delta z-J_c^T\lambda_{\mathrm{QP}}$ 左乘 $\Delta z^T$ 并代入 $J_c\Delta z=-c$：
 
 $$
 \begin{aligned}
-\nabla J^\top\Delta z
-&=-\Delta z^\top H\Delta z-\lambda_{\mathrm{QP}}^\top J_c\Delta z
-=-\Delta z^\top H\Delta z+\lambda_{\mathrm{QP}}^\top c,\\
+\nabla J^T\Delta z
+&=-\Delta z^T H\Delta z-\lambda_{\mathrm{QP}}^T J_c\Delta z
+=-\Delta z^T H\Delta z+\lambda_{\mathrm{QP}}^T c,\\
 D(\phi_\nu;\Delta z)
-&=\nabla J^\top\Delta z-\nu\|c\|_1
-=-\Delta z^\top H\Delta z+\lambda_{\mathrm{QP}}^\top c-\nu\|c\|_1\\
-&\le -\Delta z^\top H\Delta z-\bigl(\nu-\|\lambda_{\mathrm{QP}}\|_\infty\bigr)\|c\|_1.
+&=\nabla J^T\Delta z-\nu\|c\|_1
+=-\Delta z^T H\Delta z+\lambda_{\mathrm{QP}}^T c-\nu\|c\|_1\\
+&\le -\Delta z^T H\Delta z-\bigl(\nu-\|\lambda_{\mathrm{QP}}\|_\infty\bigr)\|c\|_1.
 \end{aligned}
 \tag{5}
 $$
 
-最后一步应用了 Hölder 不等式 $\lambda_{\mathrm{QP}}^\top c\le\|\lambda_{\mathrm{QP}}\|_\infty\|c\|_1$。==式 (5) 给出了步长检验的核心门槛：当 $H\succ0$ 且罚权重选定 $\nu>\|\lambda_{\mathrm{QP}}\|_\infty$ 时，除已达驻点（$\Delta z=0,c=0$）外，$D(\phi_\nu;\Delta z)<0$ 严格成立==，保证 Armijo 回溯必能在有限次折半内找到可接受步长 $\alpha\in(0,1]$。
+最后一步应用了 Hölder 不等式 $\lambda_{\mathrm{QP}}^T c\le\|\lambda_{\mathrm{QP}}\|_\infty\|c\|_1$。==式 (5) 给出了步长检验的核心门槛：当 $H\succ0$ 且罚权重选定 $\nu>\|\lambda_{\mathrm{QP}}\|_\infty$ 时，除已达驻点（$\Delta z=0,c=0$）外，$D(\phi_\nu;\Delta z)<0$ 严格成立==，保证 Armijo 回溯必能在有限次折半内找到可接受步长 $\alpha\in(0,1]$。
 
-> **两个不可忽视的边界**：第一，若 $H$ 仅半正定（如未正则化 GN），$\Delta z^\top H\Delta z$ 可能为零，此时式 (5) 仅靠 $\nu>\|\lambda_{\mathrm{QP}}\|_\infty$ 无法在 $c=0$ 处保证严格下降；第二，在接近最优解的最后几步，L1 价值函数折角可能诱发 **Maratos 效应**——拒绝本可二次收敛的满步长 $\alpha=1$，将收敛速度拖慢为线性。工程上常辅以二阶可行性修正（SOC）或 Filter 滤波器法来消除 Maratos 障碍。
+> **两个不可忽视的边界**：第一，若 $H$ 仅半正定（如未正则化 GN），$\Delta z^T H\Delta z$ 可能为零，此时式 (5) 仅靠 $\nu>\|\lambda_{\mathrm{QP}}\|_\infty$ 无法在 $c=0$ 处保证严格下降；第二，在接近最优解的最后几步，L1 价值函数折角可能诱发 **Maratos 效应**——拒绝本可二次收敛的满步长 $\alpha=1$，将收敛速度拖慢为线性。工程上常辅以二阶可行性修正（SOC）或 Filter 滤波器法来消除 Maratos 障碍。
 
 含不等式约束时价值函数相应扩展为 $\phi_\nu(z)=J(z)+\nu\bigl(\|c(z)\|_1+\|[a(z)]_+\|_1\bigr)$，阈值同时受乘子 $\lambda_{\mathrm{QP}}$ 与 $\eta_{\mathrm{QP}}$ 控制。图 5 显示了方向导数上界随 $\nu$ 跨越乘子无穷范数阈值后的变化。
 
@@ -254,9 +254,9 @@ $$
 
 下面通过一道无量纲两变量算例，完整手算两轮 GN-SQP，亲眼见证线性化切线跨步如何留下缺陷、下一轮重线性化又如何快速缝合（对应 `code/optimization/test_optimization_solvers.py` 的 `test_two_round_gn_sqp`）。
 
-考察目标 $J(x_1,u)=\tfrac12(x_1-2)^2+\tfrac12u^2$，受限于抛物线流形 $c(z)=u^2-x_1=0$，决策变量 $z=[x_1,u]^\top$。若对比线性基线 $x_1=u$，一次 QP 即得 $x_1^*=u^*=1$。面对非线性约束，梯度 $\nabla J=[x_1-2,\;u]^\top$、残差即 $[x_1-2,\;u]^\top$（$H_{\mathrm{GN}}=I_2$）、约束雅可比 $J_c=[-1,\;2u]$。从初值 $(x_1,u,\lambda)=(1,1,0)$ 出发，取满步 $\alpha=1$：
+考察目标 $J(x_1,u)=\tfrac12(x_1-2)^2+\tfrac12u^2$，受限于抛物线流形 $c(z)=u^2-x_1=0$，决策变量 $z=[x_1,u]^T$。若对比线性基线 $x_1=u$，一次 QP 即得 $x_1^*=u^*=1$。面对非线性约束，梯度 $\nabla J=[x_1-2,\;u]^T$、残差即 $[x_1-2,\;u]^T$（$H_{\mathrm{GN}}=I_2$）、约束雅可比 $J_c=[-1,\;2u]$。从初值 $(x_1,u,\lambda)=(1,1,0)$ 出发，取满步 $\alpha=1$：
 
-**第 1 轮迭代**：初值在流形上（$c=0$），$\nabla_z\mathcal L=[-1,1]^\top$，$J_c=[-1,2]$。代入式 (3)（以 $H_{\mathrm{GN}}=I_2$ 替代 $H_{\mathcal L}$；注意首轮因 $\lambda=0$ 使 $H_{\mathcal L}=I_2$ 与 GN 巧合相等）：
+**第 1 轮迭代**：初值在流形上（$c=0$），$\nabla_z\mathcal L=[-1,1]^T$，$J_c=[-1,2]$。代入式 (3)（以 $H_{\mathrm{GN}}=I_2$ 替代 $H_{\mathcal L}$；注意首轮因 $\lambda=0$ 使 $H_{\mathcal L}=I_2$ 与 GN 巧合相等）：
 
 $$
 \begin{aligned}
@@ -266,7 +266,7 @@ $$
 \end{aligned}
 $$
 
-解得 $\Delta u=0.2$、$\Delta x_1=0.4$、$\Delta\lambda=-0.6$，更新至 $(1.4,\;1.2,\;-0.6)$。回代真实约束发现**缺陷 $c=1.2^2-1.4=0.04$**——线性化只保证了切线上的可行性，流形弯曲留下了 $0.04$ 偏差！此时驻点残差为 $\nabla_z\mathcal L=[x_1-2-\lambda,\;u+2u\lambda]^\top=[0,\;-0.24]^\top$。
+解得 $\Delta u=0.2$、$\Delta x_1=0.4$、$\Delta\lambda=-0.6$，更新至 $(1.4,\;1.2,\;-0.6)$。回代真实约束发现**缺陷 $c=1.2^2-1.4=0.04$**——线性化只保证了切线上的可行性，流形弯曲留下了 $0.04$ 偏差！此时驻点残差为 $\nabla_z\mathcal L=[x_1-2-\lambda,\;u+2u\lambda]^T=[0,\;-0.24]^T$。
 
 **第 2 轮迭代**：在新点处重线性化得 $J_c=[-1,2.4]$，式 (3) 更新为：
 
@@ -280,7 +280,7 @@ $$
 
 解得 $6.76\Delta u=0.144 \implies \Delta u\approx0.021302$、$\Delta x_1=\Delta\lambda\approx0.091124$，状态推进至 $(1.491124,\;1.221302,\;-0.508876)$。缺陷骤降近两个数量级至 $0.000454$，已极度逼近解析真值 $(1.5,\;\sqrt{1.5}\approx1.224745,\;-0.5)$。
 
-这里正好印证 §2.1 的讨论：第 2 轮起点 $\lambda=-0.6$，此时精确海森 $H_{\mathcal L}=\operatorname{diag}(1,\,1+2\lambda)=\operatorname{diag}(1,\,-0.2)$ **在全空间非正定**；但在约束切方向 $d=[2.4,1]^\top$（满足 $J_cd=0$）上，约化海森 $d^\top H_{\mathcal L}d=2.4^2-0.2=5.56>0$，切空间仍是严格凸的。GN-SQP 用 $I_2$ 规避了全空间非正定性，换来稳健推进。
+这里正好印证 §2.1 的讨论：第 2 轮起点 $\lambda=-0.6$，此时精确海森 $H_{\mathcal L}=\operatorname{diag}(1,\,1+2\lambda)=\operatorname{diag}(1,\,-0.2)$ **在全空间非正定**；但在约束切方向 $d=[2.4,1]^T$（满足 $J_cd=0$）上，约化海森 $d^T H_{\mathcal L}d=2.4^2-0.2=5.56>0$，切空间仍是严格凸的。GN-SQP 用 $I_2$ 规避了全空间非正定性，换来稳健推进。
 
 | 轮次 | $x_1$ | $u$ | $\lambda$ | 缺陷 $u^2-x_1$ | $\phi_1(z)=J(z)+\lvert c(z)\rvert$ |
 |---:|---:|---:|---:|---:|---:|
@@ -334,7 +334,7 @@ $$
 
 ??? info "参考解析（点击展开核对）"
     - **第 1 题**：单次射击通过前向积分消去状态，导致对早期控制的敏感度经雅可比连乘指数放大，条件数极差且无法使用参考状态热启动；多重射击将各网格点状态作为决策变量并施加段间缺陷等式，切断了长程敏感度链、实现各段并行积分与块带状稀疏，同时天然接受参考状态初猜。
-    - **第 2 题**：将式 (3) 上行 $-J_c^\top\lambda$ 移至左侧与 $J_c^\top\Delta\lambda$ 合并为 $J_c^\top\lambda_{\mathrm{QP}}$，与下行 $J_c\Delta z=-c$ 联立恰好是局部 QP 式 (4) 的 KKT 条件；由于 $\lambda_{\mathrm{QP}}=\lambda+\Delta\lambda$ 本就是牛顿更新后的新乘子，可直接覆盖旧乘子。
+    - **第 2 题**：将式 (3) 上行 $-J_c^T\lambda$ 移至左侧与 $J_c^T\Delta\lambda$ 合并为 $J_c^T\lambda_{\mathrm{QP}}$，与下行 $J_c\Delta z=-c$ 联立恰好是局部 QP 式 (4) 的 KKT 条件；由于 $\lambda_{\mathrm{QP}}=\lambda+\Delta\lambda$ 本就是牛顿更新后的新乘子，可直接覆盖旧乘子。
     - **第 3 题**：$H_{\mathrm{GN}}$ 仅近似目标二阶曲率，无法感知动力学与几何约束流形的弯曲，省略线性化约束会使步长脱离可行流形。$J_r$ 列不满秩时 $H_{\mathrm{GN}}$ 奇异（半正定但零特征值），会导致局部 QP 解不唯一，故常加 $\delta I$ 正则保正定。
     - **第 4 题**：充分条件（基于 Hölder 不等式放缩得到的上界）。接近解时满步长被频繁拒绝并退化为线性收敛，最先怀疑 L1 价值函数折角引起的 **Maratos 效应**，而非一味增大 $\nu$。
     - **第 5 题**：$\phi_1(z)=J(z)+|c(z)|$ 综合衡量目标与违背。第 1 轮目标 $J$ 的下降幅度远远盖过了 $0.04$ 的缺陷罚项（$\phi_1$ 从 $1.0000$ 降至 $0.9400$），且 $\nu=1.0>|\lambda_{\mathrm{QP}}|=0.6$ 严格满足式 (5) 的下降保证。

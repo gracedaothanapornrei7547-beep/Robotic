@@ -75,7 +75,7 @@ v^{\mathrm{odom}}_{\mathrm{base}}
   \big(\omega^{\mathrm{imu}} \times r^{\mathrm{imu}}\big) \tag{3}
 $$
 
-算一笔实车账：若 MID360 装在机器狗头顶前方 $0.25\,\mathrm m$、上方 $0.05\,\mathrm m$ 处（即机身中心在 IMU 坐标系中的坐标为 $r^{\mathrm{imu}} = (-0.25,\; 0,\; -0.05)^{\mathrm T}\,\mathrm m$），当机器狗以 $\omega^{\mathrm{imu}} = (0, 0, 1)^{\mathrm T}\,\mathrm{rad/s}$ 原地左转时，叉乘项为 $\omega^{\mathrm{imu}} \times r^{\mathrm{imu}} = (0, -0.25, 0)^{\mathrm T}\,\mathrm{m/s}$。忽略式 (3) 等同于在每次转弯时都给机身注入 $-0.25\,\mathrm{m/s}$ 的虚假横移速度，严重误导落足点控制。
+算一笔实车账：若 MID360 装在机器狗头顶前方 $0.25\,\mathrm m$、上方 $0.05\,\mathrm m$ 处（即机身中心在 IMU 坐标系中的坐标为 $r^{\mathrm{imu}} = (-0.25,\; 0,\; -0.05)^T\,\mathrm m$），当机器狗以 $\omega^{\mathrm{imu}} = (0, 0, 1)^T\,\mathrm{rad/s}$ 原地左转时，叉乘项为 $\omega^{\mathrm{imu}} \times r^{\mathrm{imu}} = (0, -0.25, 0)^T\,\mathrm{m/s}$。忽略式 (3) 等同于在每次转弯时都给机身注入 $-0.25\,\mathrm{m/s}$ 的虚假横移速度，严重误导落足点控制。
 
 ### 2.3 `pose` 住世界系、`twist` 住机体系
 
@@ -90,7 +90,7 @@ $$
 
 ![Odometry 消息中 pose 与 twist 的双参考系分离约定](../../assets/figures/odometry_tf_twist_frame.svg)
 
-*图 3　`Odometry` 双参考系契约：机器人左转航向 $90^\circ$ 前进时，机体系 `twist` 仍为 $(1, 0, 0)^{\mathrm T}\,\mathrm{m/s}$，经式 (4) 旋转后才得到世界系速度 $(0, 1, 0)^{\mathrm T}\,\mathrm{m/s}$。*
+*图 3　`Odometry` 双参考系契约：机器人左转航向 $90^\circ$ 前进时，机体系 `twist` 仍为 $(1, 0, 0)^T\,\mathrm{m/s}$，经式 (4) 旋转后才得到世界系速度 $(0, 1, 0)^T\,\mathrm{m/s}$。*
 
 ---
 
@@ -107,7 +107,7 @@ $$
 **契约 1｜水平投影系只跟随航向 $\psi$**：构造原点位于机身中心、仅保留航向旋转 $R_z(\psi)$ 的水平投影系 $H$，把世界点转换至投影系：
 
 $$
-p^{H} = R_z(\psi)^{\mathrm T}\big(p^{\mathrm{odom}} - p^{\mathrm{odom}}_{\mathrm{base}}\big) \tag{5}
+p^{H} = R_z(\psi)^T\big(p^{\mathrm{odom}} - p^{\mathrm{odom}}_{\mathrm{base}}\big) \tag{5}
 $$
 
 为什么绝不能直接沿倾斜机体系采样？若机器狗抬头俯仰 $\theta = 10^\circ$（站高 $0.50\,\mathrm{m}$），前方 $1.0\,\mathrm{m}$ 处平地（投影系 $z^H = -0.50\,\mathrm{m}$）在倾斜机体系下的 $z$ 分量会变成 $z^{\mathrm{base}} = -1.0\sin 10^\circ - 0.50\cos 10^\circ = -0.666\,\mathrm{m}$——平地凭空矮了 $16.6\,\mathrm{cm}$，上下坡与台阶高度被俯仰晃动严重污染。

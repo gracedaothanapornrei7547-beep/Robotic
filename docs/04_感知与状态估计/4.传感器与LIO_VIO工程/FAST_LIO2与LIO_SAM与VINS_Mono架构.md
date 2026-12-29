@@ -8,7 +8,7 @@
 
 把机器狗牵进一条五十米长、两侧贴着光滑玻璃墙的办公走廊，你会撞上一个极其反直觉的现象：即使你把雷达降采样放开，让每一帧 Scan-to-Map 匹配塞满一万个甚至两万个墙面点，里程计在走廊前进方向上的估计依然会不断滞后打滑；可只要走廊尽头出现一扇推门，哪怕只有两百个尽头门框点进入视场，前向滑移立刻戛然而止。
 
-另一个工程谜题同样令人着迷：一帧点云上千个残差，如果直接套用标准卡尔曼增益公式 $K = P^- H^{\mathrm T}(H P^- H^{\mathrm T} + R)^{-1}$，光是对 $1000\times 1000$ 的矩阵求逆就需要十亿次浮点运算，机载 CPU 瞬间过载；然而 FAST-LIO2 却能在嵌入式平台以 $100\,\mathrm{Hz}$ 稳稳跑完多轮迭代。
+另一个工程谜题同样令人着迷：一帧点云上千个残差，如果直接套用标准卡尔曼增益公式 $K = P^- H^T(H P^- H^T + R)^{-1}$，光是对 $1000\times 1000$ 的矩阵求逆就需要十亿次浮点运算，机载 CPU 瞬间过载；然而 FAST-LIO2 却能在嵌入式平台以 $100\,\mathrm{Hz}$ 稳稳跑完多轮迭代。
 
 这两件事的背后，分别是**信息矩阵几何退化**与**Woodbury 逆形式降维**——看透了这两层数学底座，FAST-LIO2、LIO-SAM 与 VINS-Mono 三大经典框架的骨架差异也就豁然开朗。
 
@@ -23,41 +23,41 @@
 设第 $i$ 个去畸变激光点在雷达系下的坐标为 $p_i \in \mathbb{R}^3$（单位 $\mathrm{m}$），当前待优化姿态与平移 $(R, t) \in SO(3) \times \mathbb{R}^3$ 将其投影至局部地图系：$p_i^W = R p_i + t$。在局部地图中搜索其近邻点拟合出一张局部平面，该平面过参考锚点 $q_i$、单位法向量为 $n_i$（$\|n_i\|_2 = 1$）。点到平面的有符号距离即残差：
 
 $$
-r_i(R, t) = n_i^{\mathrm T}\bigl(R p_i + t - q_i\bigr) \tag{1}
+r_i(R, t) = n_i^T\bigl(R p_i + t - q_i\bigr) \tag{1}
 $$
 
-为了用高斯-牛顿或迭代 ESKF 求解，必须计算残差对六维切空间扰动 $[\delta t^{\mathrm T},\; \delta\theta^{\mathrm T}]^{\mathrm T}$ 的一阶灵敏度。注意坐标系的细节：$\delta t$ 处于地图系（世界系）下的平移扰动，而旋转右扰动 $R^+ = R\operatorname{Exp}([\delta\theta]_\times) \approx R(I + [\delta\theta]_\times)$ 中的 $\delta\theta$ 处于机体系（局部系）下，两者不可混用。将扰动代入式 (1) 展开：
+为了用高斯-牛顿或迭代 ESKF 求解，必须计算残差对六维切空间扰动 $[\delta t^T,\; \delta\theta^T]^T$ 的一阶灵敏度。注意坐标系的细节：$\delta t$ 处于地图系（世界系）下的平移扰动，而旋转右扰动 $R^+ = R\operatorname{Exp}([\delta\theta]_\times) \approx R(I + [\delta\theta]_\times)$ 中的 $\delta\theta$ 处于机体系（局部系）下，两者不可混用。将扰动代入式 (1) 展开：
 
 $$
 \begin{aligned}
 r_i(R^+, t^+)
-&\approx n_i^{\mathrm T}\bigl(R(I + [\delta\theta]_\times)p_i + t + \delta t - q_i\bigr) \\
-&= r_i(R, t) + n_i^{\mathrm T}\delta t + n_i^{\mathrm T} R\,[\delta\theta]_\times p_i \\
-&= r_i(R, t) + n_i^{\mathrm T}\delta t - n_i^{\mathrm T} R\,[p_i]_\times\,\delta\theta
+&\approx n_i^T\bigl(R(I + [\delta\theta]_\times)p_i + t + \delta t - q_i\bigr) \\
+&= r_i(R, t) + n_i^T\delta t + n_i^T R\,[\delta\theta]_\times p_i \\
+&= r_i(R, t) + n_i^T\delta t - n_i^T R\,[p_i]_\times\,\delta\theta
 \end{aligned}
 $$
 
-最后一步利用叉乘反交换律 $[\delta\theta]_\times p_i = -[p_i]_\times \delta\theta$，直接读出平移雅可比 $J_{i,t} = n_i^{\mathrm T}$ 与旋转雅可比 $J_{i,\theta} = -n_i^{\mathrm T} R [p_i]_\times$（图 1）。平移方向上，沿平面切向滑动完全不改变残差，只有法向分量贡献约束；旋转方向上，距离原点越远的点（杆臂 $[p_i]_\times$ 越大）对角误差越敏感。
+最后一步利用叉乘反交换律 $[\delta\theta]_\times p_i = -[p_i]_\times \delta\theta$，直接读出平移雅可比 $J_{i,t} = n_i^T$ 与旋转雅可比 $J_{i,\theta} = -n_i^T R [p_i]_\times$（图 1）。平移方向上，沿平面切向滑动完全不改变残差，只有法向分量贡献约束；旋转方向上，距离原点越远的点（杆臂 $[p_i]_\times$ 越大）对角误差越敏感。
 
 ![点到平面残差几何意义与雅可比灵敏度](../../assets/figures/lio_point_plane_residual.svg)
 
 *图 1　点到平面残差与切空间雅可比：平移雅可比仅投影于平面法向 $n_i$，旋转雅可比则受杠杆臂 $[p_i]_\times$ 调制。*
 
-用一组手算数值验算其符号与量级：取 $R = I_3$、$p_i = (3, 1, 0)^{\mathrm T}\,\mathrm{m}$、$q_i = (3.2, 1, 0)^{\mathrm T}\,\mathrm{m}$、$n_i = (1, 0, 0)^{\mathrm T}$。由式 (1) 得 $r_i = -0.2\,\mathrm{m}$，雅可比 $J_{i,t} = [1, 0, 0]$、$J_{i,\theta} = -[0, 0, 1]$。施加偏航微扰 $\delta\theta = (0, 0, 0.01)^{\mathrm T}\,\mathrm{rad}$，线性预测残差变化 $-0.01\,\mathrm{m}$；精确旋转后的点坐标变为 $(2.98985, 1.02995, 0)^{\mathrm T}$，精确残差为 $-0.21015\,\mathrm{m}$，仅相差 $0.00015\,\mathrm{m}$ 的二阶小量。
+用一组手算数值验算其符号与量级：取 $R = I_3$、$p_i = (3, 1, 0)^T\,\mathrm{m}$、$q_i = (3.2, 1, 0)^T\,\mathrm{m}$、$n_i = (1, 0, 0)^T$。由式 (1) 得 $r_i = -0.2\,\mathrm{m}$，雅可比 $J_{i,t} = [1, 0, 0]$、$J_{i,\theta} = -[0, 0, 1]$。施加偏航微扰 $\delta\theta = (0, 0, 0.01)^T\,\mathrm{rad}$，线性预测残差变化 $-0.01\,\mathrm{m}$；精确旋转后的点坐标变为 $(2.98985, 1.02995, 0)^T$，精确残差为 $-0.21015\,\mathrm{m}$，仅相差 $0.00015\,\mathrm{m}$ 的二阶小量。
 
 ### 1.2 长直走廊退化：为什么点数翻倍依然滑移
 
 将单帧 $m$ 个点面残差对三维平移的信息矩阵子块（Hessian 平移子块）累加起来：
 
 $$
-H_{tt} = \sum_{i=1}^{m} J_{i,t}^{\mathrm T} J_{i,t} = \sum_{i=1}^{m} n_i n_i^{\mathrm T} \in \mathbb{R}^{3\times 3} \tag{2}
+H_{tt} = \sum_{i=1}^{m} J_{i,t}^T J_{i,t} = \sum_{i=1}^{m} n_i n_i^T \in \mathbb{R}^{3\times 3} \tag{2}
 $$
 
-当机器人行进在沿 $X$ 轴延伸的长直光滑走廊中时，两侧墙面、地面和天花板的法向量全部分布在 $Y$-$Z$ 平面内，严格满足 $n_i^{\mathrm T} e_x \approx 0$。代入式 (2) 得：
+当机器人行进在沿 $X$ 轴延伸的长直光滑走廊中时，两侧墙面、地面和天花板的法向量全部分布在 $Y$-$Z$ 平面内，严格满足 $n_i^T e_x \approx 0$。代入式 (2) 得：
 
 $$
 \begin{aligned}
-e_x^{\mathrm T} H_{tt} e_x &= \sum_{i=1}^{m} (n_i^{\mathrm T} e_x)^2 \approx 0 \\
+e_x^T H_{tt} e_x &= \sum_{i=1}^{m} (n_i^T e_x)^2 \approx 0 \\
 \Longrightarrow\quad \lambda_{\min}(H_{tt}) &\to 0
 \end{aligned}
 $$
@@ -84,23 +84,23 @@ $$
 
 ### 2.1 Woodbury 逆形式增益：把十亿次求逆压缩为万次级
 
-当单帧点面约束达到 $m = 1000$ 维时，标准卡尔曼增益 $K = P^- H^{\mathrm T}(H P^- H^{\mathrm T} + R)^{-1}$ 需要对 $1000\times 1000$ 的创新协方差矩阵求逆，立方复杂度高达 $m^3 = 10^9$。利用观测噪声相互独立（$R = \operatorname{diag}(r_1, \dots, r_m)$）及 $n \ll m$ 的结构特征，从矩阵恒等式出发：
+当单帧点面约束达到 $m = 1000$ 维时，标准卡尔曼增益 $K = P^- H^T(H P^- H^T + R)^{-1}$ 需要对 $1000\times 1000$ 的创新协方差矩阵求逆，立方复杂度高达 $m^3 = 10^9$。利用观测噪声相互独立（$R = \operatorname{diag}(r_1, \dots, r_m)$）及 $n \ll m$ 的结构特征，从矩阵恒等式出发：
 
 $$
 \begin{aligned}
-\bigl((P^-)^{-1} + H^{\mathrm T} R^{-1} H\bigr) P^- H^{\mathrm T}
-&= H^{\mathrm T} + H^{\mathrm T} R^{-1} H P^- H^{\mathrm T} \\
-&= H^{\mathrm T} R^{-1}\bigl(R + H P^- H^{\mathrm T}\bigr)
+\bigl((P^-)^{-1} + H^T R^{-1} H\bigr) P^- H^T
+&= H^T + H^T R^{-1} H P^- H^T \\
+&= H^T R^{-1}\bigl(R + H P^- H^T\bigr)
 \end{aligned}
 $$
 
-两端左乘 $\bigl((P^-)^{-1} + H^{\mathrm T} R^{-1} H\bigr)^{-1}$、右乘 $(R + H P^- H^{\mathrm T})^{-1}$，即得与标准卡尔曼增益代数完全等价的**信息/逆形式增益**：
+两端左乘 $\bigl((P^-)^{-1} + H^T R^{-1} H\bigr)^{-1}$、右乘 $(R + H P^- H^T)^{-1}$，即得与标准卡尔曼增益代数完全等价的**信息/逆形式增益**：
 
 $$
-K = \Big((P^-)^{-1} + H^{\mathrm T} R^{-1} H\Big)^{-1} H^{\mathrm T} R^{-1} \tag{3}
+K = \Big((P^-)^{-1} + H^T R^{-1} H\Big)^{-1} H^T R^{-1} \tag{3}
 $$
 
-我们来细算这笔账（图 4）：式 (3) 将矩阵求逆规模从 $m \times m$ 锁定在固定低维 $n \times n$（求逆运算量从 $1000^3 = 10^9$ 降至 $23^3 \approx 1.2\times 10^4$，单项降幅达五个数量级），而总计算量的主项转为逐点外积累加 $H^{\mathrm T} R^{-1} H = \sum_i J_i^{\mathrm T} r_i^{-1} J_i$（约 $m n^2 = 1000 \times 529 \approx 5.3\times 10^5$ 次乘法，随点数 $m$ 线性增长）。==正是“固定小矩阵求逆 + 线性逐点累加”，让 FAST-LIO2 在机载 CPU 上以毫秒级延迟跑完多轮迭代重线性化==。
+我们来细算这笔账（图 4）：式 (3) 将矩阵求逆规模从 $m \times m$ 锁定在固定低维 $n \times n$（求逆运算量从 $1000^3 = 10^9$ 降至 $23^3 \approx 1.2\times 10^4$，单项降幅达五个数量级），而总计算量的主项转为逐点外积累加 $H^T R^{-1} H = \sum_i J_i^T r_i^{-1} J_i$（约 $m n^2 = 1000 \times 529 \approx 5.3\times 10^5$ 次乘法，随点数 $m$ 线性增长）。==正是“固定小矩阵求逆 + 线性逐点累加”，让 FAST-LIO2 在机载 CPU 上以毫秒级延迟跑完多轮迭代重线性化==。
 
 ![Woodbury 逆形式增益的计算代价压缩对比](../../assets/figures/fastlio_woodbury_speedup.svg)
 
@@ -125,7 +125,7 @@ FAST-LIO2 把全部历史轨迹压缩进 `ikd-Tree` 地图点，因而无法在�
 
 具体包含三层递进模块（注意官方源码文件名 `mapOptmization.cpp` 拼写确实少一个 `i`）：
 
-1. **前端 Scan-to-Map 局部匹配**：按旋转雷达线束曲率提取边缘与平面特征，用边缘点到线残差 $(I - d_i d_i^{\mathrm T})(R p_i + t - q_i)$ 与式 (1) 点面残差计算当前关键帧局部位姿。
+1. **前端 Scan-to-Map 局部匹配**：按旋转雷达线束曲率提取边缘与平面特征，用边缘点到线残差 $(I - d_i d_i^T)(R p_i + t - q_i)$ 与式 (1) 点面残差计算当前关键帧局部位姿。
 2. **全局位姿因子图（大图）**：在关键帧速率（约 $1\text{--}2\,\mathrm{Hz}$）下，联合相邻里程计约束、回环因子与可选 GPS 因子执行 iSAM2 增量平滑，闭合时把累积误差沿全路径摊平。
 3. **高频 IMU 预积分图（小图）**：接收大图下发的关键帧校正位姿，与 IMU 预积分因子融合重置零偏，以原生 IMU 频率（官方推荐 $\ge 200\,\mathrm{Hz}$）输出平滑里程计并反哺下一帧去畸变初值。
 
@@ -145,13 +145,13 @@ FAST-LIO2 把全部历史轨迹压缩进 `ikd-Tree` 地图点，因而无法在�
 
 ### 4.1 针孔重投影残差与深度退化
 
-设三维路标在世界系下的坐标为 $P_W \in \mathbb{R}^3$，经机身位姿 $T_{WB}$ 与相机-机身外参 $T_{BC}$ 变换至相机系：$P_C = (T_{WB} T_{BC})^{-1} P_W = (X, Y, Z)^{\mathrm T}$。通过针孔投影模型 $\pi(P_C) = [f_x X/Z + c_x,\; f_y Y/Z + c_y]^{\mathrm T}$ 与光流实测像素坐标 $z_{\mathrm{pixel}}$ 作差，即得视觉重投影残差：
+设三维路标在世界系下的坐标为 $P_W \in \mathbb{R}^3$，经机身位姿 $T_{WB}$ 与相机-机身外参 $T_{BC}$ 变换至相机系：$P_C = (T_{WB} T_{BC})^{-1} P_W = (X, Y, Z)^T$。通过针孔投影模型 $\pi(P_C) = [f_x X/Z + c_x,\; f_y Y/Z + c_y]^T$ 与光流实测像素坐标 $z_{\mathrm{pixel}}$ 作差，即得视觉重投影残差：
 
 $$
 r_{\mathrm{visual}} = z_{\mathrm{pixel}} - \pi(P_C) \tag{4}
 $$
 
-取典型参数 $f_x = f_y = 400\,\mathrm{px}$、主点 $(320, 240)$、路标 $P_C = (0.5, -0.25, 2.0)^{\mathrm T}\,\mathrm{m}$，理论投影为 $(420, 190)\,\mathrm{px}$；若实测像素为 $(421.5, 189)$，残差为 $(1.5, -1)\,\mathrm{px}$。其对相机坐标的雅可比为 $\partial u / \partial X = f_x / Z = 200\,\mathrm{px/m}$、$\partial u / \partial Z = -f_x X / Z^2 = -50\,\mathrm{px/m}$——注意像素敏感度与深度 $Z$ 成反比，远处路标几乎无法提供尺度约束，这正是单目视觉必须依靠 IMU 加速度激励才能恢复绝对尺度的根本原因。
+取典型参数 $f_x = f_y = 400\,\mathrm{px}$、主点 $(320, 240)$、路标 $P_C = (0.5, -0.25, 2.0)^T\,\mathrm{m}$，理论投影为 $(420, 190)\,\mathrm{px}$；若实测像素为 $(421.5, 189)$，残差为 $(1.5, -1)\,\mathrm{px}$。其对相机坐标的雅可比为 $\partial u / \partial X = f_x / Z = 200\,\mathrm{px/m}$、$\partial u / \partial Z = -f_x X / Z^2 = -50\,\mathrm{px/m}$——注意像素敏感度与深度 $Z$ 成反比，远处路标几乎无法提供尺度约束，这正是单目视觉必须依靠 IMU 加速度激励才能恢复绝对尺度的根本原因。
 
 ### 4.2 为什么全局位姿图只优化四个自由度
 

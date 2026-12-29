@@ -41,13 +41,13 @@ $$
 
 直接拿同状态蒸馏损失 $L_{\mathrm{latent}}$ 训练式 (1)，8 个专家头往往在数百步内退化到只剩 1 个专家在工作。这不是偶发初始化运气，而是 Softmax 路由梯度正反馈的必然结果。
 
-忽略微小防除零项 $\varepsilon$，记上游损失对 $z_S$ 的梯度为 $g_z=\partial L_{\mathrm{latent}}/\partial z_S$。L2 归一化层将梯度投影到与 $z_S$ 正交的切空间并按向量长度缩放：$g_{\tilde z} = \frac{1}{\lVert\tilde z\rVert_2}(I - z_S z_S^{\mathrm T}) g_z$。据此分别求对专家输出 $e_k$ 与门控打分 $u_j$ 的偏导（利用 Softmax 雅可比 $\partial\omega_k/\partial u_j = \omega_k(\delta_{kj}-\omega_j)$）：
+忽略微小防除零项 $\varepsilon$，记上游损失对 $z_S$ 的梯度为 $g_z=\partial L_{\mathrm{latent}}/\partial z_S$。L2 归一化层将梯度投影到与 $z_S$ 正交的切空间并按向量长度缩放：$g_{\tilde z} = \frac{1}{\lVert\tilde z\rVert_2}(I - z_S z_S^T) g_z$。据此分别求对专家输出 $e_k$ 与门控打分 $u_j$ 的偏导（利用 Softmax 雅可比 $\partial\omega_k/\partial u_j = \omega_k(\delta_{kj}-\omega_j)$）：
 
 $$
 \begin{aligned}
 \frac{\partial L_{\mathrm{latent}}}{\partial e_k} &= \omega_k\, g_{\tilde z}, \\
 \frac{\partial L_{\mathrm{latent}}}{\partial u_j} &= \omega_j (s_j - \bar s), \\
-s_j &:= g_{\tilde z}^{\mathrm T} e_j, \\
+s_j &:= g_{\tilde z}^T e_j, \\
 \bar s &:= \sum_{k=1}^K \omega_k s_k
 \end{aligned}
 \tag{2}

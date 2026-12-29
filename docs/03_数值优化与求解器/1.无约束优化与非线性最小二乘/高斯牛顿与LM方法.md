@@ -6,23 +6,23 @@
     - **下游去向**：硬约束处理见 [标准 QP 与 KKT 条件](../2.凸优化与二次规划/标准QP与KKT条件.md) 与 [NLP 与 SQP 序列二次规划](../3.非线性规划与轨迹优化/NLP与SQP序列二次规划.md)；估计应用见 [优化式状态估计](../../04_感知与状态估计/3.优化式状态估计/index.md)。
     - **验证脚本**：`code/optimization/test_optimization_solvers.py`（`test_gn_vs_exact_newton_and_lm`）。
 
-在激光 SLAM 点云配准、视觉重投影束调整（BA）或机械臂数值逆运动学（IK）现场，工程师最常遇到三类求解器“罢工”：第一类是迭代上百步代价仍像蜗牛般爬行，原因在于平移（米）与姿态（弧度）混杂把等高线拉成狭长山谷，负梯度在谷壁两侧反复折返；第二类是配准初值稍偏或偶发误匹配外点时，满步长牛顿法一步跨过谷底甚至让残差炸飞，根本原因在于残差二阶曲率项引入了负特征值；第三类是机器人在无纹理长走廊或运动学奇异位形附近，$J_r^\top J_r$ 瞬间秩亏，$LDL^\top$ 或 Cholesky 分解直接报错崩溃。
+在激光 SLAM 点云配准、视觉重投影束调整（BA）或机械臂数值逆运动学（IK）现场，工程师最常遇到三类求解器“罢工”：第一类是迭代上百步代价仍像蜗牛般爬行，原因在于平移（米）与姿态（弧度）混杂把等高线拉成狭长山谷，负梯度在谷壁两侧反复折返；第二类是配准初值稍偏或偶发误匹配外点时，满步长牛顿法一步跨过谷底甚至让残差炸飞，根本原因在于残差二阶曲率项引入了负特征值；第三类是机器人在无纹理长走廊或运动学奇异位形附近，$J_r^T J_r$ 瞬间秩亏，$LDL^T$ 或 Cholesky 分解直接报错崩溃。
 
 高斯–牛顿（Gauss–Newton, GN）与 Levenberg–Marquardt（LM）之所以成为机器人估计与局部轨迹拟合的绝对主力，正是因为它们依次拆除了这三颗炸弹。下文从无约束迭代的收敛障碍出发，严格展开每一步近似的代数来源、正定性条件与失效边界。
 
 ## 1. 为什么朴素梯度下降与纯牛顿法都会在现场失效
 
-对一般光滑无约束问题 $\min_{z\in\mathbb{R}^n} J(z)$，观测模型通常非线性且无解析闭式解，只能从初值 $z_0$ 逐轮逼近。最直接的一阶思路来自局部泰勒展开 $J(z+\Delta z)\approx J(z)+g^\top\Delta z$（梯度 $g=\nabla J(z)\in\mathbb{R}^n$）。由 Cauchy–Schwarz 不等式，单位步长下使一阶项下降最快的方向正是负梯度，即 $z_{k+1}=z_k-\alpha_k g_k$（$\alpha_k>0$）。
+对一般光滑无约束问题 $\min_{z\in\mathbb{R}^n} J(z)$，观测模型通常非线性且无解析闭式解，只能从初值 $z_0$ 逐轮逼近。最直接的一阶思路来自局部泰勒展开 $J(z+\Delta z)\approx J(z)+g^T\Delta z$（梯度 $g=\nabla J(z)\in\mathbb{R}^n$）。由 Cauchy–Schwarz 不等式，单位步长下使一阶项下降最快的方向正是负梯度，即 $z_{k+1}=z_k-\alpha_k g_k$（$\alpha_k>0$）。
 
 ### 1.1 多量纲病态曲率与锯齿收敛
 
-一旦状态向量同时包含米级位置与弧度级姿态（或大刚度与小惯量混合），海森矩阵 $H=\nabla^2 J\in\mathbb{R}^{n\times n}$ 的最大与最小特征值之比——条件数 $\kappa=\lambda_{\max}/\lambda_{\min}$（正定情形下，无量纲）——往往达到 $10^3$ 甚至更高。考察正定病态二次型 $J(x)=\frac12 x^\top Hx$（$H\succ0$，$\kappa\gg1$），若沿负梯度做精确一维线搜索 $\phi(\alpha)=J(x_k-\alpha g_k)$：
+一旦状态向量同时包含米级位置与弧度级姿态（或大刚度与小惯量混合），海森矩阵 $H=\nabla^2 J\in\mathbb{R}^{n\times n}$ 的最大与最小特征值之比——条件数 $\kappa=\lambda_{\max}/\lambda_{\min}$（正定情形下，无量纲）——往往达到 $10^3$ 甚至更高。考察正定病态二次型 $J(x)=\frac12 x^T Hx$（$H\succ0$，$\kappa\gg1$），若沿负梯度做精确一维线搜索 $\phi(\alpha)=J(x_k-\alpha g_k)$：
 
 $$
 \begin{aligned}
-\phi'(\alpha)&=-g(x_k-\alpha g_k)^\top g_k=-(g_k-\alpha Hg_k)^\top g_k,\\
-\phi'(\alpha_k)=0\ &\Longrightarrow\ \alpha_k=\frac{g_k^\top g_k}{g_k^\top Hg_k},\\
-g_{k+1}^\top g_k&=0.
+\phi'(\alpha)&=-g(x_k-\alpha g_k)^T g_k=-(g_k-\alpha Hg_k)^T g_k,\\
+\phi'(\alpha_k)=0\ &\Longrightarrow\ \alpha_k=\frac{g_k^T g_k}{g_k^T Hg_k},\\
+g_{k+1}^T g_k&=0.
 \end{aligned}
 $$
 
@@ -39,7 +39,7 @@ $$
     - 梯度 $g_0=(10,\ 10)$，精确线搜索步长 $\alpha_0=\dfrac{10^2+10^2}{10\cdot10^2+1\cdot10^2}=\dfrac{200}{1100}\approx0.1818$，落点 $x_1=(-0.8182,\ 8.1818)$，$J(x_1)=36.8182$。
     - 后续步长因本例二次型对称性恒为 $0.1818$（一般问题不恒定），$x_1$ 分量符号来回翻转，每步代价按 $(9/11)^2=81/121\approx0.6694$ 衰减：$55.00\to36.82\to24.65\to16.50\to11.04\to7.39$。
 
-要彻底消除坐标尺度拉伸的影响，必须把二阶曲率引入搜索方向。将目标展开到二阶 $J(z+p)\approx J(z)+g^\top p+\frac12 p^\top Hp$ 并令其对步长 $p\in\mathbb{R}^n$ 的梯度为零，即得<span class="ekf-key">牛顿方程</span>：
+要彻底消除坐标尺度拉伸的影响，必须把二阶曲率引入搜索方向。将目标展开到二阶 $J(z+p)\approx J(z)+g^T p+\frac12 p^T Hp$ 并令其对步长 $p\in\mathbb{R}^n$ 的梯度为零，即得<span class="ekf-key">牛顿方程</span>：
 
 $$
 Hp=-g. \tag{1}
@@ -53,23 +53,23 @@ $$
 
 ### 1.2 牛顿步的过冲风险与两条步长护栏
 
-然而把纯牛顿法直接装上机器人很快就会撞墙：远离极小点时，局部二次抛物面与真实非凸曲面偏差极大，满步 $p$ 可能越过谷底使代价不降反升（§4.1 将给出代价反升 4 倍的数值反例）；更致命的是，组装完整二阶海森张量的计算开销极高，且非凸区 $H$ 可能出现负特征值，导致 $g^\top p=-g^\top H^{-1}g$ 不再保证为负，搜索方向甚至指向鞍点或极大值。
+然而把纯牛顿法直接装上机器人很快就会撞墙：远离极小点时，局部二次抛物面与真实非凸曲面偏差极大，满步 $p$ 可能越过谷底使代价不降反升（§4.1 将给出代价反升 4 倍的数值反例）；更致命的是，组装完整二阶海森张量的计算开销极高，且非凸区 $H$ 可能出现负特征值，导致 $g^T p=-g^T H^{-1}g$ 不再保证为负，搜索方向甚至指向鞍点或极大值。
 
 为了从较远初值出发也能保持单调收敛，数值优化形成了两条互补的全局化路线：
 
-**路线一｜线搜索（Line Search）**：先确定严格下降方向 $p$（满足 $g^\top p<0$），再从满步 $\alpha=1$ 开始折半回溯 $\alpha\in(0,1]$，直到满足 **Armijo 充分下降条件**（工程常用 $c_1=10^{-4}$）：
+**路线一｜线搜索（Line Search）**：先确定严格下降方向 $p$（满足 $g^T p<0$），再从满步 $\alpha=1$ 开始折半回溯 $\alpha\in(0,1]$，直到满足 **Armijo 充分下降条件**（工程常用 $c_1=10^{-4}$）：
 
 $$
-J(z+\alpha p)\le J(z)+c_1\alpha\, g^\top p. \tag{2}
+J(z+\alpha p)\le J(z)+c_1\alpha\, g^T p. \tag{2}
 $$
 
-与拟牛顿法配合时通常还需补充 Wolfe 曲率条件 $\nabla J(z+\alpha p)^\top p\ge c_2 g^\top p$（$c_1<c_2<1$，常取 $c_2=0.9$），避免步长过短停滞并维持海森更新的正定性。图 2 展示了沿牛顿方向回溯的过程：满步 $\alpha=1$ 落点高于式 (2) 的接受上界而被拒绝，折半至 $\alpha=0.5$ 后落入接受区间。
+与拟牛顿法配合时通常还需补充 Wolfe 曲率条件 $\nabla J(z+\alpha p)^T p\ge c_2 g^T p$（$c_1<c_2<1$，常取 $c_2=0.9$），避免步长过短停滞并维持海森更新的正定性。图 2 展示了沿牛顿方向回溯的过程：满步 $\alpha=1$ 落点高于式 (2) 的接受上界而被拒绝，折半至 $\alpha=0.5$ 后落入接受区间。
 
 ![Armijo 回溯折半线搜索](../../assets/figures/gnlm_armijo_backtracking.svg)
 
 *图 2　Armijo 回溯机制：满步代价 $2.000$ 被拒，折半后代价 $0.031$ 落入上界下方被接受（参数同 §4.1；上界斜率示意放大，实际 $c_1=10^{-4}$ 时近乎水平）。*
 
-**路线二｜信赖域（Trust Region）**：线搜索是“先定方向、再缩长度”；信赖域则是“先定可信半径 $\delta>0$，再在该球内联合求解最优步长”。写带球约束的子问题 $\min_p\, J(z)+g^\top p+\frac12 p^\top Hp\ \text{s.t.}\ \|p\|_2\le\delta$，构造拉格朗日函数 $\mathcal L(p,\lambda)=J(z)+g^\top p+\frac12 p^\top Hp+\frac{\lambda}{2}(\|p\|_2^2-\delta^2)$，对 $p$ 求偏导并配互补条件，得 KKT 方程：
+**路线二｜信赖域（Trust Region）**：线搜索是“先定方向、再缩长度”；信赖域则是“先定可信半径 $\delta>0$，再在该球内联合求解最优步长”。写带球约束的子问题 $\min_p\, J(z)+g^T p+\frac12 p^T Hp\ \text{s.t.}\ \|p\|_2\le\delta$，构造拉格朗日函数 $\mathcal L(p,\lambda)=J(z)+g^T p+\frac12 p^T Hp+\frac{\lambda}{2}(\|p\|_2^2-\delta^2)$，对 $p$ 求偏导并配互补条件，得 KKT 方程：
 
 $$
 (H+\lambda I)p=-g,\qquad \lambda\ge0,\qquad \lambda(\|p\|_2-\delta)=0. \tag{3}
@@ -89,7 +89,7 @@ $$
 虽然步长控制解决了过冲，但完整二阶海森仍然昂贵且可能非正定。转机在于，点云 ICP、视觉重投影、IMU 预积分因子图与数值 IK 的目标几乎全部具备<span class="ekf-key">加权非线性最小二乘</span>结构：
 
 $$
-\min_{z\in\mathbb{R}^n}\ J(z)=\frac12 r(z)^\top Wr(z). \tag{4}
+\min_{z\in\mathbb{R}^n}\ J(z)=\frac12 r(z)^T Wr(z). \tag{4}
 $$
 
 | 符号 | 维度 | 物理与代数含义 |
@@ -111,22 +111,22 @@ $$
 \frac{\partial J}{\partial z_k}
 &=\frac12\sum_{i,j}\left(\frac{\partial r_i}{\partial z_k}W_{ij}r_j+r_iW_{ij}\frac{\partial r_j}{\partial z_k}\right)\\
 &=\sum_i\frac{\partial r_i}{\partial z_k}\sum_j W_{ij}r_j
-=\left(J_r^\top Wr\right)_k .
+=\left(J_r^T Wr\right)_k .
 \end{aligned}
 $$
 
-即精确梯度为 $g=J_r^\top Wr$。接着对 $z_l$ 施加乘积法则求二阶偏导（切记 $Wr$ 本身依赖 $z$，不能当常数提取）：
+即精确梯度为 $g=J_r^T Wr$。接着对 $z_l$ 施加乘积法则求二阶偏导（切记 $Wr$ 本身依赖 $z$，不能当常数提取）：
 
 $$
 \begin{aligned}
 \frac{\partial^2J}{\partial z_k\partial z_l}
 &=\sum_{i,j}\frac{\partial r_i}{\partial z_k}W_{ij}\frac{\partial r_j}{\partial z_l}
 +\sum_i\left(\sum_jW_{ij}r_j\right)\frac{\partial^2r_i}{\partial z_k\partial z_l},\\
-\nabla^2J&=J_r^\top WJ_r+\sum_{i=1}^m (Wr)_i\,\nabla^2 r_i(z).
+\nabla^2J&=J_r^T WJ_r+\sum_{i=1}^m (Wr)_i\,\nabla^2 r_i(z).
 \end{aligned} \tag{5}
 $$
 
-式 (5) 清晰地拆出了精确海森的两副面孔：第一项 $J_r^\top WJ_r$ 仅依赖一阶雅可比且对任意半正定权重恒半正定；第二项 $\sum_i (Wr)_i \nabla^2 r_i(z)$ 既是计算全部二阶偏导的性能瓶颈，又是大残差或外点存在时引入负特征值、令牛顿法指向错误方向的祸首。
+式 (5) 清晰地拆出了精确海森的两副面孔：第一项 $J_r^T WJ_r$ 仅依赖一阶雅可比且对任意半正定权重恒半正定；第二项 $\sum_i (Wr)_i \nabla^2 r_i(z)$ 既是计算全部二阶偏导的性能瓶颈，又是大残差或外点存在时引入负特征值、令牛顿法指向错误方向的祸首。
 
 ### 2.2 高斯–牛顿近似与收敛边界
 
@@ -135,18 +135,18 @@ $$
 $$
 \begin{aligned}
 \widetilde J(\Delta z)
-&=\frac12(r+J_r\Delta z)^\top W(r+J_r\Delta z)\\
-&=\frac12r^\top Wr+(J_r^\top Wr)^\top\Delta z+\frac12\Delta z^\top(J_r^\top WJ_r)\Delta z .
+&=\frac12(r+J_r\Delta z)^T W(r+J_r\Delta z)\\
+&=\frac12r^T Wr+(J_r^T Wr)^T\Delta z+\frac12\Delta z^T(J_r^T WJ_r)\Delta z .
 \end{aligned}
 $$
 
 令 $\nabla_{\Delta z}\widetilde J(\Delta z)=0$，即得<span class="ekf-key">高斯–牛顿正规方程</span>：
 
 $$
-(J_r^\top WJ_r)\Delta z=-J_r^\top Wr. \tag{6}
+(J_r^T WJ_r)\Delta z=-J_r^T Wr. \tag{6}
 $$
 
-对照式 (5)，线性化残差再平方，在代数上**严格等价于保留一阶项 $H_{\mathrm{GN}}=J_r^\top WJ_r$ 并舍弃二阶曲率项 $\sum_i(Wr)_i\nabla^2 r_i$**。对任意向量 $v\in\mathbb{R}^n$，都有 $v^\top H_{\mathrm{GN}}v=\|W^{1/2}J_rv\|_2^2\ge0$；只要 $W\succ0$ 且 $J_r$ 列满秩，则 $H_{\mathrm{GN}}\succ0$，步长必为严格下降方向（$g^\top\Delta z=-g^\top H_{\mathrm{GN}}^{-1}g<0$，$g\ne0$）。
+对照式 (5)，线性化残差再平方，在代数上**严格等价于保留一阶项 $H_{\mathrm{GN}}=J_r^T WJ_r$ 并舍弃二阶曲率项 $\sum_i(Wr)_i\nabla^2 r_i$**。对任意向量 $v\in\mathbb{R}^n$，都有 $v^T H_{\mathrm{GN}}v=\|W^{1/2}J_rv\|_2^2\ge0$；只要 $W\succ0$ 且 $J_r$ 列满秩，则 $H_{\mathrm{GN}}\succ0$，步长必为严格下降方向（$g^T\Delta z=-g^T H_{\mathrm{GN}}^{-1}g<0$，$g\ne0$）。
 
 > **为什么大残差会让高斯–牛顿退化？** 收敛阶取决于被舍弃项 $(Wr)_i\nabla^2 r_i$ 的量级。当问题在真解处残差近零或观测模型接近线性时，二阶项趋零，GN 恢复接近牛顿法的超快收敛；但若存在较大模型误差、外点误匹配或强非线性大初值偏差，二阶曲率项不可忽略，GN 退化为线性收敛甚至发散，决不能无条件将其视作准二阶方法。
 
@@ -181,9 +181,9 @@ $$
 $$
 \begin{aligned}
 \widetilde J(0)-\widetilde J(\Delta z)
-&=-g^\top\Delta z-\frac12\Delta z^\top H_{\mathrm{GN}}\Delta z\\
-&=\frac12\Delta z^\top(\lambda\Delta z-g)\\
-&=\frac12\Delta z^\top(H_{\mathrm{GN}}+2\lambda I)\Delta z>0\qquad(\Delta z\ne0).
+&=-g^T\Delta z-\frac12\Delta z^T H_{\mathrm{GN}}\Delta z\\
+&=\frac12\Delta z^T(\lambda\Delta z-g)\\
+&=\frac12\Delta z^T(H_{\mathrm{GN}}+2\lambda I)\Delta z>0\qquad(\Delta z\ne0).
 \end{aligned}
 $$
 
@@ -262,7 +262,7 @@ $$
 |---|---|---|---|
 | 低残差、良态实时配准（ICP / 数值 IK） | 高斯–牛顿或小阻尼 LM | 稠密 LLT / LDLT | 严禁显式求逆；实时监控条件数 |
 | 大残差、强非线性或退化（BA / 因子图） | 自适应 LM（Nielsen 律） | 稀疏 Cholesky + Schur 补 | 配合 Huber / Cauchy 鲁棒核 |
-| 列秩亏或量纲跨度极大 | 对角缩放 LM | QR 或 SVD | 避免显式构造 $J_r^\top J_r$ 使条件数平方恶化 |
+| 列秩亏或量纲跨度极大 | 对角缩放 LM | QR 或 SVD | 避免显式构造 $J_r^T J_r$ 使条件数平方恶化 |
 | 含 $SO(3)/SE(3)$ 姿态状态 | 切空间扰动 LM | 局部切空间增量 | 解出后必须经指数映射回映流形 |
 
 ## 6. 工程红线与滤波同源性
@@ -281,14 +281,14 @@ $$
 ## 7. 自测题
 
 1. 为什么梯度下降在条件数 $\kappa\gg1$ 的狭长山谷中会剧烈振荡？从相邻两步梯度的几何关系加以说明。
-2. 推导 $g=J_r^\top Wr$ 与精确海森式 (5) 中的二阶曲率项，并说明高斯–牛顿舍弃该项的收益与风险。
+2. 推导 $g=J_r^T Wr$ 与精确海森式 (5) 中的二阶曲率项，并说明高斯–牛顿舍弃该项的收益与风险。
 3. 信赖域 KKT 方程式 (3) 与 LM 方程式 (7) 有何联系？$\lambda\to0^+$ 与 $\lambda\to+\infty$ 时搜索步分别退化为什么？
 4. 算例 B 的前两次试探为何被拒绝？若忽略 $\rho<0$ 强行接受更新会发生什么后果？
 5. 在 SQP 中使用近似海森 $H_{\mathrm{GN}}$ 后，为何仍然不能省略线性化约束 $J_c\Delta z=-c$？
 
 ??? info "参考解析（点击展开核对）"
-    - **第 1 题**：精确线搜索下满足 $g_{k+1}^\top g_k=0$，每一步都必须垂直于上一步方向（即垂直于等高线切线折返），形成狭谷两侧锯齿；代价每步至多按 $((\kappa-1)/(\kappa+1))^2$ 衰减，$\kappa$ 较大时该因子趋近于 $1$。
-    - **第 2 题**：见 §2.1 分量展开。舍弃二阶曲率项省去了昂贵的张量计算并保证近似海森 $J_r^\top WJ_r$ 恒半正定；代价是在大残差或强非线性区丢掉了真实曲率，收敛退化为线性甚至发散，必须依赖阻尼或线搜索兜底。
+    - **第 1 题**：精确线搜索下满足 $g_{k+1}^T g_k=0$，每一步都必须垂直于上一步方向（即垂直于等高线切线折返），形成狭谷两侧锯齿；代价每步至多按 $((\kappa-1)/(\kappa+1))^2$ 衰减，$\kappa$ 较大时该因子趋近于 $1$。
+    - **第 2 题**：见 §2.1 分量展开。舍弃二阶曲率项省去了昂贵的张量计算并保证近似海森 $J_r^T WJ_r$ 恒半正定；代价是在大残差或强非线性区丢掉了真实曲率，收敛退化为线性甚至发散，必须依赖阻尼或线搜索兜底。
     - **第 3 题**：$\lambda$ 本质上是信赖域球约束 $\|p\|_2\le\delta$ 的拉格朗日对偶乘子。当 $\lambda\to0^+$ 时步长逼近无阻尼高斯–牛顿步；当 $\lambda\to+\infty$ 时系数矩阵由 $\lambda I$ 主导，步长缩向 $-\frac1\lambda g$。
     - **第 4 题**：前两次试探 $\rho<0$，说明真实代价不降反升（局部二次模型过分乐观而越过谷底）；强行接受会走入更高代价区域并破坏单调下降保证。
     - **第 5 题**：$H_{\mathrm{GN}}$ 仅用于近似目标函数的二次曲率，无法表达动力学或接触约束流形的弯曲；省略线性化约束等同于把有约束问题改成无约束优化，解出的步长将违背物理约束。

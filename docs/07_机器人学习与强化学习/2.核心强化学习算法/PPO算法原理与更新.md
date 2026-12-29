@@ -4,7 +4,7 @@
     - **核心问题**：物理碰撞与摩擦切换不可微、GPU 大规模并行采样又昂贵，PPO 如何仅沿策略网络自身的可微路径提取梯度，并在不把策略拉崩的前提下将同一批采样数据安全复用多个 Epoch？
     - **前置依赖**：[MDP、Bellman 方程与 GAE 优势估计](../1.强化学习基础/MDP与Bellman与GAE.md)（直接接收其产出的原始优势 $\widehat A_t^{\mathrm{raw}}$ 与回报目标 $\widehat R_t$）。
     - **下游去向**：[足式 RL 接口、模块分工与 Sim-to-Real 边界](../3.足式RL系统与奖励工程/足式RL接口与Sim2Real.md)。
-    - **代码验证**：`code/rl/test_rl_algorithms.py`（`test_ppo_clip_surrogate_and_zero_gradient_plateau`）。
+    - **代码验证**：`code/rl/test_rl_algorithms.py`（`test_ppo_clip_surrogate_and_zero_gradient_plateau`、`test_ppo_k3_kl_and_gaussian_closed_form`）。
 
 | 符号 | 含义 |
 |---|---|
@@ -28,46 +28,88 @@
 
 ## 2. 物理环境不可微下的策略梯度定理 {: .derivation-heading }
 
-MuJoCo 与 Isaac Lab 中充斥刚体碰撞、库仑摩擦切换与关节硬限位，$\partial s_{t+1}/\partial\theta$ 根本不存在。PPO 绕开不可微障碍的核心思想是：==不追问“改参数会把下一拍位置推歪几毫米”，而是利用对数导数恒等式，提高高优势已采样动作的出现概率==。
+MuJoCo 与 Isaac Lab 中充斥刚体碰撞、库仑摩擦切换与关节硬限位，$\partial s_{t+1}/\partial\theta$ 根本不存在。PPO 绕开不可微障碍的核心思想是：==不追问“改参数会把下一拍位置推歪几毫米”，而是利用对数导数恒等式 $\nabla_\theta P = P\nabla_\theta\log P$，提高高优势已采样动作的出现概率==。
 
-**步骤 1｜对轨迹概率密度求对数梯度**：设轨迹 $\tau=(s_0,a_0,r_0,\ldots,s_T)$，初始分布记为 $d_0(s_0)$（避开与后文密度比 $\rho_t$ 撞记号），联合概率密度为
-
-$$
-P(\tau\mid\theta)=d_0(s_0)\prod_{t=0}^{T-1}\pi_\theta(a_t\mid s_t)\,P(s_{t+1}\mid s_t,a_t)
-$$
-
-对目标 $J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}[R(\tau)]=\int R(\tau)P(\tau\mid\theta)\,d\tau$ 求梯度并代入恒等式 $\nabla_\theta P = P\nabla_\theta\log P$：
+由于初始分布 $d_0(s_0)$ 与环境转移概率 $P(s_{t+1}\mid s_t,a_t)$ 均不显含参数 $\theta$，展开 $\nabla_\theta\log P(\tau\mid\theta)$ 时环境导数严格归零，仅保留策略对数梯度之和 $\sum_t \nabla_\theta\log\pi_\theta(a_t\mid s_t)$。再令 $\tau_{0:t}=(s_0,a_0,r_0,\ldots,s_t)$ 表示至时刻 $t$ 为止的历史轨迹：对任意 $t'<t$ 的过去奖励 $r_{t'}$ 与仅依赖当前状态的基线 $b(s_t)$，由 **重期望性质（Tower Property）** 先在给定 $\tau_{0:t}$ 或 $s_t$ 下对 $a_t\sim\pi_\theta(\cdot\mid s_t)$ 取条件期望，利用条件得分零均值恒等式 $\mathbb{E}_{a_t\mid s_t}[\nabla_\theta\log\pi_\theta(a_t\mid s_t)]=0$，即可证明：
 
 $$
 \begin{aligned}
-\nabla_\theta J(\theta)
-&=\int R(\tau)\,\nabla_\theta P(\tau\mid\theta)\,d\tau\\
-&=\int R(\tau)\,P(\tau\mid\theta)\,\nabla_\theta\log P(\tau\mid\theta)\,d\tau\\
-&=\mathbb{E}_{\tau\sim\pi_\theta}\big[R(\tau)\,\nabla_\theta\log P(\tau\mid\theta)\big]
+\mathbb{E}_\tau\big[r_{t'}\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]
+&=\mathbb{E}_{\tau_{0:t}}\Big[r_{t'}\,\mathbb{E}_{a_t\sim\pi_\theta(\cdot\mid s_t)}\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]\Big]=0, \\
+\mathbb{E}_\tau\big[b(s_t)\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]
+&=\mathbb{E}_{s_t}\Big[b(s_t)\,\mathbb{E}_{a_t\sim\pi_\theta(\cdot\mid s_t)}\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]\Big]=0
 \end{aligned}
 $$
 
-将 $\log P(\tau\mid\theta)$ 展开求和后求 $\nabla_\theta$，初始分布与环境转移概率均不显含 $\theta$，两项导数严格归零：
-
-$$
-\begin{aligned}
-\nabla_\theta\log P(\tau\mid\theta)
-&=\underbrace{\nabla_\theta\log d_0(s_0)}_{=0}
-+\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t) \\
-&\quad +\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log P(s_{t+1}\mid s_t,a_t)}_{=0}
-=\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)
-\end{aligned}
-$$
-
-可见环境导数并非“近似为零”，而是参数 $\theta$ 压根不出现在物理转移因子中——环境对梯度的贡献完全通过采样轨迹的分布进入期望。
-
-**步骤 2｜因果律与零偏差基线化简**：一方面，当前动作 $a_t$ 无法改变过去奖励 $r_{t'}$（$t'<t$），且由概率归一化 $\int \pi_\theta(a\mid s_t)\,da=1$ 两边求导立刻得出 $\mathbb{E}_{a_t\sim\pi_\theta}[\nabla_\theta\log\pi_\theta(a_t\mid s_t)]=0$，因此可将整条回报 $R(\tau)$ 截断为未来折扣回报 $G_t$（工程实现通常省略 $\gamma^t$ 折扣加权，按未折扣状态访问分布加权）。另一方面，减去任意仅依赖状态的基线 $b(s_t)$ 不引入任何偏差；取 $b(s_t)=V^\pi(s_t)$ 并代入 $Q^\pi-V^\pi=A^\pi$，得到标准低方差策略梯度：
+因此当前动作梯度与过去奖励正交（可因果截断为未来回报，工程常按未折扣访问分布加权），且减去基线 $b(s_t)=V^\pi(s_t)$ 不引入任何期望偏差。代入 $Q^\pi-V^\pi=A^\pi$，即得标准低方差策略梯度：
 
 $$
 \nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}\left[\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)\,A^\pi(s_t,a_t)\right] \tag{1}
 $$
 
 实操中用上一章算出的 GAE 优势 $\widehat A_t$ 替代 $A^\pi$，并在更新期间视为不求导的常数标量权重（梯度通路见图 2）。
+
+??? derivation "完整推导：重期望性质（Tower Property）证明因果截断与基线零偏"
+    **步骤 1｜联合轨迹对数梯度与环境转移导数归零**：
+
+    设轨迹 $\tau=(s_0,a_0,r_0,\ldots,s_T)$，由马尔可夫性其联合概率密度为：
+
+    $$
+    P(\tau\mid\theta)=d_0(s_0)\prod_{t=0}^{T-1}\pi_\theta(a_t\mid s_t)\,P(s_{t+1}\mid s_t,a_t)
+    $$
+
+    对目标 $J(\theta)=\int R(\tau)P(\tau\mid\theta)\,d\tau$ 求导（假设微积分次序可交换）并代入 $\nabla_\theta P = P\nabla_\theta\log P$：
+
+    $$
+    \begin{aligned}
+    \nabla_\theta J(\theta)
+    &=\int R(\tau)\,\nabla_\theta P(\tau\mid\theta)\,d\tau \\
+    &=\int R(\tau)\,P(\tau\mid\theta)\,\nabla_\theta\log P(\tau\mid\theta)\,d\tau \\
+    &=\mathbb{E}_{\tau\sim\pi_\theta}\big[R(\tau)\,\nabla_\theta\log P(\tau\mid\theta)\big]
+    \end{aligned}
+    $$
+
+    将 $\log P(\tau\mid\theta)$ 拆成三部分求和后求 $\nabla_\theta$，由于 $d_0(s_0)$ 与不可微物理转移 $P(s_{t+1}\mid s_t,a_t)$ 均不含 $\theta$，两项导数严格归零：
+
+    $$
+    \begin{aligned}
+    \nabla_\theta\log P(\tau\mid\theta)
+    &=\underbrace{\nabla_\theta\log d_0(s_0)}_{=0}
+    +\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t) \\
+    &\quad +\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log P(s_{t+1}\mid s_t,a_t)}_{=0}
+    =\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)
+    \end{aligned}
+    $$
+
+    **步骤 2｜条件得分函数零均值恒等式**：
+
+    对归一化条件 $\int \pi_\theta(a\mid s_t)\,da = 1$ 两边对 $\theta$ 求梯度，并逆用对数导数恒等式：
+
+    $$
+    \begin{aligned}
+    \mathbb{E}_{a_t\sim\pi_\theta(\cdot\mid s_t)}\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]
+    &=\int \pi_\theta(a\mid s_t)\frac{\nabla_\theta\pi_\theta(a\mid s_t)}{\pi_\theta(a\mid s_t)}\,da \\
+    &=\nabla_\theta\int \pi_\theta(a\mid s_t)\,da = \nabla_\theta 1 = 0
+    \end{aligned}
+    $$
+
+    **步骤 3｜重期望性质导出因果截断、零偏基线与优势表达（式 (1)）**：
+
+    将 $R(\tau)=\sum_{t'=0}^{T-1} r_{t'}$ 按 $t'<t$ 与 $t'\ge t$ 拆分。对 $t'<t$，历史奖励 $r_{t'}$ 完全由截断历史 $\tau_{0:t}=(s_0,a_0,r_0,\ldots,s_t)$ 决定，由重期望性质先对 $\tau_{0:t}$ 后序轨迹取条件期望并将 $r_{t'}$ 提出内层：
+
+    $$
+    \mathbb{E}_\tau\big[r_{t'}\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]
+    =\mathbb{E}_{\tau_{0:t}}\Big[r_{t'}\,\mathbb{E}_{a_t\sim\pi_\theta(\cdot\mid s_t)}\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]\Big]=0
+    $$
+
+    同理，任意仅依赖状态 $s_t$ 的基线 $b(s_t)$ 对 $a_t\mid s_t$ 为常数，先在给定 $s_t$ 下对后续随机性取条件期望：
+
+    $$
+    \mathbb{E}_\tau\big[b(s_t)\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]
+    =\mathbb{E}_{s_t}\Big[b(s_t)\,\mathbb{E}_{a_t\sim\pi_\theta(\cdot\mid s_t)}\big[\nabla_\theta\log\pi_\theta(a_t\mid s_t)\big]\Big]=0
+    $$
+
+    于是只需保留 $t$ 时刻起的未来回报（带折扣时取 $G_t=\sum_{k=t}^{T-1}\gamma^{k-t}r_k$，对未来分支再取条件期望 $\mathbb{E}[G_t\mid s_t,a_t]=Q^\pi(s_t,a_t)$）并减去 $b(s_t)=V^\pi(s_t)$，结合 $A^\pi=Q^\pi-V^\pi$ 即证式 (1)。
 
 ![策略梯度通道](../../assets/figures/ppo_policy_gradient_channel.svg)
 
@@ -139,7 +181,7 @@ $$
 \widehat D_{\mathrm{KL}}^{(k_3)}=\mathbb{E}_{a_t\sim\pi_{\mathrm{old}}}\big[(\rho_t-1)-\log\rho_t\big] \tag{4}
 $$
 
-由 $\log x\le x-1$ 恒成立，每个样本 $(\rho_t-1)-\log\rho_t\ge 0$；又因 $\mathbb{E}_{\pi_{\mathrm{old}}}[\rho_t]=\int \pi_\theta(a)\,da=1$，其期望严格无偏等于 $D_{\mathrm{KL}}(\pi_{\mathrm{old}}\Vert\pi_\theta)$（曲线对比见图 5）。例如 `rsl_rl` 在批平均 $k_3$ 超过目标散度（`desired_kl = 0.01`）的 2 倍时将学习率除以 1.5，低于 0.5 倍时乘以 1.5（夹紧在 $[10^{-5},10^{-2}]$）。
+由初等凸不等式 $\log x\le x-1$ 恒成立，每个样本均满足 $(\rho_t-1)-\log\rho_t\ge 0$；又因概率密度归一化有 $\mathbb{E}_{\pi_{\mathrm{old}}}[\rho_t]=\int \pi_\theta(a)\,da=1$，其期望严格无偏等于 $D_{\mathrm{KL}}(\pi_{\mathrm{old}}\Vert\pi_\theta)$（曲线对比见图 5）。例如 `rsl_rl` 在批平均 $k_3$ 超过目标散度（`desired_kl = 0.01`）的 2 倍时将学习率除以 1.5，低于 0.5 倍时乘以 1.5（夹紧在 $[10^{-5},10^{-2}]$）。
 
 ![k3 估计量曲线](../../assets/figures/ppo_k3_kl_estimator.svg)
 
@@ -174,6 +216,59 @@ $$
 $$
 
 当 $\sigma$ 为与状态无关的可学习参数向量时，$-c_H\mathcal{H}$ 对 $\sigma_j$ 的偏导为 $-c_H/\sigma_j$，仅施加扩张探索张力而不扭曲均值网络。但要注意两点前提：若 $\sigma$ 由网络随状态输出，熵梯度会回传该网络；若采样后执行动作被频繁硬限幅截断，实际动作分布已非高斯而式 (6) 仍按高斯算，会导致密度比系统性失真。
+
+??? derivation "完整推导：Schulman k3 近似 KL 非负无偏性与对角高斯微分熵闭式"
+    **步骤 1｜$k_3$ 估计器的逐样本非负性与全局无偏性（式 (4)）**：
+
+    考察光滑函数 $g(x) = (x - 1) - \log x$（$x > 0$）。其一阶导 $g'(x) = 1 - 1/x$、二阶导 $g''(x) = 1/x^2 > 0$，故 $g$ 严格凸且在唯一驻点 $x = 1$ 处取全局极小值 $g(1) = 0$。令 $x = \rho_t > 0$，立得逐样本恒非负：
+
+    $$
+    (\rho_t - 1) - \log\rho_t \ge 0,\qquad \forall\,\rho_t > 0
+    $$
+
+    再对旧策略分布 $\pi_{\mathrm{old}}(\cdot\mid u_t)$ 取期望。先算第一项的期望：
+
+    $$
+    \mathbb{E}_{a_t\sim\pi_{\mathrm{old}}}\big[\rho_t(\theta)\big]
+    =\int \pi_{\mathrm{old}}(a\mid u_t)\frac{\pi_\theta(a\mid u_t)}{\pi_{\mathrm{old}}(a\mid u_t)}\,da
+    =\int \pi_\theta(a\mid u_t)\,da = 1
+    $$
+
+    因此 $\mathbb{E}_{\pi_{\mathrm{old}}}[\rho_t - 1] = 0$，代入式 (4) 即得精确 KL 散度：
+
+    $$
+    \begin{aligned}
+    \widehat D_{\mathrm{KL}}^{(k_3)}
+    &=\mathbb{E}_{\pi_{\mathrm{old}}}\big[\rho_t - 1\big]
+    +\mathbb{E}_{\pi_{\mathrm{old}}}\!\left[\log\frac{\pi_{\mathrm{old}}(a_t\mid u_t)}{\pi_\theta(a_t\mid u_t)}\right] \\
+    &= D_{\mathrm{KL}}(\pi_{\mathrm{old}}\Vert\pi_\theta)
+    \end{aligned}
+    $$
+
+    **步骤 2｜对角高斯对数似然与微分熵闭式（式 (6)）**：
+
+    对 $d_a$ 维条件独立对角高斯策略，联合概率密度为各维一维高斯的乘积：
+
+    $$
+    \pi_\theta(a_t\mid u_t)
+    =\prod_{j=1}^{d_a}\frac{1}{\sqrt{2\pi\sigma_j^2}}
+    \exp\!\left(-\frac{(a_{t,j}-\mu_{\theta,j}(u_t))^2}{2\sigma_j^2}\right)
+    $$
+
+    两边取自然对数即得式 (6) 第一式（对应 `Normal(mean, std).log_prob(a).sum(dim=-1)`）。对 $\log\pi_\theta$ 取负期望，利用各维标准化二阶矩为 $1$（方差除以 $\sigma_j^2$）：
+
+    $$
+    \begin{aligned}
+    \mathcal{H}\big(\pi_\theta(\cdot\mid u_t)\big)
+    &= -\mathbb{E}_{a_t\sim\pi_\theta}\big[\log\pi_\theta(a_t\mid u_t)\big] \\
+    &= \frac{1}{2}\sum_{j=1}^{d_a}\Big[
+    \mathbb{E}\Big(\frac{(a_{t,j}-\mu_{\theta,j})^2}{\sigma_j^2}\Big)
+    +\log(2\pi\sigma_j^2)\Big] \\
+    &= \frac{1}{2}\sum_{j=1}^{d_a}\big(1 + \log(2\pi\sigma_j^2)\big)
+    \end{aligned}
+    $$
+
+    可见对角高斯熵仅显含标准差 $\sigma_j$（对 $-c_H\mathcal{H}$ 求偏导得 $-c_H/\sigma_j$），与均值网络 $\mu_\theta$ 无关。
 
 !!! example "单样本全链路数值手算（对齐图 3–图 5）"
     取单自由度算例：旧策略 $\mathcal{N}(0,1^2)$，实采动作 $a_t=0.8$，归一化优势 $\tilde A_t=+1.0$，回报目标 $\widehat R_t=2.0$，超参 $\epsilon=0.2$、$c_V=0.5$、$c_H=0.01$。

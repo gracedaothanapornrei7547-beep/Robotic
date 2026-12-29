@@ -3,7 +3,7 @@
 !!! abstract "本章定位"
     - **核心问题**：将[第 2 篇](静态平衡兼容线与误差动力学.md)的连续误差动力学 $\dot e=Ae+B\delta u$ 落地为 1 kHz 数字控制器：涵盖 Bryson 权重尺度、$8\times 8$ 增广矩阵指数精确 ZOH 离散、DARE 极点与多通道裕度验收、变腿长调度 $K_d(L)$ 与虚腿 VMC 映射。
     - **前置依赖**：[第 1 篇](系统构型与拉格朗日动力学建模.md) ｜ [第 2 篇](静态平衡兼容线与误差动力学.md) ｜ **双精度验证**：`code/projects/test_projects_and_eng.py`（教学参数离线验算，未绑定实机标定，装机前须重新辨识）。
-    - **符号约定**：$e=x-x_d=[\delta\theta,\delta\dot\theta,\delta s,\delta\dot s,\delta\phi,\delta\dot\phi]^{\mathrm T}$，$\delta u=[\delta T_w,\delta T_p]^{\mathrm T}$，实际下发 $u=u_d+\delta u$，$T_s=1\ \mathrm{ms}$。
+    - **符号约定**：$e=x-x_d=[\delta\theta,\delta\dot\theta,\delta s,\delta\dot s,\delta\phi,\delta\dot\phi]^T$，$\delta u=[\delta T_w,\delta T_p]^T$，实际下发 $u=u_d+\delta u$，$T_s=1\ \mathrm{ms}$。
 
 在数字控制器上，一个极易酿成真机失稳的习惯是“在连续域解出一个 $K_c$，然后直接把系数抄进 50 Hz 或 1 kHz 的离散中断里”。当控制周期拉长到 20 ms（50 Hz）时，拍内零阶保持（ZOH）引起的信号冻结效应会直接把连续最优增益 $K_c$ 的闭环极点推出单位圆外（最大极点模高达 $1.880571$，发散）；而即便在 1 kHz 下运行，一旦发生变腿长起蹲、虚腿 VMC 雅可比方向定义颠倒，或因通信与估计耗时超期导致有效周期漂移，名义“最优控制器”同样会瞬间崩溃。
 
@@ -15,8 +15,8 @@ LQR 通过二次代价函数权衡状态误差与力矩消耗：
 
 $$
 \begin{aligned}
-J_c &= \int_0^\infty\left(e^{\mathrm T}Q_ce+\delta u^{\mathrm T}R_c\delta u\right)dt \\
-J_d &= \sum_{k=0}^{\infty}\left(e_k^{\mathrm T}Q_de_k+\delta u_k^{\mathrm T}R_d\delta u_k\right)
+J_c &= \int_0^\infty\left(e^TQ_ce+\delta u^TR_c\delta u\right)dt \\
+J_d &= \sum_{k=0}^{\infty}\left(e_k^TQ_de_k+\delta u_k^TR_d\delta u_k\right)
 \end{aligned} \tag{1}
 $$
 
@@ -45,16 +45,16 @@ $$
 
 ---
 
-## 2. DARE 推导、周期敏感性与端到端算例
+## 2. DARE 推导、周期敏感性与端到端算例 {: .derivation-heading }
 
-设最优值函数 $V(e)=e^{\mathrm T}P_d e$，对 Bellman 方程右端 $\min_{\delta u}[e^{\mathrm T}Q_de+\delta u^{\mathrm T}R_d\delta u+(A_de+B_d\delta u)^{\mathrm T}P_d(A_de+B_d\delta u)]$ 求梯度置零（$R_d+B_d^{\mathrm T}P_dB_d\succ 0$）并回代，即得最优反馈律与离散代数 Riccati 方程（DARE）：
+设最优值函数 $V(e)=e^TP_d e$，对 Bellman 方程右端 $\min_{\delta u}[e^TQ_de+\delta u^TR_d\delta u+(A_de+B_d\delta u)^TP_d(A_de+B_d\delta u)]$ 求梯度置零（$R_d+B_d^TP_dB_d\succ 0$）并回代，即得最优反馈律与离散代数 Riccati 方程（DARE）：
 
 $$
 \begin{aligned}
-K_d &= \left(R_d+B_d^{\mathrm T}P_dB_d\right)^{-1}B_d^{\mathrm T}P_dA_d \\
+K_d &= \left(R_d+B_d^TP_dB_d\right)^{-1}B_d^TP_dA_d \\
 \delta u_k &= -K_d e_k \\
-P_d &= A_d^{\mathrm T}P_dA_d + Q_d \\
-    &\quad - A_d^{\mathrm T}P_dB_d\left(R_d+B_d^{\mathrm T}P_dB_d\right)^{-1}B_d^{\mathrm T}P_dA_d
+P_d &= A_d^TP_dA_d + Q_d \\
+    &\quad - A_d^TP_dB_d\left(R_d+B_d^TP_dB_d\right)^{-1}B_d^TP_dA_d
 \end{aligned} \tag{4}
 $$
 
@@ -71,15 +71,15 @@ $$
 
 $$
 \begin{aligned}
-K_d &\approx \begin{bmatrix} k_w^{\mathrm T} \\ k_p^{\mathrm T} \end{bmatrix} \\
+K_d &\approx \begin{bmatrix} k_w^T \\ k_p^T \end{bmatrix} \\
 k_w &= \big[\,-50.325723,\; -8.142296,\; -11.780815, \\
-    &\qquad\ -14.059375,\; -18.242661,\; -4.649377\,\big]^{\mathrm T} \\
+    &\qquad\ -14.059375,\; -18.242661,\; -4.649377\,\big]^T \\
 k_p &= \big[\,13.813084,\; 1.906854,\; 1.073186, \\
-    &\qquad\ 0.741066,\; -35.942516,\; -8.089034\,\big]^{\mathrm T}
+    &\qquad\ 0.741066,\; -35.942516,\; -8.089034\,\big]^T
 \end{aligned} \tag{5}
 $$
 
-给定状态误差 $e_k=[0.01,0.10,0.02,0.03,-0.01,-0.04]^{\mathrm T}$，逐项计算得 $u_k = -K_d e_k \approx [1.606483,\; -1.055498]^{\mathrm T}\ \mathrm{N\cdot m}$（有偏置时必须加回 $u_d$）。闭环极点为 $0.873792$、$0.985517$、$0.995539$、$0.995829$、$0.998752\pm 0.001049i$（图 3）——注意 1 ms 下极点天然贴近单位圆，最大模 $0.998752$ 对应时间常数 $-T_s/\ln 0.998752 \approx 0.80\ \mathrm{s}$（慢位移模态），判断快慢必须换算时间常数。
+给定状态误差 $e_k=[0.01,0.10,0.02,0.03,-0.01,-0.04]^T$，逐项计算得 $u_k = -K_d e_k \approx [1.606483,\; -1.055498]^T\ \mathrm{N\cdot m}$（有偏置时必须加回 $u_d$）。闭环极点为 $0.873792$、$0.985517$、$0.995539$、$0.995829$、$0.998752\pm 0.001049i$（图 3）——注意 1 ms 下极点天然贴近单位圆，最大模 $0.998752$ 对应时间常数 $-T_s/\ln 0.998752 \approx 0.80\ \mathrm{s}$（慢位移模态），判断快慢必须换算时间常数。
 
 ![1 ms 离散闭环极点与单位圆](../../assets/figures/wheel_leg_lqr3_poles.svg)
 
@@ -105,10 +105,10 @@ $$
 
 *图 4　轮力矩对腿角增益 $K_d(1,1)$ 随腿长的变化曲线：固定增益在伸腿位表现为明显欠增益。*
 
-最终落地时，轴向高度环支撑力 $F_l$ 与 LQR 摆动力矩 $T_p$ 组成虚拟广义力 $w_v = [F_l,\; T_p]^{\mathrm T}$。取虚拟坐标 $y=[L,\theta]^{\mathrm T}$ 对真实关节 $q_a$ 的雅可比 $J_v = \partial y / \partial q_a$（若方向反了须换逆转置），由虚功对偶得：
+最终落地时，轴向高度环支撑力 $F_l$ 与 LQR 摆动力矩 $T_p$ 组成虚拟广义力 $w_v = [F_l,\; T_p]^T$。取虚拟坐标 $y=[L,\theta]^T$ 对真实关节 $q_a$ 的雅可比 $J_v = \partial y / \partial q_a$（若方向反了须换逆转置），由虚功对偶得：
 
 $$
-\tau_a = J_v^{\mathrm T}w_v = J_v^{\mathrm T}\begin{bmatrix}F_l\\T_p\end{bmatrix} \tag{6}
+\tau_a = J_v^Tw_v = J_v^T\begin{bmatrix}F_l\\T_p\end{bmatrix} \tag{6}
 $$
 
 图 5 给出在线闭环全链路：任何硬限幅触发都会使实际虚拟力方向偏离指令并伴随高度环积分饱和风险，且整条链（采样→估计→调度→LQR→映射→下发）的最坏耗时必须严格小于 $1\ \mathrm{ms}$ 方可守住 1 kHz 有效频率（若超期至 $1.3\ \mathrm{ms}$，有效频率仅约 769 Hz，须按实际保持周期重算离散与极点）。

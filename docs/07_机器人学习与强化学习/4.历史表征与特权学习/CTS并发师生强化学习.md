@@ -120,7 +120,7 @@ $r_T=0.75$ 时仅需 $168.75\ \mathrm{MiB}$，相比纯学生环境（$r_T=0$ �
 
 ### 3.3 蒸馏损失为什么降不到零：条件方差分解
 
-看到 `L_latent` 停在 $0.05$ 降不下去就盲目加大蒸馏权重，是高频误区。令条件均值 $m(H_t)=\mathbb E[z_T\mid H_t]$，利用塔式期望消去交叉项 $\mathbb E[(z_S-m(H_t))^{\mathrm T}(m(H_t)-z_T)]=0$，式 (4) 严格分解为两项：
+看到 `L_latent` 停在 $0.05$ 降不下去就盲目加大蒸馏权重，是高频误区。令条件均值 $m(H_t)=\mathbb E[z_T\mid H_t]$，利用塔式期望消去交叉项 $\mathbb E[(z_S-m(H_t))^T(m(H_t)-z_T)]=0$，式 (4) 严格分解为两项：
 
 $$
 L_{\mathrm{latent}} = \frac{1}{D}\mathbb E\lVert z_S - m(H_t)\rVert_2^2 + \frac{1}{D}\mathbb E\,\mathrm{tr}\,\mathrm{Cov}(z_T\mid H_t)

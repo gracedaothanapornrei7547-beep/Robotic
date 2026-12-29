@@ -47,7 +47,7 @@ $$
 
 > **与线性 LQR 的关键区别**：在线性 LQR 中，阶段代价和动力学都在原点处完全齐次，一阶梯度项 $Q_x, Q_u$ 恒为零，因此只需传播二阶矩阵 $P_k$。而在非线性名义轨线 $(\bar x_k, \bar u_k)$ 处，它通常还不是最优轨线，梯度 $(V_x, Q_x, Q_u)$ 均非零，因此反向递推必须**同时维护一阶梯度向量与二阶 Hessian 矩阵**！
 
-## 2. 后向传播推导：DDP 二阶张量 vs Gauss–Newton iLQR
+## 2. 后向传播推导：DDP 二阶张量 vs Gauss–Newton iLQR {: .derivation-heading }
 
 记动力学一阶雅可比为 $f_x = \frac{\partial f}{\partial x}\big|_{\bar x_k, \bar u_k}$、$f_u = \frac{\partial f}{\partial u}\big|_{\bar x_k, \bar u_k}$，阶段代价梯度与 Hessian 为 $(\ell_x, \ell_u, \ell_{xx}, \ell_{ux}, \ell_{uu})$，以及下一拍价值函数的局部二阶近似 $V_{k+1}(\bar x_{k+1} + \delta x') \approx V_{k+1} + V_x^T \delta x' + \frac{1}{2}\delta x'^T V_{xx}\delta x'$（此处省略时间下标 $k+1$ 以免版面臃肿）。
 
@@ -71,6 +71,60 @@ $$
 
 - **完整 DDP（Differential Dynamic Programming）**：保留全部三项 $V_x \cdot f_{xx}, V_x \cdot f_{ux}, V_x \cdot f_{uu}$，具备严格的**局部二次收敛速率**；但需要计算动力学二阶张量（对 24 维四足系统极其昂贵），且当 $V_x \cdot f_{uu}$ 为负时可能破坏 $Q_{uu}$ 的正定性；
 - **Gauss–Newton iLQR**：==直接舍去全部动力学二阶张量项（只保留一阶雅可比 $f_x, f_u$）==。这样不仅免去了高维三阶导数计算，而且只要阶段代价与终端代价本身是凸二次型（$\ell_{uu} \succ 0,\; \ell_{xx} \succeq 0$），$Q_{uu} = \ell_{uu} + f_u^T V_{xx} f_u$ 就天然保持对称正定，与非线性最小二乘中的高斯—牛顿法完全同源！
+
+??? derivation "完整推导：Q 函数二阶链式展开与张量缩并项 Vx·fxx"
+    **步骤 1｜状态转移偏差的二阶 Taylor 展开**：
+
+    在名义点 $(\bar x_k, \bar u_k)$ 邻域内施加扰动 $(\delta x, \delta u)$，记：
+
+    $$
+    \delta x' = f(\bar x_k + \delta x, \bar u_k + \delta u) - \bar x_{k+1}
+    $$
+
+    对第 $i$ 个状态分量按 $(\delta x, \delta u)$ 展开至二阶：
+
+    $$
+    \begin{aligned}
+    \delta x'_i &= \big(f_x \delta x + f_u \delta u\big)_i
+    + \frac{1}{2}\delta x^T (\nabla_{xx}^2 f_i)\,\delta x \\
+    &\quad + \delta u^T (\nabla_{ux}^2 f_i)\,\delta x
+    + \frac{1}{2}\delta u^T (\nabla_{uu}^2 f_i)\,\delta u
+    + o(\|\delta z\|^2)
+    \end{aligned}
+    $$
+
+    其中 $\delta z = [\delta x^T, \delta u^T]^T$。
+
+    **步骤 2｜复合值函数 $V_{k+1}(f)$ 的二阶链式求和**：
+
+    将 $\delta x'$ 代入下一拍值函数二阶增量 $\Delta V_{k+1} \approx V_x^T \delta x' + \frac{1}{2}\delta x'^T V_{xx}\delta x'$。仅保留至 $(\delta x, \delta u)$ 二阶项时，二次型 $\frac{1}{2}\delta x'^T V_{xx}\delta x'$ 只需代入一阶部分 $\delta x' \approx f_x\delta x + f_u\delta u$，而一阶梯度项 $V_x^T \delta x'$ 则必须保留 $\delta x'$ 的二阶项：
+
+    $$
+    \begin{aligned}
+    V_x^T \delta x' &\approx V_x^T f_x \delta x + V_x^T f_u \delta u \\
+    &\quad + \frac{1}{2}\delta x^T(V_x \cdot f_{xx})\delta x
+    + \delta u^T(V_x \cdot f_{ux})\delta x \\
+    &\quad + \frac{1}{2}\delta u^T(V_x \cdot f_{uu})\delta u \\
+    \frac{1}{2}\delta x'^T V_{xx}\delta x' &\approx \frac{1}{2}\delta x^T(f_x^T V_{xx} f_x)\delta x
+    + \delta u^T(f_u^T V_{xx} f_x)\delta x \\
+    &\quad + \frac{1}{2}\delta u^T(f_u^T V_{xx} f_u)\delta u
+    \end{aligned}
+    $$
+
+    其中张量缩并记号定义为 $V_x \cdot f_{xx} \triangleq \sum_i (V_x)_i \nabla_{xx}^2 f_i$，$V_x \cdot f_{ux}$ 与 $V_x \cdot f_{uu}$ 同理。
+
+    **步骤 3｜合并阶段代价并解释 Gauss–Newton 截断原理**：
+
+    将阶段代价二阶展开：
+
+    $$
+    \begin{aligned}
+    \Delta\ell &\approx \ell_x^T\delta x + \ell_u^T\delta u + \frac{1}{2}\delta x^T\ell_{xx}\delta x \\
+    &\quad + \delta u^T\ell_{ux}\delta x + \frac{1}{2}\delta u^T\ell_{uu}\delta u
+    \end{aligned}
+    $$
+
+    与步骤 2 相加，按二次型矩阵逐块对比即得式 (2)。Gauss–Newton iLQR 舍去 $V_x \cdot f_{\cdot\cdot}$ 相当于把动力学在局部视为仿射映射（恰如非线性最小二乘略去 $\sum r_i \nabla^2 r_i$），只要 $\ell_{uu} \succ 0,\; \ell_{xx} \succeq 0$ 且终端 $V_{xx} \succeq 0$，通过归纳即全程保 $Q_{uu} \succ 0$ 与 $V_{xx} \succeq 0$。
 
 ### 2.2 局部最优反馈律与价值函数更新
 
@@ -129,6 +183,48 @@ $$
 
 需要特别注意：一旦使用了带 $\mu > 0$ 的正则表达式，式 (4) 必须使用上述未消元版本（将真实未正则化的 $Q_u, Q_{uu}, Q_{ux}$ 与正则化算出的 $k_k, K_k$ 代入计算 $V_x, V_{xx}$ 与 $\Delta V_1, \Delta V_2$），否则期待下降量会失真。
 
+??? derivation "完整推导：含正则化未消元回传式 (4) 与 ΔV1 / ΔV2 期望下降"
+    **步骤 1｜不预先消元代入任意仿射律 $\delta u = k_k + K_k\delta x$**：
+
+    设本拍实际采用的修正律为 $\delta u = k_k + K_k\delta x$（此时并不假定 $k_k = -Q_{uu}^{-1}Q_u$）。将其代入 $Q_k(\delta x, \delta u)$：
+
+    $$
+    \begin{aligned}
+    Q_k(\delta x, k_k + K_k\delta x)
+    &= Q_x^T\delta x + Q_u^T(k_k + K_k\delta x)
+    + \frac{1}{2}\delta x^T Q_{xx}\delta x \\
+    &\quad + (k_k + K_k\delta x)^T Q_{ux}\delta x \\
+    &\quad + \frac{1}{2}(k_k + K_k\delta x)^T Q_{uu}(k_k + K_k\delta x)
+    \end{aligned}
+    $$
+
+    按 $\delta x$ 的零次、一次与二次项合并（利用 $Q_{uu}^T = Q_{uu}$ 与标量转置不变性）：
+
+    $$
+    \begin{aligned}
+    \text{常数项} &= k_k^T Q_u + \frac{1}{2} k_k^T Q_{uu} k_k = \Delta V_{1,k} + \Delta V_{2,k} \\
+    \text{一次项} &= \delta x^T\big(Q_x + K_k^T Q_{uu} k_k + K_k^T Q_u + Q_{ux}^T k_k\big) \\
+    \text{二次项} &= \frac{1}{2}\delta x^T\big(Q_{xx} + K_k^T Q_{uu} K_k + K_k^T Q_{ux} + Q_{ux}^T K_k\big)\delta x
+    \end{aligned}
+    $$
+
+    即导出式 (4) 的全部未消元回传公式。
+
+    **步骤 2｜为什么 $\mu > 0$ 时禁止套用消元简式**：
+
+    仅当 $\mu = 0$ 时才有 $Q_u + Q_{uu}k_k = 0$ 与 $Q_{ux} + Q_{uu}K_k = 0$，从而使式 (4) 简并成 $V_x = Q_x + K_k^T Q_u$、$V_{xx} = Q_{xx} + K_k^T Q_{ux}$ 与 $\Delta V_{2,k} = -\frac{1}{2}\Delta V_{1,k}$。一旦注入 $\mu > 0$，则有 $Q_u + Q_{uu}k_k = -\mu k_k \neq 0$（对 $\tilde Q_{uu} = Q_{uu} + \mu I$），强行套用消元简式会丢失残差项从而扭曲 $V_x, V_{xx}$ 与 Armijo 期待下降预测（该差异已在 `test_ilqr_ddp_2step_and_pendulum` 中通过方向导数有限差分验证）。
+
+    **步骤 3｜$\tilde V_{xx} = V_{xx} + \mu I$ 对反馈阵 $K_k$ 的有界约束机理**：
+
+    若仅向输入 Hessian 注入 $\tilde Q_{uu} = Q_{uu} + \mu I$，当 $\mu \to \infty$ 时 $K_k \to 0$，前向滚动中的偏差按开环 $\delta x_{k+1} \approx f_x\delta x_k$ 自由放大。而当改为在状态通道注入 $\tilde V_{xx} = V_{xx} + \mu I$ 时：
+
+    $$
+    \tilde Q_{uu} = Q_{uu} + \mu f_u^T f_u, \qquad
+    \tilde Q_{ux} = Q_{ux} + \mu f_u^T f_x
+    $$
+
+    不仅 $\|k_k\| = \|\tilde Q_{uu}^{-1}Q_u\| \to 0$，而且当 $f_u$ 列满秩、$\mu$ 增大时，$K_k = -\tilde Q_{uu}^{-1}\tilde Q_{ux}$ 趋近于 $-(f_u^T f_u)^{-1} f_u^T f_x$（即最小化 $\|f_x\delta x + f_u\delta u\|^2$ 的局部轨道追踪增益），从而在抑制步长的同时积极把偏离状态拉回名义轨迹，避免长时域发散。
+
 ### 3.2 前向非线性推演与 Armijo 线搜索
 
 拿到反向传播输出序列 $\{k_k, K_k\}_{k=0}^{N-1}$ 后，固定初态 $\hat x_0 = x_0$，沿真实非线性动力学从 $k = 0$ 向 $N-1$ 做带局部闭环的前向滚动（Forward Rollout），并引入步长衰减因子 $\alpha \in (0, 1]$（典型回溯序列 $\{1, 0.5, 0.25, \dots\}$）：
@@ -144,13 +240,10 @@ $$
 
 注意，==前向推演中必须同时保留反馈项 $K_k(\hat x_k - \bar x_k)$==：如果只用开环修正 $\bar u_k + \alpha k_k$ 向前积分，任何一点非线性偏离都会在后续步数中无人纠偏地越滚越大；加入 $K_k \delta x$ 后，一旦实际状态偏离名义轨线，局部反馈立刻把状态拉回二阶展开有效邻域内。
 
-令预期代价变化为 $\Delta J_{\mathrm{exp}}(\alpha) = \alpha \Delta V_1 + \alpha^2 \Delta V_2$（在有效下降方向下严格为负）。当真实非线性代价下降 $\Delta J = J(x_0, \hat U) - J(x_0, \bar U)$ 满足 Armijo 充分下降条件（取 $c_1 \approx 10^{-4}$）：
+令预期代价变化为 $\Delta J_{\mathrm{exp}}(\alpha) = \alpha \Delta V_1 + \alpha^2 \Delta V_2$（在有效下降方向下严格为负）。当真实非线性代价变化 $\Delta J = J(x_0, \hat U) - J(x_0, \bar U)$ 满足纯 Armijo 充分下降条件（取 $c_1 \approx 10^{-4}$；由于 $\Delta J_{\mathrm{exp}}(\alpha) < 0$，等价于实际下降比值 $\Delta J / \Delta J_{\mathrm{exp}}(\alpha) \ge c_1$，不对超额下降设上界）：
 
 $$
-\begin{aligned}
-\Delta J &\le c_1 \big(\alpha \Delta V_1 + \alpha^2 \Delta V_2\big), \\
-\frac{\Delta J}{\Delta J_{\mathrm{exp}}(\alpha)} &\in [c_1,\; c_2]
-\end{aligned}
+\Delta J \le c_1 \big(\alpha \Delta V_1 + \alpha^2 \Delta V_2\big) = c_1 \Delta J_{\mathrm{exp}}(\alpha)
 $$
 
 即接受新轨迹 $(\hat X, \hat U)$ 并按策略减小阻尼 $\mu$；若所有候选 $\alpha$ 均未通过检验，则增大 $\mu$（缩小可信域）重做后向传播。

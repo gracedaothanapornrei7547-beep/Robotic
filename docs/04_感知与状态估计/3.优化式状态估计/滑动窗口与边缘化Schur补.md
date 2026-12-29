@@ -34,7 +34,7 @@ $$
 
 ### 2.1 分块高斯消元推导边际先验
 
-沿用右扰动约定，围绕当前滑窗基准点线性化后，Gauss-Newton 二次代价模型为 $F(\Delta x) \approx F_0 + g^{\mathsf T}\Delta x + \tfrac{1}{2}\Delta x^{\mathsf T} H \Delta x$，其驻点正规方程为 $H\Delta x = b$（其中 $b = -g$）。将变量增量为按“待边缘化 $m$”与“保留 $r$”重新排块（$\Delta x_m \in \mathbb{R}^{n_m},\; \Delta x_r \in \mathbb{R}^{n_r}$）：
+沿用右扰动约定，围绕当前滑窗基准点线性化后，Gauss-Newton 二次代价模型为 $F(\Delta x) \approx F_0 + g^T\Delta x + \tfrac{1}{2}\Delta x^T H \Delta x$，其驻点正规方程为 $H\Delta x = b$（其中 $b = -g$）。将变量增量为按“待边缘化 $m$”与“保留 $r$”重新排块（$\Delta x_m \in \mathbb{R}^{n_m},\; \Delta x_r \in \mathbb{R}^{n_r}$）：
 
 $$
 \begin{aligned}
@@ -42,7 +42,7 @@ $$
 \begin{bmatrix} \Delta x_m \\ \Delta x_r \end{bmatrix}
 &=
 \begin{bmatrix} b_m \\ b_r \end{bmatrix}, \\
-H_{rm} &= H_{mr}^{\mathsf T}
+H_{rm} &= H_{mr}^T
 \end{aligned}
 $$
 
@@ -89,7 +89,7 @@ $$
 
 ### 2.2 特征分解重构为标准求解器因子
 
-非线性优化库（如 Ceres、GTSAM）要求每个因子提供残差向量与雅可比矩阵，而不是直接输入 $(H_{\mathrm{prior}}, b_{\mathrm{prior}})$。为此对对称化后的 $\tilde H_{\mathrm{prior}} = \frac{1}{2}(H_{\mathrm{prior}} + H_{\mathrm{prior}}^{\mathsf T})$ 执行特征分解 $\tilde H_{\mathrm{prior}} = U\Lambda U^{\mathsf T}$（图 3）。
+非线性优化库（如 Ceres、GTSAM）要求每个因子提供残差向量与雅可比矩阵，而不是直接输入 $(H_{\mathrm{prior}}, b_{\mathrm{prior}})$。为此对对称化后的 $\tilde H_{\mathrm{prior}} = \frac{1}{2}(H_{\mathrm{prior}} + H_{\mathrm{prior}}^T)$ 执行特征分解 $\tilde H_{\mathrm{prior}} = U\Lambda U^T$（图 3）。
 
 ![先验因子特征分解重构流水线](../../assets/figures/sw_prior_reconstruct.svg)
 
@@ -99,8 +99,8 @@ $$
 
 $$
 \begin{aligned}
-J_{\mathrm{prior}} &= \Lambda^{1/2} U^{\mathsf T}, && J_{\mathrm{prior}}^{\mathsf T} J_{\mathrm{prior}} = \tilde H_{\mathrm{prior}},\\
-e_{\mathrm{prior},0} &= -\Lambda^{-1/2} U^{\mathsf T} b_{\mathrm{prior}}, && J_{\mathrm{prior}}^{\mathsf T} e_{\mathrm{prior},0} = -b_{\mathrm{prior}}.
+J_{\mathrm{prior}} &= \Lambda^{1/2} U^T, && J_{\mathrm{prior}}^T J_{\mathrm{prior}} = \tilde H_{\mathrm{prior}},\\
+e_{\mathrm{prior},0} &= -\Lambda^{-1/2} U^T b_{\mathrm{prior}}, && J_{\mathrm{prior}}^T e_{\mathrm{prior},0} = -b_{\mathrm{prior}}.
 \end{aligned} \tag{3}
 $$
 
@@ -112,6 +112,64 @@ $$
 
 其中 $\boxminus$ 为与右扰动列序匹配的流形差分。在数值实现上，严禁显式调用 `inv(Hmm)`，应通过 Cholesky 分解求解线性方程组 $H_{mm} X = H_{mr}$；若发现 $b_{\mathrm{prior}}$ 在被截断的零特征值方向存在非零分量，说明先验本身存在规范冲突。
 
+??? derivation "完整推导：Schur 补分块消元、边际协方差等价性与特征重构"
+    **步骤 1｜二次代价最小化视角下的 Schur 补消元（式 (1)）**：
+
+    将二次代理函数 $F(\Delta x_m, \Delta x_r) = \frac{1}{2}\Delta x^T H\Delta x - b^T\Delta x$ 按分块展开：
+
+    $$
+    \begin{aligned}
+    F(\Delta x_m, \Delta x_r)
+    &= \frac{1}{2}\Delta x_m^T H_{mm}\Delta x_m + \Delta x_r^T H_{rm}\Delta x_m \\
+    &\quad + \frac{1}{2}\Delta x_r^T H_{rr}\Delta x_r - b_m^T\Delta x_m - b_r^T\Delta x_r
+    \end{aligned}
+    $$
+
+    固定 $\Delta x_r$ 对 $\Delta x_m$ 求极小（因 $H_{mm}\succ 0$ 严格凸）：$\nabla_{\Delta x_m} F = H_{mm}\Delta x_m + H_{mr}\Delta x_r - b_m = 0$，解出最优消元表达 $\Delta x_m^* = H_{mm}^{-1}(b_m - H_{mr}\Delta x_r)$。代回第二分块行 $H_{rm}\Delta x_m^* + H_{rr}\Delta x_r = b_r$（或直接代回 $F$ 对 $\Delta x_r$ 求导）并利用 $H_{rm} = H_{mr}^T$，得缩减系统 $H_{\mathrm{prior}}\Delta x_r = b_{\mathrm{prior}}$，其中 $H_{\mathrm{prior}} = H_{rr} - H_{rm}H_{mm}^{-1}H_{mr}$、$b_{\mathrm{prior}} = b_r - H_{rm}H_{mm}^{-1}b_m$。
+
+    **步骤 2｜分块矩阵 LDU 分解证明边际协方差等价与信息单调性（式 (2)）**：
+
+    直接校验联合信息矩阵 $H = \Sigma^{-1} \succ 0$ 的对称分块 LDU 因式分解：
+
+    $$
+    \begin{bmatrix} H_{mm} & H_{mr} \\ H_{rm} & H_{rr} \end{bmatrix}
+    = \begin{bmatrix} I & 0 \\ H_{rm}H_{mm}^{-1} & I \end{bmatrix}
+    \begin{bmatrix} H_{mm} & 0 \\ 0 & H_{\mathrm{prior}} \end{bmatrix}
+    \begin{bmatrix} I & H_{mm}^{-1}H_{mr} \\ 0 & I \end{bmatrix}
+    $$
+
+    对上式两端求逆（左右三角因子均满秩且逆阵为负号下/上三角块）：
+
+    $$
+    \Sigma = H^{-1}
+    = \begin{bmatrix} I & -H_{mm}^{-1}H_{mr} \\ 0 & I \end{bmatrix}
+    \begin{bmatrix} H_{mm}^{-1} & 0 \\ 0 & H_{\mathrm{prior}}^{-1} \end{bmatrix}
+    \begin{bmatrix} I & 0 \\ -H_{rm}H_{mm}^{-1} & I \end{bmatrix}
+    $$
+
+    乘开右下角分块，立即得 $\Sigma_{rr} = H_{\mathrm{prior}}^{-1}$。同时，因 $H_{mm}\succ 0$ 蕴含 $H_{mm}^{-1}\succ 0$，对任意向量 $v\in\mathbb{R}^{n_r}$ 有：
+
+    $$
+    v^T(H_{rr} - H_{\mathrm{prior}})v = (H_{mr}v)^T H_{mm}^{-1}(H_{mr}v) \ge 0
+    $$
+
+    故严格成立 $H_{\mathrm{prior}} \preceq H_{rr}$（已由 `test_schur_complement_and_loop_closure` 与 `test_opt_preintegration_residual_and_schur_fillin_svd` 数值验证）。
+
+    **步骤 3｜特征截断重构先验因子（式 (3)）**：
+
+    对对称矩阵 $\tilde H_{\mathrm{prior}} = U\Lambda U^T$（$U$ 为正交特征向量阵，$U^T U = I$），将特征值大于阈值 $\varepsilon$ 的 $k$ 个有效模式记为 $(U_+, \Lambda_+)$（其中 $U_+^T U_+ = I_k$），其余数值零空间模式截断。取 $J_{\mathrm{prior}} = \Lambda_+^{1/2}U_+^T$ 与 $e_{\mathrm{prior},0} = -\Lambda_+^{-1/2}U_+^T b_{\mathrm{prior}}$，则：
+
+    $$
+    \begin{aligned}
+    J_{\mathrm{prior}}^T J_{\mathrm{prior}}
+    &= U_+\Lambda_+^{1/2}\Lambda_+^{1/2}U_+^T = U_+\Lambda_+ U_+^T \approx \tilde H_{\mathrm{prior}} \\
+    J_{\mathrm{prior}}^T e_{\mathrm{prior},0}
+    &= -U_+\Lambda_+^{1/2}\Lambda_+^{-1/2}U_+^T b_{\mathrm{prior}} = -U_+ U_+^T b_{\mathrm{prior}}
+    \end{aligned}
+    $$
+
+    当 $b_{\mathrm{prior}}$ 落在有效列空间 $\mathcal{R}(U_+)$ 内（无规范冲突）时，$U_+ U_+^T b_{\mathrm{prior}} = b_{\mathrm{prior}}$，即 $J_{\mathrm{prior}}^T e_{\mathrm{prior},0} = -b_{\mathrm{prior}}$。线性先验残差 $e_{\mathrm{prior}}(\Delta x_r) = e_{\mathrm{prior},0} + J_{\mathrm{prior}}\Delta x_r$ 的二次代价 $\frac{1}{2}\|e_{\mathrm{prior}}\|_2^2$ 对 $\Delta x_r$ 的海森阵与负梯度恰好严格复现 $(H_{\mathrm{prior}}, b_{\mathrm{prior}})$。
+
 ---
 
 ## 3. 长期滚动的两大暗礁：Fill-in 与 FEJ
@@ -120,10 +178,10 @@ $$
 
 当多帧保留状态 $x_1, x_2, x_3$ 彼此原本没有直接约束，但同时通过观测边连向同一枢纽老帧 $x_0$（星形图）时，对 $x_0$ 执行 Schur 消元会在保留块之间强行填入全连接非零项（Fill-in，图 4）：原本对角稀疏的 $H_{rr}$ 瞬间塌缩成一个稠密团（clique）。
 
-以精确数字说明威力：设 $x_0$ 带先验权 $10$，并分别以权 $10$ 的边连向互不相连的 $x_1, x_2, x_3$，即 $H_{mm} = 40,\; H_{rm} = [-10, -10, -10]^{\mathsf T},\; H_{rr} = 10 I_3$。代入式 (1) 得：
+以精确数字说明威力：设 $x_0$ 带先验权 $10$，并分别以权 $10$ 的边连向互不相连的 $x_1, x_2, x_3$，即 $H_{mm} = 40,\; H_{rm} = [-10, -10, -10]^T,\; H_{rr} = 10 I_3$。代入式 (1) 得：
 
 $$
-H_{\mathrm{prior}} = 10 I_3 - \frac{100}{40}\mathbf{1}\mathbf{1}^{\mathsf T} =
+H_{\mathrm{prior}} = 10 I_3 - \frac{100}{40}\mathbf{1}\mathbf{1}^T =
 \begin{bmatrix} 7.5 & -2.5 & -2.5 \\ -2.5 & 7.5 & -2.5 \\ -2.5 & -2.5 & 7.5 \end{bmatrix}
 $$
 
@@ -139,13 +197,52 @@ $$
 
 对于无磁力计、无 GPS 的纯 VIO，系统存在 4 维不可观零空间 $N(x)$：三维全局平移与绕重力轴的一维全局偏航角。对于任意线性化工作点 $x$，合法雅可比必须满足 $J(x) N(x) = 0$。
 
-然而在滑窗长期滚动中，旧边缘化先验的雅可比与零空间方向 $N(x_{\mathrm{lin}})$ 已经被式 (3) 冻结在过去的工作点 $x_{\mathrm{lin}}$ 上；若干步后保留帧已被更新至新状态 $x_{\mathrm{now}}$，新进入的视觉与 IMU 因子若直接在新工作点 $x_{\mathrm{now}}$ 求导，其零空间方向变成 $N(x_{\mathrm{now}})$。当新旧雅可比叠加进正规方程 $H = J_{\mathrm{old}}^{\mathsf T}J_{\mathrm{old}} + J_{\mathrm{new}}^{\mathsf T}J_{\mathrm{new}}$ 时，共同零空间退化为交集 $\{v : J_{\mathrm{old}}v = 0 \text{ 且 } J_{\mathrm{new}}v = 0\}$——==一旦两个工作点对应的零空间发生夹角偏转，原本完全不可观的全局偏航角上就会凭空冒出非零特征值（虚假可观信息）==，表现为偏航协方差虚假坍缩、估计轨迹逐步扭曲（图 5）。
+然而在滑窗长期滚动中，旧边缘化先验的雅可比与零空间方向 $N(x_{\mathrm{lin}})$ 已经被式 (3) 冻结在过去的工作点 $x_{\mathrm{lin}}$ 上；若干步后保留帧已被更新至新状态 $x_{\mathrm{now}}$，新进入的视觉与 IMU 因子若直接在新工作点 $x_{\mathrm{now}}$ 求导，其零空间方向变成 $N(x_{\mathrm{now}})$。当新旧雅可比叠加进正规方程 $H = J_{\mathrm{old}}^T J_{\mathrm{old}} + J_{\mathrm{new}}^T J_{\mathrm{new}}$ 时，共同零空间退化为交集 $\{v : J_{\mathrm{old}}v = 0 \text{ 且 } J_{\mathrm{new}}v = 0\}$——==一旦两个工作点对应的零空间发生夹角偏转，原本完全不可观的全局偏航角上就会凭空冒出非零特征值（虚假可观信息）==，表现为偏航协方差虚假坍缩、估计轨迹逐步扭曲（图 5）。
 
 ![FEJ 首次估计雅可比零空间对齐机理](../../assets/figures/sw_fej_nullspace_alignment.svg)
 
 *图 5　FEJ 零空间对齐：关闭 FEJ 时新旧工作点零空间错位并泄漏虚假可观信息（左）；开启 FEJ 后新因子沿用历史基点求导，强制新旧零空间共线（右）。*
 
 **FEJ（First-Estimate Jacobians）防线**：凡是已经参与过边缘化先验构建的状态变量，后续新因子在计算对其偏导时，一律锁定使用该变量首次线性化时的工作点 $x_{\mathrm{lin}}$ 来求雅可比 $J(x_{\mathrm{lin}})$；但**残差评估 $r(x_{\mathrm{now}})$ 仍采用最新状态，且状态照常迭代更新**。FEJ 本质上是以放弃少许局部线性化精度为代价，换取整个系统可观测性与零空间的一致性。
+
+??? derivation "完整推导：滑动窗口 FEJ 零空间一致性与星形 Fill-in 闭式"
+    **步骤 1｜星形图 Fill-in 闭式与谱特性推导（§3.1）**：
+
+    对节点 $[x_0; x_1, x_2, x_3]$ 构造含一元先验权 $10$ 与三条互不相连二元边的二次代价：
+
+    $$
+    F(x_0, x_1, x_2, x_3) = \frac{1}{2}\cdot 10\,x_0^2 + \frac{1}{2}\sum_{i=1}^3 10\,(x_i - x_0 - z_{0i})^2
+    $$
+
+    按 $x_0$（块 $m$）与 $x_r = [x_1, x_2, x_3]^T$（块 $r$）求二阶海森分块：
+
+    $$
+    H_{mm} = 10 + 3\times 10 = 40,\quad H_{rm} = -10\,\mathbf{1}_3,\quad H_{rr} = 10\,I_3
+    $$
+
+    其中 $\mathbf{1}_3 = [1, 1, 1]^T$，原 $H_{rr}$ 非对角块严格为零。代入式 (1) 计算 Schur 补：
+
+    $$
+    H_{\mathrm{prior}} = 10\,I_3 - (-10\,\mathbf{1}_3)\frac{1}{40}(-10\,\mathbf{1}_3^T) = 10\,I_3 - \frac{100}{40}\mathbf{1}_3\mathbf{1}_3^T
+    $$
+
+    直接检验其谱分解：$H_{\mathrm{prior}}\mathbf{1}_3 = (10 - 3\times 2.5)\mathbf{1}_3 = 2.5\,\mathbf{1}_3$；对任意满足 $\mathbf{1}_3^T v = 0$ 的正交向量有 $H_{\mathrm{prior}} v = 10\,v$。矩阵不仅保持正定（最小特征值 $2.5 > 0$），且非对角全变成 $-2.5$（共视节点团 Fill-in）。
+
+    **步骤 2｜无 FEJ 时零空间交集退化机理（§3.2）**：
+
+    设纯 VIO（或 2D 玩具位姿–路标图）的全局规范变换群生成矩阵为 $N(x)$（对应不可观的全局平移与绕重力偏航）。由于相对观测量在全局刚体变换下严格不变，在任意工作点 $x$ 处精确雅可比恒满足 $J(x)N(x) = 0$。
+
+    若旧因子（或先验）的雅可比 $J_{\mathrm{old}}$ 冻结在历史线性化点 $x_{\mathrm{lin}}$，而新因子雅可比 $J_{\mathrm{new}} = J(x_{\mathrm{now}})$ 在偏移后的新工作点 $x_{\mathrm{now}}$ 求导，则组合海森阵 $H = J_{\mathrm{old}}^T J_{\mathrm{old}} + J_{\mathrm{new}}^T J_{\mathrm{new}}$ 的二次型满足：
+
+    $$
+    v^T H v = \|J_{\mathrm{old}} v\|_2^2 + \|J_{\mathrm{new}} v\|_2^2 = 0 \iff v \in \ker(J_{\mathrm{old}}) \cap \ker(J_{\mathrm{new}})
+    $$
+
+    在平面 2-位姿 + 1-路标系统中（`test_schur_complement_and_loop_closure`），平移零空间与坐标无关故仍留在交集中；但偏航生成列含状态坐标项（如 $p_i^\perp, l^\perp$），当 $x_{\mathrm{now}} \neq x_{\mathrm{lin}}$ 时 $N_{\mathrm{yaw}}(x_{\mathrm{now}}) \not\parallel N_{\mathrm{yaw}}(x_{\mathrm{lin}})$。因偏航列无法同时正交于新旧两套行空间，交集维度从 $3$ 缩水为 $2$，对应偏航方向出现非零特征值（虚假可观信息）。
+
+    **步骤 3｜FEJ 强制零空间共线**：
+
+    当开启 FEJ、强制新因子仍在 $x_{\mathrm{lin}}$ 处对公共变量求雅可比时，$J_{\mathrm{new}}(x_{\mathrm{lin}}) N(x_{\mathrm{lin}}) = 0$ 与 $J_{\mathrm{old}} N(x_{\mathrm{lin}}) = 0$ 同时成立，因此 $N(x_{\mathrm{lin}}) \subseteq \ker(J_{\mathrm{old}}) \cap \ker(J_{\mathrm{new}})$ 严格保持（`test_schur_complement_and_loop_closure` 中关闭 FEJ 第 3 特征值 $> 10^{-3}$，开启 FEJ 前 3 个特征值均 $< 10^{-12}$）。
 
 ---
 
@@ -184,7 +281,7 @@ $$
 !!! warning "滑窗边缘化常见误区与红线"
     - **把 FAST-LIO2 的 `ikd-Tree` 局部点云地图混同于状态滑窗**：`ikd-Tree` 维护的是三维空间几何点，FAST-LIO2 本体是单帧 IEKF，并没有多帧状态滑窗与 Schur 补边缘化。
     - **移出最老帧时直接删节点和边**：瞬间丢弃全局先验锚定，使滑窗退化为自由漂移的相对链。
-    - **在 Schur 补中直接调用 `inv(Hmm)`**：病态矩阵下显式求逆极易破坏对称性，务必使用 Cholesky 线性求解并对称化 $\frac{1}{2}(H + H^{\mathsf T})$。
+    - **在 Schur 补中直接调用 `inv(Hmm)`**：病态矩阵下显式求逆极易破坏对称性，务必使用 Cholesky 线性求解并对称化 $\frac{1}{2}(H + H^T)$。
     - **误以为开启 FEJ 会冻结保留状态更新**：FEJ 仅冻结新因子的**雅可比求导基点**，残差计算与状态变量本身照常在最新工作点更新。
 
 ### 自测题

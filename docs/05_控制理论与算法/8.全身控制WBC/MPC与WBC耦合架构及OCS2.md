@@ -47,7 +47,7 @@ $$
 
 步态调度器按相位 $\varphi_i(t) = \operatorname{frac}(t/T + \delta_i)$ 与占空比 $\beta$ 产出接触掩码 $c_i = \mathbb{I}(\varphi_i < \beta)$。在摆腿生成上，两条路线各司其职：13D Convex MPC 不含关节变量，由并行 Raibert 启发式落足点 $p_{\mathrm{land}} = p_{\mathrm{nom}} + \frac{1}{2}T_{\mathrm{stance}}v + k_v(v - v_{\mathrm{ref}})$ 与三次多项式插值独立摆腿；而 24D NMPC 直接在优化变量里自带 $(q_j, v_j)$，通过足端速度约束与高度跟踪在满足全局动量守恒的同时统一规划落足位置。
 
-## 3. 核心数学桥梁：NMPC 五类参考向 WBC 三大任务的转换
+## 3. 核心数学桥梁：NMPC 五类参考向 WBC 三大任务的转换 {: .derivation-heading }
 
 高层 NMPC 吐出五类参考量 $(h_{\mathrm{com}}^d,\; q_b^d,\; q_j^d,\; F_c^d,\; v_j^d)$，既无机身加速度也没给关节力矩。中层 WBC 翻译这五类参考时遵循一条铁律——==**求值点分离原则**：所有期望参考右端在“期望构型 $(q^d, \dot q^d)$”上求值，而 WBC 动力学硬约束与雅可比左端必须在“最新实测状态 $(\hat q, \hat{\dot q})$”上求值==。
 

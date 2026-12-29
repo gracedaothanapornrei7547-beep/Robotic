@@ -67,7 +67,7 @@ $$
 
 ### 2.2 左法向投影与 `CT_SIGN` 符号铁律
 
-设最近参考路点为 $(x_0,y_0)$、单位切向 $\hat t=[\cos\psi,\sin\psi]^{\mathrm T}$，逆时针旋转 $90^\circ$ 得左法向单位向量 $\hat n_L=[-\sin\psi,\cos\psi]^{\mathrm T}$。前轴相对路径的左偏距离为：
+设最近参考路点为 $(x_0,y_0)$、单位切向 $\hat t=[\cos\psi,\sin\psi]^T$，逆时针旋转 $90^\circ$ 得左法向单位向量 $\hat n_L=[-\sin\psi,\cos\psi]^T$。前轴相对路径的左偏距离为：
 
 $$
 e_{\mathrm{left}} = -(x_f-x_0)\sin\psi + (y_f-y_0)\cos\psi

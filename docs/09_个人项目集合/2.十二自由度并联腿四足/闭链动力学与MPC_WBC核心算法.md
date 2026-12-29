@@ -7,11 +7,11 @@
 
 面对并联五杆闭链，如果直接套用串联机械臂的齐次变换连乘，不仅会漏算 8 个被动相对角的速度与向心偏置 $b_p$，更会在 `FR`/`BL` 左手镜像腿上因为漏乘 $\det(S_i)=-1$ 而让关节前馈反向；而在全身优化端，把 $\tau_a\in\mathbb{R}^{12}$ 直接留在 QP 变量里会让 LDLT 分解耗时膨胀近三倍。
 
-本篇沿“闭链隐函数映射 → Jourdain 虚功约化 → 13 态 SRBD-MPC → 30×38 WeightedWbc → 定长 ADMM 求解器”逐阶展开零跳步数学推导，彻底打通从双圆几何交点到 12 轴电机前馈力矩的算法链路。
+本篇按“正文骨架 + 折叠完整推导”逐阶展开闭链至电机力矩的数学链路，贯通“闭链隐函数映射 → Jourdain 虚功约化 → 13 态 SRBD-MPC → 30×38 WeightedWbc → 定长 ADMM 求解器”。
 
 ---
 
-## 1. 五连杆闭链运动学、一二阶隐函数映射与镜像法则
+## 1. 五连杆闭链运动学、一二阶隐函数映射与镜像法则 {: .derivation-heading }
 
 将 8 个被动关节精确消元并映射到机身系，需要从平面五杆双圆求交与斜轴升维出发，依次导出多支路解析逆解、一二阶约束雅可比及镜像腿伪向量法则。
 
@@ -35,14 +35,15 @@ $$
 展开旋转矩阵 $R_u(\theta_3)$ 与斜轴列偏导（$c=\cos\theta_3,\; s=\sin\theta_3,\; v=1-c$）：
 
 $$
-\begin{aligned}
-R_u(\theta_3) &= \begin{bmatrix}
+R_u(\theta_3) = \begin{bmatrix}
 c + k_x^2 v & -k_z s & k_x k_z v \\
 k_z s & c & -k_x s \\
 k_x k_z v & k_x s & c + k_z^2 v
-\end{bmatrix} \\
-\frac{\partial p^L}{\partial\theta_3} &= u \times p^L = \begin{bmatrix} -k_z p_y^L \\ k_z p_x^L - k_x p_z^L \\ k_x p_y^L \end{bmatrix}
-\end{aligned}
+\end{bmatrix}
+$$
+
+$$
+\frac{\partial p^L}{\partial\theta_3} = u \times p^L = \begin{bmatrix} -k_z p_y^L \\ k_z p_x^L - k_x p_z^L \\ k_x p_y^L \end{bmatrix}
 $$
 
 由于 $p_{\mathrm{2D}}=[x_L,0,z_L]^T$ 第二分量为零，FK 仅需计算第 1、3 列共 6 个有效矩阵元。
@@ -121,9 +122,99 @@ $$
 
 FL 腿默认站立目标 $(0, +0.05, -0.23)\ \mathrm{m}$ 为**相对髋部的机身 FLU 坐标**（即相对髋心 $(+0.201, +0.102, 0)\ \mathrm{m}$ 横向外扩 $+0.05\ \mathrm{m}$、下探 $-0.23\ \mathrm{m}$），经 $S_{\mathrm{FL}}=\operatorname{diag}(+1,-1,-1)$ 映射至局部腿系 $p_d = (0, -0.05, +0.23)\ \mathrm{m}$ 后代入 §1.2 IK，双精度验算得（与 `wbc_verify` 3/9 一致）：$(\theta_3,\theta_1,\theta_2)=(14.091^\circ, 25.972^\circ, 137.474^\circ)$、$\det M=-0.025477$、$J_{pa}=[[-0.8086, +0.8086],[+0.8086, -0.8086]]$；在 $(\omega_3,\omega_1,\omega_2)=(0.5, 1.5, -1.0)\ \mathrm{rad/s}$ 下 $b_p = (-0.876883, +0.876883)\ \mathrm{rad/s^2}$，证明高速摆腿时闭链二阶偏置不可忽略。
 
+??? derivation "完整推导：闭链一二阶导数 bp / adrift 展开与镜像腿伪向量法则"
+    **步骤 1｜一阶闭链正交消元与雅可比构造**：
+
+    设主动杆倾角为 $\theta_1,\theta_2$、从动杆绝对倾角为 $\alpha_1,\alpha_2$，定义平面逆时针 $90^\circ$ 算子 $v^\perp = [-v_z, v_x]^T$，定长杆 $r=\ell[\cos\theta,\sin\theta]^T$ 满足 $\dot r = r^\perp\dot\theta$。对闭链几何环路 $r_{OA}+r_{AB}=r_{OC}+r_{CB}$ 求一阶时间导数：
+
+    $$
+    r_{OA}^\perp\omega_1 + r_{AB}^\perp\dot\alpha_1 = r_{OC}^\perp\omega_2 + r_{CB}^\perp\dot\alpha_2
+    $$
+
+    记闭链平行四边形有向面积 $\det M = r_{AB,x}r_{CB,z} - r_{AB,z}r_{CB,x}$，利用正交消元恒等式：
+
+    $$
+    \begin{aligned}
+    r_{CB}\cdot r_{CB}^\perp &= 0, & r_{CB}\cdot r_{AB}^\perp &= \det M \\
+    r_{AB}\cdot r_{AB}^\perp &= 0, & r_{AB}\cdot r_{CB}^\perp &= -\det M
+    \end{aligned}
+    $$
+
+    分别左点乘 $r_{CB}^T$ 与 $r_{AB}^T$ 精确消去另一被动角速率（代码中作 $|\det M|\ge 10^{-6}$ 保护）：
+
+    $$
+    \begin{aligned}
+    (\det M)\,\dot\alpha_1 &= -(r_{CB}\cdot r_{OA}^\perp)\omega_1 + (r_{CB}\cdot r_{OC}^\perp)\omega_2 \\
+    (\det M)\,\dot\alpha_2 &= -(r_{AB}\cdot r_{OA}^\perp)\omega_1 + (r_{AB}\cdot r_{OC}^\perp)\omega_2
+    \end{aligned}
+    $$
+
+    整理即得 $J_\alpha$ 与相对被动角雅可比 $J_{pa} = J_\alpha - I_2$（式 (1)）。
+
+    **步骤 2｜二阶闭链求导、向心偏置与平面足端导数**：
+
+    对一阶速度环路再求导并代入 $\frac{d}{dt}(r^\perp) = -r\dot\theta$：
+
+    $$
+    \begin{aligned}
+    r_{OA}^\perp\ddot\theta_1 - r_{OA}\omega_1^2 &+ r_{AB}^\perp\ddot\alpha_1 - r_{AB}\dot\alpha_1^2 \\
+    &= r_{OC}^\perp\ddot\theta_2 - r_{OC}\omega_2^2 + r_{CB}^\perp\ddot\alpha_2 - r_{CB}\dot\alpha_2^2
+    \end{aligned}
+    $$
+
+    将角加速度项留在左端、向心项移至右端，记闭链向心残差 $c_{\mathrm{loop}}$ 并点乘 $r_{CB}^T, r_{AB}^T$ 消元（$r_{AB}\cdot r_{CB}^\perp=-\det M$ 与右端负号抵消）：
+
+    $$
+    \begin{aligned}
+    c_{\mathrm{loop}} &= r_{OA}\omega_1^2 + r_{AB}\dot\alpha_1^2 - r_{OC}\omega_2^2 - r_{CB}\dot\alpha_2^2 \\
+    b_p &= \frac{1}{\det M}\begin{bmatrix} r_{CB}\cdot c_{\mathrm{loop}} \\ r_{AB}\cdot c_{\mathrm{loop}} \end{bmatrix}
+    \end{aligned}
+    $$
+
+    对平面足端 $L = r_{OA} + k r_{AB}$ 求一、二阶导数，得速度、2D 雅可比及纯向心漂移加速度：
+
+    $$
+    \begin{aligned}
+    v_{L,\mathrm{2D}} &= \omega_1 r_{OA}^\perp + k\dot\alpha_1 r_{AB}^\perp \\
+    J_{L,\mathrm{2D}} &= \begin{bmatrix} r_{OA}^\perp + k J_{\alpha,11} r_{AB}^\perp & k J_{\alpha,12} r_{AB}^\perp \end{bmatrix} \\
+    a_{L,\mathrm{2D}} &= -\omega_1^2 r_{OA} + k\big(b_{p,1} r_{AB}^\perp - \dot\alpha_1^2 r_{AB}\big)
+    \end{aligned}
+    $$
+
+    **步骤 3｜三维局部漂移加速度展开**：
+
+    将 $v_{L,\mathrm{2D}}, a_{L,\mathrm{2D}}$ 补零 $y$ 分量升维为 $v_{L,\mathrm{3D}}, a_{L,\mathrm{3D}}$。对 $p^L = R_u(\theta_3)p_{\mathrm{2D}}$ 求导（记 $\omega_3 = \dot\theta_3 u$，利用 $\dot R_u = [\omega_3]_\times R_u$）：
+
+    $$
+    \dot p^L = \omega_3 \times p^L + R_u(\theta_3) v_{L,\mathrm{3D}}
+    $$
+
+    再次求导并置主动角加速度 $\ddot q_a = 0$（$\dot\omega_3 = 0$ 且 $\ddot\theta_1=\ddot\theta_2=0$）：
+
+    $$
+    \begin{aligned}
+    a_{\mathrm{drift}}^{\mathrm{loc}} &= \omega_3 \times \dot p^L + \dot R_u(\theta_3) v_{L,\mathrm{3D}} + R_u(\theta_3) a_{L,\mathrm{3D}} \\
+    &= \omega_3\times(\omega_3\times p^L) + 2\omega_3\times(R_u v_{L,\mathrm{3D}}) + R_u a_{L,\mathrm{3D}}
+    \end{aligned}
+    $$
+
+    **步骤 4｜镜像腿伪向量法则逐分量证明**：
+
+    设对角反射阵 $S_i = \operatorname{diag}(s_x, s_y, s_z)$（$s_{(\cdot)}\in\{\pm 1\}$，$S_i^T = S_i^{-1} = S_i$）。对任意 $a,b\in\mathbb{R}^3$，展开叉乘第 1 分量：
+
+    $$
+    \begin{aligned}
+    \big[(S_i a)\times(S_i b)\big]_x &= (s_y a_y)(s_z b_z) - (s_z a_z)(s_y b_y) \\
+    &= (s_y s_z)(a\times b)_x = (s_x s_y s_z) s_x (a\times b)_x \\
+    &= (\det S_i)\big[S_i(a\times b)\big]_x
+    \end{aligned}
+    $$
+
+    同理 $y, z$ 分量亦成立，故 $(S_i a)\times(S_i b) = (\det S_i) S_i(a\times b)$。极向量按 $S_i$ 变换，而角速度、转轴等伪向量须左乘 $(\det S_i) S_i$，代入即得 `FR` / `BL` 的 $u_{\theta_3}^B$ 与 $a_{\mathrm{plane}}^B$ 解析符号。
+
 ---
 
-## 2. 18-DoF 闭链约化动力学（`ReducedDynamics`）
+## 2. 18-DoF 闭链约化动力学（`ReducedDynamics`） {: .derivation-heading }
 
 为了在不求解 8 个未知闭链内约束反力 $\lambda$ 的前提下建立精确动力学，取 26 维树状坐标 $q_{26}=[p_b,\theta_b,q_a,q_p]^T$ 并构造切空间投影阵 $T\in\mathbb{R}^{26\times 18}$ 与二阶偏置 $b_t\in\mathbb{R}^{26}$（图 2）：
 
@@ -180,12 +271,13 @@ A_d &= I_{13} + \Delta t\begin{bmatrix}
 0 & 0 & 0 & 0 & e_z \\
 0 & 0 & 0 & 0 & 0
 \end{bmatrix} \\
-B_d &= \Delta t\begin{bmatrix}
-0 & 0 & 0 & 0 \\
-0 & 0 & 0 & 0 \\
-I_W^{-1}[r_0]_\times & I_W^{-1}[r_1]_\times & I_W^{-1}[r_2]_\times & I_W^{-1}[r_3]_\times \\
-\frac{1}{m}I_3 & \frac{1}{m}I_3 & \frac{1}{m}I_3 & \frac{1}{m}I_3 \\
-0 & 0 & 0 & 0
+B_d &= \begin{bmatrix} B_{d,0} & B_{d,1} & B_{d,2} & B_{d,3} \end{bmatrix} \\
+B_{d,i} &= \Delta t\begin{bmatrix}
+0 \\
+0 \\
+I_W^{-1}[r_i]_\times \\
+\frac{1}{m}I_3 \\
+0
 \end{bmatrix}
 \end{aligned}
 $$
@@ -216,9 +308,100 @@ $$
 
 在 $Q_{p_z}=500 \gg R_{f_z}=2\times 10^{-6}$ 的权重比与 $10^{-2}$ 容差下，优化器把垂向修正前移导致 $+7.08\ \mathrm{N}$ 偏置；该参考力送入下层 500 Hz `WeightedWbc` 后，由精确浮动基硬等式与软力跟踪权重（$w_z=1$）自动消化收敛至 $113.01\ \mathrm{N}$。
 
+??? derivation "完整推导：17 刚体四级解析累加与 SRBD-MPC 凝聚/160 行约束矩阵"
+    **步骤 1｜17 刚体平面 2D 与局部 3D 链式递推**：
+
+    给定连杆起点 $(p_0, J_{p0}, v_{p0}, a_{p0,\mathrm{drift}})$、绝对倾角 $\phi$（含导数 $\dot\phi, j_\phi, b_\phi$）与质心距 $\ell_c$，取 $d=[\cos\phi,\sin\phi]^T$ 与 $d^\perp=[-\sin\phi,\cos\phi]^T$，质心 2D 运动学为：
+
+    $$
+    \begin{aligned}
+    r_{c,\mathrm{2D}} &= p_0 + \ell_c d \\
+    J_{c,\mathrm{2D}} &= J_{p0} + \ell_c d^\perp j_\phi \\
+    a_{c,\mathrm{drift,2D}} &= a_{p0,\mathrm{drift}} + \ell_c(b_\phi d^\perp - \dot\phi^2 d)
+    \end{aligned}
+    $$
+
+    经 $R_{\theta_3}$ 升维至局部 3D：2D $(x,z)$ 正角 $+\phi$ 按右手定则绕局部 $-Y$ 轴旋转，故局部平面转轴 $e_{\mathrm{pl}}^{\mathrm{loc}} = R_{\theta_3}[0,-1,0]^T$、连杆姿态 $R_{\mathrm{link}}^{\mathrm{loc}} = R_{\theta_3}R_y(-\phi)$，叠加斜轴科氏项后的局部角速度雅可比与角漂移为：
+
+    $$
+    \begin{aligned}
+    J_\omega^{\mathrm{loc}} &= \begin{bmatrix} u & j_{\phi,1} e_{\mathrm{pl}}^{\mathrm{loc}} & j_{\phi,2} e_{\mathrm{pl}}^{\mathrm{loc}} \end{bmatrix} \\
+    \alpha_{\mathrm{drift}}^{\mathrm{loc}} &= b_\phi e_{\mathrm{pl}}^{\mathrm{loc}} + \omega_3\times(\dot\phi e_{\mathrm{pl}}^{\mathrm{loc}})
+    \end{aligned}
+    $$
+
+    **步骤 2｜机身 FLU 变换与世界 ENU 四级累加**：
+
+    极向量 $(p_c, v_c, a_{\mathrm{drift}}, J_v)$ 左乘 $S_i$，伪向量 $(\omega_c, \alpha_{\mathrm{drift}}, J_\omega)$ 左乘 $(\det S_i)S_i$；世界姿态采用正交相似变换 $R_{W,k} = R_{WB}(S_i R_{\mathrm{link}}^{\mathrm{loc}} S_i)$（因 $(\det S_i)^2=1$，镜像腿仍严格保右手性）。记 $r_k^W = R_{WB}p_{c,k}^B$、$I_k^W = R_{W,k} I_{k,\mathrm{diag}} R_{W,k}^T$，向 $(\bar M, \bar h)$ 累加：
+
+    $$
+    \begin{aligned}
+    J_{v,k}^W &= \begin{bmatrix} I_3 & -[r_k^W]_\times & R_{WB} J_{v,k}^B \end{bmatrix} \\
+    J_{\omega,k}^W &= \begin{bmatrix} 0 & I_3 & R_{WB} J_{\omega,k}^B \end{bmatrix} \\
+    \bar M &\mathrel{+}= m_k(J_{v,k}^W)^T J_{v,k}^W + (J_{\omega,k}^W)^T I_k^W J_{\omega,k}^W \\
+    \bar h &\mathrel{+}= m_k(J_{v,k}^W)^T(a_{\mathrm{drift},k}^W - g^W) \\
+    &\quad + (J_{\omega,k}^W)^T(I_k^W\alpha_{\mathrm{drift},k}^W + \omega_k^W\times I_k^W\omega_k^W)
+    \end{aligned}
+    $$
+
+    随后由 12 颗 RS02 减速器（$N=7.75$）的转子动能 $T_{\mathrm{rot}} = \frac{1}{2}\sum_{j=1}^{12} I_r(N\dot q_{a,j})^2$ 对主动关节索引 6–17 对角元叠加 $I_r N^2 = 0.0060\ \mathrm{kg\cdot m^2}$ 并对称化 $\bar M$。
+
+    **步骤 3｜SRBD-MPC 下三角凝聚矩阵与二次代价展开**：
+
+    沿时域 $H=8$ 递推 $x_k = A_d^k x_0 + \sum_{j=0}^{k-1} A_d^{k-1-j} B_d u_j$，堆叠 $X = A_{\mathrm{qp}}x_0 + B_{\mathrm{qp}}U$：
+
+    $$
+    \begin{aligned}
+    A_{\mathrm{qp}} &= \begin{bmatrix} A_d \\ A_d^2 \\ \vdots \\ A_d^8 \end{bmatrix} \\
+    B_{\mathrm{qp}} &= \begin{bmatrix}
+    B_d & 0 & \cdots & 0 \\
+    A_d B_d & B_d & \cdots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    A_d^7 B_d & A_d^6 B_d & \cdots & B_d
+    \end{bmatrix}
+    \end{aligned}
+    $$
+
+    代入二次追踪代价 $\frac{1}{2}\big((X-X_{\mathrm{ref}})^T Q_{\mathrm{big}}(X-X_{\mathrm{ref}}) + U^T R_{\mathrm{big}} U\big)$，略去与 $U$ 无关的常数项，即得稠密 Hessian $P = B_{\mathrm{qp}}^T Q_{\mathrm{big}} B_{\mathrm{qp}} + R_{\mathrm{big}}$ 与梯度 $q = B_{\mathrm{qp}}^T Q_{\mathrm{big}}(A_{\mathrm{qp}}x_0 - X_{\mathrm{ref}})$。
+
+    **步骤 4｜160 行支撑/摆动约束矩阵与前向欧拉滞后展开**：
+
+    每步每腿装配 $5\times 3$ 约束块（共 $5\times 4\times 8 = 160$ 行），支撑腿锁单边推力 $f_z\in[0,200]\ \mathrm{N}$ 与四棱摩擦锥，摆动腿前 3 行锁零且后 2 行置 $[-1,1]$ 永真占位（防误判等式行）：
+
+    $$
+    \begin{aligned}
+    \begin{bmatrix} 0 \\ -\infty \\ -\infty \\ -\infty \\ -\infty \end{bmatrix}
+    &\le
+    \begin{bmatrix}
+    0 & 0 & 1 \\
+    1 & 0 & -\mu \\
+    -1 & 0 & -\mu \\
+    0 & 1 & -\mu \\
+    0 & -1 & -\mu
+    \end{bmatrix}
+    \begin{bmatrix} f_x \\ f_y \\ f_z \end{bmatrix}
+    \le
+    \begin{bmatrix} 200 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \\
+    \begin{bmatrix} 0 \\ 0 \\ 0 \\ -1 \\ -1 \end{bmatrix}
+    &\le
+    \begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+    0 & 0 & 0 \\
+    0 & 0 & 0
+    \end{bmatrix}
+    \begin{bmatrix} f_x \\ f_y \\ f_z \end{bmatrix}
+    \le
+    \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1 \\ 1 \end{bmatrix}
+    \end{aligned}
+    $$
+
+    在步态零速静站下，前向欧拉给出 $v_{z,1} = v_{z,0} + \Delta t(F_{z,0}/m - g)$，故 $p_{z,1} = p_{z,0}+\Delta t\,v_{z,0}$ 完全不含 $F_{z,0}$，直至 $p_{z,2}$ 才体现 $F_{z,0}$ 作用，配合高 $Q_{p_z}$ 权重导致首步推力偏高约 $7.08\ \mathrm{N}$。
+
 ---
 
-## 4. 30×38 `WeightedWbc` 推导（500 Hz）
+## 4. 30×38 `WeightedWbc` 推导（500 Hz） {: .derivation-heading }
 
 利用式 (2) 驱动行等式解析消去 $\tau_a\in\mathbb{R}^{12}$，将决策变量由 42 维压缩至 $x=[\dot v_{18};\; f_c^W]^T\in\mathbb{R}^{30}$，使稠密 LDLT 分解计算量降至 $(30/42)^3 \approx 0.364$ 倍。
 
@@ -259,7 +442,7 @@ $$
 
 ---
 
-## 5. 定长零堆分配 ADMM QP 求解器（`AdmmQpSolver<N,M>`）
+## 5. 定长零堆分配 ADMM QP 求解器（`AdmmQpSolver<N,M>`） {: .derivation-heading }
 
 两层 QP 共用同一个编译期定长 ADMM 求解器（图 5）。引入分裂变量 $z=Ax$ 与指示函数 $\mathcal{I}_{[l,u]}(z)$，在近端主变量子问题中添加 $\frac{\sigma}{2}\|x-x^k\|_2^2$（$\sigma>0$）：
 
@@ -284,6 +467,61 @@ $$
 | `WeightedWbc`（500 Hz） | (30, 38) | 250 | 1e-5 | 10.0 / 200.0 | 1e-3 / 1e-3 | $r_p < 0.05,\; r_d < 1.0$ |
 
 Python 实算站立工况下，`WeightedWbc` 冷启动 30 步收敛（热启动降至 20 步），`SrbdMpc` 10 步达标。
+
+??? derivation "完整推导：ADMM 近端 x-子问题求导、LDLT 正定性与盒式闭式投影"
+    **步骤 1｜指示函数分裂与增广拉格朗日构造**：
+
+    针对标准凸 QP $\min_x \frac{1}{2}x^T P x + q^T x\ \text{s.t.}\ l\le Ax\le u$，引入分裂变量 $z = Ax\in\mathbb{R}^M$ 与凸指示函数 $\mathcal{I}_{[l,u]}(z)$（箱内为 0，箱外为 $+\infty$）。按 $|u_i-l_i|<10^{-9}$ 自动划分等式/不等式惩罚向量 $\rho\in\mathbb{R}_{>0}^M$，构造增广拉格朗日函数：
+
+    $$
+    \begin{aligned}
+    L_\rho(x, z, y) &= \tfrac{1}{2}x^T P x + q^T x + \mathcal{I}_{[l,u]}(z) \\
+    &\quad + y^T(Ax - z) \\
+    &\quad + \tfrac{1}{2}(Ax - z)^T\operatorname{diag}(\rho)(Ax - z)
+    \end{aligned}
+    $$
+
+    **步骤 2｜近端 $x$-子问题求导与单次 LDLT 严格正定性证明**：
+
+    在 $x$-子问题中添加近端正则项 $\frac{\sigma}{2}\|x - x^k\|_2^2$（$\sigma>0$），对 $\tilde x$ 求梯度并令 $\nabla_x L_\rho = 0$：
+
+    $$
+    \begin{aligned}
+    P\tilde x + q + \sigma(\tilde x - x^k) &+ A^T y^k \\
+    + A^T\operatorname{diag}(\rho)(A\tilde x - z^k) &= 0
+    \end{aligned}
+    $$
+
+    合并 $\tilde x$ 系数即得（记 $H = P + \sigma I_N + A^T\operatorname{diag}(\rho)A$）：
+
+    $$
+    H\,\tilde x = \sigma x^k - q + A^T(\rho\odot z^k - y^k)
+    $$
+
+    由于 $P\succeq 0$、$A^T\operatorname{diag}(\rho)A\succeq 0$ 且 $\sigma>0$，对任意非零向量 $v\in\mathbb{R}^N$ 展开二次型：
+
+    $$
+    \begin{aligned}
+    v^T H v &= v^T P v + \sigma\|v\|_2^2 + \|\rho^{1/2}\odot(Av)\|_2^2 \\
+    &\ge \sigma\|v\|_2^2 > 0
+    \end{aligned}
+    $$
+
+    因此 $H$ 严格对称正定且单次求解内完全恒定，只需在进入循环前执行一次 $O(N^3)$ LDLT 分解，后续每步仅需 $O(N^2)$ 三角回代。
+
+    **步骤 3｜过松弛 $z$-子问题配方与盒式闭式投影**：
+
+    计算过松弛变量 $\tilde z^{k+1} = \alpha A\tilde x^{k+1} + (1-\alpha)z^k$（$\alpha=1.6$），在 $z\in[l,u]$ 上对二次目标配成完全平方：
+
+    $$
+    \begin{aligned}
+    z^{k+1} &= \arg\min_{z\in[l,u]}\; y^{k,T}(\tilde z^{k+1} - z) + \tfrac{1}{2}\sum_{i=1}^M \rho_i(\tilde z_i^{k+1} - z_i)^2 \\
+    &= \arg\min_{z\in[l,u]}\; \tfrac{1}{2}\sum_{i=1}^M \rho_i\!\left(z_i - \Big(\tilde z_i^{k+1} + \frac{y_i^k}{\rho_i}\Big)\right)^2 \\
+    &= \operatorname{clip}\!\big(\tilde z^{k+1} + y^k\oslash\rho,\; l,\; u\big)
+    \end{aligned}
+    $$
+
+    随后同步执行对偶上升 $y^{k+1} = y^k + \rho\odot(\tilde z^{k+1} - z^{k+1})$ 与主变量更新 $x^{k+1} = \tilde x^{k+1}$。
 
 ![ADMM 定长求解器循环与收敛特性](../../assets/figures/closed_mpc_wbc_6_admm.svg)
 

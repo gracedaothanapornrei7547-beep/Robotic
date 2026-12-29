@@ -97,7 +97,7 @@ export function mkdocsCompatPlugin(md: MarkdownIt): void {
     const openToken = state.push('html_block', '', 0)
     openToken.map = [startLine, startLine + 1]
     if (isDetails) {
-      openToken.content = `<details class="details custom-block"${isOpen ? ' open' : ''}>\n<summary>${escapeHtml(title)}</summary>\n`
+      openToken.content = `<details class="details custom-block ${mappedType}"${isOpen ? ' open' : ''}>\n<summary>${escapeHtml(title)}</summary>\n`
     } else {
       openToken.content = `<div class="custom-block ${mappedType}">\n<p class="custom-block-title">${escapeHtml(title)}</p>\n`
     }

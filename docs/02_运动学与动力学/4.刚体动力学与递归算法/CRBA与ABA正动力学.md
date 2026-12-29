@@ -76,6 +76,52 @@ $$
 
 *图 1　CRBA 算法两步走：自叶向根累加复合惯量 $\mathcal{I}_i^C$（左），沿祖先链逐级回传力旋量填列 $M(q)$（右）*
 
+??? derivation "完整推导：CRBA 动能聚合合同变换与祖先链回传填列"
+    **步骤 1｜运动链传递记号与复合刚体惯量 $\mathcal{I}_i^C$（导出式 (1)）**：
+
+    对节点 $j$ 及其父节点 $p(j)$，空间速度变换矩阵 $X_j$ 将父系速度映至子系（$v_j = X_j v_{p(j)}$）。记 $X_{m\to a}$ 为从祖先 $a$ 到后代 $m$ 的合成运动变换（单步时 $X_{j\to p(j)} = X_j$，跨级满足 $X_{m\to k} = X_{m\to i} X_{i\to k}$）。由虚功率不变性 $f_a^T v_a = f_m^T v_m = f_m^T X_{m\to a} v_a$，将力旋量从 $m$ 回传至祖先 $a$ 必须使用转置 $X_{m\to a}^T$。
+
+    记以连杆 $i$ 为根的子树为 $\mathcal{S}_i$。当锁定 $\mathcal{S}_i$ 内部所有后代关节时，子树内任意连杆 $m \in \mathcal{S}_i$ 均随 $i$ 刚性运动，满足 $v_m = X_{m\to i} v_i$。将子树总动能合并为关于 $v_i$ 的二次型：
+
+    $$
+    T_{\mathcal{S}_i}
+    = \frac{1}{2}\sum_{m\in\mathcal{S}_i} v_m^T \mathcal{I}_m v_m
+    = \frac{1}{2}v_i^T \Big(\sum_{m\in\mathcal{S}_i} X_{m\to i}^T \mathcal{I}_m X_{m\to i}\Big) v_i
+    = \frac{1}{2}v_i^T \mathcal{I}_i^C v_i
+    $$
+
+    按子节点 $j\in\mathrm{children}(i)$ 分解 $\mathcal{S}_i = \{i\} \cup \bigcup_j \mathcal{S}_j$，并利用 $X_{m\to i} = X_{m\to j} X_j$，即得逆拓扑递归式 (1)：
+
+    $$
+    \mathcal{I}_i^C = \mathcal{I}_i + \sum_{j\in\mathrm{children}(i)} X_j^T \mathcal{I}_j^C X_j
+    $$
+
+    **步骤 2｜总动能二次型展开证明祖先链填列公式（式 (2)）**：
+
+    对开链树上任意连杆 $m$，其空间速度为祖先链（记 $a\preceq m$ 表示 $a$ 是 $m$ 的祖先或 $m$ 本身）各关节速度的叠加：$v_m = \sum_{a\preceq m} X_{m\to a} S_a \dot q_a$。将其代入整机总动能：
+
+    $$
+    T = \frac{1}{2}\sum_{m=1}^n v_m^T \mathcal{I}_m v_m
+    = \frac{1}{2}\sum_{k=1}^n \sum_{i=1}^n \dot q_k \dot q_i
+    \Big(\sum_{m:\, k\preceq m,\, i\preceq m} S_k^T X_{m\to k}^T \mathcal{I}_m X_{m\to i} S_i\Big)
+    $$
+
+    与广义动能 $T = \frac{1}{2}\dot q^T M(q)\dot q$ 逐项比对系数，分为两种拓扑情形：
+
+    - **分支无关情形**：若关节 $k$ 与 $i$ 分处不同树枝（互不为祖先），则不存在同时以 $k, i$ 为祖先的连杆 $m$，求和集合为空，故 $M_{ki}(q) \equiv 0$。
+    - **祖先耦合情形**：若 $k$ 是 $i$ 的祖先（$k \preceq i$），则“同时以后代包含 $k$ 与 $i$”的连杆集合恰好是子树 $\mathcal{S}_i$。提取组合变换 $X_{m\to k}^T = X_{i\to k}^T X_{m\to i}^T$ 移出求和号：
+
+    $$
+    \begin{aligned}
+    M_{ki}
+    &= \sum_{m\in\mathcal{S}_i} S_k^T X_{i\to k}^T X_{m\to i}^T \mathcal{I}_m X_{m\to i} S_i \\
+    &= S_k^T X_{i\to k}^T \Big(\sum_{m\in\mathcal{S}_i} X_{m\to i}^T \mathcal{I}_m X_{m\to i}\Big) S_i
+    = S_k^T X_{i\to k}^T \mathcal{I}_i^C S_i
+    \end{aligned}
+    $$
+
+    令 $F = \mathcal{I}_i^C S_i$，沿祖先链每向上退一步执行 $F \leftarrow X_m^T F$ 并在关节 $k$ 处做内积 $M_{ki} = S_k^T F$，即同步实现上式与对称填充 $M_{ik} = M_{ki}$（已由 `test_aba_projection_nullspace_armature_and_3r` 在 3R 链上校验 $\frac{1}{2}\dot q^T M_{\mathrm{CRBA}}\dot q = \frac{1}{2}\sum v_m^T\mathcal{I}_m v_m$）。
+
 ### 2.3 树形分支稀疏性：为什么四足腿间耦合恒为零
 
 式 (2) 的回传路径仅经过当前关节的祖先，这立刻推导出一条**与姿态无关的结构定理**：==若关节 $i$ 与关节 $j$ 在运动学树上互不为祖先（分处不同分支），则 $M_{ij}(q) \equiv 0$==。
@@ -137,7 +183,87 @@ f_i &= \underbrace{\bigl(\mathcal{I}_i^A - U_i d_i^{-1} U_i^T\bigr)}_{\bar{\math
 \end{aligned}\tag{5}
 $$
 
-式 (5) 中的 $\bar{\mathcal{I}}_i$ 即为空间向量版的 **Schur 补**（满足 $\bar{\mathcal{I}}_i S_i = 0$，表示沿着本关节轴 $S_i$ 方向的运动已被完全“放行”，不再向上游传递刚性阻抗）。随后用 $X_i^T$ 把 $f_i$ 传回父连杆累加 $\mathcal{I}_{p(i)}^A \mathrel{+}= X_i^T \bar{\mathcal{I}}_i X_i$ 与 $p_{p(i)}^A \mathrel{+}= X_i^T \bar p_i$，父节点保持同形式方程，归纳严格闭合！
+式 (5) 中的 $\bar{\mathcal{I}}_i$ 即为空间向量版的 **Schur 补**（当 $I_{a,i}=0$ 时严格满足 $\bar{\mathcal{I}}_i S_i = 0$，表示沿着本关节轴 $S_i$ 方向的运动已被完全“放行”，不再向上游传递刚性阻抗）。随后用 $X_i^T$ 把 $f_i$ 传回父连杆累加 $\mathcal{I}_{p(i)}^A \mathrel{+}= X_i^T \bar{\mathcal{I}}_i X_i$ 与 $p_{p(i)}^A \mathrel{+}= X_i^T \bar p_i$，父节点保持同形式方程，归纳严格闭合！
+
+??? derivation "完整推导：ABA 6D 铰接体 Schur 补归纳闭包与零阻抗证明"
+    **步骤 1｜运动学分解、转子反射惯量并入与 $\ddot q_i$ 求解（导出式 (4)）**：
+
+    假设连杆 $i$ 的下游后代已完成消元，满足铰接体仿射关系 $f_i = \mathcal{I}_i^A a_i + p_i^A$。将空间加速度分解为由父系传导的已知偏置项 $a_i' := X_i a_{p(i)} + c_i$（其中 $c_i = \operatorname{crm}(v_i)S_i\dot q_i$）与本关节未知加速项：
+
+    $$
+    a_i = a_i' + S_i\ddot q_i
+    $$
+
+    在计入电机转子反射惯量 $I_{a,i} = I_{r,i}N_i^2$ 时，电机施加于关节轴的总驱动力矩同时平衡子树刚体广义力 $S_i^T f_i$ 与转子加速惯性矩 $I_{a,i}\ddot q_i$，即 $\tau_i = S_i^T f_i + I_{a,i}\ddot q_i$。将 $f_i = \mathcal{I}_i^A(a_i' + S_i\ddot q_i) + p_i^A$ 代入：
+
+    $$
+    \tau_i = \big(S_i^T \mathcal{I}_i^A S_i + I_{a,i}\big)\ddot q_i + S_i^T\mathcal{I}_i^A a_i' + S_i^T p_i^A
+    $$
+
+    定义 $U_i := \mathcal{I}_i^A S_i$、轴向等效惯量 $d_i := S_i^T U_i + I_{a,i} > 0$（由后文 $\mathcal{I}_i^A \succ 0$ 及 $I_{a,i} \ge 0$ 保证严格正定）与净力矩 $u_i := \tau_i - S_i^T p_i^A$。移项即得 $\ddot q_i = d_i^{-1}(u_i - U_i^T a_i')$。
+
+    **步骤 2｜回代消去 $\ddot q_i$ 导出 $(\bar{\mathcal{I}}_i, \bar p_i)$ 与归纳闭包（导出式 (5)）**：
+
+    将 $\ddot q_i = d_i^{-1}(u_i - U_i^T a_i')$ 代回 $f_i = \mathcal{I}_i^A a_i' + U_i\ddot q_i + p_i^A$，合并含 $a_i'$ 的线性项与常数偏置项：
+
+    $$
+    \begin{aligned}
+    f_i
+    &= \mathcal{I}_i^A a_i' + U_i d_i^{-1}(u_i - U_i^T a_i') + p_i^A \\
+    &= \big(\mathcal{I}_i^A - U_i d_i^{-1} U_i^T\big)a_i' + \big(p_i^A + U_i d_i^{-1}u_i\big)
+    \end{aligned}
+    $$
+
+    记 $\bar{\mathcal{I}}_i := \mathcal{I}_i^A - U_i d_i^{-1} U_i^T$ 并代入 $a_i' = X_i a_{p(i)} + c_i$：
+
+    $$
+    f_i = \bar{\mathcal{I}}_i X_i a_{p(i)} + \underbrace{\big(p_i^A + \bar{\mathcal{I}}_i c_i + U_i d_i^{-1}u_i\big)}_{\bar p_i}
+    $$
+
+    对父连杆 $p(i)$ 列写牛顿-欧拉平衡，将所有子连杆的反作用力旋量通过 $X_i^T$ 回传累加：
+
+    $$
+    \begin{aligned}
+    \mathcal{I}_{p(i)}^A
+    &= \mathcal{I}_{p(i)} + \sum_{i\in\mathrm{children}(p(i))} X_i^T \bar{\mathcal{I}}_i X_i \\
+    p_{p(i)}^A
+    &= \operatorname{crf}(v_{p(i)})\mathcal{I}_{p(i)} v_{p(i)} - f_{\mathrm{ext},p(i)} + \sum_{i\in\mathrm{children}(p(i))} X_i^T \bar p_i
+    \end{aligned}
+    $$
+
+    由此 $f_{p(i)} = \mathcal{I}_{p(i)}^A a_{p(i)} + p_{p(i)}^A$ 保持完全同构形式，数学归纳法从叶到根严格闭合。
+
+    **步骤 3｜零阻抗性质 $\bar{\mathcal{I}}_i S_i = 0$ 与含 `armature` 推广**：
+
+    直接右乘关节轴 $S_i$（单自由度时 $U_i^T S_i = S_i^T U_i$）：
+
+    $$
+    \bar{\mathcal{I}}_i S_i
+    = \mathcal{I}_i^A S_i - U_i d_i^{-1}(U_i^T S_i)
+    = U_i \Big(1 - \frac{S_i^T U_i}{S_i^T U_i + I_{a,i}}\Big)
+    = \frac{I_{a,i}}{d_i} U_i
+    $$
+
+    当无转子反射惯量（$I_{a,i} = 0$）时，$\bar{\mathcal{I}}_i S_i = 0$ 严格成立，说明自由关节轴完全不向上游传递刚性阻抗；当存在转子反射惯量（$I_{a,i} > 0$）时，仅余衰减后的转子耦合比例 $\frac{I_{a,i}}{d_i} U_i$ 传向上游。
+
+    **步骤 4｜半正定性 $\bar{\mathcal{I}}_i \succeq 0$ 归纳证明**：
+
+    叶节点物理空间惯量 $\mathcal{I}_i \succ 0$。归纳假设 $\mathcal{I}_i^A \succ 0$，则由加权 Cauchy-Schwarz 不等式，对任意 6D 向量 $z\in\mathbb{R}^6$ 与 $S_i$ 有：
+
+    $$
+    (z^T U_i)^2
+    = (z^T \mathcal{I}_i^A S_i)^2
+    \le (z^T \mathcal{I}_i^A z)\,(S_i^T \mathcal{I}_i^A S_i)
+    \le d_i\,(z^T \mathcal{I}_i^A z)
+    $$
+
+    其中最后一步利用了 $d_i = S_i^T \mathcal{I}_i^A S_i + I_{a,i} \ge S_i^T \mathcal{I}_i^A S_i > 0$。于是：
+
+    $$
+    z^T \bar{\mathcal{I}}_i z = z^T \mathcal{I}_i^A z - \frac{(z^T U_i)^2}{d_i} \ge 0
+    $$
+
+    故 $\bar{\mathcal{I}}_i \succeq 0$（对一般 $k$ 维关节矩阵 $d_i = S_i^T \mathcal{I}_i^A S_i + I_{a,i} \succ 0$ 同理由 Schur 补半正定性成立），进而合同变换 $X_i^T \bar{\mathcal{I}}_i X_i \succeq 0$，保证父节点 $\mathcal{I}_{p(i)}^A \succ 0$ 沿整棵树恒成立（已由 `test_aba_projection_nullspace_armature_and_3r` 在 3R 链上校验 $\bar{\mathcal{I}}_i S_i = 0$、$\lambda_{\min}(\bar{\mathcal{I}}_i) \ge 0$ 及含 `armature` 等价性）。
 
 ### 3.3 ABA 三趟 $O(n)$ 扫掠流水线
 
