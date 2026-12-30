@@ -1,6 +1,6 @@
 # SO(3)、SE(3) 与李代数局部扰动
 
-!!! abstract "本章定位"
+!!! abstract "本篇定位"
     - **核心问题**：三维旋转与刚体位姿被非线性正交约束限制在弯曲流形上，无法直接进行欧氏加法或简单求导；如何在平坦切空间（李代数）里计算无约束微调量，再精确卷回流形并导出一致的解析 Jacobian？
     - **前置与下游**：承接 [矩阵求导、链式法则与泰勒展开](../2.微积分与矩阵求导/矩阵求导与泰勒展开.md)；直通 [正运动学与 DH 参数](../../02_运动学与动力学/1.刚体与串联运动学/正运动学与DH参数.md)、[旋量理论与指数积 PoE 正运动学](../../02_运动学与动力学/1.刚体与串联运动学/旋量理论与指数积PoE正运动学.md)、[牛顿欧拉与 RNEA](../../02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md)、[单刚体动力学 SRBD](../../02_运动学与动力学/5.浮动基座与接触动力学/单刚体动力学SRBD.md) 与 [误差状态卡尔曼滤波（ESKF）](../../04_感知与状态估计/1.滤波式状态估计/误差状态卡尔曼滤波ESKF.md)。
     - **代码验证**：`code/math_foundations/test_math_foundations.py`（`test_so3_se3_and_point_to_plane_jacobian`、`test_so3_se3_jacobians_bch_and_wrench`）。
@@ -19,9 +19,9 @@ $$
 R^T R = I_3, \qquad \det(R) = +1
 $$
 
-对矩阵做线性加法 $R + \Delta R$ 会沿切线方向直接穿出曲面，哪怕增量只有 $0.15\,\mathrm{rad}$，正交误差就已高达 $3.3\%$，行列式也偏离了 $+1$。同样地，如果改用三参数欧拉角做常规线性减法 $\Theta_1 - \Theta_2$，又会在俯仰角接近 $\pm 90^\circ$ 时撞上万向节锁死（Gimbal Lock），且角速度根本不等于欧拉角时间导数。
+对矩阵做线性加法 $R + \Delta R$ 会沿切线方向直接穿出曲面，哪怕增量只有 $0.15\,\mathrm{rad}$，正交误差 $\|\tilde R^T\tilde R - I_3\|_F$ 就已达 $0.033$ 量级（§4.2 算例 $0.1526\,\mathrm{rad}$ 时为 $0.03295$），行列式也膨胀到 $1.0233$。同样地，如果改用三参数欧拉角做常规线性减法 $\Theta_1 - \Theta_2$，又会在俯仰角接近 $\pm 90^\circ$ 时撞上万向节锁死（Gimbal Lock），且角速度根本不等于欧拉角时间导数。
 
-现代机器人状态估计（ESKF、LIO/VIO）与现代运动学（旋量理论与指数积 PoE）遵循一条统一的几何范式：**在平坦的切空间（李代数 $\mathfrak{so}(3)$ / $\mathfrak{se}(3)$）里构造无约束微调量与概率分布，再用指数映射 $\operatorname{Exp}$ 把切向量严格卷回李群流形上做乘法更新**。
+先把一句容易说过头的话说准：指数映射 $\operatorname{Exp}$ 是满射——每个旋转都能写成某个旋转向量的指数；但它不是单射，$\phi$ 与 $\phi + 2\pi\hat u$ 给出同一个旋转。所以「用切空间就没有奇异」只对了一半：万向节那种坐标奇异确实没了，但对数映射在转角 $\pi$ 处的轴符号二义、左右雅可比在转角为 $2\pi$ 非零整数倍处的退化都还在（§3.3–§3.4），只是被推到了离工作点更远的地方。现代机器人状态估计（ESKF、LIO/VIO）与现代运动学（旋量理论与指数积 PoE）遵循一条统一的几何范式：**在平坦的切空间（李代数 $\mathfrak{so}(3)$ / $\mathfrak{se}(3)$）里构造无约束微调量与概率分布，再用指数映射 $\operatorname{Exp}$ 把切向量严格卷回李群流形上做乘法更新**。
 
 ## 2. 坐标系约定与 Hat / Vee 算子
 
@@ -100,7 +100,7 @@ $$
 
 *图 1　多坐标系齐次变换链按相邻下标消去，逆变换须将平移矢量投影回局部系，6D 旋量跨系搬移由伴随矩阵式 (1) 完成。*
 
-对应地，在 [牛顿欧拉与 RNEA](../../02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 与 [CRBA 与 ABA 正动力学](../../02_运动学与动力学/4.刚体动力学与递归算法/CRBA与ABA正动力学.md) 中，6D 空间速度在连杆间的 Featherstone 变换阵本质上即为式 (1) 的 $\operatorname{Ad}_{T_{BA}}$（仅注意 Featherstone 采用先角后线 $[\omega^T, v^T]^T$ 分量顺序，对接时需做行/列置换）。对于 6D 空间力旋量（Wrench），设 $T = T_{AB}$ 将运动旋量由 $B$ 系映至 $A$ 系（$v_A = \operatorname{Ad}_{T_{AB}} v_B$），由虚功不变性 $f_B^T v_B = f_A^T v_A = f_A^T \operatorname{Ad}_{T_{AB}} v_B$ 导出双向变换：$A \to B$ 为 $f_B = \operatorname{Ad}_{T_{AB}}^T f_A$，而反向 $B \to A$（与速度变换同向）则按逆转置变换，即 $f_A = \operatorname{Ad}_{T_{AB}}^{-T} f_B = \operatorname{Ad}_{T_{BA}}^T f_B$。
+对应地，在 [牛顿欧拉与 RNEA](../../02_运动学与动力学/4.刚体动力学与递归算法/牛顿欧拉与RNEA.md) 与 [CRBA 与 ABA 正动力学](../../02_运动学与动力学/4.刚体动力学与递归算法/CRBA与ABA正动力学.md) 中，6D 空间速度在连杆间的 Featherstone 变换阵与式 (1) 的伴随矩阵同源，但不能只做行/列置换就直接套：Featherstone 采用先角后线 $[\omega^T, v^T]^T$ 顺序，且其线量是「与刚体固连的坐标系原点处的速度」这类空间向量定义，与本文先线后角的 $\xi = [\rho^T, \theta^T]^T$ 在原点选取上也可能差一层。对接时先拿一个已知位姿做数值对拍，确认置换与原点定义都对，再进递推。对于 6D 空间力旋量（Wrench），设 $T = T_{AB}$ 将运动旋量由 $B$ 系映至 $A$ 系（$v_A = \operatorname{Ad}_{T_{AB}} v_B$），由虚功不变性 $f_B^T v_B = f_A^T v_A = f_A^T \operatorname{Ad}_{T_{AB}} v_B$ 导出双向变换：$A \to B$ 为 $f_B = \operatorname{Ad}_{T_{AB}}^T f_A$，而反向 $B \to A$（与速度变换同向）则按逆转置变换，即 $f_A = \operatorname{Ad}_{T_{AB}}^{-T} f_B = \operatorname{Ad}_{T_{BA}}^T f_B$。
 
 ### 3.2 泊松运动学方程与角速度坐标转换
 
@@ -199,7 +199,7 @@ $$
 
 *图 3　指数映射 $\operatorname{Exp}$ 将切空间步长严格卷回 $SO(3)$ 流形，而一阶截断沿切线穿出流形引起尺度畸变。*
 
-> 注意对数映射的两处边界：$\theta \to 0$ 时用小角泰勒展开 $\theta/(2\sin\theta) \approx \frac{1}{2}(1 + \theta^2/6)$（并在 $\arccos$ 前将 $\frac{\operatorname{tr}(R)-1}{2}$ 限幅至 $[-1,1]$）；$\theta \to \pi$ 时 $\sin\theta \to 0$ 且转轴符号出现二义性，工程上需从 $R + I_3$ 的最大模列提取转轴，且 $\operatorname{Log}$ 只返回主值 $\theta \in [0, \pi]$。
+> 注意对数映射的两处边界：$\theta \to 0$ 时用小角泰勒展开 $\theta/(2\sin\theta) \approx \frac{1}{2}(1 + \theta^2/6)$（并在 $\arccos$ 前将 $\frac{\operatorname{tr}(R)-1}{2}$ 限幅至 $[-1,1]$）；$\theta \to \pi$ 时 $\sin\theta \to 0$ 且转轴符号出现二义性，工程上需从 $R + I_3$ 的最大模列提取转轴，且 $\operatorname{Log}$ 只返回主值 $\theta \in [0, \pi]$。还有一层数值上的事：$\arccos$ 在自变量接近 $\pm1$ 时导数发散，迹里一点浮点误差会被放大成转角误差；更稳的写法是 $\theta = \operatorname{atan2}\!\left(\frac{1}{2}\|(R-R^T)^\vee\|_2,\, \frac{\operatorname{tr}(R)-1}{2}\right)$，分子分母同时用上，小角与近 $\pi$ 两端条件数都更好。
 
 ### 3.4 左右雅可比、BCH 近似与 SE(3) 点面残差 Jacobian
 
@@ -226,7 +226,7 @@ $$
 \tag{5}
 $$
 
-仅当 $\|\phi\| \to 0$ 时 $J_r(\phi) \approx I_3$；在 IMU 预积分与大转角因子图残差求导中，必须完整保留 $J_r^{-1}(\phi)$。
+仅当 $\|\phi\| \to 0$ 时 $J_r(\phi) \approx I_3$；在 IMU 预积分与大转角因子图残差求导中，必须完整保留 $J_r^{-1}(\phi)$。式 (5) 的余项是 $O(\|\delta\phi\|^2)$，但系数随 $\phi$ 变化：$\theta = \|\phi\|$ 接近 $2\pi$ 的非零整数倍时 $J_r$ 退化、$J_r^{-1}$ 发散（$\theta = 0$ 处 $J_r = I_3$，不退化），一阶近似随之失效；同时左端取的是主值 $\operatorname{Log}$，复合旋转的主值转角跨过 $\pi$ 时分支会跳，近似式默认没跨。
 
 ??? derivation "完整推导：左右雅可比 Jl / Jr / Jr⁻¹ 幂级数闭合求和与 BCH 一阶近似"
     **步骤 1｜左雅可比幂级数按奇偶幂闭合求和**：
@@ -337,7 +337,7 @@ $$
 
 #### SE(3) 指数映射与点到平面残差 Jacobian
 
-在 $SE(3)$ 上，对 6 维向量 $\delta\xi = [\delta\rho^T, \delta\theta^T]^T$ 求矩阵指数级数可得 $\operatorname{Exp}(\delta\xi^\wedge) = \begin{bmatrix}\operatorname{Exp}([\delta\theta]_\times) & J_l(\delta\theta)\delta\rho \\ 0 & 1\end{bmatrix}$——可见有限位移上旋转与平移通过 $J_l(\delta\theta)$ 发生螺旋耦合，这正是刚体螺旋运动（Screw Motion）与机械臂指数积（PoE）正运动学的核心构件：在多连杆机械臂中，串联各关节的螺旋指数映射连乘 $T(\theta) = \operatorname{Exp}([\mathcal{S}_1]\theta_1)\cdots \operatorname{Exp}([\mathcal{S}_n]\theta_n) M$（其中 $\mathcal{S}_i \in \mathfrak{se}(3)$ 为关节旋量轴），无需反复设定 DH 局部坐标系即可全局无奇异地描述正运动学，并在 [正运动学与 DH 参数](../../02_运动学与动力学/1.刚体与串联运动学/正运动学与DH参数.md) 及后续旋量运动学中直接应用。
+在 $SE(3)$ 上，对 6 维向量 $\delta\xi = [\delta\rho^T, \delta\theta^T]^T$ 求矩阵指数级数可得 $\operatorname{Exp}(\delta\xi^\wedge) = \begin{bmatrix}\operatorname{Exp}([\delta\theta]_\times) & J_l(\delta\theta)\delta\rho \\ 0 & 1\end{bmatrix}$——可见有限位移上旋转与平移通过 $J_l(\delta\theta)$ 发生螺旋耦合，这正是刚体螺旋运动（Screw Motion）与机械臂指数积（PoE）正运动学的核心构件：在多连杆机械臂中，串联各关节的螺旋指数映射连乘 $T(\theta) = \operatorname{Exp}((\mathcal{S}_1\theta_1)^\wedge)\cdots \operatorname{Exp}((\mathcal{S}_n\theta_n)^\wedge) M$（其中 $\mathcal{S}_i \in \mathbb{R}^6$ 为关节旋量轴的六维向量，$(\cdot)^\wedge$ 为其帽算子），无需反复设定 DH 局部坐标系，正运动学公式对全部关节角全局光滑有定义（这只消除坐标参数化奇异，不消除机构本身的雅可比奇异：奇异构型下空间雅可比仍降秩、逆运动学仍可多解或无解；且 $\operatorname{Log}$ 在转角 $\pi$ 处有轴符号二义、左右雅可比在转角为 $2\pi$ 非零整数倍处退化，见 §3.3–§3.4），并在 [正运动学与 DH 参数](../../02_运动学与动力学/1.刚体与串联运动学/正运动学与DH参数.md) 及后续旋量运动学中直接应用。
 
 在一阶微扰范围内，$J_l(\delta\theta) \approx I_3$ 且 $\operatorname{Exp}(\delta\xi^\wedge) \approx I_4 + \delta\xi^\wedge$。对位姿施加**机体系右扰动** $T^+ = T\operatorname{Exp}(\delta\xi^\wedge)$ 并分块展开：
 
@@ -428,7 +428,7 @@ $$
 
 在工程存储与动力学建模中，除 $3\times 3$ 旋转矩阵外还常用单位四元数与 ZYX 欧拉角：
 
-**单位四元数与 ESKF 误差注入**：Hamilton 单位四元数 $q = [q_w, q_v^T]^T = [\cos(\theta/2),\; \hat u\sin(\theta/2)]^T$（$\|q\|_2 = 1$）仅占 4 个浮点数且全姿态无奇异，与旋转矩阵通过 $R(q) = I_3 + 2q_w[q_v]_\times + 2[q_v]_\times^2$ 严格等价。其运动学微分方程与右乘流形更新为：
+**单位四元数与 ESKF 误差注入**：Hamilton 单位四元数 $q = [q_w, q_v^T]^T = [\cos(\theta/2),\; \hat u\sin(\theta/2)]^T$（$\|q\|_2 = 1$）仅占 4 个浮点数，且没有欧拉角式的万向节奇异；但它不是全局唯一的三参数表示——$q$ 与 $-q$ 对应同一旋转（双覆盖），且须持续维持单位模长约束，插值与误差比较时要处理符号翻转，与旋转矩阵通过 $R(q) = I_3 + 2q_w[q_v]_\times + 2[q_v]_\times^2$ 严格等价。其运动学微分方程与右乘流形更新为：
 
 $$
 \begin{aligned}
@@ -438,7 +438,7 @@ q^+ &= q \otimes \begin{bmatrix} \cos(\|\delta\theta\|/2) \\ \dfrac{\delta\theta
 \tag{7}
 $$
 
-式 (7) 正是 [误差状态卡尔曼滤波（ESKF）](../../04_感知与状态估计/1.滤波式状态估计/误差状态卡尔曼滤波ESKF.md) 的核心状态更新式：滤波协方差与线性化在 3 维无约束切空间 $\delta\theta \in \mathbb{R}^3$ 上递推，更新时刻再按式 (7) 乘性注入 4 维单位四元数（并定期重归一化消除浮点漂移）。
+式 (7) 右端在 $\|\delta\theta\| \to 0$ 时有 $0/0$，实现时小角改用 $\left[1,\; \delta\theta^T/2\right]^T$ 再归一化，与 $\operatorname{Exp}$ 的小角保护同一套路。式 (7) 正是 [误差状态卡尔曼滤波（ESKF）](../../04_感知与状态估计/1.滤波式状态估计/误差状态卡尔曼滤波ESKF.md) 的核心状态更新式：滤波协方差与线性化在 3 维无约束切空间 $\delta\theta \in \mathbb{R}^3$ 上递推，更新时刻再按式 (7) 乘性注入 4 维单位四元数（并定期重归一化消除浮点漂移）。
 
 **ZYX 欧拉速率映射与万向节奇异**：足式 Convex MPC 常采用 ZYX 欧拉角 $\Theta = [\phi, \theta, \psi]^T$ 构造 $R = R_z(\psi)R_y(\theta)R_x(\phi)$。三个欧拉角在世界系下的瞬时转轴依次为 $R_z(\psi)R_y(\theta)e_x$、$R_z(\psi)e_y$ 与 $e_z$，由式 (2) 角速度叠加得 $\omega^W = E_W(\Theta)\dot\Theta$。两边左乘 $R_z(\psi)^T$ 并逐行反解：
 
@@ -458,7 +458,7 @@ R_z(\psi)^T \omega^W =
 \end{aligned}
 $$
 
-仅当俯仰角 $\theta$ 很小时（$\cos\theta \approx 1,\; \sin\theta \approx 0$）才能退化为 Convex MPC 的常用简化式 $\dot\Theta \approx R_z(\psi)^T \omega^W$；当 $\theta \to \pm 90^\circ$ 时 $1/\cos\theta \to \infty$，横滚与偏航轴重合引发万向节奇异（图 5 左）。
+仅当俯仰角 $\theta$ 很小时才能退化为 Convex MPC 的常用简化式 $\dot\Theta \approx R_z(\psi)^T \omega^W$——「很小」可以量化：$1/\cos\theta$ 的相对偏差约为 $\theta^2/2$，$\theta = 10^\circ$ 时约 $1.5\%$，$\theta = 30^\circ$ 时已达 $15\%$ 且 $\dot\psi$ 的耦合项 $\sin\theta\,\dot\phi$ 不再可忽略；当 $\theta \to \pm 90^\circ$ 时 $1/\cos\theta \to \infty$，横滚与偏航轴重合引发万向节奇异（图 5 左）。
 
 **世界系惯量张量旋转**：机体系惯量 $I_B$ 随刚体固连为常量，而在世界系角动量方程中，由转动动能标量不变性 $T_{\mathrm{rot}} = \frac{1}{2}(\omega^B)^T I_B \omega^B = \frac{1}{2}(\omega^W)^T (R I_B R^T) \omega^W$ 立即读出世界系惯量张量（见 [单刚体动力学 SRBD](../../02_运动学与动力学/5.浮动基座与接触动力学/单刚体动力学SRBD.md)）：
 
@@ -503,7 +503,7 @@ $$
 |---|---|---|
 | `Exp` / $J_l$ 小角保护 | $\theta < 10^{-6}\,\mathrm{rad}$ 时改用泰勒展开（$1-\theta^2/6$、$\frac{1}{2}-\theta^2/24$） | 防止 $\sin\theta/\theta$ 等项出现 $0/0$ 奇异导致 `NaN` |
 | `Log` 边界保护 | `arccos` 前将 $\frac{\operatorname{tr}(R)-1}{2}$ 限幅至 $[-1,1]$；$\theta \to \pi$ 从 $R+I_3$ 最大模列提取转轴 | 消除浮点微越界引发的 `NaN` 与 $\theta=\pi$ 除零奇异 |
-| 长期姿态积分正交修正 | 定期对 $R$ 做 SVD 投影 $UV^T$（保证 $\det=+1$）或底层采用单位四元数定期归一化 | 高频 IMU 积分累积的浮点舍入误差会缓慢破坏正交性 |
+| 长期姿态积分正交修正 | 定期对 $R$ 做 SVD 投影 $U\operatorname{diag}(1,1,\det(UV^T))V^T$（只写 $UV^T$ 可能落到 $\det=-1$ 的反射上）或底层采用单位四元数定期归一化 | 高频 IMU 积分累积的浮点舍入误差会缓慢破坏正交性 |
 | 扰动约定统一 | 机载 IMU / ESKF / LIO 优先右扰动；全局位姿图可统一左扰动 | 严禁在同一优化器内混用左右扰动或混淆解耦左扰动与群左乘 |
 
 !!! warning "三类高频参考系与扰动误区"
@@ -511,22 +511,9 @@ $$
     2. **激光点云未转入机身系直接套用式 (6)**：式 (6) 要求点 $p_i$ 已通过外参 $p_i^B = R_{BL}p_i^L + t_{BL}$ 转换到受扰动的机身系 $B$，直接代入原始雷达系坐标会丢失外参力臂并导致旋转 Jacobian 系统性偏错。
     3. **混用先线后角与 Featherstone 先角后线顺序**：本文 $\xi = [\rho^T, \theta^T]^T$（先线后角）与刚体递归动力学库（先角后线）顺序相反，对接伴随矩阵 $\operatorname{Ad}_T$ 时务必执行分块行/列置换。
 
-## 6. 总结与思考自测
+## 6. 总结
 
 本篇围绕“切空间微调、流形乘法卷回”的核心范式，依次建立了 $SE(3)$ 坐标链与 6D 伴随搬移（式 (1)）、泊松角速度方程（式 (2)）、Rodrigues 指数/对数映射（式 (3)）、左右雅可比与 BCH 近似（式 (4)–(5)）、右扰动点面 Jacobian（式 (6)）以及四元数误差注入与惯量旋转（式 (7)–(8)），既是后续多体旋量运动学（PoE）的代数底座，也是 ESKF 与激光 SLAM 后端的共同语言。
-
-1. 为什么高频 IMU 姿态积分不能使用一阶截断 $\tilde R = I_3 + [\omega^B\Delta t]_\times$ 直接累乘？请给出误差量级。
-2. 伴随矩阵 $\operatorname{Ad}_T$ 右上块 $[t]_\times R$ 的物理意义是什么？为什么 6D 空间力旋量的变换矩阵是 $\operatorname{Ad}_T^T$ 而非 $\operatorname{Ad}_T$？
-3. 在大旋转误差求导中，为什么不能把 $\operatorname{Log}(\operatorname{Exp}([\phi]_\times)\operatorname{Exp}([\delta\phi]_\times))^\vee$ 简单写成 $\phi + \delta\phi$？
-4. 在使用左扰动计算点面残差 Jacobian 时，解耦左扰动与严格群左乘 $T^+ = \operatorname{Exp}(\delta\xi^\wedge)T$ 的旋转块差在哪一项？
-5. 为什么世界系下的单刚体惯量张量 $I_W$ 随姿态变化而不再是常量对角阵？
-
-??? example "参考解析"
-    1. 计算 $\tilde R^T \tilde R = I_3 + \|\delta\theta\|^2(I_3 - \hat u\hat u^T) \neq I_3$，垂直转轴方向每步都会引入 $O(\|\delta\theta\|^2)$ 的尺度膨胀，导致矩阵离开 $SO(3)$。
-    2. 更换参考坐标系时，纯旋转角量因原点偏移 $t$ 会产生线量耦合 $[t]_\times R\theta$（即刚体力臂效应）；力旋量由虚功不变性 $f_B^T v_B = f_A^T (\operatorname{Ad}_T v_B)$ 导出，必按对偶转置 $\operatorname{Ad}_T^T$ 变换。
-    3. 因为三维旋转不可交换，BCH 一阶展开给出 $\phi + J_r^{-1}(\phi)\delta\phi$（式 (5)）；当 $\|\phi\|$ 较大时 $J_r^{-1}(\phi) \neq I_3$，直接相加会引入高出四个数量级的截断误差。
-    4. 群左乘展开下平移变为 $t^+ \approx t + \delta\rho^W + [\delta\theta^W]_\times t$，多出平移耦合力臂，旋转块力臂由 $Rp_i$ 变为世界系完整点坐标 $Rp_i + t$。
-    5. 由转动动能不变性推导 $I_W = R I_B R^T$（式 (8)），虽然主轴惯量特征值不变，但特征向量随姿态旋转，使世界系惯量张量出现非对角耦合与主轴数值互换。
 
 ## 7. 参考资料
 

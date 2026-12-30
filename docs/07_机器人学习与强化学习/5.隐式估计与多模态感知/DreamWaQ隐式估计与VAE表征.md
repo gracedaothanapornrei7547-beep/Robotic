@@ -1,6 +1,6 @@
 # DreamWaQ：隐式状态估计与 VAE 上下文表征
 
-!!! abstract "本章定位"
+!!! abstract "本篇定位"
     - **论文与版本边界**：I. M. A. Nahrendra et al., *DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning*, ICRA 2023（arXiv:2301.10602v2）；同步对照第三方社区复现 `romankalyna/dreamwaq-isaaclab`（静态核对 `cenet.py`、`dreamwaq_actor_critic.py`），严格区分论文接线与社区代码实现差异。
     - **核心突破**：不依赖特权教师策略，仅从本体观测历史通过 CENet（Context-Aided Estimator Network）同时抽取显式线速度 $\hat v_t$ 与变分上下文隐变量 $z_t$，并利用 AdaBoot 在训练期完成从仿真真值速度向估计速度的平滑断奶。
     - **前置依赖**：[PPO 算法原理与更新](../2.核心强化学习算法/PPO算法原理与更新.md)、[HiMLoco 历史表征与原型学习](../4.历史表征与特权学习/HiMLoco历史表征与原型学习.md)。
@@ -51,7 +51,7 @@ z_t &= \mu_t + \sigma_t \odot \varepsilon_t, \\
 \tag{2}
 $$
 
-相比高方差的评分函数梯度估计（REINFORCE），固定本次 $\varepsilon_t$ 后 $z_t$ 是 $(\mu_t, \sigma_t)$ 的确定性可微函数，直接保留了观测重建损失传回来的精确一阶雅可比信息。工程实现中通常对 $\ell_t$ 夹紧至 $[-10, 4]$（对应 $\sigma\in[0.0067, 7.39]$）以防极端碰撞导致指数上溢。注意 $\sigma_t$ 并非经过概率校准的危险报警阈值，切勿将其直接用于避障判断。
+相比高方差的评分函数梯度估计（REINFORCE），固定本次 $\varepsilon_t$ 后 $z_t$ 是 $(\mu_t, \sigma_t)$ 的确定性可微函数，直接保留了观测重建损失传回来的精确一阶雅可比信息。工程实现常对 $\ell_t$ 做上下夹紧以防指数上溢（例如夹到 $[-10,4]$ 对应 $\sigma\in[0.0067,7.39]$，这只是量级示例，实际区间以所用代码为准）。注意 $\sigma_t$ 并非经过概率校准的危险报警阈值，切勿将其直接用于避障判断。
 
 ### 2.2 证据下界（ELBO）与对角高斯 KL 闭式
 
@@ -81,7 +81,7 @@ $$
 \end{aligned}
 $$
 
-当解码似然取固定方差高斯 $p(o\mid z)=\mathcal N(\hat o(z),\sigma_o^2 I)$ 时，最大化 ELBO 等价于最小化 $\operatorname{MSE}(\hat o,o)+\beta L_{\mathrm{KL}}$（$\beta$ 吸收了 $2\sigma_o^2$ 尺度）。由于后验取各维独立对角高斯，利用 $\mathbb E_q[(z-\mu)^2]=\sigma^2$ 与 $\mathbb E_q[z^2]=\mu^2+\sigma^2$ 对标准正态先验积分，即得 KL 闭式：
+当解码似然取固定方差高斯 $p(o\mid z)=\mathcal N(\hat o(z),\sigma_o^2 I)$ 时，$-\mathrm{ELBO}$ 正比于 $\frac{1}{2\sigma_o^2}\lVert\hat o-o\rVert^2+D_{\mathrm{KL}}$（另加常数）。写成 $\operatorname{MSE}+\beta L_{\mathrm{KL}}$ 时，$\beta$ 同时吸收了 $2\sigma_o^2$ 与 MSE 的平均方式（对维度取 mean 还是 sum），所以 $\beta$ 的数值不能跨实现直接搬。由于后验取各维独立对角高斯，利用 $\mathbb E_q[(z-\mu)^2]=\sigma^2$ 与 $\mathbb E_q[z^2]=\mu^2+\sigma^2$ 对标准正态先验积分，即得 KL 闭式：
 
 $$
 \begin{aligned}
@@ -93,13 +93,13 @@ $$
 
 ### 2.3 后验坍缩：$L_{\mathrm{KL}} \to 0$ 的假收敛陷阱
 
-KL 项在 $\mu=0, \sigma=1$ 处取全局极小值 $0$。当 $\beta$ 过大或解码器过强时，编码器会偷懒忽略输入历史 $H_t$、直接输出标准正态 $\mathcal N(0,I)$，使 $L_{\mathrm{KL}}$ 瞬间归零而 $z_t$ 彻底失去信息区分度（图 3）。
+KL 项在 $\mu=0, \sigma=1$ 处取全局极小值 $0$。当 $\beta$ 过大或解码器过强时，编码器会偷懒忽略输入历史 $H_t$、直接输出标准正态 $\mathcal N(0,I)$，使 $L_{\mathrm{KL}}$ 趋近于零而 $z_t$ 失去信息区分度（图 3）。
 
 ![KL 形状与后验坍缩](../../assets/figures/rl07_dreamwaq_kl_collapse.svg)
 
 *图 3　单维 KL 随 $\sigma$ 的变化（$\mu=0$）：$\sigma=0.1, 0.5, 1, 2$ 时分别为 $1.808, 0.318, 0, 0.807$；最小值为 0 的点恰对应无信息的后验坍缩。*
 
-工程上通过 **KL 退火**（前几百轮将 $\beta$ 从 $0$ 线性升至目标量级 $10^{-3}\sim 10^{-2}$）、**自由比特下限**（$\sum_j\max(\lambda_{\mathrm{fb}}, D_{\mathrm{KL},j})$）以及**监控各维均值跨样本方差 $\operatorname{Var}_H(\mu_j)$**（若绝大多数维低于 $10^{-3}$ 则告警）来防坍缩。同时务必核对源码对 $d_z$ 维是 `sum` 还是 `mean`——$d_z=16$ 时二者 $\beta$ 有效尺度相差 $16$ 倍。
+防坍缩的常见手段有 **KL 退火**（训练早期把 $\beta$ 从小逐步升到目标值）、**自由比特下限**（$\sum_j\max(\lambda_{\mathrm{fb}}, D_{\mathrm{KL},j})$）以及**监控各维均值的跨样本方差 $\operatorname{Var}_H(\mu_j)$**。退火轮数、$\beta$ 目标量级与方差告警线都随实现与潜变量尺度而变，本篇不给普适数字；判断坍缩要看方差分布与重建质量一起变，而不是单看某个阈值。同时务必核对源码对 $d_z$ 维是 `sum` 还是 `mean`——$d_z=16$ 时二者 $\beta$ 有效尺度相差 $16$ 倍。
 
 ## 3. 重参数化反向传播手算与 `detach()` 梯度矩阵
 
@@ -161,7 +161,7 @@ $$
 ## 5. 时序闭环、部署裁剪与假设边界
 
 最后需注意两项易踩时序坑与一项部署隐雷：
-1. **重置前终态与 PPO 条件一致**：预测 $o_{t+1}$ 时不得将自动重置后的新回合初态误配给旧回合末帧；多 Epoch 重算 $\log\pi_\theta$ 时必须锁定采样期缓存的伯努利开关 $b$ 与高斯噪声 $\varepsilon_t$，避免密度比混入额外随机波动。
+1. **重置前终态与 PPO 条件一致**：预测 $o_{t+1}$ 时不得将自动重置后的新回合初态误配给旧回合末帧；多 Epoch 重算 $\log\pi_\theta$ 时，策略输入必须与采样期一致：伯努利开关 $b$ 若在更新期重抽，输入分布就变了，密度比里混进的不是策略变化而是输入变化。同理，若 $z_t$ 在采样期带重参数噪声、更新期又重抽 $\varepsilon_t$（且编码器未被截断），也要意识到这改变了条件分布；具体哪条支路被截断，按 §3 的矩阵对着代码核。
 2. **部署潜变量确定性核查**：上真机仅保留图 7 左侧模块；务必逐行核查导出脚本——`model.eval()` 与确定性动作均值并不会自动把潜变量重参数采样切换为分布均值 $z_t=\mu_t$，必须显式锁定。
 
 ![部署裁剪清单](../../assets/figures/rl07_dreamwaq_deploy_trim.svg)
@@ -170,20 +170,7 @@ $$
 
 **失效边界**：对角高斯后验在多峰接触模式（如左右脚对称试探）下会抹平模态；纯本体传感器存在信息论上限，前方深沟高台阶在接触发生前不可见，需要后续 DreamWaQ++ 引入外感知几何记忆补齐。
 
-## 6. 自测题
-
-1. 当估计器输出的 $\hat v_t=0.4\ \mathrm{m/s}$ 已完全等于仿真真值时，为什么策略仍然需要隐式上下文 $z_t$？
-2. 比较社区版 `decoder(z)` 与论文版 `decoder([v_hat, z])`：为什么前者 $L_{\mathrm{rec}}$ 无法直接更新速度头？若对送往解码器的 $z$ 执行 `z.detach()`，会冻结整个共享编码主干吗？
-3. 回合奖励变异系数 $\operatorname{CV}$ 从 $1.0$ 降到 $0.1$ 时，AdaBoot 喂给策略的是约 $90\%$ 靠真值还是约 $90\%$ 靠估计速度？
-4. 训练中 $L_{\mathrm{KL}}$ 迅速降为 $0$ 且 $\operatorname{Var}_H(\mu_j)<10^{-4}$，发生了什么现象？如何解决？
-
-??? example "参考解析"
-    1. 因为三维线速度把高摩擦平地小跑、顶台阶高力矩蹬爬和湿滑地面打滑压成了同一个向量；$z_t$ 用来消除同速多义性，编码速度之外的接触动力学语境（图 1）。
-    2. `decoder(z)` 的计算图不经过速度头，故不存在直达速度头的梯度路径（仅经共享主干间接影响）。对输入解码器的 $z$ 做 `detach()` 只切断 $L_{\mathrm{rec}}$ 经 $z$ 的支路，$L_{\mathrm{est}}$ 与 $L_{\mathrm{KL}}$ 仍照常更新共享主干。
-    3. 约 $90\%$ 靠估计速度 $\hat v_t$：由式 (5)，$p_{\mathrm{boot}}=1-\tanh(0.1)\approx 0.900$ 代表 $b=1$（选用 $\hat v_t$）的概率（图 6）。
-    4. 发生了后验坍缩（编码器忽略历史输出无信息先验 $\mathcal N(0,I)$）。可通过 KL 退火、自由比特配额或调小 $\beta$（先核对 KL 是 `sum` 还是 `mean`）并监控活跃维度方差修复。
-
-## 7. 参考资料
+## 6. 参考资料
 
 - Nahrendra, I. M. A., et al. *DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning*, ICRA 2023, arXiv:2301.10602v2.
 - Kingma, D. P., & Welling, M. *Auto-Encoding Variational Bayes*, ICLR 2014.

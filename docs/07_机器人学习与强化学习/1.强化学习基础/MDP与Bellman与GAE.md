@@ -1,7 +1,7 @@
 # MDP、Bellman 方程与 GAE 优势估计
 
-!!! abstract "本章定位"
-    - **核心问题**：在没有逐帧关节标签的动态交互中，如何把一段试错轨迹转化为每步动作相对当前策略平均水平的净优势 $\widehat A_t^{\mathrm{raw}}$，并同步构造无偏且低方差的价值回归目标 $\widehat R_t$？
+!!! abstract "本篇定位"
+    - **核心问题**：在没有逐帧关节标签的动态交互中，如何把一段试错轨迹转化为每步动作相对当前策略平均水平的净优势 $\widehat A_t^{\mathrm{raw}}$，并同步构造偏差—方差可调的价值回归目标（$\lambda<1$ 时一般有偏，见 §3） $\widehat R_t$？
     - **前置依赖**：[协方差传播与卡方分布](../../01_数学基础/5.概率统计与随机过程/协方差传播与卡方分布.md)（期望、方差与条件分布）。
     - **下游去向**：[PPO 算法原理与裁剪更新](../2.核心强化学习算法/PPO算法原理与更新.md)直接消费本章输出的 $\widehat A_t^{\mathrm{raw}}$ 与 $\widehat R_t$。
     - **代码验证**：`code/rl/test_rl_algorithms.py`（`test_td_error_and_gae_boundary_switches`）。
@@ -110,7 +110,7 @@ $$
 \boxed{\delta_t = r_t + \gamma V_{\mathrm{old}}(x_{t+1}) - V_{\mathrm{old}}(x_t)} \tag{3}
 $$
 
-当 $V_{\mathrm{old}}=V^\pi$ 时，$\mathbb{E}[\delta_t\mid s_t,a_t]=A^\pi(s_t,a_t)$ 严格无偏；当训练早期 $V_{\mathrm{old}}$ 尚不准确时，偏差恰好等于 $\gamma V_{\mathrm{old}}(x_{t+1}) - V_{\mathrm{old}}(x_t)$ 与真值之差。
+当 $x_t=s_t$ 且 $V_{\mathrm{old}}=V^\pi$ 时，$\mathbb{E}[\delta_t\mid s_t,a_t]=A^\pi(s_t,a_t)$。一般情形下偏差可以写死：记 $e(s)=V_{\mathrm{old}}(s)-V^\pi(s)$，则 $\mathbb{E}[\delta_t\mid s_t,a_t]-A^\pi(s_t,a_t)=\gamma\mathbb{E}[e(s_{t+1})\mid s_t,a_t]-e(s_t)$。也就是说，TD 残差对 Critic 的系统性高估或低估并不免疫，只是把误差换成了相邻两拍误差之差。若 Critic 输入 $x_t$ 含特权量而非完整马尔可夫状态，上式还要再加上 $x_t$ 对 $s_t$ 的信息缺口，不能直接套用。
 
 !!! example "数值手算｜负即时奖励为什么算出正优势"
     设旧估值 $V_{\mathrm{old}}(x_t)=50$，某救车动作当步仅得负奖 $r_t=-2$，但成功稳住机身使下一拍估值跃升至 $V_{\mathrm{old}}(x_{t+1})=60$（取 $\gamma=0.9$）。代入式 (3)：
@@ -133,7 +133,7 @@ $$
 \end{aligned}
 $$
 
-当 $k=1$ 时退化为单步 TD(0) $\delta_t$（方差最低、偏差最高）；当 $k\to\infty$（$\gamma<1$ 且 $V$ 有界）时退化为蒙特卡洛 $G_t - V_{\mathrm{old}}(x_t)$（无偏、方差最高）。<span class="ekf-key">GAE（广义优势估计）</span> 不对 $k$ 做硬截断，而是对全体 $k$-step 估计按指数权重 $(1-\lambda)\lambda^{k-1}$ 加权平均（$\sum_{k\ge1}(1-\lambda)\lambda^{k-1}=1$）。交换求和次序，$\delta_{t+l}$ 出现在所有 $k\ge l+1$ 的估计器中，其总系数为 $(1-\lambda)\sum_{k=l+1}^\infty \lambda^{k-1} = \lambda^l$，乘以自带的 $\gamma^l$ 后得到：
+当 $k=1$ 时退化为单步 TD(0) $\delta_t$；当 $k\to\infty$（$\gamma<1$ 且 $V$ 有界）时退化为蒙特卡洛形式 $G_t - V_{\mathrm{old}}(x_t)$，其条件期望是 $Q^\pi(s_t,a_t)-V_{\mathrm{old}}(x_t)$，只有 $V_{\mathrm{old}}=V^\pi$ 时才等于优势。通常 $k$ 越小越依赖 Critic 自举、$k$ 越大越吃采样噪声，但「方差单调、偏差单调」不是无条件定理，取决于 Critic 误差与奖励噪声的相关结构。<span class="ekf-key">GAE（广义优势估计）</span> 不对 $k$ 做硬截断，而是对全体 $k$-step 估计按指数权重 $(1-\lambda)\lambda^{k-1}$ 加权平均（$\sum_{k\ge1}(1-\lambda)\lambda^{k-1}=1$）。交换求和次序，$\delta_{t+l}$ 出现在所有 $k\ge l+1$ 的估计器中，其总系数为 $(1-\lambda)\sum_{k=l+1}^\infty \lambda^{k-1} = \lambda^l$，乘以自带的 $\gamma^l$ 后得到：
 
 $$
 \widehat A_t^{\mathrm{GAE}(\gamma,\lambda)} = \sum_{l=0}^{\infty} (\gamma\lambda)^l\, \delta_{t+l}
@@ -145,15 +145,15 @@ $$
 \boxed{\widehat A_t = \delta_t + \gamma\lambda\, \widehat A_{t+1}} \tag{4}
 $$
 
-端点情形明确：$\lambda=0$ 时退化为单步 TD $\widehat A_t=\delta_t$；$\lambda\to 1$ 时（按极限理解 $(1-\lambda)$ 因子）退化为蒙特卡洛 $G_t - V_{\mathrm{old}}(x_t)$（不同 $\lambda$ 的远期权重衰减曲线见图 4）。
+端点情形明确：$\lambda=0$ 时退化为单步 TD $\widehat A_t=\delta_t$；$\lambda\to 1$ 时（按极限理解 $(1-\lambda)$ 因子）退化为蒙特卡洛形式 $G_t - V_{\mathrm{old}}(x_t)$（其期望与优势之差为 $V^\pi-V_{\mathrm{old}}$；不同 $\lambda$ 的远期权重衰减曲线见图 4）。
 
 ![GAE 权重衰减](../../assets/figures/mdp_gae_weight_decay.svg)
 
 *图 4　$\gamma=0.99$ 时不同 $\lambda$ 下远期 TD 误差权重 $(\gamma\lambda)^l$ 的衰减曲线：$\lambda$ 是连续调节偏差—方差权衡的旋钮。*
 
-> **时间视界直觉**：在 $50\ \mathrm{Hz}$ 四足控制中取常用档位 $\gamma=0.99,\ \lambda=0.95$，复合衰减率 $\gamma\lambda=0.9405$，权重之和 $\sum_{l\ge 0}(\gamma\lambda)^l = 1/(1-0.9405)\approx 16.8$ 步（约 $0.34\ \mathrm{s}$），恰好覆盖一个支撑—摆动步态周期并平滑滤除远期随机噪声。注意 $16.8$ 步是权重积分面积的量级而非硬截断（第 16 步权重仍有 $0.9405^{16}\approx 0.37$）。
+> **时间视界直觉**：以本章后面反复出现的仓库配置为例（策略 $50\ \mathrm{Hz}$、$\gamma=0.99,\ \lambda=0.95$；这是配置实例，不是通则），复合衰减率 $\gamma\lambda=0.9405$，权重之和 $\sum_{l\ge 0}(\gamma\lambda)^l = 1/(1-0.9405)\approx 16.8$ 步（约 $0.34\ \mathrm{s}$）。它与某个步态周期是否对齐，取决于实际步频与地形，不能由这组数字本身推出；选 $\gamma,\lambda$ 时应拿固定评估集上的跟踪与跌倒指标对照，而不是对着周期凑。注意 $16.8$ 步是权重积分面积的量级而非硬截断（第 16 步权重仍有 $0.9405^{16}\approx 0.37$）。
 
-**步骤 4｜还原 Critic 的无偏回归目标**：算出原始优势 $\widehat A_t^{\mathrm{raw}}$ 后，将其加回旧 Critic 估值即可构造低方差的回报目标，供后续价值网络回归训练：
+**步骤 4｜还原 Critic 的回归目标**：算出原始优势 $\widehat A_t^{\mathrm{raw}}$ 后，将其加回旧 Critic 估值即可构造低方差的回报目标，供后续价值网络回归训练：
 
 $$
 \boxed{\widehat R_t = \widehat A_t^{\mathrm{raw}} + V_{\mathrm{old}}(x_t)} \tag{5}
@@ -184,7 +184,7 @@ $$
 | 正常非边界步 | 1 | 1 | 正常自举下步价值并逆向传递 GAE 优势 |
 | 真失败终止（摔倒/碰撞） | 0 | 0 | 失败后无未来回报，且阻断向新重置回合传递梯度 |
 | 外加时间上限截断（Time-Limit） | 1 | 0 | 必须取出重置前终态 $x_{t+1}^{\mathrm{final}}$ 自举残余价值，同时切断与新回合的 GAE 递推 |
-| 本批 Rollout 采满未重置 | 1（末步） | 终止于边界 | 按缓冲末端状态闭合计算末步 $\delta$，相当于缓冲外 $\widehat A_T=0$ |
+| 本批 Rollout 采满未重置 | 末步取 1（用缓冲外下一状态估值自举） | 无 $\widehat A_{t+1}$ 可递推 | 这是截断估计而非回合结束：末步之后本可继续的优势被丢弃，偏差随 $\lambda$ 增大而更明显；实现上须确认缓冲外状态确实取到了 |
 
 !!! example "数值算例｜三步轨迹逆推与边界误判代价"
     取 3 步轨迹：$r=[1.0,\ 1.0,\ 2.0]$，旧估值 $V_{\mathrm{old}}=[10.0,\ 11.0,\ 12.0]$，重置前终态估值 $V_{\mathrm{old}}(x_3^{\mathrm{final}})=20.0$，$\gamma=0.9,\ \lambda=0.8$（复合衰减 $\gamma\lambda=0.72$）。前两步为正常步：
@@ -211,7 +211,7 @@ $$
 
 ## 5. 算法选型脉络与失效边界
 
-POMDP 与 GAE 准备就绪后，为什么高并行足式连续控制的主流底座普遍落脚于 PPO？下表从动作空间与并行特性给出对比：
+POMDP 与 GAE 准备就绪后，为什么本章这条足式主线选 PPO 做底座？先说清，这不是「其他算法不行」的排名，而是与并行采样方式的匹配问题。下表从动作空间与并行特性给出对比：
 
 | 算法家族 | 核心学习对象 | 12-DOF 连续足式控制的适用边界 |
 |---|---|---|
@@ -219,30 +219,17 @@ POMDP 与 GAE 准备就绪后，为什么高并行足式连续控制的主流底
 | DQN 及其变体 | 深度离散 $Q$ 网络 | 尽管有回放池与目标网络，仍受限于离散动作空间 |
 | REINFORCE | 纯策略梯度 + 蒙特卡洛 $G_t$ | 支持连续动作，但方差过大，多关节步态极难收敛 |
 | A2C / A3C | Actor + $V$-Critic | 压低方差且支持并行，但缺少更新步幅限制，步长稍大易崩 |
-| SAC / TD3 | Off-policy 连续 Actor–Critic | 回放复用样本效率高，适合真机微调，但超参敏感、万卡级并行收益有限 |
-| **PPO（本体系主线）** | Actor + $V$-Critic + GAE + Clip | **以一阶裁剪保护配合 GPU 万级并行采样，兼顾稳定性与吞吐量** |
+| SAC / TD3 | Off-policy 连续 Actor–Critic | 回放复用提高样本效率；与数千并行环境同采同弃的 on-policy 节奏不天然契合，是否更划算要按采样吞吐与更新成本实测比较 |
+| **PPO（本体系主线）** | Actor + $V$-Critic + GAE + Clip | 一阶裁剪配合大规模并行采样，实现简单；裁剪不保证单调改进，稳定性仍取决于学习率、批次与奖励尺度 |
 
 ### 假设与失效边界清单
 
 1. **马尔可夫近似边界**：仅真实状态 $s_t$ 严格满足马尔可夫性；历史窗口 $H_t$ 过短时，可预测的动力学滞后会被误当成随机噪声。
 2. **折扣级数收敛条件**：要求 $\gamma<1$ 且单步奖励有界；$\gamma=1$ 的无折扣平均回报任务不适用本章公式。
-3. **同策略与基线误差**：$\delta_t$ 与 GAE 的理论无偏性依赖 $V_{\mathrm{old}}=V^\pi$ 与 On-policy 数据；Critic 欠拟合时偏差随 $\lambda$ 减小而迅速放大，调整奖励权重后需重新热身 Critic。
+3. **同策略与基线误差**：$\delta_t$ 与 GAE 的理论无偏性依赖 $V_{\mathrm{old}}=V^\pi$ 与 On-policy 数据；Critic 欠拟合时减小 $\lambda$ 会更依赖其自举误差；调整奖励权重后价值尺度随之改变，应先看 Critic 拟合与优势分布再继续放大更新。
 4. **边界信息可得性**：实现 $b_t=1$ 必须从环境 `infos["time_outs"]` 获取重置前终态 $x_{t+1}^{\mathrm{final}}$，缺失时只能退化为截断前最后观测并接受相应边界误差。
 
-## 6. 自测题
-
-1. 为什么某一步即时奖励 $r_t < 0$，但计算出的优势 $\widehat A_t$ 却可能严格为正？
-2. 有限长度的本体历史窗口 $H_t$ 能辨识脚底打滑，它能否让四足在没有深度相机时“提前看见前方 1 米还没踩到的台阶”？
-3. 若时间上限触发自动重置时，代码误将重置后新回合初始状态 $x_0^{\mathrm{new}}$ 当作 $x_{t+1}^{\mathrm{final}}$ 进行价值续接，会引发什么错误？
-4. 当 $\gamma=0.99$、$\lambda$ 从 $0.95$ 降为 $0.50$ 时，GAE 的偏差、方差以及有效视界步数如何变化？
-
-??? example "参考解析"
-    1. 优势衡量的是动作相对当前平均预期 $V_{\mathrm{old}}(x_t)$ 的净改进量。只要该动作保护了后续姿态，使 $r_t+\gamma V_{\mathrm{old}}(x_{t+1}) > V_{\mathrm{old}}(x_t)$，TD 残差与 GAE 优势依然为正（如图 3 中 $\delta_t=+2.0$）。
-    2. 不能。本体历史窗口只能根据已经发生的传感器响应进行事后/实时动力学辨识，不具备前视探测未接触几何地形的能力，后者必须引入深度相机或激光雷达等外感知。
-    3. 会把旧回合末态的残余期望回报错误替换为新回合原地站立的初始价值 $V_{\mathrm{old}}(x_0^{\mathrm{new}})$，严重污染 Critic 目标；若新初态价值较高，策略甚至会学会故意拖延等待超时以套利。
-    4. $\lambda$ 降为 $0.50$ 使权重集中在近期 TD 残差上：方差下降，但对 Critic 估计误差的偏差显著升高；复合衰减率 $\gamma\lambda=0.495$，有效视界 $1/(1-0.495)\approx 2.0$ 步（仅 $0.04\ \mathrm{s}$），远短于一个步态周期，延迟暴露的摔倒责任难以传回致因动作。
-
-## 7. 参考资料
+## 6. 参考资料
 
 - Schulman, J., et al. *High-Dimensional Continuous Control Using Generalized Advantage Estimation*, ICLR 2016.
 - Sutton, R. S., & Barto, A. G. *Reinforcement Learning: An Introduction* (2nd ed.), MIT Press.

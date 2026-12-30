@@ -106,20 +106,20 @@
 }
 
 .VPDoc .content-container {
-  max-width: 980px !important;
+  max-width: 800px !important;
   width: 100% !important;
   margin: 0 auto !important;
 }
 
 /* 2. 中英文学术排版节奏 */
 .vp-doc {
-  font-size: 16px;
-  line-height: 1.82;
+  font-size: 15.5px;
+  line-height: 1.72;
   letter-spacing: 0.01em;
 }
 
 .vp-doc p {
-  margin: 14px 0;
+  margin: 11px 0;
 }
 
 .vp-doc strong {
@@ -129,20 +129,20 @@
 
 /* 3. 教材级标题层级（去掉 VitePress 默认生硬的 h2 顶灰线） */
 .vp-doc h1 {
-  font-size: 2rem;
+  font-size: 1.85rem;
   line-height: 1.35;
   font-weight: 750;
   padding-bottom: 0.6rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.1rem;
   border-bottom: 2px solid var(--vp-c-divider);
 }
 
 .vp-doc h2 {
   border-top: none !important;
-  margin: 2.4rem 0 1rem !important;
+  margin: 1.9rem 0 0.8rem !important;
   padding: 0.15rem 0 0.15rem 0.75rem !important;
   border-left: 3.5px solid var(--vp-c-brand-1);
-  font-size: 1.42rem;
+  font-size: 1.34rem;
   line-height: 1.4;
   font-weight: 700;
 }
@@ -152,7 +152,7 @@
 }
 
 .vp-doc h3 {
-  margin: 1.85rem 0 0.75rem;
+  margin: 1.45rem 0 0.6rem;
   font-size: 1.16rem;
   line-height: 1.45;
   font-weight: 680;
@@ -160,7 +160,7 @@
 }
 
 .vp-doc h4 {
-  margin: 1.35rem 0 0.55rem;
+  margin: 1.1rem 0 0.45rem;
   font-size: 1.02rem;
   font-weight: 650;
   color: var(--vp-c-text-2);
@@ -327,16 +327,16 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin: 1.35rem 0;
+  margin: 1.05rem 0;
 }
 
 .vp-doc table {
   display: table;
   width: 100%;
   border-collapse: collapse;
-  margin: 1.35rem 0;
-  font-size: 0.93rem;
-  line-height: 1.65;
+  margin: 1.05rem 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
   border-top: 2px solid var(--vp-c-text-2);
   border-bottom: 2px solid var(--vp-c-text-2);
 }
@@ -355,7 +355,7 @@
 .vp-doc td {
   border: none !important;
   border-bottom: 1px solid var(--vp-c-divider) !important;
-  padding: 0.65rem 0.85rem;
+  padding: 0.5rem 0.7rem;
   text-align: left;
   vertical-align: top;
 }
@@ -376,8 +376,8 @@
 
 /* 物理直觉与工程洞察引用块 */
 .vp-doc blockquote {
-  margin: 1.15rem 0;
-  padding: 0.65rem 1rem;
+  margin: 0.95rem 0;
+  padding: 0.55rem 0.9rem;
   border-left: 3px solid var(--vp-c-brand-2);
   background-color: var(--vp-c-brand-soft);
   border-radius: 0 8px 8px 0;
@@ -397,8 +397,8 @@
   border: 1px solid var(--kb-border-subtle);
   border-left-width: 4px;
   border-radius: 8px;
-  padding: 0.9rem 1.15rem;
-  margin: 1.35rem 0;
+  padding: 0.75rem 1rem;
+  margin: 1.05rem 0;
   box-shadow: var(--kb-shadow-soft);
 }
 
@@ -700,8 +700,15 @@ mjx-container[jax="SVG"] use[data-c] {
 
 /* 9. SVG 与插图全宽无损铺满 + 自动图注 + 点击放大提示 */
 .vp-doc .kb-figure {
-  margin: 1.5rem auto;
+  margin: 1.15rem -70px;
   text-align: center;
+}
+
+@media (max-width: 1279px) {
+  .vp-doc .kb-figure {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 .vp-doc .kb-figure img,
@@ -732,8 +739,8 @@ mjx-container[jax="SVG"] use[data-c] {
 
 .vp-doc .kb-figcaption {
   max-width: 92%;
-  margin: 0.55rem auto 0;
-  font-size: 0.88rem;
+  margin: 0.35rem auto 0;
+  font-size: 0.86rem;
   color: var(--vp-c-text-2);
   line-height: 1.5;
 }

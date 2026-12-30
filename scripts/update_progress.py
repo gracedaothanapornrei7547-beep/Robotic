@@ -143,8 +143,8 @@ def build_domain_table(domain_dir: Path, notes: list[tuple[Path, dict]]) -> str:
         return "_本体系暂无已迁移专题，请参照迁移清单逐步填充。_"
 
     lines = [
-        "| 分目录 / 模块 | 专题 | 类型 | 掌握等级 | 已验证维度 | 最近更新 |",
-        "|---|---|---|---|---|---|",
+        "| 分目录 / 模块 | 专题 | 类型 | 已验证维度 | 最近更新 |",
+        "|---|---|---|---|---|",
     ]
     for md, meta in notes:
         rel = Path(os.path.relpath(md, domain_dir)).as_posix()
@@ -152,19 +152,10 @@ def build_domain_table(domain_dir: Path, notes: list[tuple[Path, dict]]) -> str:
         title = meta["title"]
         raw_type = meta.get("type", "")
         ntype = TYPE_LABELS.get(str(raw_type), str(raw_type)) if raw_type else "—"
-        mastery = f"`{meta.get('mastery', 'L0')}`"
         verified = format_verified(meta.get("verified"))
         updated = str(meta.get("updated", "—"))
-        lines.append(f"| {sub} | [{title}]({rel}) | {ntype} | {mastery} | {verified} | {updated} |")
+        lines.append(f"| {sub} | [{title}]({rel}) | {ntype} | {verified} | {updated} |")
     return "\n".join(lines)
-
-
-def _format_mastery_counts(items: list[dict]) -> str:
-    counts: dict[str, int] = {f"L{i}": 0 for i in range(6)}
-    for meta in items:
-        m = str(meta.get("mastery", "L0"))
-        counts[m] = counts.get(m, 0) + 1
-    return " · ".join(f"`{k}`: {v}" for k, v in counts.items() if v > 0)
 
 
 def build_root_summary_table(
@@ -175,18 +166,16 @@ def build_root_summary_table(
     if total_notes == 0:
         return "_暂无已收录专题。_"
 
-    summary = _format_mastery_counts(all_metas)
     lines = [
-        f"当前累计已收录 **{total_notes}** 篇专题（{summary}）。",
+        f"当前累计已收录 **{total_notes}** 篇专题。",
         "",
-        "| 知识体系 | 专题数 | 掌握等级分布 | 入口 |",
-        "|---|---|---|---|",
+        "| 知识体系 | 专题数 | 入口 |",
+        "|---|---|---|",
     ]
     for domain_key, notes in domain_groups:
         domain_label = DOMAIN_TITLES.get(domain_key, domain_key)
-        dist = _format_mastery_counts([meta for _, meta in notes]) or "—"
         lines.append(
-            f"| {domain_label} | {len(notes)} | {dist} | [进入本章]({domain_key}/index.md) |"
+            f"| {domain_label} | {len(notes)} | [进入本章]({domain_key}/index.md) |"
         )
     return "\n".join(lines)
 
@@ -195,12 +184,11 @@ def build_full_progress_table(all_notes: list[tuple[str, Path, dict]]) -> str:
     if not all_notes:
         return "_暂无已收录专题。_"
 
-    summary = _format_mastery_counts([meta for _, _, meta in all_notes])
     lines = [
-        f"当前累计已收录 **{len(all_notes)}** 篇专题（{summary}）。",
+        f"当前累计已收录 **{len(all_notes)}** 篇专题。",
         "",
-        "| 所属体系 | 专题 | 类型 | 掌握等级 | 已验证维度 | 最近更新 |",
-        "|---|---|---|---|---|---|",
+        "| 所属体系 | 专题 | 类型 | 已验证维度 | 最近更新 |",
+        "|---|---|---|---|---|",
     ]
     for domain_key, md, meta in all_notes:
         rel = Path(os.path.relpath(md, DOCS_DIR)).as_posix()
@@ -208,11 +196,10 @@ def build_full_progress_table(all_notes: list[tuple[str, Path, dict]]) -> str:
         title = meta["title"]
         raw_type = meta.get("type", "")
         ntype = TYPE_LABELS.get(str(raw_type), str(raw_type)) if raw_type else "—"
-        mastery = f"`{meta.get('mastery', 'L0')}`"
         verified = format_verified(meta.get("verified"))
         updated = str(meta.get("updated", "—"))
         lines.append(
-            f"| {domain_label} | [{title}]({rel}) | {ntype} | {mastery} | {verified} | {updated} |"
+            f"| {domain_label} | [{title}]({rel}) | {ntype} | {verified} | {updated} |"
         )
     return "\n".join(lines)
 

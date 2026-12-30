@@ -1,6 +1,6 @@
 # 迭代 LQR 与微分动态规划 iLQR / DDP
 
-!!! abstract "本章定位"
+!!! abstract "本篇定位"
     - **核心问题**：当机器人动力学非线性不可忽略、单次工作点线性化失效时，如何把离散 LQR 的 Bellman 后向配方法推广为沿名义轨线迭代改进的 **iLQR / DDP** 算法，实现带二次正则化与 Armijo 线搜索的非线性最优轨迹求解。
     - **前置基础**：[离散 LQR 与离散 Riccati 方程 DARE](离散LQR与DARE.md)、[矩阵求导与泰勒展开](../../01_数学基础/2.微积分与矩阵求导/矩阵求导与泰勒展开.md)、[高斯牛顿与 LM 方法](../../03_数值优化与求解器/1.无约束优化与非线性最小二乘/高斯牛顿与LM方法.md)。
     - **下游去向**：[非线性模型预测控制 NMPC 与 SQP](../7.模型预测控制/NMPC与SQP.md) 及 [MPC 与 WBC 耦合架构及 OCS2](../8.全身控制WBC/MPC与WBC耦合架构及OCS2.md)（SLQ-MPC 核心求解器）。
@@ -8,7 +8,7 @@
 
 离散 LQR 为线性系统给出了一步到位的解析最优控制律，但把它直接套用到单摆摆起、机械臂大范围高速机动或全质心腿足跳跃上时，立刻会撞上一堵墙：在平衡点（比如倒立顶点 $\theta=\pi$）处做的单次线性化，在离目标还很远的起始状态（比如自然下垂 $\theta=0$）完全是错的，线性模型甚至以为重力斜率符号相反！
 
-反过来，如果直接把所有状态与输入全部丢进通用非线性规划（NLP），不仅决策变量成百上千，求解器还可能因中间迭代违背动力学而吐出“物理上根本走不通的轨迹”。<span class="ekf-key">微分动态规划（DDP）与迭代线性二次调节器（iLQR）</span>提供了一条极其优雅的折中之路：它始终保持轨迹在真实非线性动力学下**严格可行（单重打靶零缺陷）**，同时沿当前名义轨线把最优控制问题逐拍展开为局部二阶模型，借用 Riccati 反向递推算出“前馈修正 + 时变局部反馈”，再沿着真实动力学推演一条更优的新轨线，周而复始直至收敛。
+反过来，如果直接把所有状态与输入全部丢进通用非线性规划（NLP），决策变量成百上千，多重打靶的中间迭代还允许相邻节点之间存在动力学缺陷，要靠求解器一步步把缺陷压到零。<span class="ekf-key">微分动态规划（DDP）与迭代线性二次调节器（iLQR）</span>走的是另一条路：它始终保持轨迹在模型动力学下**严格可行（单重打靶零缺陷）**，同时沿当前名义轨线把最优控制问题逐拍展开为局部二阶模型，借用 Riccati 反向递推算出“前馈修正 + 时变局部反馈”，再沿着模型动力学推演一条更优的新轨线，周而复始直至收敛。代价也写在脸上：它收敛到的是局部最优，初值轨线给得差，收敛到的地方就差；硬约束它不原生处理。它的位置因此很清楚——上游是离散 LQR 的后向递推骨架，下游是带约束的 NMPC；拿掉它，无约束非线性轨迹优化就只剩通用 NLP，而通用 NLP 不会顺手给你沿轨线的时变反馈增益。
 
 ## 1. 从离散 LQR 到非线性轨迹优化的 Bellman 展开
 
@@ -18,7 +18,7 @@ $$
 \boxed{J(x_0, U) = \Phi(x_N) + \sum_{k=0}^{N-1} \ell(x_k, u_k)} \tag{1}
 $$
 
-其中 $U = \{u_0, u_1, \dots, u_{N-1}\}$ 为控制序列，$\ell(x_k, u_k)$ 为阶段代价，$\Phi(x_N)$ 为终端代价。假设当前已有一条动力学可行的名义轨线 $(\bar X, \bar U)$（满足 $\bar x_{k+1} = f(\bar x_k, \bar u_k)$）。
+其中 $U = \{u_0, u_1, \dots, u_{N-1}\}$ 为控制序列，$\ell(x_k, u_k)$ 为阶段代价，$\Phi(x_N)$ 为终端代价。以下假设 $f$、$\ell$、$\Phi$ 在名义轨线邻域内二阶可微——接触切换这类不光滑事件恰好破坏这个假设，处理方式是把切换时刻固定进轨线结构、或改用带接触约束的求解器，而不是指望展开式自己跨过去。假设当前已有一条动力学可行的名义轨线 $(\bar X, \bar U)$（满足 $\bar x_{k+1} = f(\bar x_k, \bar u_k)$）。
 
 定义第 $k$ 步起的最优剩余价值函数 $V_k(x_k)$，由 Bellman 最优性原理：
 
@@ -69,8 +69,8 @@ $$
 
 其中 $V_x \cdot f_{xx} \triangleq \sum_{i=1}^{n_x} (V_x)_i \frac{\partial^2 f_i}{\partial x^2}$ 表示价值梯度与动力学三阶张量 Hessian 的缩并。
 
-- **完整 DDP（Differential Dynamic Programming）**：保留全部三项 $V_x \cdot f_{xx}, V_x \cdot f_{ux}, V_x \cdot f_{uu}$，具备严格的**局部二次收敛速率**；但需要计算动力学二阶张量（对 24 维四足系统极其昂贵），且当 $V_x \cdot f_{uu}$ 为负时可能破坏 $Q_{uu}$ 的正定性；
-- **Gauss–Newton iLQR**：==直接舍去全部动力学二阶张量项（只保留一阶雅可比 $f_x, f_u$）==。这样不仅免去了高维三阶导数计算，而且只要阶段代价与终端代价本身是凸二次型（$\ell_{uu} \succ 0,\; \ell_{xx} \succeq 0$），$Q_{uu} = \ell_{uu} + f_u^T V_{xx} f_u$ 就天然保持对称正定，与非线性最小二乘中的高斯—牛顿法完全同源！
+- **完整 DDP（Differential Dynamic Programming）**：保留全部三项 $V_x \cdot f_{xx}, V_x \cdot f_{ux}, V_x \cdot f_{uu}$，在光滑、强局部极小等条件下可达到**局部二次收敛速率**；但需要计算动力学二阶张量（对 24 维四足系统极其昂贵），且当 $V_x \cdot f_{uu}$ 为负时可能破坏 $Q_{uu}$ 的正定性；
+- **Gauss–Newton iLQR**：==直接舍去全部动力学二阶张量项（只保留一阶雅可比 $f_x, f_u$）==。这样不仅免去了高维三阶导数计算，而且在阶段代价的联合 Hessian 半正定、$\ell_{uu} \succ 0$（最常见的 $\ell = \frac{1}{2}x^TQx + \frac{1}{2}u^TRu$、$\ell_{ux} = 0$ 就满足）且终端 $V_{xx} \succeq 0$ 时，归纳可得 $Q_{uu} = \ell_{uu} + f_u^T V_{xx} f_u$ 全程对称正定，与非线性最小二乘中的高斯—牛顿法完全同源。注意 $\ell_{xx} \succeq 0$、$\ell_{uu} \succ 0$ 单独并不够：交叉项 $\ell_{ux}$ 过大时联合 Hessian 可以不定，$V_{xx}$ 的半正定性就保不住了。
 
 ??? derivation "完整推导：Q 函数二阶链式展开与张量缩并项 Vx·fxx"
     **步骤 1｜状态转移偏差的二阶 Taylor 展开**：
@@ -124,7 +124,7 @@ $$
     \end{aligned}
     $$
 
-    与步骤 2 相加，按二次型矩阵逐块对比即得式 (2)。Gauss–Newton iLQR 舍去 $V_x \cdot f_{\cdot\cdot}$ 相当于把动力学在局部视为仿射映射（恰如非线性最小二乘略去 $\sum r_i \nabla^2 r_i$），只要 $\ell_{uu} \succ 0,\; \ell_{xx} \succeq 0$ 且终端 $V_{xx} \succeq 0$，通过归纳即全程保 $Q_{uu} \succ 0$ 与 $V_{xx} \succeq 0$。
+    与步骤 2 相加，按二次型矩阵逐块对比即得式 (2)。Gauss–Newton iLQR 舍去 $V_x \cdot f_{\cdot\cdot}$ 相当于把动力学在局部视为仿射映射（恰如非线性最小二乘略去 $\sum r_i \nabla^2 r_i$），只要阶段代价联合 Hessian $\begin{bsmallmatrix} \ell_{xx} & \ell_{ux}^T \\ \ell_{ux} & \ell_{uu} \end{bsmallmatrix} \succeq 0$、$\ell_{uu} \succ 0$ 且终端 $V_{xx} \succeq 0$，$V_{xx}$ 的更新式是联合矩阵的 Schur 补，通过归纳即全程保 $Q_{uu} \succ 0$ 与 $V_{xx} \succeq 0$。
 
 ### 2.2 局部最优反馈律与价值函数更新
 
@@ -179,7 +179,7 @@ $$
 \end{aligned}
 $$
 
-这种方式相当于在每步动力学目标处施加虚拟二次吸引子，当 $\mu$ 足够大时，不仅确保 $\tilde Q_{uu} \succ 0$，同时令前馈步长 $k_k \to 0$ 且反馈增益 $K_k$ 被稳健地束缚在可信域内，将整条轨迹柔和地拉向名义轨迹附近（退化为梯度下降方向），极大增强强非线性摆起与接触切换的收敛鲁棒性。
+这种方式相当于在每步动力学目标处施加虚拟二次吸引子。当 $\mu$ 足够大且 $f_u$ 列满秩时，$\tilde Q_{uu} \succ 0$ 且前馈步长 $k_k \to 0$；反馈增益 $K_k$ 并不趋于零，而是趋于把下一步状态偏差压到最小的局部追踪增益（推导见下方折叠框步骤 3），于是前向滚动时状态被持续拉回名义轨线附近。这正是它比方式一更适合强非线性摆起的原因；方式一在 $\mu \to \infty$ 时 $K_k \to 0$，滚动退化为开环积分，偏差按 $f_x$ 自由放大。
 
 需要特别注意：一旦使用了带 $\mu > 0$ 的正则表达式，式 (4) 必须使用上述未消元版本（将真实未正则化的 $Q_u, Q_{uu}, Q_{ux}$ 与正则化算出的 $k_k, K_k$ 代入计算 $V_x, V_{xx}$ 与 $\Delta V_1, \Delta V_2$），否则期待下降量会失真。
 
@@ -240,7 +240,7 @@ $$
 
 注意，==前向推演中必须同时保留反馈项 $K_k(\hat x_k - \bar x_k)$==：如果只用开环修正 $\bar u_k + \alpha k_k$ 向前积分，任何一点非线性偏离都会在后续步数中无人纠偏地越滚越大；加入 $K_k \delta x$ 后，一旦实际状态偏离名义轨线，局部反馈立刻把状态拉回二阶展开有效邻域内。
 
-令预期代价变化为 $\Delta J_{\mathrm{exp}}(\alpha) = \alpha \Delta V_1 + \alpha^2 \Delta V_2$（在有效下降方向下严格为负）。当真实非线性代价变化 $\Delta J = J(x_0, \hat U) - J(x_0, \bar U)$ 满足纯 Armijo 充分下降条件（取 $c_1 \approx 10^{-4}$；由于 $\Delta J_{\mathrm{exp}}(\alpha) < 0$，等价于实际下降比值 $\Delta J / \Delta J_{\mathrm{exp}}(\alpha) \ge c_1$，不对超额下降设上界）：
+令预期代价变化为 $\Delta J_{\mathrm{exp}}(\alpha) = \alpha \Delta V_1 + \alpha^2 \Delta V_2$。无正则化时 $\Delta V_2 = -\frac{1}{2}\Delta V_1$ 且 $\Delta V_1 = -\sum_k Q_u^T Q_{uu}^{-1} Q_u \le 0$，故 $\alpha \in (0, 1]$ 时预期变化为负（除非已在驻点）；带正则化时这个符号不再自动成立，要靠下面的实际代价检验兜底。当真实非线性代价变化 $\Delta J = J(x_0, \hat U) - J(x_0, \bar U)$ 满足纯 Armijo 充分下降条件（取 $c_1 \approx 10^{-4}$；当 $\Delta J_{\mathrm{exp}}(\alpha) < 0$ 时等价于实际下降比值 $\Delta J / \Delta J_{\mathrm{exp}}(\alpha) \ge c_1$，不对超额下降设上界；若预期变化非负，说明方向本身不可信，应直接增大 $\mu$ 重做后向传播）：
 
 $$
 \Delta J \le c_1 \big(\alpha \Delta V_1 + \alpha^2 \Delta V_2\big) = c_1 \Delta J_{\mathrm{exp}}(\alpha)
@@ -278,7 +278,7 @@ $$
 
 ### 4.2 非线性单摆摆起数值实验
 
-将上述完全相同的 iLQR 流水线推广到二维非线性倒立摆摆起问题（$m = 1\ \mathrm{kg},\; l = 1\ \mathrm{m},\; g = 9.81\ \mathrm{m/s^2}$，采样步长 $\Delta t = 0.05\ \mathrm{s}$，时域 $N = 50$ 共 $2.5\ \mathrm{s}$）：从自然下垂静止状态 $x_0 = [0, 0]^T$ 出发，目标稳定在竖直倒立顶点 $x_{\mathrm{goal}} = [\pi, 0]^T$，代价权重 $Q = \operatorname{diag}(2.0, 0.2),\; Q_f = \operatorname{diag}(80.0, 8.0),\; R = 0.05$，正则阻尼 $\mu = 10^{-4}$。
+将上述完全相同的 iLQR 流水线推广到二维非线性倒立摆摆起问题（$m = 1\ \mathrm{kg},\; l = 1\ \mathrm{m},\; g = 9.81\ \mathrm{m/s^2}$，采样步长 $\Delta t = 0.05\ \mathrm{s}$，时域 $N = 50$ 共 $2.5\ \mathrm{s}$）：摆角 $\theta$ 自自然下垂位置量起，连续动力学 $\ddot\theta = -(g/l)\sin\theta + \tau/(ml^2)$，从静止状态 $x_0 = [0, 0]^T$ 出发，目标稳定在竖直倒立顶点 $x_{\mathrm{goal}} = [\pi, 0]^T$。代价取 $\ell = \frac{1}{2}(x - x_{\mathrm{goal}})^T Q (x - x_{\mathrm{goal}}) + \frac{1}{2}R\tau^2$、$\Phi = \frac{1}{2}(x_N - x_{\mathrm{goal}})^T Q_f (x_N - x_{\mathrm{goal}})$，权重 $Q = \operatorname{diag}(2.0, 0.2),\; Q_f = \operatorname{diag}(80.0, 8.0),\; R = 0.05$，正则阻尼 $\mu = 10^{-4}$。离散映射 $f$ 的积分格式会影响末位数字，下面的数值以数值验证所指测试实现为准。
 
 图 2 展示了摆角轨迹从初始零输入静止线逐步演变为平滑摆起曲线、以及总代价沿 Armijo 线搜索单调下降的过程（对应 `test_ilqr_ddp_2step_and_pendulum`）：
 
@@ -286,20 +286,20 @@ $$
 
 *图 2　非线性单摆摆起 iLQR 数值实验：摆角轨迹 $\theta(t)$ 演化与总代价 $J$ 收敛曲线（$N=50,\; \Delta t = 0.05\ \mathrm{s}$）*
 
-初始零控制轨迹在重力谷底静止不动，总代价 $J_0 = 888.3$；第 1 轮 iLQR 后迅速拉起但末态仍大幅过冲；到第 5 轮总代价即收敛至最优平台 $J^* = 142.3$，末端角度达到 $3.138\ \mathrm{rad}$（距 $\pi = 3.1416$ 偏差仅 $0.004\ \mathrm{rad}$）、角速度收敛至 $0.008\ \mathrm{rad/s}$。
+初始零控制轨迹在重力谷底静止不动，总代价可直接手算核对：$J_0 = 50 \times \frac{1}{2}\times 2.0\times\pi^2 + \frac{1}{2}\times 80.0\times\pi^2 \approx 888.3$。第 1 轮 iLQR 后迅速拉起但末态仍大幅过冲；到第 5 轮总代价即收敛至平台 $J^* \approx 142.3$（该测试实现下的数值，换积分格式会在 $140$–$145$ 之间浮动，量级与收敛轮数不变），末端角度达到 $3.138\ \mathrm{rad}$（距 $\pi = 3.1416$ 偏差仅 $0.004\ \mathrm{rad}$）、角速度收敛至 $0.008\ \mathrm{rad/s}$。
 
 ## 5. 从 iLQR 到全约束 NMPC 与 OCS2 SLQ-MPC 的衔接
 
-理解了 iLQR 的双向递推骨架后，就彻底打通了从离散 LQR 通往现代足式 [NMPC 与 SQP](../7.模型预测控制/NMPC与SQP.md) 的最后一道逻辑桥梁：
+理解了 iLQR 的双向递推骨架后，再看足式 [NMPC 与 SQP](../7.模型预测控制/NMPC与SQP.md) 就不陌生了：两者共享同一套后向消元结构，差别主要在约束怎么处理、轨线可行性怎么维持。
 
 | 算法范式 | 动力学处理 | 反向 / 线性求解复杂度 | 硬不等式约束处理 | 典型工程定位 |
 |---|---|---|---|---|
 | **离散 LQR (DARE)** | 平衡点定常线性化 | 离线稳态 Schur / 迭代 | 无硬约束 | 平衡镇定（如轮腿倒立摆） |
-| **iLQR / DDP** | 单重打靶前向积分，逐拍线性化 | 每轮 $O(N(n_x+n_u)^3)$ | 须靠投影/松弛障碍或 AL-iLQR 近似处理 | 非线性无约束快速轨迹优化、OCS2 SLQ |
-| **Multiple Shooting SQP (NMPC)** | 相邻节点缺陷约束显式铆合 | HPIPM $O(N)$ Riccati 消元 | 原生支持摩擦锥/盒子不等式与障碍罚函数 | 高动态全质心足式 NMPC（RTI 100 Hz） |
+| **iLQR / DDP** | 单重打靶前向积分，逐拍线性化 | 每轮 $O(N(n_x+n_u)^3)$ 量级 | 须靠投影/松弛障碍或 AL-iLQR 近似处理 | 非线性无约束快速轨迹优化、OCS2 SLQ |
+| **Multiple Shooting SQP (NMPC)** | 相邻节点缺陷约束显式铆合 | HPIPM 对时域 $O(N)$、每步含 $(n_x+n_u)$ 维稠密运算 | 原生支持摩擦锥/盒子不等式与障碍罚函数 | 高动态全质心足式 NMPC（RTI 100 Hz） |
 
-1. **连续时间 SLQ 与 OCS2 的直接血缘**：将本章离散 iLQR 的步长推向连续极限（并借助 Gauss–Newton 近似与投影处理等式约束），即得到连续时间序列线性二次算法 **SLQ（Sequential Linear Quadratic）**——这正是知名开源框架 OCS2 中无硬不等式默认 NMPC 求解器的核心，其前向推演不仅产生名义轨迹 $(X^*, U^*)$，还免费附带供中层 WBC 高频插值反馈的时变增益矩阵 $K_k$（即 MRT 反馈闭环 $u = u^* + K_{\mathrm{fb}}\delta x$）。
-2. **何时必须从 iLQR 切换为 Multiple Shooting SQP？** 当系统强不稳定且初值猜测极差时，单重打靶的前向积分会在前几步就指数发散使线性化毫无意义；此外，若必须在优化内部**严格满足硬不等式边界**（而非仅靠二次惩罚或增广拉格朗日 AL-iLQR 外层迭代近似），就需要转向下一节的 Multiple Shooting + HPIPM / SQP。
+1. **SLQ 与 OCS2 的血缘**：序列线性二次算法 **SLQ（Sequential Linear Quadratic）** 与 iLQR 同源，都是 Gauss–Newton 射击法：线性化动力学、二次化代价、后向 Riccati 消元。开源框架 OCS2 同时提供 SLQ 与 SQP 两类求解器，前者胜在每轮便宜、且顺带产出沿轨线的时变反馈增益 $K_k$，可供中层 WBC 高频插值反馈（即 MRT 反馈闭环 $u = u^* + K_{\mathrm{fb}}\delta x$）；后者在硬约束处理上更完整。选哪个取决于约束是否必须硬守，而不是谁更新。
+2. **何时必须从 iLQR 切换为 Multiple Shooting SQP？** 当系统强不稳定且初值猜测极差时，单重打靶的前向积分会在前几步就指数发散使线性化毫无意义；此外，若必须在优化内部**严格满足硬不等式边界**（而非仅靠二次惩罚或增广拉格朗日 AL-iLQR 外层迭代近似），就需要转向下一目录的 Multiple Shooting + HPIPM / SQP。
 
 ## 6. 易混概念与工程红线
 
@@ -310,20 +310,7 @@ $$
 | 盲目保留 DDP 二阶张量 | 以为完整 DDP 一定比 iLQR 收敛更快 | $V_x \cdot f_{xx}$ 非负定且计算代价极高，无恰当 LM 阻尼时容易破坏正定性导致过冲 |
 | iLQR 当作强硬约束求解器 | 把物理力矩极限简单加个 `clip()` 塞进前向推演 | 直接裁剪会破坏 $Q_u$ 驻点与期望下降量一致性；须采用 Box-QP（Control-Limited DDP）、AL-iLQR 或松弛障碍 |
 
-## 7. 自测题
-
-1. 为什么离散 LQR 的 Bellman 反向递推只需要传播二次阵 $P_k$，而 iLQR 沿非最优名义轨线展开时却必须同时传播一阶向量 $V_x$ 与二阶矩阵 $V_{xx}$？
-2. 在式 (2) 的 $Q$ 函数二阶展开中，Gauss–Newton iLQR 相比完整 DDP 省去了哪些导数项？这样做在正定性与计算复杂度上带来了哪两项核心好处？
-3. 为什么在前向非线性推演 $\hat u_k = \bar u_k + \alpha k_k + K_k(\hat x_k - \bar x_k)$ 中绝不能省去反馈项 $K_k(\hat x_k - \bar x_k)$？
-4. 比较 Levenberg–Marquardt 正则化注入 $Q_{uu} + \mu I$ 与注入 $V_{xx} + \mu I$ 在长时域强非线性问题中的行为差异；为什么使用任意正则化后必须改用完整未消元形式计算 $V_x, V_{xx}$ 与 $\Delta V_1, \Delta V_2$？
-
-??? example "参考解析"
-    1. 线性 LQR 围绕满足最优性条件的零平衡点展开，一阶梯度天然为零，故价值函数只含纯二次项 $x^T P_k x$。iLQR 的名义轨线一般不是最优解，沿该轨线存在非零残余代价梯度（$\ell_x, \ell_u \neq 0$），因此展开后必须同步追踪一次项 $V_x^T \delta x$ 与二次项 $\frac{1}{2}\delta x^T V_{xx} \delta x$。
-    2. Gauss–Newton iLQR 省去了价值梯度与动力学二阶偏导张量缩并项 $V_x \cdot f_{xx},\; V_x \cdot f_{ux},\; V_x \cdot f_{uu}$。好处一是彻底免去 $O(n_x^3)$ 级别的高维三阶导数运算；二是只要阶段代价满足 $\ell_{uu} \succ 0,\; \ell_{xx} \succeq 0$，就能无条件保证 $Q_{uu}$ 对称正定，避免出现负曲率导致的矩阵奇异或步长反指。
-    3. 名义控制修正 $k_k$ 是在名义状态 $\bar x_k$ 的一阶线性化下算出的；沿着真实非线性动力学滚动时，实际状态 $\hat x_k$ 必然偏离 $\bar x_k$。保留 $K_k(\hat x_k - \bar x_k)$ 能在前向积分过程中实时纠偏，将轨迹锁定在局部泰勒展开有效的邻域内，防止开环误差滚雪球式发散。
-    4. 把 $\mu I$ 直接加在 $V_{xx}$ 上相当于向每一步后续状态施加二次吸引惩罚，不仅能确保 $Q_{uu}$ 可逆，还能同步抑制 $K_k$ 幅值并防止长时域前向状态发散，比仅对 $Q_{uu}$ 加 $\mu I$ 更稳健。一旦引入 $\mu I$，实际执行的 $k_k$ 不再满足未正则化的驻点等式 $Q_u + Q_{uu}k_k = 0$，若套用消元公式会导致 $V_x, V_{xx}$ 与期望下降量计算错误，破坏 Armijo 线搜索判据。
-
-## 8. 参考资料
+## 7. 参考资料
 
 - Yuval Tassa, Tom Erez, Emanuel Todorov, "Synthesis and Stabilization of Complex Behaviors Through Online Trajectory Optimization", *IEEE/RSJ IROS*, 2012（iLQR 与 $V_{xx} + \mu I$ 正则化）
 - David Mayne, "A Second-order Gradient Method for Determining Optimal Trajectories of Non-linear Discrete-time Systems", *International Journal of Control*, 1966（DDP 奠基论文）

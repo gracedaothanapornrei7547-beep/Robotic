@@ -140,6 +140,19 @@ export function mkdocsCompatPlugin(md: MarkdownIt): void {
     return self.renderToken(tokens, idx, options)
   }
 
+  // 3.5 图片懒加载（零 md 改动）
+  md.core.ruler.after('inline', 'kb_img_lazy', (state) => {
+    for (const token of state.tokens) {
+      if (!token.children) continue
+      for (const child of token.children) {
+        if (child.type === 'image') {
+          child.attrSet('loading', 'lazy')
+          child.attrSet('decoding', 'async')
+        }
+      }
+    }
+  })
+
   // 4. 独立插图段落自动套 <figure> 与居中图注（兼容紧随其后的 *图 N ...* 段落，避免重复图注）
   md.core.ruler.after('inline', 'kb_figure_caption', (state) => {
     const tokens = state.tokens

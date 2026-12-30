@@ -1,6 +1,6 @@
 # 操作空间控制 OSC 与动态一致零空间
 
-!!! abstract "本章定位"
+!!! abstract "本篇定位"
     - **核心问题**：当机械臂任务直接定义在末端笛卡尔空间时，如何将多连杆动力学严格投影为操作空间方程 $\Lambda(q)\dot V + \eta(q,\dot q) = F$ 以消除末端各向异性惯量畸变，并推导出在力矩层对主任务加速度严格零泄漏的**动态一致零空间投影 $N^T$**。
     - **前置基础**：[计算力矩控制 CTC 与反馈线性化](计算力矩控制CTC与反馈线性化.md)、[雅可比矩阵 Jacobian](../../02_运动学与动力学/2.微分运动学与静力学/雅可比矩阵Jacobian.md)。
     - **下游去向**：[阻抗控制与导纳控制](../4.交互与力控制/阻抗控制与导纳控制.md)、[全身控制 WBC 与 HQP](../8.全身控制WBC/全身控制WBC与HQP.md)。
@@ -51,7 +51,7 @@ $$
 
 ## 2. OSC 闭环律与三维姿态误差边界
 
-站在操作空间动力学 $\Lambda(q)\dot V + \eta(q,\dot q) = F$ 上，先在末端加速度层指定解耦目标：
+站在操作空间动力学 $\Lambda(q)\dot V + \eta(q,\dot q) = F$ 上，先在末端加速度层指定解耦目标（误差沿用目标减实际：$e_x = x_d - x$，速度误差为 $V_d - V$）：
 
 $$
 a^* = \dot V_d + K_x e_x + D_x (V_d - V)
@@ -74,7 +74,7 @@ $$
 
 ### 3.1 为何运动学伪逆投影在力矩层一定会“漏”？
 
-微分运动学里最常用的欧氏伪逆 $J^\dagger = J^T(J J^T)^{-1}$ 对应的投影阵 $N_k = I - J^\dagger J$ 只保证速度约束 $J \dot q_{\mathrm{null}} = 0$。然而附加关节力矩 $\tau_{\mathrm{null}}$ 并不直接变成速度，它必须**先穿过质量逆矩阵 $M^{-1}(q)$ 产生关节加速度** $\Delta\ddot q = M^{-1}\tau_{\mathrm{null}}$，再经雅可比投影到末端变成虚假加速度 $\Delta \dot V = J M^{-1}\tau_{\mathrm{null}}$！只要质量阵 $M(q)$ 不是单位阵的标量倍，$J M^{-1} N_k^T$ 就绝不为零，运动学零空间必然通过惯性耦合把次任务力矩泄露到主任务末端上。
+微分运动学里最常用的欧氏伪逆 $J^\dagger = J^T(J J^T)^{-1}$ 对应的投影阵 $N_k = I - J^\dagger J$ 只保证速度约束 $J \dot q_{\mathrm{null}} = 0$。然而附加关节力矩 $\tau_{\mathrm{null}}$ 并不直接变成速度，它必须**先穿过质量逆矩阵 $M^{-1}(q)$ 产生关节加速度** $\Delta\ddot q = M^{-1}\tau_{\mathrm{null}}$，再经雅可比投影到末端变成虚假加速度 $\Delta \dot V = J M^{-1}\tau_{\mathrm{null}}$！除 $M(q)$ 为单位阵标量倍等特殊情形外，$J M^{-1} N_k^T$ 一般不为零，运动学零空间会通过惯性耦合把次任务力矩泄露到主任务末端上（第 4.2 节给出定量例子）。
 
 ### 3.2 动能度规极小化与动态一致广义逆 $\bar J$
 
@@ -154,7 +154,7 @@ $$
 
 临近运动学奇异构型（$A$ 最小特征值趋零）时，虽可引入阻尼正则化 $\Lambda_\epsilon = (A + \epsilon I)^{-1}$ 防止力矩爆炸，但必须清楚代价：**$J \bar J_\epsilon = A(A + \epsilon I)^{-1} \ne I$，零空间严格零泄漏随之退化为近似隔离**。而若要严格限制关节力矩与速度硬界，则需移步第 8 分目录的[全身控制 WBC 与 HQP](../8.全身控制WBC/全身控制WBC与HQP.md)。
 
-此外，纯轨迹型 OSC 在接触刚性桌面承受未知外力 $F_{\mathrm{ext}}$ 时，闭环方程为 $\delta\ddot x + D_x \delta\dot x + K_x \delta x = \Lambda^{-1}(q) F_{\mathrm{ext}}$——末端被动呈现的依然是随构型漂移的自然惯量 $\Lambda(q)$，且硬碰硬极易爆出力矩冲击。如何主动把末端塑造成任意指定的柔顺“虚拟质量—弹簧—阻尼”，正是下一章[阻抗控制与导纳控制](../4.交互与力控制/阻抗控制与导纳控制.md)的主题。
+此外，纯轨迹型 OSC 在接触刚性桌面承受未知外力 $F_{\mathrm{ext}}$ 时，改用实际减参考的偏差 $\delta x = x - x_d$（与下一目录交互控制的约定接轨；参考静止或已含前馈时），闭环方程为 $\delta\ddot x + D_x \delta\dot x + K_x \delta x = \Lambda^{-1}(q) F_{\mathrm{ext}}$——末端被动呈现的依然是随构型漂移的自然惯量 $\Lambda(q)$，且硬碰硬极易爆出力矩冲击。如何主动把末端塑造成任意指定的柔顺“虚拟质量—弹簧—阻尼”，正是下一章[阻抗控制与导纳控制](../4.交互与力控制/阻抗控制与导纳控制.md)的主题。
 
 ## 6. 易混概念与工程红线
 
@@ -164,20 +164,7 @@ $$
 | 速度投影 $N$ vs 力矩投影 $N^T$ | 仿照对称正交阵在代码里写 `tau += N * tau0` | 动态一致斜投影 $N \ne N^T$，漏写转置会让末端泄漏加速度加倍 |
 | OSC vs 主动柔顺阻抗 | 以为 OSC 自带了用户指定的末端等效惯量 | 纯轨迹 OSC 呈现自然惯量 $\Lambda(q)$；主动塑形 $(M_d, D_d, K_d)$ 须接入阻抗/导纳控制 |
 
-## 7. 自测题
-
-1. 在操作空间动力学 $\Lambda\dot V + \eta = F$ 中，偏置力 $\eta = \Lambda(J M^{-1} h - \dot J\dot q)$ 里的 $-\Lambda\dot J\dot q$ 项物理意义是什么？为什么在直角 2R 算例中 $\dot q = 0$ 时这一项为零，而在高速摆动时却不能省？
-2. 动能度规极小化推导出的乘子 $\ell = \Lambda V$ 在物理上代表什么量？
-3. 为什么运动学伪逆零空间 $N_k^T \tau_0$ 在力矩层一定会干扰主任务末端加速度，而动态一致投影 $N^T \tau_0$ 却能做到严格零泄漏？若加入了奇异阻尼 $\epsilon I$，零泄漏还会严格成立吗？
-4. 若 6 轴 UR5e 机械臂仅控制末端 3 维位置（$m=3$）不管姿态，冗余零空间是多少维？若控制全部 6 维位姿（$m=6$），6 轴 UR5e 与 7 轴 Franka Panda 的零空间维度各为多少？
-
-??? example "参考解析"
-    1. 末端加速度 $\dot V = J\ddot q + \dot J\dot q$ 包含由关节角速度引起、随构型变化的雅可比向心/几何附加加速度 $\dot J\dot q$；乘以 $-\Lambda$ 后恰为抵消这部分几何附加加速度所需的任务空间力。静止时 $\dot q = 0$ 故该项为零，高速运动时 $\dot J\dot q$ 不可忽略。
-    2. $\ell = \Lambda V$ 的平动与转动分量分别具有动量（$\mathrm{N\cdot s}$）和角动量（$\mathrm{N\cdot m\cdot s}$）量纲，代表让末端从静止瞬时跃迁至速度 $V$ 所需的任务空间广义动量（冲量）。
-    3. 因为次任务力矩 $\tau_{\mathrm{null}}$ 先经 $M^{-1}$ 转为关节加速度再经 $J$ 映射至末端，即必须满足 $J M^{-1}\tau_{\mathrm{null}} = 0$。$N_k$ 仅使 $J N_k = 0$ 而未包含 $M^{-1}$，故产生串扰；$N^T$ 专门针对对偶加权度规构造，使 $J M^{-1} N^T \equiv 0$。加入奇异阻尼后 $J\bar J_\epsilon = A(A+\epsilon I)^{-1} \ne I$，零泄漏退化为近似隔离。
-    4. UR5e 仅控 3D 位置时零空间为 `6 - 3 = 3` 维；满秩控制 6D 位姿时，6 轴 UR5e 无冗余（`0` 维），7 轴 Panda 具有 `1` 维零空间用于肘部避障或中位维持。
-
-## 8. 参考资料
+## 7. 参考资料
 
 - Oussama Khatib, "A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation", *IEEE Journal on Robotics and Automation*, 1987
 - Bruno Siciliano et al., *Robotics: Modelling, Planning and Control*（操作空间控制与冗余投影）

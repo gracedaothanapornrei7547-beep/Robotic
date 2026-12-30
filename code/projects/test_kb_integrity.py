@@ -911,7 +911,12 @@ def test_ch9_technical_and_placement_regressions() -> None:
     )
     for idx in range(1, 16):
         code = f"E{idx:02d}"
-        expected = "待确认" if idx <= 3 else ("未确认" if idx <= 9 else "未运行")
+        # E02 解析侧已由 Python 复算（test_ur5e_2r_baseline_and_cross_engine_consistency_checks），
+        # 仅刚体库对照未做；保留这一更如实的细分状态，不压成笼统的「待确认」。
+        if idx == 2:
+            expected = "解析侧已由 Python 复算，刚体库对照待确认"
+        else:
+            expected = "待确认" if idx <= 3 else ("未确认" if idx <= 9 else "未运行")
         m_row = re.search(rf"^\|\s*`{code}`\s*\|.*\|\s*{expected}\s*\|\s*$", ur5e, re.M)
         assert m_row is not None, (
             f"公式排障与抓取仿真验证.md 须严格保留 {code} 的未实测状态 '{expected}'"

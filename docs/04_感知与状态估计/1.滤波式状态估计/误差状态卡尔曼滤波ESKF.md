@@ -1,6 +1,6 @@
 # 误差状态卡尔曼滤波（ESKF）：名义轨迹与局部切空间误差估计
 
-!!! abstract "本章定位"
+!!! abstract "本篇定位"
     - **核心问题**：三维单位四元数用 4 个参数编码 3 个旋转自由度，直接做欧氏加法更新既会把状态拉离单位球面、又会令 $4\times 4$ 协方差矩阵奇异——如何把大角度非线性积分与局部误差统计彻底解耦？
     - **输入 / 输出**：高频 IMU 比力/角速度与外部低频测量（GNSS / 视觉 / 激光） $\to$ 16 分量流形名义状态、15 维局部切空间误差协方差 $P$ 及注入重置后的精确位姿。
     - **前置依赖**：[扩展卡尔曼滤波（EKF）](扩展卡尔曼滤波EKF.md)、[SO(3)/SE(3) 与李代数扰动](../../01_数学基础/3.空间数学与李群李代数/SO3与SE3李代数扰动.md)。
@@ -35,7 +35,7 @@ b_{g,\mathrm{true}} &= \bar b_g + \delta b_g
 \end{aligned} \tag{1}
 $$
 
-式 (1) 是贯穿整套算法的接口契约：下文误差矩阵 $A$ 的正负号、链式映射 $Q_{\delta\theta}$ 以及重置雅可比 $\Gamma$ 全部由右乘约定唯一决定，切忌与左乘公式混抄。注意这里的误差方向是“真值减名义”（$\delta p = p_{\mathrm{true}} - \bar p$）。
+坐标系取世界系 $W$ 为 ENU（$z$ 轴向上），重力加速度向量 $g^w = [0,\,0,\,-9.81]^T\,\mathrm{m/s^2}$，与 [Mahony 互补姿态融合](../5.本体与足式状态估计/Mahony互补姿态融合.md) 式 (1) 及预积分篇的 $g^w$ 同一口径；比力 $\hat a$ 是加速度计测得的比力（静止时指向 $+z$、模长 $9.81\,\mathrm{m/s^2}$），所以速度导数写作 $R\hat a + g^w$，静止时两项恰好抵消。式 (1) 是贯穿整套算法的接口契约：下文误差矩阵 $A$ 的正负号、链式映射 $Q_{\delta\theta}$ 以及重置雅可比 $\Gamma$ 全部由右乘约定唯一决定，切忌与左乘公式混抄。注意这里的误差方向是“真值减名义”（$\delta p = p_{\mathrm{true}} - \bar p$）。
 
 在采样周期 $\Delta t$ 内，名义状态直接扣除当前名义零偏（$\hat a = a_m - \bar b_a,\; \hat\omega = \omega_m - \bar b_g$）按刚体运动学积分推进：
 
@@ -356,7 +356,7 @@ $$
 | 对比维度 | 直接四元数 EKF | 误差状态卡尔曼滤波（ESKF） |
 |---|---|---|
 | **姿态积分轨** | 4 维欧氏线性化加更新，手动归一化 | 16 分量名义轨严格执行 $SO(3)$ 群乘法 |
-| **协方差 $P$ 维度** | 4 维过参数空间（隐含奇异风险） | 最小 15 维平坦切空间（天然满秩正定） |
+| **协方差 $P$ 维度** | 4 维过参数空间（隐含奇异风险） | 最小 15 维平坦切空间（无过参数化奇异；但不可观方向上 $P$ 仍可退化，ESKF 不造信息） |
 | **更新与一致性** | 强行归一化不旋转协方差 | 精确指数注入 + $\Gamma P_{\mathrm{upd}}\Gamma^T$ 对齐 |
 
 面对激光雷达每帧上千个点面残差时，先验姿态哪怕只有 $2^\circ$ 误差，单次观测线性化也会留下残差。**迭代 ESKF（IEKF）** 在观测抵达时锁定本次先验 $(\bar x^-, P^-)$，围绕当前迭代点 $\bar x^{(\kappa)}$ 反复重线性化观测模型（图 6）。记当前点与先验的流形偏差 $\delta x_{\mathrm{prior}}^{(\kappa)} = \bar x^{(\kappa)} \boxminus \bar x^-$，每轮迭代求解带先验正则化的流形 Gauss-Newton 正规方程：
@@ -364,7 +364,7 @@ $$
 $$
 \begin{aligned}
 \Big(P^{-1} + H_\delta^{(\kappa)T} R^{-1} H_\delta^{(\kappa)}\Big)\widehat{\delta x}^{(\kappa)}
-&= H_\delta^{(\kappa)T} R^{-1} r^{(\kappa)} - P^{-1}\delta x_{\mathrm{prior}}^{(\kappa)}, \\
+&= H_\delta^{(\kappa)T} R^{-1} y^{(\kappa)} - P^{-1}\delta x_{\mathrm{prior}}^{(\kappa)}, \\
 \bar x^{(\kappa+1)} &= \bar x^{(\kappa)} \boxplus \widehat{\delta x}^{(\kappa)}
 \end{aligned} \tag{9}
 $$
@@ -388,14 +388,14 @@ $$
 
     **步骤 2｜当前迭代点切空间增量线性化**：
 
-    设第 $\kappa$ 轮工作点为 $\bar x^{(\kappa)}$，令流形微扰 $\bar x = \bar x^{(\kappa)} \boxplus \delta x$，并定义当前工作点相对于锁定先验的偏差 $\delta x_{\mathrm{prior}}^{(\kappa)} := \bar x^{(\kappa)} \boxminus \bar x^-$、观测残差 $r^{(\kappa)} := z - h(\bar x^{(\kappa)})$。在小步长邻域内（忽略 $SO(3)$ 盒子差分逆右雅可比 $J_r^{-1}(\delta\theta_{\mathrm{prior}}^{(\kappa)}) \approx I_3$ 的高阶曲率项），两项残差分别一阶线性化为：
+    设第 $\kappa$ 轮工作点为 $\bar x^{(\kappa)}$，令流形微扰 $\bar x = \bar x^{(\kappa)} \boxplus \delta x$，并定义当前工作点相对于锁定先验的偏差 $\delta x_{\mathrm{prior}}^{(\kappa)} := \bar x^{(\kappa)} \boxminus \bar x^-$、观测创新 $y^{(\kappa)} := z - h(\bar x^{(\kappa)})$（沿用滤波分目录「测量减预测」的创新口径；它与优化式估计的残差 $r = h(x) - z$ 恰好反号，$y^{(\kappa)} = -r^{(\kappa)}$，把 FAST-LIO2 的点面残差 $r_i = n_i^T(Rp_i + t - q_i)$ 代入式 (9) 前必须先取负）。在小步长邻域内（忽略 $SO(3)$ 盒子差分逆右雅可比 $J_r^{-1}(\delta\theta_{\mathrm{prior}}^{(\kappa)}) \approx I_3$ 的高阶曲率项），两项残差分别一阶线性化为：
 
     $$
     \begin{aligned}
     (\bar x^{(\kappa)} \boxplus \delta x) \boxminus \bar x^-
     &\approx \delta x_{\mathrm{prior}}^{(\kappa)} + \delta x \\
     z - h(\bar x^{(\kappa)} \boxplus \delta x)
-    &\approx r^{(\kappa)} - H_\delta^{(\kappa)}\delta x
+    &\approx y^{(\kappa)} - H_\delta^{(\kappa)}\delta x
     \end{aligned}
     $$
 
@@ -407,7 +407,7 @@ $$
     \begin{aligned}
     \nabla_{\delta x} \tilde J_{\mathrm{MAP}}
     &= P^{-1}\big(\delta x_{\mathrm{prior}}^{(\kappa)} + \delta x\big)
-    - H_\delta^{(\kappa)T} R^{-1}\big(r^{(\kappa)} - H_\delta^{(\kappa)}\delta x\big) = 0
+    - H_\delta^{(\kappa)T} R^{-1}\big(y^{(\kappa)} - H_\delta^{(\kappa)}\delta x\big) = 0
     \end{aligned}
     $$
 
@@ -415,13 +415,13 @@ $$
 
     $$
     \big(P^{-1} + H_\delta^{(\kappa)T} R^{-1} H_\delta^{(\kappa)}\big)\widehat{\delta x}^{(\kappa)}
-    = H_\delta^{(\kappa)T} R^{-1} r^{(\kappa)} - P^{-1}\delta x_{\mathrm{prior}}^{(\kappa)}
+    = H_\delta^{(\kappa)T} R^{-1} y^{(\kappa)} - P^{-1}\delta x_{\mathrm{prior}}^{(\kappa)}
     $$
 
     利用矩阵求逆引理可将其改写为卡尔曼增益等价形式（记 $S_\kappa := H_\delta^{(\kappa)} P^- H_\delta^{(\kappa)T} + R$，$K^{(\kappa)} := P^- H_\delta^{(\kappa)T} S_\kappa^{-1}$）：
 
     $$
-    \widehat{\delta x}^{(\kappa)} = K^{(\kappa)}\big(r^{(\kappa)} + H_\delta^{(\kappa)}\delta x_{\mathrm{prior}}^{(\kappa)}\big) - \delta x_{\mathrm{prior}}^{(\kappa)}
+    \widehat{\delta x}^{(\kappa)} = K^{(\kappa)}\big(y^{(\kappa)} + H_\delta^{(\kappa)}\delta x_{\mathrm{prior}}^{(\kappa)}\big) - \delta x_{\mathrm{prior}}^{(\kappa)}
     $$
 
     **步骤 4｜为何不在迭代中途更新协方差 P**：
@@ -430,28 +430,13 @@ $$
 
 ---
 
-## 6. 常见工程红线与自测题
+## 6. 常见工程红线
 
 !!! warning "ESKF 高频工程红线"
     - **混抄左乘与右乘公式**：式 (1)、式 (3) 中的符号与矩阵 $Q_{\delta\theta}, \Gamma$ 严格绑定右乘约定，混用必在旋转机动时发散。
     - **均值归零时一并清零 $P$**：重置仅将切空间误差均值归零，清零或重设 $P$ 会销毁全部历史统计信息。
     - **误以为 ESKF 能解决六轴 Yaw 漂移**：ESKF 消除的是过参数化几何奇异性，无法突破重力对绝对航向不可观的物理限制。
     - **IEKF 每轮都更新 $P$**：等价于把同一观测重复融合 $N$ 遍，导致协方差虚假坍缩，必须按式 (9) 锁定先验直到收敛再单次更新 $P$。
-
-### 自测题
-
-1. 为什么 ESKF 的名义状态有 16 个分量，而误差状态和协方差矩阵却只有 15 维？
-2. 为什么式 (5) 中误差状态更新直接写作 $\widehat{\delta x} = K y$，而不像标准 KF 那样带有先验均值项？若代码调试发现先验误差均值非零，问题出在哪里？
-3. 式 (6) 为何要把切空间观测雅可比拆为 $H_\delta = H_x X_{\delta x}$？若将误差定义从右乘切换为左乘，哪些模块必须同步修改？
-4. 姿态误差注入后，为什么单步注入 $5.7^\circ$ 时忽略 $\Gamma P_{\mathrm{upd}}\Gamma^T$ 会丢失信息？丢失的是什么信息？
-5. 迭代 ESKF（IEKF）与简单地把标准 ESKF 量测更新连续调用三遍有何本质差异？
-
-??? example "参考解析"
-    1. 单位四元数用 4 个实数表达 $SO(3)$ 的 3 个旋转自由度。ESKF 在局部切空间使用最小维度的 3 维旋转微扰 $\delta\theta$ 替代 4 分量差值（$3+3+3+3+3=15$），从而保证协方差矩阵满秩且无冗余约束。
-    2. 因为双轨设计将全部预测均值演进交给了名义轨 $\bar x^-$，先验误差均值严格为零。若先验误差非零，说明上一拍注入后忘记执行均值归零重置。
-    3. 按复合函数链式法则解耦“物理观测对 16 分量求导（$H_x$）”与“流形局部切空间变换（$X_{\delta x}$）”。改用左乘约定须同步修改式 (1) 注入乘序、$Q_{\delta\theta}$ 符号块、式 (3) 误差矩阵 $A$ 及重置阵 $\Gamma_\theta$。
-    4. 忽略 $\Gamma$ 对齐时，$\Gamma_\theta P_{\mathrm{upd},\theta}\Gamma_\theta^T$ 中非对角交叉项 $-0.0015$ 消失，相当于强行让协方差椭球主轴留在旧切空间基下，丢掉了椭球随名义姿态旋转的方向信息。
-    5. IEKF 在式 (9) 中锁定先验 $(\bar x^-, P^-)$ 并显式加入先验正则项 $-P^{-1}\delta x_{\mathrm{prior}}^{(\kappa)}$，协方差仅在收敛后更新一次；连跑三遍标准更新会把同一份观测重复吞吐三次，使后验协方差虚假压缩。
 
 ---
 

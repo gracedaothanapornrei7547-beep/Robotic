@@ -15,7 +15,6 @@ DOCS_DIR = ROOT / "docs"
 PROGRESS_FILE = ROOT / "progress.yaml"
 
 VALID_TYPES = {"theory", "algo", "eng", "paper", "project"}
-VALID_MASTERY = {"L0", "L1", "L2", "L3", "L4", "L5"}
 VALID_VERIFIED = {"derivation", "python", "sim", "real"}
 
 FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
@@ -332,8 +331,6 @@ def validate_progress_yaml() -> list[str]:
             continue
         if "type" in meta and meta["type"] not in VALID_TYPES:
             errors.append(f"{PROGRESS_FILE}: {rel_path} 无效 type={meta['type']!r}")
-        if "mastery" in meta and meta["mastery"] not in VALID_MASTERY:
-            errors.append(f"{PROGRESS_FILE}: {rel_path} 无效 mastery={meta['mastery']!r}")
         if "verified" in meta:
             verified = meta["verified"]
             if not isinstance(verified, list) or any(v not in VALID_VERIFIED for v in verified):

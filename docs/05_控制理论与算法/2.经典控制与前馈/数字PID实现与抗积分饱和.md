@@ -1,6 +1,6 @@
 # 数字 PID 实现与抗积分饱和
 
-!!! abstract "本章定位"
+!!! abstract "本篇定位"
     - **核心问题**：如何把连续时间“前馈 + PID”稳妥离散化到固定周期 $T_s$ 实时线程中，系统消除**频率耦合漂移、阶跃微分尖峰与执行器饱和积分风车**三大工程顽疾。
     - **前置基础**：[质量—弹簧—阻尼闭环与传递函数分析](../1.控制理论基础/质量弹簧阻尼闭环与传递函数分析.md)。
     - **下游去向**：[串级、并联、多变量解耦与控制谱系](串级并联多变量解耦与控制谱系.md)、[PD、重力补偿与动力学前馈](../3.机械臂模型控制/PD重力补偿与动力学前馈.md)。
@@ -16,7 +16,7 @@
 
 ### 1.1 显式 $T_s$ 位置式离散实现
 
-以采样周期 $T_s$ 执行后向矩形积分与后向差分微分（追求更高频保真度时也可换用梯形积分 $z_k = z_{k-1} + \frac{T_s}{2}(e_k + e_{k-1})$）：
+先定死误差方向：本篇沿用经典约定 $e_k = r_k - y_k$（目标减实际），反馈各项带正号。以采样周期 $T_s$ 执行后向矩形积分与后向差分微分（追求更高频保真度时也可换用梯形积分 $z_k = z_{k-1} + \frac{T_s}{2}(e_k + e_{k-1})$）：
 
 $$
 z_k = z_{k-1} + T_s e_k, \qquad \dot e_k \approx \frac{e_k - e_{k-1}}{T_s}
@@ -28,8 +28,10 @@ $$
 \boxed{u_k = u_{\mathrm{ff}, k} + K_p e_k + K_i z_k + K_d \frac{e_k - e_{k-1}}{T_s}} \tag{1}
 $$
 
+式 (1) 中各量的单位必须成套声明：误差 $e_k$ 的单位记为 $[y]$、输出 $u_k$ 的单位记为 $[u]$，则积分状态 $z_k$ 为 $[y]\cdot\mathrm{s}$，增益单位依次为 $K_p\sim[u]/[y]$、$K_i\sim[u]/([y]\cdot\mathrm{s})$、$K_d\sim[u]\cdot\mathrm{s}/[y]$。例如位置误差以 $\mathrm{m}$ 计、输出为力 $\mathrm{N}$ 时，三者分别为 $\mathrm{N/m}$、$\mathrm{N/(m\cdot s)}$、$\mathrm{N\cdot s/m}$；误差以 $\mathrm{rad}$ 计、输出为力矩 $\mathrm{N\cdot m}$ 时，分别为 $\mathrm{N\cdot m/rad}$、$\mathrm{N\cdot m/(rad\cdot s)}$、$\mathrm{N\cdot m\cdot s/rad}$。只写增益数值而不写这套单位，换执行器或换误差定义后无法判断数值是否还能沿用。
+
 !!! warning "禁止把采样周期隐式揉进增益参数"
-    许多遗留代码直接写 `sum += error; d = error - last_error;`，这实质上把 $T_s$ 吞进了增益系数里（相当于隐式使用了 $K_i^{\mathrm{raw}} = K_i T_s$ 和 $K_d^{\mathrm{raw}} = K_d / T_s$）。一旦工程迭代调整控制频率（例如从 `500 Hz` 升至 `1 kHz`），不带显式 `dt` 的旧参数瞬间让积分减半、微分翻倍，立刻诱发振荡或失稳。
+    许多遗留代码直接写 `sum += error; d = error - last_error;`，这实质上把 $T_s$ 吞进了增益系数里（相当于隐式使用了 $K_i^{\mathrm{raw}} = K_i T_s$ 和 $K_d^{\mathrm{raw}} = K_d / T_s$）。一旦工程迭代调整控制频率（例如从 `500 Hz` 升至 `1 kHz`，$T_s$ 减半），同一组旧参数的等效物理增益变为 $K_i = K_i^{\mathrm{raw}}/T_s$ 翻倍、$K_d = K_d^{\mathrm{raw}} T_s$ 减半——积分作用增强一倍而微分阻尼只剩一半，立刻诱发振荡或失稳。
 
 ### 1.2 增量式 PID 与“天然抗饱和”的常见误区
 
@@ -61,10 +63,13 @@ $$
 $$
 \begin{aligned}
 D_k &= -K_d \hat{\dot y}_k, \\
-\hat{\dot y}_k &= \alpha \hat{\dot y}_{k-1} + (1 - \alpha)\dot y_k, \\
+\hat{\dot y}_k &= \alpha \hat{\dot y}_{k-1} + (1 - \alpha)\dot y_k^{\mathrm{raw}}, \\
+\dot y_k^{\mathrm{raw}} &= \frac{y_k - y_{k-1}}{T_s}, \\
 \alpha &= e^{-T_s / \tau_f}
 \end{aligned} \tag{3}
 $$
+
+其中原始差分 $\dot y_k^{\mathrm{raw}}$ 必须除以 $T_s$（单位 $[y]/\mathrm{s}$），与 $K_d$ 的单位 $[u]\cdot\mathrm{s}/[y]$ 相乘才得到输出单位 $[u]$；若代码里把未除 $T_s$ 的位置差 $y_k - y_{k-1}$ 直接送入滤波，等效微分增益被悄悄乘上 $T_s$，改控制频率即改阻尼，与第 1 节的隐式增益是同一类错误。已有可信速度量测（如陀螺仪、测速编码器）时，$\dot y_k^{\mathrm{raw}}$ 换成该速度读数即可，不必再做位置差分。
 
 于是无论参考指令 $r_k$ 怎样跳变，微分项都不再炸出电流尖峰；若上游规划器能提供连续可微的平滑参考速度 $\dot y_d$，只需显式补回前瞻项 $D_k = K_d(\dot y_d - \hat{\dot y}_k)$。
 
@@ -74,7 +79,7 @@ $$
 
 *图 1　阶跃加噪声工况下直接误差差分与滤波测量微分的输出对比（$t=0.15\ \mathrm{s}$ 触发阶跃）*
 
-**滤波器参数与相位滞后核算**：设 $T_s = 1\ \mathrm{ms}$（$1\ \mathrm{kHz}$），低通截止频率取 $f_c = 20\ \mathrm{Hz}$，算得 $\tau_f = 1/(2\pi f_c) \approx 7.958\ \mathrm{ms}$、$\alpha = e^{-T_s/\tau_f} \approx 0.8819$。在 $10\ \mathrm{Hz}$ 工作频率处，该滤波器引入的附加相位滞后达到 $-\arctan(10/20) \approx -26.57^\circ$。滤波越强虽然噪声越干净，但相位滞后也越深，会直接吞噬闭环阻尼裕度，因此 $f_c$ 通常须设定在期望闭环带宽的 $3\sim 5$ 倍以上。
+**滤波器参数与相位滞后核算**：设 $T_s = 1\ \mathrm{ms}$（$1\ \mathrm{kHz}$），低通截止频率取 $f_c = 20\ \mathrm{Hz}$，算得 $\tau_f = 1/(2\pi f_c) \approx 7.958\ \mathrm{ms}$、$\alpha = e^{-T_s/\tau_f} \approx 0.8819$。在 $10\ \mathrm{Hz}$ 工作频率处，该滤波器引入的附加相位滞后达到 $-\arctan(10/20) \approx -26.57^\circ$。滤波越强虽然噪声越干净，但相位滞后也越深，会直接吞噬闭环阻尼裕度，因此截止频率通常须高于期望闭环带宽数倍（经验值 $3\sim 5$ 倍）。比较时单位必须统一：$f_c$ 以 $\mathrm{Hz}$ 计、闭环带宽若以角频率 $\omega_{\mathrm{cl}}$（$\mathrm{rad/s}$）给出，条件写作 $2\pi f_c \ge (3\sim 5)\,\omega_{\mathrm{cl}}$；若带宽以 $f_{\mathrm{cl}} = \omega_{\mathrm{cl}}/(2\pi)$（$\mathrm{Hz}$）给出，才写作 $f_c \ge (3\sim 5) f_{\mathrm{cl}}$。把 $f_c$ 直接与 $\omega_{\mathrm{cl}}$ 比大小会差一个 $2\pi$ 因子。
 
 !!! tip "源码复用与陀螺仪复用提醒"
     不同开源库对指数平滑权重 $\alpha$ 与 $(1-\alpha)$ 的方向约定经常相反，搬运代码前务必核对公式；此外，机器人本体角速度应当直接读取 IMU 陀螺仪并标定零偏，避免对受结构振动影响的融合姿态角做二次数值差分。
@@ -97,7 +102,7 @@ $$
 
 其中跟踪增益 $K_{\mathrm{aw}} = 1/T_t$（单位 $\mathrm{s}^{-1}$）。未饱和时 $u_{\mathrm{sat}} = u_{\mathrm{raw}}$，回归标准积分；一旦触顶饱和，负差值 $K_{\mathrm{aw}}(u_{\mathrm{sat}} - u_{\mathrm{raw}})$ 立即把积分拉回有效边界。另一种轻量方案是条件积分（Clamping）：仅当执行器未饱和、或当前积分增量 $K_i e$ 有助于退出饱和时才放行积分。
 
-图 2 在同一组二阶模型与硬限幅仿真参数下（$m=1,\; b=1.5,\; k=4$，$K_p=30,\; K_i=35,\; K_d=8$，$\Delta t=2\ \mathrm{ms}$，$u_{\lim}=\pm 15\ \mathrm{N}$，目标 $2.0\ \mathrm{m}$）定量对比了抗饱和开关的巨大差异：关闭抗饱和（$K_{\mathrm{aw}}=0$）时，饱和期间堆积的积分将系统抛升至峰值 $2.542\ \mathrm{m}$（超调高达 $27.1\%$）；启用反计算（$K_{\mathrm{aw}}=5$）后，峰值被压回 $2.007\ \mathrm{m}$（超调仅 $0.34\%$）并迅速平稳落位（该仿真由 `test_msd_pid_and_antiwindup` 同步校验）。
+图 2 在同一组二阶模型与硬限幅仿真参数下（$m=1\ \mathrm{kg},\; b=1.5\ \mathrm{N\cdot s/m},\; k=4\ \mathrm{N/m}$，$K_p=30\ \mathrm{N/m},\; K_i=35\ \mathrm{N/(m\cdot s)},\; K_d=8\ \mathrm{N\cdot s/m}$，$\Delta t=2\ \mathrm{ms}$，$u_{\lim}=\pm 15\ \mathrm{N}$，目标 $2.0\ \mathrm{m}$）定量对比了抗饱和开关的巨大差异：关闭抗饱和（$K_{\mathrm{aw}}=0\ \mathrm{s^{-1}}$）时，饱和期间堆积的积分将系统抛升至峰值 $2.542\ \mathrm{m}$（超调高达 $27.1\%$）；启用反计算（$K_{\mathrm{aw}}=5\ \mathrm{s^{-1}}$）后，峰值被压回 $2.007\ \mathrm{m}$（超调仅 $0.34\%$）并迅速平稳落位（该仿真由 `test_msd_pid_and_antiwindup` 同步校验）。
 
 ![执行器饱和下的无抗饱和超调与反计算抗饱和对照](../../assets/figures/ctrl_pid_antiwindup_response.svg)
 
@@ -115,7 +120,7 @@ $$
 \begin{aligned}
 e_k &= r_k - y_k, \\
 \alpha &= e^{-T_s / \tau_f}, \\
-\hat{\dot y}_k &= \alpha \hat{\dot y}_{k-1} + (1 - \alpha)\dot y_k
+\hat{\dot y}_k &= \alpha \hat{\dot y}_{k-1} + (1 - \alpha)\frac{y_k - y_{k-1}}{T_s}
 \end{aligned}
 $$
 
@@ -128,13 +133,15 @@ u_{\mathrm{cmd}, k} &= \operatorname{clip}(u_{\mathrm{raw}, k},\; u_{\min},\; u_
 \end{aligned}
 $$
 
-**步骤 3｜总输入抗饱和积分状态更新**（$K_i = 0$ 时强制清零 $I_k = 0$；存在下游二级裁剪时以真实力矩 $u_{\mathrm{actual}, k}$ 替代 $u_{\mathrm{cmd}, k}$）：
+**步骤 3｜总输入抗饱和积分状态更新**（存在下游二级裁剪时以真实力矩 $u_{\mathrm{actual}, k}$ 替代 $u_{\mathrm{cmd}, k}$）：
 
 $$
 I_k = \operatorname{clip}\Big(I_{k-1} + T_s \big[K_i e_k + K_{\mathrm{aw}}(u_{\mathrm{cmd}, k} - u_{\mathrm{raw}, k})\big],\; I_{\min},\; I_{\max}\Big)
 $$
 
-当控制器从待机、零力拖动或手动模式切入位置闭环的瞬间，如果前态正保持着非零托举力矩 $u_{\mathrm{old}}$ 而直接把积分清零，电机会在首拍骤然失重下砸。实现<span class="ekf-key">无扰切换（Bumpless Transfer）</span>的方法是在切换首拍反算积分初值，使首拍总输出无缝衔接到 $u_{\mathrm{old}}$：
+注意这条流水线里本拍输出用的是上一拍积分状态 $I_{k-1}$，积分更新在输出之后，相当于积分通道比式 (1) 的位置式写法晚一拍（显式欧拉）；$T_s$ 较大时这半拍到一拍的等效延迟要计入相位裕度，不要误以为与连续积分完全等价。若 $K_i = 0$ 且不打算用积分状态承接无扰切换，应把 $I_k$ 清零避免残留偏置；若要用它承接切换初值，则保留下式反算的 $I_0$ 并靠反计算项衰减，不要一清了之。
+
+当控制器从待机、零力拖动或手动模式切入位置闭环的瞬间，如果前态正保持着非零托举力矩 $u_{\mathrm{old}}$ 而直接把积分清零，电机会在首拍骤然失重下砸。实现<span class="ekf-key">无扰切换（Bumpless Transfer）</span>的方法是在切换首拍反算积分初值，使首拍总输出衔接到 $u_{\mathrm{old}}$（前提是反算出的 $I_0$ 未被 $[I_{\min}, I_{\max}]$ 截断；一旦截断，首拍仍会留下等于截断差额的力矩阶跃，只能靠斜坡过渡慢慢补）：
 
 $$
 I_0 = \operatorname{clip}\big(u_{\mathrm{old}} - u_{\mathrm{ff}, 0} - P_0 - D_0,\; I_{\min},\; I_{\max}\big)
@@ -172,24 +179,11 @@ $$
 | 易混点 / 红线 | 常见错误理解 | 严格结论与工程处理 |
 |---|---|---|
 | 增量式抗饱和 | 以为消去了显式 $z_k$ 就不会积分饱和 | 历史积分保存在累加器 $u_{\mathrm{fb},k-1}$ 中，未写回限幅照样积分风车 |
-| 微分低通截止频率 | 为消啸叫无限制压低 $f_c$ | 过度滤波带来深相位滞后并直接吞噬阻尼裕度，须保持 $f_c \ge (3\sim 5)\omega_{\mathrm{cl}}$ |
+| 微分低通截止频率 | 为消啸叫无限制压低 $f_c$，或把 $f_c$（$\mathrm{Hz}$）直接与 $\omega_{\mathrm{cl}}$（$\mathrm{rad/s}$）比大小 | 过度滤波带来深相位滞后并直接吞噬阻尼裕度；经验条件须同单位比较：$2\pi f_c \ge (3\sim 5)\,\omega_{\mathrm{cl}}$ |
 | 分支限幅 vs 总输入限幅 | 只检测 PID 分支输出是否超限 | 物理限幅卡在 $u_{\mathrm{ff}}+P+I+D$ 总和上，前馈占满余量时漏检总输出必风车 |
 | 误差微分 vs 测量微分 | 阶跃工况对 $e = r - y$ 直接差分 | 指令跳变必爆微分冲击；须改用测量微分 $-K_d\hat{\dot y}_k$，仅平滑曲线补 $\dot y_d$ |
 
-## 6. 自测题
-
-1. 为什么增量式 PID 在执行器饱和时并没有真正消除积分风车？在反计算公式 (4) 中，如果只拿 PID 分支输出做饱和判定而不是总指令 $u_{\mathrm{raw}}$，会发生什么漏洞？
-2. 某套跑在 `500 Hz`（$T_s = 0.002\ \mathrm{s}$）的老代码写着 `sum += e; out = kp*e + ki_old*sum + kd_old*(e - last_e)`，迁移到显式秒制 `dt` 框架时，其等价物理增益 $(K_i, K_d)$ 与原数字系数相差多少倍？
-3. 在 `1 kHz` 控制环中设置一阶低通滤波 $\tau_f = 7.958\ \mathrm{ms}$，在 `10 Hz` 处产生 $-26.57^\circ$ 相位滞后。如果一味把截止频率降到 `3 Hz` 来换取极度光滑的速度曲线，闭环响应会出现什么现象？
-4. 若机械臂在悬空保持非零托举力矩 $u_{\mathrm{old}}$ 时突然从重力补偿模式切换至位置 PID 模式，如何防止切入瞬间的力矩阶跃坠落？
-
-??? example "参考解析"
-    1. 增量式只是把积分状态转移到了累加器 $u_{\mathrm{fb},k-1}$ 里；如果饱和后不把真实执行量回写覆盖累加器，积分照样继续累加。因为物理饱和发生前馈与反馈之和 $u_{\mathrm{raw}} = u_{\mathrm{ff}} + P + I + D$ 上，当大前馈已经把电流打到 90% 时，哪怕反馈自身远小于限幅，总输出早已饱和，只测反馈分支就会漏检饱和并放任积分风车。
-    2. 在 $T_s = 0.002\ \mathrm{s}$ 下，旧代码等效物理参数为 $K_i = k_{i,\mathrm{old}} / 0.002 = 500\,k_{i,\mathrm{old}}$、$K_d = 0.002\,k_{d,\mathrm{old}}$。改成显式 `dt` 写法并代入物理 $(K_i, K_d)$ 后，控制频率调至 `1 kHz` 时闭环物理特性才能保持一致。
-    3. `3 Hz` 截止频率在 `10 Hz` 处会引入高达 $-\arctan(10/3) \approx -73.3^\circ$ 的滞后，严重侵蚀相位裕度并使微分项变成“负阻尼”，在高频段反而引发剧烈振荡发散。
-    4. 采用无扰切换策略，在切入首拍反算积分初值 $I_0 = \operatorname{clip}(u_{\mathrm{old}} - u_{\mathrm{ff},0} - P_0 - D_0,\; I_{\min},\; I_{\max})$，保证首拍总控制输出严格连续等于 $u_{\mathrm{old}}$。
-
-## 7. 参考资料
+## 6. 参考资料
 
 - Karl J. Åström, Tore Hägglund, *PID Controllers: Theory, Design, and Tuning*（数字实现、微分先行与反计算抗饱和）
 - Gene F. Franklin, J. David Powell, Michael Workman, *Digital Control of Dynamic Systems*（离散化与相位滞后）
